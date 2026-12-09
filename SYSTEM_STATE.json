@@ -144,12 +144,12 @@
     "AI-07 Setup tab (checklist, key entry, key check, AI test, licence)": "verified",
     "AI-08 permanent spend ledger": "verified",
     "book_hunter": {
-      "state": "implemented, off by default (Setup switch or BOOK_HUNTER_ENABLED)",
+      "state": "implemented; on by Setup switch (default off). Switched on locally and on the server 2026-12-10",
       "providers": {
         "internet_archive": "search + rights-checked download, verified live",
         "open_library": "search only, verified live",
-        "google_books": "search + public-domain download; needs an API key (429 without)",
-        "doab": "search + licensed download; REST API answered 403 to the development computer"
+        "google_books": "search + public-domain download; answers 429 without an API key (locally and on the server)",
+        "doab": "adapter built but unusable: DOAB's REST search answers 403 to the development computer and to the server"
       },
       "docs": "docs/BOOK_HUNTER.md",
       "tests": "tests/test_book_hunter.py"
@@ -189,8 +189,8 @@
     "Media: speech is not transcribed"
   ],
   "next_tasks": [
-    "Deploy v0.27.0 after the owner agrees; then switch Book Hunter on in the server's Setup tab",
-    "Try DOAB and Google Books from the server; add the owner's Google Books key in Setup",
+    "Owner: add a Google Books API key and AI provider keys in the server's Setup tab",
+    "If the owner wants DOAB: local search over DOAB's CC0 metadata files",
     "OWNER (Setup tab): Claude key -> Check key -> Run test",
     "OWNER (Setup tab): licence decision",
     "OWNER (Knowledge Studio): upload source text -> Claude Code drafts candidate rules with citations -> owner reviews",
@@ -253,7 +253,13 @@
     "service": "trikal-ai",
     "volume": "/data",
     "url": "https://trikal-ai.up.railway.app",
-    "secrets": "TRIKAL_API_TOKEN, TRIKAL_SECRET_KEY in Railway variables (never printed)"
+    "secrets": "TRIKAL_API_TOKEN, TRIKAL_SECRET_KEY in Railway variables (never printed)",
+    "live_version": "0.27.0",
+    "live_commit": "d2e9fd6",
+    "checked": "2026-12-10",
+    "library": "24 sources, 37,238 passages",
+    "book_hunter_enabled": true,
+    "search_time": "0.36-0.48 s per request including about 0.45 s network round trip"
   },
   "retrieval_speed": "numpy in-memory vector index; 0.15 s per vector search on 16,669 passages (was 5.5-7 s)"
 }

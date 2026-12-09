@@ -15,12 +15,13 @@ about a downloaded book go through the normal "Ask your books" path (AI policy, 
 | Internet Archive | yes (`advancedsearch.php`) | yes, see rules | Each candidate's own record (`/metadata/{id}`) is read before anything is eligible. At most 30 records are checked per search. |
 | Open Library | yes (`search.json`) | never | Catalogue and availability only. A public scan it points to is checked on Internet Archive. |
 | Google Books | yes (`volumes`) | only volumes Google marks `publicDomain` with a download link | Needs an API key in practice: without one Google's shared quota answers "429". Add the key in Setup. Google's file links often show a captcha page; that download then fails with a clear message. |
-| DOAB / OAPEN | yes (`rest/search`) | yes, see rules | The REST API answers "403" to some addresses (it did for the development computer). Field names were confirmed from DOAB's OAI-PMH record. |
+| DOAB / OAPEN | adapter built, **not usable at present** | — | DOAB's REST search answered "403: address not allowed" to both the development computer and the Railway server (2026-12-10); it serves approved addresses only. Its website search is closed to robots, and it has no newer public API. What DOAB does publish openly is OAI-PMH harvesting and CC0 metadata files; a local search over those files is the way forward (not built). Until then this catalogue shows "failed" in the status line and the others carry on. |
 | Project Gutenberg, Standard Ebooks, OAPEN, Wikisource, HathiTrust, DLI, OpenStax, NAP, MIT Press | no | no | Links only ("Other catalogues"); the browser opens them. |
 
-Verified live on 2026-12-10: Internet Archive search, record check and a real download; Open Library
-search. Google Books (no key) and DOAB (403) could not be exercised live from the development
-computer; their adapters are covered by tests with recorded shapes.
+Verified live on 2026-12-10, on the development computer and on the deployed server: Internet Archive
+search, record checks and (locally) a real download; Open Library search. Google Books answered 429
+without an API key in both places. DOAB answered 403 in both places. Those two adapters are covered by
+tests against recorded response shapes only.
 
 ## The four states
 

@@ -46,8 +46,9 @@ recorded as partial. Last updated 2026-12-07.
 
 ## Book Hunter follow-ups (after v0.27.0)
 
-- Try DOAB and Google Books from the deployed server (DOAB refused the development computer's address;
-  Google Books needs the owner's API key).
+- DOAB: its REST search refuses both the development computer and the server (403). Build a local search
+  over DOAB's openly published CC0 metadata files instead, if the owner wants DOAB.
+- Google Books needs the owner's API key in Setup (429 without one).
 - Adapters for Project Gutenberg (through its robot/mirror procedure) and Standard Ebooks (public feeds only).
 - Let the owner pick among several files of one catalogue record.
 - Bulk list of titles (search and queue many books at once) and CSV export of results, as in the

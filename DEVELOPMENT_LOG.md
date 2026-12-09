@@ -35,8 +35,16 @@ Dated record of what was actually done. Newest first.
 ### Verification
 `pytest -q` → 851 passed (75 new, in `tests/test_book_hunter.py`).
 
+### Deployed (owner said "Haan, push karo")
+- Commit d2e9fd6 pushed; Railway built and started v0.27.0, schema 18, all 24 sources present.
+- Book Hunter switched on in the server's settings. A live search there finished in 6 s: Internet Archive and
+  Open Library answered, Google Books 429 (no key), DOAB 403 (the server's address is refused as well).
+- Library search on the server (37,238 passages): 0.36–0.48 s per request measured from the owner's computer,
+  of which about 0.45 s is the network round trip. The first search after a restart builds the index (about 8 s).
+
 ### Needs the owner
-- Deploying v0.27.0 and switching Book Hunter on for the server.
+- A Google Books API key in the server's Setup tab, and AI keys there before "Ask your books" can answer.
+- Whether to build a local DOAB search from DOAB's CC0 metadata files.
 
 ## 2026-12-09 — Session 29: real provider runs, ask-your-books, subject-aware processing
 
