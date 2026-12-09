@@ -107,6 +107,21 @@ def _matrix(conn: sqlite3.Connection, owner_id: str, embedder: embedding.Embedde
         return built
 
 
+def warm(path) -> bool:
+    """Build the in-memory index now (called once after start-up), so that the first question after a
+    restart does not wait for it. Returns whether an index was built."""
+    if _np is None:
+        return False
+    conn = db.connect(path)
+    try:
+        _matrix(conn, db.local_owner_id(conn), embedding.DEFAULT)
+        return True
+    except sqlite3.Error:
+        return False
+    finally:
+        conn.close()
+
+
 def _vector_hits_fast(conn: sqlite3.Connection, owner_id: str, query: embedding.SparseVector,
                       embedder: embedding.Embedder) -> list[dict]:
     """Same scoring as the plain-Python path below, computed over the cached arrays."""

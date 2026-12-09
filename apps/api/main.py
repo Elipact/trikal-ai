@@ -11,6 +11,7 @@ from __future__ import annotations
 import contextlib
 import logging
 import pathlib
+import threading
 import time
 import uuid
 from datetime import datetime
@@ -81,6 +82,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             worker.start()
             books = book_jobs.Worker(settings)  # Book Hunter searches and downloads (one at a time)
             books.start()
+            # Build the search index in the background so the first search after a restart is not slow.
+            threading.Thread(target=retrieval.warm, args=(settings.db_path,), name="trikal-index-warm",
+                             daemon=True).start()
         app.state.worker = worker
         app.state.book_worker = books
         sched = None

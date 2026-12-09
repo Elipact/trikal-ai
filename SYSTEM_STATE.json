@@ -18,7 +18,7 @@
   "last_test_run": {
     "command": ".venv/Scripts/python -m pytest -q",
     "date": "2026-12-10",
-    "passed": 851,
+    "passed": 852,
     "failed": 0,
     "skipped": 0,
     "warnings": "1 (Starlette test client deprecation notice about httpx)",

@@ -42,6 +42,10 @@ Dated record of what was actually done. Newest first.
 - Library search on the server (37,238 passages): 0.36–0.48 s per request measured from the owner's computer,
   of which about 0.45 s is the network round trip. The first search after a restart builds the index (about 8 s).
 
+### After the deploy
+- The first search after every restart waited 5–8 s while the in-memory index was built. The index is now
+  built by a background thread at start-up (`retrieval.warm`). `pytest -q` → 852 passed.
+
 ### Needs the owner
 - A Google Books API key in the server's Setup tab, and AI keys there before "Ask your books" can answer.
 - Whether to build a local DOAB search from DOAB's CC0 metadata files.

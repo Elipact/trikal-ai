@@ -777,3 +777,18 @@ def test_quotes_across_line_breaks_and_short_library_titles():
     assert jobs.library_title(long) == "Sayings of the Sage (1897)"
     assert jobs.library_title({"title": "Short Title 1897", "year_num": 1897}) == "Short Title 1897"
     assert len(jobs.library_title({"title": "x" * 400, "year_num": None})) <= 110
+
+
+def test_index_is_warmed_for_the_first_search(client):
+    from services import retrieval
+    if retrieval._np is None:
+        pytest.skip("numpy is not installed")
+    client.post("/api/v1/sources", files={"file": ("w.txt", b"Invented passage about Rohini nakshatra.")}, data={"title": "w"})
+    path = settings_of(client).db_path
+    retrieval._MATRICES.clear()
+    assert retrieval.warm(path) is True
+    built = [m for (p, _o, _m), m in retrieval._MATRICES.items() if p == str(path)]
+    assert len(built) == 1 and built[0]["total"] == 1 and len(built[0]["ids"]) == 1
+    before = built[0]
+    client.get("/api/v1/knowledge/search", params={"q": "rohini", "strategy": "vector"})
+    assert [m for (p, _o, _m), m in retrieval._MATRICES.items() if p == str(path)][0] is before  # reused, not rebuilt
