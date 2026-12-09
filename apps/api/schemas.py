@@ -1,0 +1,425 @@
+"""Typed request bodies for /api/v1."""
+from __future__ import annotations
+
+from datetime import date, time
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class BirthInput(Strict):
+    birth_date: date
+    birth_time: time
+    timezone: str = Field(default="Asia/Kolkata", min_length=1, max_length=64)
+    latitude: float = Field(ge=-66, le=66)
+    longitude: float = Field(ge=-180, le=180)
+    fold: Literal[0, 1] | None = None
+    ayanamsha: Literal["lahiri", "raman", "kp"] = "lahiri"
+    node_type: Literal["mean", "true"] = "mean"
+    birth_time_uncertainty_minutes: float = Field(default=0, ge=0, le=720)
+
+
+class PanchangRequest(Strict):
+    date: date
+    time: time
+    timezone: str = Field(default="Asia/Kolkata", min_length=1, max_length=64)
+    latitude: float = Field(ge=-66, le=66)
+    longitude: float = Field(ge=-180, le=180)
+    fold: Literal[0, 1] | None = None
+    ayanamsha: Literal["lahiri", "raman", "kp"] = "lahiri"
+
+
+class TransitRequest(Strict):
+    birth: BirthInput
+    transit_date: date
+    transit_time: time = time(12, 0)
+    transit_timezone: str = Field(default="UTC", min_length=1, max_length=64)
+    horizon_years: int = Field(default=10, ge=1, le=60)
+
+
+class AiPolicyIn(Strict):
+    allow_automated: bool
+    allowed_purposes: list[str] = Field(default_factory=list, max_length=20)
+    monthly_budget: float = Field(ge=0, le=1_000_000)
+    currency: str = Field(default="USD", min_length=3, max_length=8)
+
+
+class AiRequestIn(Strict):
+    purpose: str = "claim_extraction"
+    source_id: str
+    chunk_id: int
+    provider: str = Field(default="manual", max_length=40)
+
+
+class AiKeyIn(Strict):
+    key: str = Field(min_length=1, max_length=400)
+    remember: bool = False
+
+
+class SourceMetadataIn(Strict):
+    author: str | None = None
+    translator: str | None = None
+    edition: str | None = None
+    year: str | None = None
+    language: str | None = None
+    tradition: str | None = None
+    notes: str | None = None
+
+
+class BatchIn(Strict):
+    source_id: str
+    provider: str | None = None
+
+
+class AcceptAllIn(Strict):
+    kinds: list[str] = Field(default_factory=lambda: ["claim", "rule"])
+
+
+class ActiveProviderIn(Strict):
+    provider: str
+
+
+class ProviderConfigIn(Strict):
+    model: str | None = Field(default=None, max_length=200)
+    privacy: str | None = Field(default=None, max_length=40)
+
+
+class SwitchesIn(Strict):
+    enable_media: bool | None = None
+    enable_url_ingestion: bool | None = None
+    max_upload_mb: int | None = None
+    backup: bool | None = None
+    outcome_reminders: bool | None = None
+
+
+class LicenceIn(Strict):
+    choice: str
+
+
+class AiChartRequestIn(Strict):
+    birth: BirthInput
+    language: str = "hinglish"
+    provider: str = Field(default="manual", max_length=40)
+
+
+class AiAnswerIn(Strict):
+    text: str = Field(min_length=1, max_length=100_000)
+
+
+class NumerologyIn(Strict):
+    name: str | None = Field(default=None, min_length=1, max_length=200)
+    birth_date: date | None = None
+    system: str = "pythagorean"
+
+
+class SavingsRangeIn(Strict):
+    inputs: dict
+    ranges: dict[str, dict]
+    runs: int = Field(default=2000, ge=100, le=20000)
+    seed: int = Field(default=1, ge=0, le=2**31 - 1)
+
+
+class VarshaphalRequest(Strict):
+    birth: BirthInput
+    year: int = Field(ge=1800, le=2199)
+    latitude: float | None = Field(default=None, ge=-66, le=66)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+    timezone: str | None = Field(default=None, min_length=1, max_length=64)
+
+
+class TransitCalendarRequest(Strict):
+    birth: BirthInput
+    year: int = Field(ge=1800, le=2199)
+    month: int | None = Field(default=None, ge=1, le=12)
+    include_moon: bool = False
+
+
+class ScheduledTaskIn(Strict):
+    interval_hours: int = Field(ge=1, le=8760)
+    enabled: bool
+
+
+class DashaRunningRequest(Strict):
+    birth: BirthInput
+    at_date: date
+    at_time: time = time(12, 0)
+    at_timezone: str = Field(default="UTC", min_length=1, max_length=64)
+
+
+class ChartRenderIn(Strict):
+    houses: list[dict] = Field(min_length=1, max_length=12)
+    style: str = "north"
+    title: str = Field(default="Chart", max_length=60)
+
+
+class ChartRequest(BirthInput):
+    save: bool = False
+    persona_id: str | None = None
+
+
+class PersonaVersionIn(Strict):
+    alias: str = Field(min_length=1, max_length=100)
+    context: dict = Field(default_factory=dict)
+    birth: BirthInput | None = None
+
+
+class PersonaIn(PersonaVersionIn):
+    consent_store_profile: bool = False
+    profile_of: Literal["self", "other"] = "self"
+    third_party_authorized: bool = False
+    authorization_note: str | None = Field(default=None, max_length=300)
+
+
+class LifeEventIn(Strict):
+    title: str = Field(min_length=1, max_length=300)
+    domain: str
+    description: str | None = Field(default=None, max_length=2000)
+    date_start: str | None = Field(default=None, max_length=10)
+    date_end: str | None = Field(default=None, max_length=10)
+    date_precision: str = "day"
+    evidence_state: str = "self-reported"
+    evidence_note: str | None = Field(default=None, max_length=500)
+
+
+class GoalIn(Strict):
+    title: str = Field(min_length=1, max_length=300)
+    domain: str
+    description: str | None = Field(default=None, max_length=2000)
+    target_date: str | None = Field(default=None, max_length=10)
+    status: str = "active"
+
+
+class FactIn(Strict):
+    key: str = Field(min_length=1, max_length=100)
+    value: str = Field(min_length=1, max_length=1000)
+    valid_from: str | None = Field(default=None, max_length=10)
+    valid_to: str | None = Field(default=None, max_length=10)
+    evidence_state: str = "self-reported"
+    evidence_note: str | None = Field(default=None, max_length=500)
+
+
+class RetractIn(Strict):
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class ConsentIn(Strict):
+    purpose: str
+
+
+class UrlJobIn(Strict):
+    url: str = Field(min_length=8, max_length=2000)
+    title: str = Field(min_length=1, max_length=300)
+    classification: str = "unreviewed"
+
+
+class EdgeIn(Strict):
+    source_id: str
+    subject: str = Field(min_length=1, max_length=200)
+    predicate: str = Field(min_length=1, max_length=200)
+    object: str = Field(min_length=1, max_length=200)
+    locator: str = Field(min_length=1, max_length=200)
+
+
+class EntityIn(Strict):
+    type: str
+    name: str = Field(min_length=1, max_length=200)
+    aliases: list[str] = Field(default_factory=list, max_length=20)
+
+
+class AliasIn(Strict):
+    alias: str = Field(min_length=1, max_length=200)
+    note: str | None = Field(default=None, max_length=300)
+
+
+class MergeIn(Strict):
+    into_id: str
+
+
+class EndRef(Strict):
+    id: str | None = None
+    type: str | None = None
+    name: str | None = Field(default=None, max_length=200)
+
+
+class ClaimIn(Strict):
+    subject: EndRef
+    predicate: str
+    predicate_label: str | None = Field(default=None, max_length=200)
+    object: EndRef
+    claim_type: str
+    school: str | None = Field(default=None, max_length=100)
+    statement: str | None = Field(default=None, max_length=1000)
+    source_id: str
+    locator: str = Field(min_length=1, max_length=200)
+    valid_from: str | None = None
+    valid_to: str | None = None
+
+
+class ReviewIn(Strict):
+    decision: str
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class ClaimLinkIn(Strict):
+    from_claim_id: str
+    to_claim_id: str
+    relation: str
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class RuleVersionIn(Strict):
+    condition: dict
+    exceptions: list[dict] = Field(default_factory=list, max_length=20)
+    interpretation: str | None = Field(default=None, max_length=2000)
+    source_id: str | None = None
+    locator: str | None = Field(default=None, max_length=200)
+
+
+class RuleIn(RuleVersionIn):
+    rule_key: str = Field(min_length=1, max_length=80)
+    title: str = Field(min_length=1, max_length=200)
+    school: str = Field(min_length=1, max_length=100)
+    kind: str = "general"
+
+
+class RuleReviewIn(Strict):
+    decision: str
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class RuleEvaluateIn(Strict):
+    birth: BirthInput
+    rule_keys: list[str] | None = Field(default=None, max_length=200)
+    include_candidates: bool = False
+
+
+class UncertaintyIn(Strict):
+    birth: BirthInput
+    step_minutes: float = Field(default=2.0, ge=0.25, le=60)
+    time_unknown: bool = False
+
+
+class ReportIn(Strict):
+    persona_id: str | None = None
+    birth: BirthInput | None = None
+    depth: str = "standard"
+    language: str = "hinglish"
+    transit_date: date | None = None
+    regenerated_from: str | None = None
+
+
+class SavingsIn(Strict):
+    inputs: dict
+    variants: dict[str, dict] = Field(default_factory=dict)
+    save: bool = False
+    persona_id: str | None = None
+    label: str | None = Field(default=None, max_length=200)
+
+
+class MilestoneIn(Strict):
+    inputs: dict
+    save: bool = False
+    persona_id: str | None = None
+    label: str | None = Field(default=None, max_length=200)
+
+
+class FeedbackIn(Strict):
+    type: str
+    text: str = Field(min_length=1, max_length=4000)
+    target_type: str = "application"
+    target_id: str | None = Field(default=None, max_length=100)
+    details: dict = Field(default_factory=dict)
+
+
+class FeedbackStatusIn(Strict):
+    status: str
+    resolution: str | None = Field(default=None, max_length=2000)
+
+
+class CandidateIn(Strict):
+    kind: str
+    title: str = Field(min_length=1, max_length=300)
+    rationale: str = Field(min_length=1, max_length=4000)
+    proposed_change: dict
+    feedback_ids: list[str] = Field(default_factory=list, max_length=50)
+
+
+class EvaluationIn(Strict):
+    method: str = Field(min_length=1, max_length=2000)
+    result: str = Field(min_length=1, max_length=4000)
+    supports_change: bool
+    metric_name: str | None = Field(default=None, max_length=100)
+    metric_before: float | None = None
+    metric_after: float | None = None
+    held_out: bool = False
+
+
+class DecisionIn(Strict):
+    decision: str
+    note: str = Field(min_length=1, max_length=2000)
+    override_negative_evaluation: bool = False
+
+
+class AppliedIn(Strict):
+    reference: str = Field(min_length=1, max_length=500)
+
+
+class RollbackIn(Strict):
+    to_version: int = Field(ge=1)
+    note: str = Field(min_length=1, max_length=1000)
+
+
+class ExperimentIn(Strict):
+    protocol: dict
+
+
+class EnrolIn(Strict):
+    forecast_id: str
+    arm: str = Field(min_length=1, max_length=2)
+    case_key: str = Field(min_length=1, max_length=200)
+
+
+class ConcludeIn(Strict):
+    finding: str
+    summary: str = Field(min_length=1, max_length=4000)
+
+
+class AbandonIn(Strict):
+    reason: str = Field(min_length=1, max_length=2000)
+
+
+class ForecastFields(Strict):
+    question: str = Field(min_length=1, max_length=1000)
+    criteria: str = Field(min_length=1, max_length=4000)
+    deadline: str
+    window_start: str | None = None
+    category: str = "experimental"
+    probability: float | None = Field(default=None, ge=0, le=1)
+    baseline: float | None = Field(default=None, ge=0, le=1)
+    basis: str = Field(min_length=1, max_length=4000)
+
+
+class ForecastIn(ForecastFields):
+    persona_id: str
+
+
+class VoidIn(Strict):
+    state: str
+    reason: str = Field(min_length=1, max_length=1000)
+
+
+class OutcomeReviewIn(Strict):
+    verdict: str
+    basis: str = Field(min_length=1, max_length=2000)
+    adjudicator: str = Field(min_length=1, max_length=200)
+    evidence_source_id: str | None = None
+
+
+class OutcomeIn(Strict):
+    occurred: bool
+    evidence: str = Field(min_length=1, max_length=4000)
+    actual_date: date | None = None

@@ -1,0 +1,188 @@
+{
+ "summary": {
+  "keyword": {
+   "n_answerable": 36,
+   "recall@1": 0.7777777777777778,
+   "recall@5": 0.8333333333333334,
+   "mrr": 0.8009259259259259,
+   "ndcg@5": 0.8267183196428588,
+   "n_negative": 5,
+   "negatives_correctly_empty": 0.4,
+   "ms_per_query": 0.5492658536063462,
+   "by_type": {
+    "contradiction": {
+     "n": 2,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "cross-lingual": {
+     "n": 3,
+     "recall@5": 0.0,
+     "mrr": 0.0
+    },
+    "exact": {
+     "n": 8,
+     "recall@5": 1.0,
+     "mrr": 0.9166666666666666
+    },
+    "hindi": {
+     "n": 4,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "hinglish": {
+     "n": 2,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "multi-chunk": {
+     "n": 3,
+     "recall@5": 1.0,
+     "mrr": 0.8333333333333334
+    },
+    "paraphrase": {
+     "n": 5,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "variant": {
+     "n": 9,
+     "recall@5": 0.6666666666666666,
+     "mrr": 0.6666666666666666
+    }
+   },
+   "missed": [
+    "v04",
+    "v06",
+    "v08",
+    "x01",
+    "x02",
+    "x03"
+   ]
+  },
+  "vector": {
+   "n_answerable": 36,
+   "recall@1": 0.8055555555555556,
+   "recall@5": 0.9166666666666666,
+   "mrr": 0.8564814814814814,
+   "ndcg@5": 0.9070735768849247,
+   "n_negative": 5,
+   "negatives_correctly_empty": 1.0,
+   "ms_per_query": 2.64415609729817,
+   "by_type": {
+    "contradiction": {
+     "n": 2,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "cross-lingual": {
+     "n": 3,
+     "recall@5": 0.0,
+     "mrr": 0.0
+    },
+    "exact": {
+     "n": 8,
+     "recall@5": 1.0,
+     "mrr": 0.8541666666666666
+    },
+    "hindi": {
+     "n": 4,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "hinglish": {
+     "n": 2,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "multi-chunk": {
+     "n": 3,
+     "recall@5": 1.0,
+     "mrr": 0.8333333333333334
+    },
+    "paraphrase": {
+     "n": 5,
+     "recall@5": 1.0,
+     "mrr": 0.9
+    },
+    "variant": {
+     "n": 9,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    }
+   },
+   "missed": [
+    "x01",
+    "x02",
+    "x03"
+   ]
+  },
+  "hybrid": {
+   "n_answerable": 36,
+   "recall@1": 0.8055555555555556,
+   "recall@5": 0.9166666666666666,
+   "mrr": 0.8611111111111112,
+   "ndcg@5": 0.9070735768849247,
+   "n_negative": 5,
+   "negatives_correctly_empty": 1.0,
+   "ms_per_query": 3.685329268436606,
+   "by_type": {
+    "contradiction": {
+     "n": 2,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "cross-lingual": {
+     "n": 3,
+     "recall@5": 0.0,
+     "mrr": 0.0
+    },
+    "exact": {
+     "n": 8,
+     "recall@5": 1.0,
+     "mrr": 0.9375
+    },
+    "hindi": {
+     "n": 4,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "hinglish": {
+     "n": 2,
+     "recall@5": 1.0,
+     "mrr": 1.0
+    },
+    "multi-chunk": {
+     "n": 3,
+     "recall@5": 1.0,
+     "mrr": 0.8333333333333334
+    },
+    "paraphrase": {
+     "n": 5,
+     "recall@5": 1.0,
+     "mrr": 0.9
+    },
+    "variant": {
+     "n": 9,
+     "recall@5": 1.0,
+     "mrr": 0.9444444444444444
+    }
+   },
+   "missed": [
+    "x01",
+    "x02",
+    "x03"
+   ]
+  }
+ },
+ "index": {
+  "model": "char-ngram-hash-v1",
+  "dimension": 65536,
+  "kind": "sparse character n-gram hashing (not a neural/semantic model)",
+  "chunks": 19,
+  "vectors": 19,
+  "keyword_index_rows": 19,
+  "vectors_from_other_models": 0,
+  "consistent": true
+ }
+}

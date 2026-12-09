@@ -1,0 +1,3 @@
+Open the extracted TRIKAL_AI_INFINITY folder in Claude Code (local session).
+Send: Read CLAUDE.md and MASTER_SPEC.md. Audit the existing v0.1 foundation, run baseline tests, create the requirements matrix and project state, and implement the next feasible working phase. Communicate in Hinglish.
+This is the v0.1 research prototype with the v4 master specification, not a completed production app. Use fictional data until security is implemented.

@@ -1,0 +1,4220 @@
+{
+"_note": "Display translations for apps/web/index.html. Key = the Hinglish source string as shown at runtime. Value = [English or null (same as key), Hindi]. Leading/trailing spaces of a key are kept in its translations. Names that come from the calculation engine (graha, rashi, nakshatra) and anything the user typed are data and are not translated.",
+"_skip": [
+"[]",
+"{}",
+"' + name + '",
+"' + p.alias + '",
+"' + r.query + '",
+"' + r.rule_key + '",
+"' + s.title + '",
+"nav button[role=tab]",
+"Bearer ",
+"Idempotency-Key",
+"example-rule",
+"TRIKAL AI",
+"{\"op\": \"all\", \"args\": [ {\"pred\": \"graha_in_sign\", \"graha\": \"Surya\", \"signs\": [\"Mesha\"]}, {\"pred\": \"graha_in_house\", \"graha\": \"Chandra\", \"houses\": [1, 5, 9]} ]}",
+"candidate",
+"reviewed",
+"rejected",
+"unreviewed",
+"yoga",
+"dosha",
+"strength",
+"general",
+"parashari",
+"classical text",
+"commentary",
+"expert lecture",
+"research paper",
+"user note",
+"English",
+"Hindi",
+"Hinglish",
+"KP",
+"Lahiri",
+"Raman",
+"Brier",
+"Apvaad \"",
+"profession / city / …",
+"Bhasha / Language / भाषा",
+"हिंदी",
+" UTC",
+"HTTP ",
+"URL: ",
+" (revoked)",
+" node",
+" vs ",
+"ID ",
+" (UTC)",
+" · SHA-256 ",
+"Surya",
+" USD",
+" API key",
+" model",
+"OpenRouter model search",
+"OpenRouter models",
+"OpenRouter privacy",
+"border:2px solid var(--accent)",
+"Hindi / Sanskrit / English",
+"Source code (AGPL-3.0)"
+],
+"strings": {
+"Aadhaar aur assumptions": [
+"Basis and assumptions",
+"आधार और मान्यताएँ"
+],
+"Aapko ise rakhne ka adhikar kyun hai? (jaise \"mere apne notes\", \"public domain\")": [
+"Why do you have the right to keep this? (e.g. \"my own notes\", \"public domain\")",
+"आपको इसे रखने का अधिकार क्यों है? (जैसे \"मेरे अपने नोट्स\", \"public domain\")"
+],
+"Abhi ki rakam": [
+"Current amount",
+"अभी की रकम"
+],
+"Agar maasik bachat yeh ho": [
+"If the monthly saving were",
+"अगर मासिक बचत यह हो"
+],
+"Agar return % yeh ho": [
+"If the return % were",
+"अगर रिटर्न % यह हो"
+],
+"Alias (asli naam zaroori nahi)": [
+"Alias (real name not required)",
+"उपनाम (असली नाम ज़रूरी नहीं)"
+],
+"Apvaad (exceptions) — JSON list, khaali ho to []": [
+"Exceptions — JSON list, [] if none",
+"अपवाद — JSON सूची, खाली हो तो []"
+],
+"Arm": [
+null,
+"आर्म"
+],
+"Asli tithi (optional)": [
+"Actual date (optional)",
+"असली तिथि (वैकल्पिक)"
+],
+"Ayanamsha": [
+null,
+"अयनांश"
+],
+"Bachat ka hisaab (what-if)": [
+"Savings calculation (what-if)",
+"बचत का हिसाब (what-if)"
+],
+"Backtest (pehle ke forecast; kamzor saboot)": [
+"Backtest (earlier forecasts; weak evidence)",
+"बैकटेस्ट (पहले के forecast; कमज़ोर सबूत)"
+],
+"Badlav ka prastaav": [
+"Change proposal",
+"बदलाव का प्रस्ताव"
+],
+"Band karein": [
+"Close",
+"बंद करें"
+],
+"Bani hui reports": [
+"Generated reports",
+"बनी हुई रिपोर्ट"
+],
+"Baseline 0–1 (optional)": [
+null,
+"बेसलाइन 0–1 (वैकल्पिक)"
+],
+"Baseline arm": [
+null,
+"बेसलाइन आर्म"
+],
+"Baseline arm kaun si jaankari use kar sakta hai": [
+"Information the baseline arm may use",
+"बेसलाइन आर्म कौन सी जानकारी उपयोग कर सकता है"
+],
+"Bina claim wali entities hatayein": [
+"Remove entities without claims",
+"बिना claim वाली entities हटाएँ"
+],
+"Bina nateeje ke band karein": [
+"Close without a result",
+"बिना नतीजे के बंद करें"
+],
+"Bina review wale (candidate) niyam bhi parkhein": [
+"Also evaluate unreviewed (candidate) rules",
+"बिना समीक्षा वाले (candidate) नियम भी परखें"
+],
+"Brier score ka ausat joda-wise antar, bootstrap antaraal ke saath.": [
+"Mean paired difference in Brier score, with a bootstrap interval.",
+"Brier स्कोर का औसत जोड़ा-वार अंतर, bootstrap अंतराल के साथ।"
+],
+"Candidate niyam save karein": [
+"Save candidate rule",
+"Candidate नियम सहेजें"
+],
+"Case ka naam": [
+"Case name",
+"केस का नाम"
+],
+"Category": [
+null,
+"श्रेणी"
+],
+"Chart ki shaili": [
+"Chart style",
+"चार्ट की शैली"
+],
+"Chart save karein (optional)": [
+"Save chart (optional)",
+"चार्ट सहेजें (वैकल्पिक)"
+],
+"Claim jodein": [
+"Add claim",
+"Claim जोड़ें"
+],
+"Claim yeh darj karta hai ki kisi source mein kya": [
+"A claim records what a source has",
+"Claim यह दर्ज करता है कि किसी स्रोत में क्या"
+],
+"Claims": [
+null,
+"Claims"
+],
+"Classification (aapka label)": [
+"Classification (your label)",
+"वर्गीकरण (आपका लेबल)"
+],
+"Context (JSON object — goals, shiksha, kaam…)": [
+"Context (JSON object — goals, education, work…)",
+"संदर्भ (JSON object — लक्ष्य, शिक्षा, काम…)"
+],
+"Daayra jaanchein": [
+"Check the range",
+"दायरा जाँचें"
+],
+"Dakshin Bharatiya (rashi sthir)": [
+"South Indian (signs fixed)",
+"दक्षिण भारतीय (राशि स्थिर)"
+],
+"Darj nateeje ki jaanch (review)": [
+"Review of a recorded outcome",
+"दर्ज नतीजे की जाँच (review)"
+],
+"Dasha/gochar kis tithi ke liye (khaali = aaj)": [
+"Dasha/transit for which date (blank = today)",
+"दशा/गोचर किस तिथि के लिए (खाली = आज)"
+],
+"Deadline (aapka local samay)": [
+"Deadline (your local time)",
+"समय-सीमा (आपका स्थानीय समय)"
+],
+"Design": [
+null,
+"डिज़ाइन"
+],
+"Doosri baar (fold 1)": [
+"Second occurrence (fold 1)",
+"दूसरी बार (fold 1)"
+],
+"Draft save karein": [
+"Save draft",
+"ड्राफ़्ट सहेजें"
+],
+"Experiment (registered)": [
+null,
+"Experiment (पंजीकृत)"
+],
+"Experiment ki yojana data aane se PEHLE likhi jaati hai. \"Register\" karne ke baad yojana badli ya mitayi nahi ja sakti. Yahan do arms ki tulna hoti hai (API zyada arms leti hai).": [
+"An experiment's plan is written BEFORE the data exists. After \"Register\" the plan cannot be changed or deleted. Two arms are compared here (the API accepts more).",
+"Experiment की योजना डेटा आने से पहले लिखी जाती है। \"Register\" करने के बाद योजना बदली या मिटाई नहीं जा सकती। यहाँ दो arms की तुलना होती है (API ज़्यादा arms लेती है)।"
+],
+"experimental (manual andaza)": [
+"experimental (manual estimate)",
+"experimental (हाथ का अंदाज़ा)"
+],
+"Experiments": [
+null,
+"Experiments"
+],
+"Extract aur index karein": [
+"Extract and index",
+"Extract और index करें"
+],
+"Feedback": [
+null,
+"फ़ीडबैक"
+],
+"Feedback darj karein": [
+"Record feedback",
+"फ़ीडबैक दर्ज करें"
+],
+"Feedback save karein": [
+"Save feedback",
+"फ़ीडबैक सहेजें"
+],
+"File": [
+null,
+"फ़ाइल"
+],
+"Forecast": [
+null,
+"Forecast"
+],
+"Forecast (probability wala, khula)": [
+"Forecast (with probability, open)",
+"Forecast (probability वाला, खुला)"
+],
+"Forecast ko arm mein jodein": [
+"Enrol forecast into an arm",
+"Forecast को arm में जोड़ें"
+],
+"Forecast record mein rehta hai aur gina jata hai, lekin score nahi hota.": [
+"The forecast stays on record and is counted, but is not scored.",
+"Forecast रिकॉर्ड में रहता है और गिना जाता है, लेकिन स्कोर नहीं होता।"
+],
+"Forecast register karein": [
+"Register forecast",
+"Forecast दर्ज करें"
+],
+"Forecast Registry": [
+null,
+"Forecast रजिस्ट्री"
+],
+"Form bharkar \"Hisaab lagayein\" dabayein.": [
+"Fill in the form and press \"Calculate\".",
+"फ़ॉर्म भरकर \"हिसाब लगाएँ\" दबाएँ।"
+],
+"Gehrai": [
+"Depth",
+"गहराई"
+],
+"Ghadi peeche hui thi? (sirf jab samay do baar aaya ho)": [
+"Was the clock set back? (only if the time occurred twice)",
+"घड़ी पीछे हुई थी? (सिर्फ़ जब समय दो बार आया हो)"
+],
+"Gol chakra": [
+"Circular wheel",
+"गोल चक्र"
+],
+"Graph": [
+null,
+"ग्राफ़"
+],
+"hai. Yeh sach ya karan-parinaam ka daava nahi hai. Har claim \"candidate\" se shuru hota hai; \"reviewed\" ka matlab sirf itna ki kisi ne source se milakar dekha.": [
+"in it. It is not an assertion of truth or of cause and effect. Every claim starts as \"candidate\"; \"reviewed\" only means someone checked it against the source.",
+"है। यह सच या कारण-परिणाम का दावा नहीं है। हर claim \"candidate\" से शुरू होता है; \"reviewed\" का मतलब सिर्फ़ इतना कि किसी ने स्रोत से मिलाकर देखा।"
+],
+"Har hafte ghante": [
+"Hours per week",
+"हर हफ़्ते घंटे"
+],
+"Har kitne minute par jaanch": [
+"Check every how many minutes",
+"हर कितने मिनट पर जाँच"
+],
+"Har mahine bachat": [
+"Saving per month",
+"हर महीने बचत"
+],
+"Har saal bachat kitne % badhegi": [
+"Yearly increase in saving, %",
+"हर साल बचत कितने % बढ़ेगी"
+],
+"Har save ek naya, badla na ja sakne wala version banata hai. Yeh jaankari SELF-REPORTED hai, verified nahi.": [
+"Every save creates a new version that cannot be changed. This information is SELF-REPORTED, not verified.",
+"हर सेव एक नया, न बदला जा सकने वाला संस्करण बनाता है। यह जानकारी SELF-REPORTED है, सत्यापित नहीं।"
+],
+"Hisaab lagayein": [
+"Calculate",
+"हिसाब लगाएँ"
+],
+"Ho chuke ghante": [
+"Hours done",
+"हो चुके घंटे"
+],
+"Hua": [
+"Happened",
+"हुआ"
+],
+"Hybrid (shabd + vartani-sahishnu)": [
+"Hybrid (keyword + spelling-tolerant)",
+"Hybrid (शब्द + वर्तनी-सहिष्णु)"
+],
+"Ingestion jobs": [
+null,
+"Ingestion jobs"
+],
+"Is hisaab ko save karein": [
+"Save this calculation",
+"इस हिसाब को सहेजें"
+],
+"Janm samay": [
+"Birth time",
+"जन्म समय"
+],
+"Janm samay bilkul pata nahi": [
+"Birth time not known at all",
+"जन्म समय बिल्कुल पता नहीं"
+],
+"Janm samay ki anishchitata": [
+"Birth-time uncertainty",
+"जन्म समय की अनिश्चितता"
+],
+"Janm tithi": [
+"Birth date",
+"जन्म तिथि"
+],
+"Janm vivaran": [
+"Birth details",
+"जन्म विवरण"
+],
+"Janm vivaran bharkar \"Kundali banayein\" dabayein.": [
+"Fill in the birth details and press \"Build Kundali\".",
+"जन्म विवरण भरकर \"कुंडली बनाएँ\" दबाएँ।"
+],
+"Jo galat ya adhoora laga use yahan likhein. Feedback se system apne aap nahi badalta — yeh sirf record hai jis par aap baad mein faisla lete hain.": [
+"Write here what seemed wrong or incomplete. Feedback does not change the system by itself — it is only a record you decide on later.",
+"जो ग़लत या अधूरा लगा उसे यहाँ लिखें। फ़ीडबैक से सिस्टम अपने आप नहीं बदलता — यह सिर्फ़ रिकॉर्ड है जिस पर आप बाद में फ़ैसला लेते हैं।"
+],
+"Jodein": [
+"Add",
+"जोड़ें"
+],
+"Kaam ka naam (optional)": [
+"Task name (optional)",
+"काम का नाम (वैकल्पिक)"
+],
+"Kaam kab poora hoga (milestone)": [
+"When will the work finish (milestone)",
+"काम कब पूरा होगा (milestone)"
+],
+"Kaaran": [
+"Reason",
+"कारण"
+],
+"Kam se kam kitne jode (paired cases) chahiye": [
+"Minimum number of paired cases",
+"कम से कम कितने जोड़े (paired cases) चाहिए"
+],
+"Kathan ka prakar": [
+"Claim type",
+"कथन का प्रकार"
+],
+"Key (chhote akshar, ank, hyphen)": [
+"Key (lower-case letters, digits, hyphen)",
+"Key (छोटे अक्षर, अंक, hyphen)"
+],
+"Kis baare mein": [
+"About what",
+"किस बारे में"
+],
+"Kis cheez par": [
+"On which item",
+"किस चीज़ पर"
+],
+"Kis feedback par aadharit (Ctrl dabakar kai chunein; optional)": [
+"Based on which feedback (hold Ctrl to pick several; optional)",
+"किस फ़ीडबैक पर आधारित (Ctrl दबाकर कई चुनें; वैकल्पिक)"
+],
+"Kis saboot ke aadhaar par": [
+"On what evidence",
+"किस सबूत के आधार पर"
+],
+"Kis tarah ka badlav": [
+"Kind of change",
+"किस तरह का बदलाव"
+],
+"Kisi aur vyakti ki": [
+"Another person's",
+"किसी और व्यक्ति की"
+],
+"Kisi claim ke \"Padosi\" button se us entity ke aas-paas ka graph yahan dikhega.": [
+"Use a claim's \"Neighbours\" button to show the graph around that entity here.",
+"किसी claim के \"पड़ोसी\" बटन से उस entity के आस-पास का ग्राफ़ यहाँ दिखेगा।"
+],
+"Kiske liye": [
+"For whom",
+"किसके लिए"
+],
+"Kisne jaancha": [
+"Reviewed by",
+"किसने जाँचा"
+],
+"Kitne saal": [
+"How many years",
+"कितने साल"
+],
+"Knowledge Studio": [
+null,
+"ज्ञान स्टूडियो"
+],
+"Koi vyakti saboot dekhkar nateeje ki pushti ya virodh darj karta hai. Asli nateeja badalta nahi. System yeh nahi jaanch sakta ki jaanchne wala kaun hai.": [
+"A person looks at the evidence and records a confirmation or a dispute. The original outcome does not change. The system cannot verify who the reviewer is.",
+"कोई व्यक्ति सबूत देखकर नतीजे की पुष्टि या विरोध दर्ज करता है। असली नतीजा बदलता नहीं। सिस्टम यह नहीं जाँच सकता कि जाँचने वाला कौन है।"
+],
+"Kul ghante": [
+"Total hours",
+"कुल घंटे"
+],
+"Kul ghante aur har hafte ke ghante se tareekh nikalta hai. Yeh tareekh ka ganit hai, kaam poora hone ki bhavishyavani nahi.": [
+"Works out a date from total hours and hours per week. This is date arithmetic, not a prediction that the work will be finished.",
+"कुल घंटे और हर हफ़्ते के घंटों से तारीख़ निकालता है। यह तारीख़ का गणित है, काम पूरा होने की भविष्यवाणी नहीं।"
+],
+"Kundali": [
+null,
+"कुंडली"
+],
+"Kundali banayein": [
+"Build Kundali",
+"कुंडली बनाएँ"
+],
+"Kundali par jaanch": [
+"Check against a Kundali",
+"कुंडली पर जाँच"
+],
+"Kundali tab ke \"± minute\" ke poore daayre mein (ya samay pata na ho to poore din mein) dekhta hai ki kaun si cheezein badalti hain aur kab.": [
+"Looks across the whole \"± minutes\" range from the Kundali tab (or the whole day if the time is unknown) to see what changes and when.",
+"कुंडली टैब के \"± मिनट\" के पूरे दायरे में (या समय पता न हो तो पूरे दिन में) देखता है कि कौन सी चीज़ें बदलती हैं और कब।"
+],
+"Kundali tab mein bhara janm vivaran (bina persona)": [
+"Birth details entered in the Kundali tab (no persona)",
+"कुंडली टैब में भरा जन्म विवरण (बिना persona)"
+],
+"Kundali tab mein bhara janm vivaran is snapshot mein jodein": [
+"Add the birth details from the Kundali tab to this snapshot",
+"कुंडली टैब में भरा जन्म विवरण इस snapshot में जोड़ें"
+],
+"Kundali tab mein bhare janm vivaran par niyam chalte hain. Nateeja sirf yeh batata hai ki niyam ki shartein is kundali mein poori hoti hain ya nahi — yeh bhavishyavani nahi hai.": [
+"Rules run on the birth details entered in the Kundali tab. The result only says whether a rule's conditions are met in this chart — it is not a prediction.",
+"कुंडली टैब में भरे जन्म विवरण पर नियम चलते हैं। नतीजा सिर्फ़ यह बताता है कि नियम की शर्तें इस कुंडली में पूरी होती हैं या नहीं — यह भविष्यवाणी नहीं है।"
+],
+"Kya badalna hai": [
+"What should change",
+"क्या बदलना है"
+],
+"Kya dekha": [
+"What was observed",
+"क्या देखा"
+],
+"Kya hua?": [
+"What happened?",
+"क्या हुआ?"
+],
+"Kyun (tark)": [
+"Why (rationale)",
+"क्यों (तर्क)"
+],
+"Kyun band?": [
+"Why closed?",
+"क्यों बंद?"
+],
+"Laagu nahi": [
+"Not applicable",
+"लागू नहीं"
+],
+"Lakshya (aaj ke paison mein; khaali chhod sakte hain)": [
+"Target (in today's money; may be left blank)",
+"लक्ष्य (आज के पैसों में; खाली छोड़ सकते हैं)"
+],
+"Latitude (N +)": [
+null,
+"अक्षांश (N +)"
+],
+"likha": [
+"written",
+"लिखा"
+],
+"Loading…": [
+null,
+"लोड हो रहा है…"
+],
+"Local research foundation v0.24 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.24 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.24 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+],
+"Longitude (E +)": [
+null,
+"देशांतर (E +)"
+],
+"Maana hua salana return %": [
+"Assumed yearly return %",
+"माना हुआ सालाना रिटर्न %"
+],
+"Maani hui mehngai %": [
+"Assumed inflation %",
+"मानी हुई महँगाई %"
+],
+"Maanya kab se (optional)": [
+"Valid from (optional)",
+"मान्य कब से (वैकल्पिक)"
+],
+"Maanya kab tak (optional)": [
+"Valid until (optional)",
+"मान्य कब तक (वैकल्पिक)"
+],
+"Main is profile ko is computer par store karne ki anumati deta/deti hoon": [
+"I consent to storing this profile on this computer",
+"मैं इस प्रोफ़ाइल को इस कंप्यूटर पर रखने की अनुमति देता/देती हूँ"
+],
+"Matbhed (conflicts)": [
+"Conflicts",
+"मतभेद (conflicts)"
+],
+"Maujooda persona (naya version) ya naya": [
+"Existing persona (new version) or a new one",
+"मौजूदा persona (नया संस्करण) या नया"
+],
+"Mean node": [
+null,
+"Mean node"
+],
+"Meri apni": [
+"My own",
+"मेरी अपनी"
+],
+"Modules": [
+null,
+"मॉड्यूल"
+],
+"Munafe par tax %": [
+"Tax on gains %",
+"मुनाफ़े पर टैक्स %"
+],
+"Naam": [
+"Name",
+"नाम"
+],
+"Naapne-yogya sawaal": [
+"Measurable question",
+"नापने-योग्य सवाल"
+],
+"Nahi hua (sirf deadline ke baad)": [
+"Did not happen (only after the deadline)",
+"नहीं हुआ (सिर्फ़ समय-सीमा के बाद)"
+],
+"Nateeja": [
+"Result",
+"नतीजा"
+],
+"Nateeja wala forecast": [
+"Forecast with an outcome",
+"नतीजे वाला forecast"
+],
+"Nateejon ka register": [
+"Findings register",
+"नतीजों का रजिस्टर"
+],
+"Naya claim": [
+"New claim",
+"नया claim"
+],
+"Naya experiment (pehle se darj yojana)": [
+"New experiment (preregistered plan)",
+"नया experiment (पहले से दर्ज योजना)"
+],
+"Naya forecast ya kisi ka revision": [
+"New forecast or a revision of one",
+"नया forecast या किसी का revision"
+],
+"Naya niyam (rule)": [
+"New rule",
+"नया नियम (rule)"
+],
+"Naye version ki file": [
+"File for the new version",
+"नए संस्करण की फ़ाइल"
+],
+"Nishkarsh": [
+"Conclusion",
+"निष्कर्ष"
+],
+"Niyam": [
+"Rule",
+"नियम"
+],
+"Niyam chalayein": [
+"Run rules",
+"नियम चलाएँ"
+],
+"Niyam ki bhasha (vocabulary)": [
+"Rule language (vocabulary)",
+"नियम की भाषा (vocabulary)"
+],
+"Object": [
+null,
+"Object"
+],
+"Object ka prakar": [
+"Object type",
+"Object का प्रकार"
+],
+"Original file bhi is computer par rakhein": [
+"Also keep the original file on this computer",
+"मूल फ़ाइल भी इस कंप्यूटर पर रखें"
+],
+"Outcome darj karein": [
+"Record outcome",
+"नतीजा दर्ज करें"
+],
+"Outcome save karein": [
+"Save outcome",
+"नतीजा सहेजें"
+],
+"Padosi (neighbourhood)": [
+"Neighbourhood",
+"पड़ोसी (neighbourhood)"
+],
+"Page fetch karke index karein": [
+"Fetch the page and index it",
+"पेज लाकर index करें"
+],
+"Parikalpana (hypothesis)": [
+"Hypothesis",
+"परिकल्पना (hypothesis)"
+],
+"Passage search": [
+null,
+"Passage खोज"
+],
+"Passages khojein": [
+"Search passages",
+"Passages खोजें"
+],
+"Pata nahi chal sakta (sirf deadline ke baad)": [
+"Cannot be determined (only after the deadline)",
+"पता नहीं चल सकता (सिर्फ़ समय-सीमा के बाद)"
+],
+"Pehli baar (fold 0)": [
+"First occurrence (fold 0)",
+"पहली बार (fold 0)"
+],
+"Persona": [
+null,
+"Persona"
+],
+"Persona snapshot": [
+null,
+"Persona snapshot"
+],
+"Personas": [
+null,
+"Personas"
+],
+"Poori registry CSV mein download karein": [
+"Download the whole registry as CSV",
+"पूरी रजिस्ट्री CSV में डाउनलोड करें"
+],
+"Prakar": [
+"Type",
+"प्रकार"
+],
+"Prastaav": [
+"Proposals",
+"प्रस्ताव"
+],
+"Prastaav manzoor hone se bhi kuch apne aap laagu nahi hota. Manzoori se pehle jaanch (evaluation) darj karna zaroori hai. Asweekrit prastaav bhi record mein rehte hain.": [
+"Approving a proposal applies nothing automatically. An evaluation must be recorded before approval. Rejected proposals stay on record too.",
+"प्रस्ताव मंज़ूर होने से भी कुछ अपने आप लागू नहीं होता। मंज़ूरी से पहले जाँच (evaluation) दर्ज करना ज़रूरी है। अस्वीकृत प्रस्ताव भी रिकॉर्ड में रहते हैं।"
+],
+"Prastaav save karein": [
+"Save proposal",
+"प्रस्ताव सहेजें"
+],
+"Probability 0–1 (optional)": [
+null,
+"Probability 0–1 (वैकल्पिक)"
+],
+"Prospective (forecast experiment ke baad, nateeje se pehle)": [
+"Prospective (forecast after the experiment, before the outcome)",
+"Prospective (forecast experiment के बाद, नतीजे से पहले)"
+],
+"Public web page ka URL (http/https)": [
+"URL of a public web page (http/https)",
+"सार्वजनिक वेब पेज का URL (http/https)"
+],
+"Purane (superseded) bhi dikhayein": [
+"Show superseded ones too",
+"पुराने (superseded) भी दिखाएँ"
+],
+"Purvi Bharatiya (rashi sthir)": [
+"East Indian (signs fixed)",
+"पूर्वी भारतीय (राशि स्थिर)"
+],
+"Pushti": [
+"Confirm",
+"पुष्टि"
+],
+"Rahu/Ketu": [
+null,
+"राहु/केतु"
+],
+"Register karein": [
+"Register",
+"दर्ज करें"
+],
+"Registry": [
+null,
+"रजिस्ट्री"
+],
+"Report banayein": [
+"Generate report",
+"रिपोर्ट बनाएँ"
+],
+"Report banne ke baad badli nahi ja sakti; \"Dobara banayein\" nayi report banata hai aur purani rakhta hai. PDF ke liye report kholkar browser ka Print → \"Save as PDF\" use karein.": [
+"A report cannot be changed once generated; \"Regenerate\" makes a new report and keeps the old one. For a PDF, open the report and use the browser's Print → \"Save as PDF\".",
+"रिपोर्ट बनने के बाद बदली नहीं जा सकती; \"दोबारा बनाएँ\" नई रिपोर्ट बनाता है और पुरानी रखता है। PDF के लिए रिपोर्ट खोलकर ब्राउज़र का Print → \"Save as PDF\" उपयोग करें।"
+],
+"Report sirf wahi jodti hai jo ganana se nikla hai ya aapne darj kiya hai. Isme koi reading, salah ya bhavishyavani nahi hoti. Jo hissa bana hi nahi, uska naam aur kaaran likha aata hai.": [
+"A report only assembles what was calculated or what you recorded. It contains no reading, advice or prediction. Parts that do not exist are named with the reason.",
+"रिपोर्ट सिर्फ़ वही जोड़ती है जो गणना से निकला है या आपने दर्ज किया है। इसमें कोई रीडिंग, सलाह या भविष्यवाणी नहीं होती। जो हिस्सा बना ही नहीं, उसका नाम और कारण लिखा आता है।"
+],
+"Reports": [
+null,
+"रिपोर्ट"
+],
+"Research": [
+null,
+"शोध"
+],
+"Research (sab kuch, trace samet)": [
+"Research (everything, with traces)",
+"Research (सब कुछ, trace समेत)"
+],
+"Resolution criteria (kya gina jayega)": [
+"Resolution criteria (what will count)",
+"Resolution criteria (क्या गिना जाएगा)"
+],
+"Review darj karein": [
+"Record review",
+"समीक्षा दर्ज करें"
+],
+"Rule catalogue khaali aati hai — koi shastriya niyam pehle se nahi bhara gaya. Niyam ek chhoti JSON bhasha mein likha jata hai; usme koi code nahi chalta. Bina source, locator aur vyakhya ke niyam \"reviewed\" nahi ho sakta.": [
+"The rule catalogue ships empty — no classical rule has been pre-loaded. A rule is written in a small JSON language; no code runs in it. Without a source, locator and interpretation a rule cannot become \"reviewed\".",
+"नियम-सूची खाली आती है — कोई शास्त्रीय नियम पहले से नहीं भरा गया। नियम एक छोटी JSON भाषा में लिखा जाता है; उसमें कोई कोड नहीं चलता। बिना स्रोत, locator और व्याख्या के नियम \"reviewed\" नहीं हो सकता।"
+],
+"Rules": [
+null,
+"नियम"
+],
+"Saal mein chhutti ke hafte": [
+"Weeks off per year",
+"साल में छुट्टी के हफ़्ते"
+],
+"Saar": [
+"Summary",
+"सार"
+],
+"Sab chalu (candidate + reviewed + rejected)": [
+"All current (candidate + reviewed + rejected)",
+"सब चालू (candidate + reviewed + rejected)"
+],
+"Saboot (user-reported)": [
+"Evidence (user-reported)",
+"सबूत (user-reported)"
+],
+"Sahmati kaise mili? (jaise \"saamne poochha, haan kaha\")": [
+"How was consent obtained? (e.g. \"asked in person, said yes\")",
+"सहमति कैसे मिली? (जैसे \"सामने पूछा, हाँ कहा\")"
+],
+"Salana fee %": [
+"Yearly fee %",
+"सालाना फ़ीस %"
+],
+"Samay kitna pakka hai? (± minute)": [
+"How certain is the time? (± minutes)",
+"समय कितना पक्का है? (± मिनट)"
+],
+"Sambandh": [
+"Relation",
+"संबंध"
+],
+"Sankshipt": [
+"Brief",
+"संक्षिप्त"
+],
+"Save karein, persona ke bina": [
+"Save, without a persona",
+"सहेजें, persona के बिना"
+],
+"Save kiye gaye hisaab": [
+"Saved calculations",
+"सहेजे गए हिसाब"
+],
+"Save na karein": [
+"Do not save",
+"न सहेजें"
+],
+"Sawaal": [
+"Question",
+"सवाल"
+],
+"Sawaal ya criteria hi galat the": [
+"The question or criteria were themselves wrong",
+"सवाल या criteria ही ग़लत थे"
+],
+"Sawaal ya shabd": [
+"Question or words",
+"सवाल या शब्द"
+],
+"scenario (koi probability nahi)": [
+"scenario (no probability)",
+"scenario (कोई probability नहीं)"
+],
+"School / parampara": [
+"School / tradition",
+"School / परंपरा"
+],
+"School / parampara (optional)": [
+"School / tradition (optional)",
+"School / परंपरा (वैकल्पिक)"
+],
+"Scoring": [
+null,
+"स्कोरिंग"
+],
+"Seedhe mukhya hisse par jayein": [
+"Skip to main content",
+"सीधे मुख्य हिस्से पर जाएँ"
+],
+"Shart (condition) — JSON": [
+"Condition — JSON",
+"शर्त (condition) — JSON"
+],
+"Sheershak": [
+"Title",
+"शीर्षक"
+],
+"Sheershakon ki bhasha": [
+"Language of headings",
+"शीर्षकों की भाषा"
+],
+"Shehar (list se chunein, ya neeche lat/long khud bharein)": [
+"City (choose from the list, or enter lat/long below)",
+"शहर (सूची से चुनें, या नीचे lat/long ख़ुद भरें)"
+],
+"Shuruaat ki tithi": [
+"Start date",
+"शुरुआत की तिथि"
+],
+"Sirf exact shabd": [
+"Exact words only",
+"सिर्फ़ exact शब्द"
+],
+"Sirf n-gram vector": [
+"n-gram vector only",
+"सिर्फ़ n-gram vector"
+],
+"Sirf wahi forecast jud sakta hai jiska nateeja abhi darj nahi hua. Ek hi ghatna ke liye dono arms ka \"case\" naam same rakhein.": [
+"Only a forecast whose outcome is not yet recorded can be enrolled. Use the same \"case\" name in both arms for the same event.",
+"सिर्फ़ वही forecast जुड़ सकता है जिसका नतीजा अभी दर्ज नहीं हुआ। एक ही घटना के लिए दोनों arms का \"case\" नाम एक जैसा रखें।"
+],
+"Source": [
+null,
+"स्रोत"
+],
+"Source is yog ke baare mein kya kehta hai (vyakhya)": [
+"What the source says about this combination (interpretation)",
+"स्रोत इस योग के बारे में क्या कहता है (व्याख्या)"
+],
+"Source ke apne shabdon mein sambandh": [
+"The relation in the source's own words",
+"स्रोत के अपने शब्दों में संबंध"
+],
+"Source mein kahan": [
+"Where in the source",
+"स्रोत में कहाँ"
+],
+"Source mein kahan (page, shloka, chars…)": [
+"Where in the source (page, verse, chars…)",
+"स्रोत में कहाँ (पृष्ठ, श्लोक, chars…)"
+],
+"Source upload": [
+null,
+"स्रोत अपलोड"
+],
+"Sources": [
+null,
+"स्रोत"
+],
+"Standard": [
+null,
+"मानक"
+],
+"Sthiti": [
+"Case",
+"स्थिति"
+],
+"Subject": [
+null,
+"Subject"
+],
+"Subject ka prakar": [
+"Subject type",
+"Subject का प्रकार"
+],
+"System": [
+null,
+"सिस्टम"
+],
+"System status": [
+null,
+"सिस्टम की स्थिति"
+],
+"Tareekh nikalein": [
+"Work out the date",
+"तारीख़ निकालें"
+],
+"Tareeqa": [
+"Method",
+"तरीक़ा"
+],
+"Test arm": [
+null,
+"टेस्ट आर्म"
+],
+"Test arm kaun si jaankari use kar sakta hai": [
+"Information the test arm may use",
+"टेस्ट आर्म कौन सी जानकारी उपयोग कर सकता है"
+],
+"Time zone (IANA)": [
+null,
+"समय-क्षेत्र (IANA)"
+],
+"Title": [
+null,
+"शीर्षक"
+],
+"traditional (koi probability nahi)": [
+"traditional (no probability)",
+"traditional (कोई probability नहीं)"
+],
+"True node": [
+null,
+"True node"
+],
+"Tulna ke liye doosre scenario (optional)": [
+"Other scenarios to compare (optional)",
+"तुलना के लिए दूसरे scenario (वैकल्पिक)"
+],
+"TXT, MD, CSV, TSV, JSON, XML, YAML, SRT, VTT, HTML, text-PDF, DOCX. Scanned PDF (OCR) abhi nahi. Asli file tab tak hi rehti hai jab tak job chal raha ho — jab tak aap neeche \"original rakhein\" na chunein.": [
+"TXT, MD, CSV, TSV, JSON, XML, YAML, SRT, VTT, HTML, text-PDF, DOCX. Scanned PDF (OCR) not yet. The original file is kept only while the job runs — unless you tick \"keep the original\" below.",
+"TXT, MD, CSV, TSV, JSON, XML, YAML, SRT, VTT, HTML, text-PDF, DOCX. स्कैन की हुई PDF (OCR) अभी नहीं। असली फ़ाइल तब तक ही रहती है जब तक job चल रहा हो — जब तक आप नीचे \"original रखें\" न चुनें।"
+],
+"Upar wala sirf bhasha ka namoona hai, koi shastriya niyam nahi. Apne source ke niyam se badlein.": [
+"The text above is only a sample of the language, not a classical rule. Replace it with a rule from your source.",
+"ऊपर वाला सिर्फ़ भाषा का नमूना है, कोई शास्त्रीय नियम नहीं। अपने स्रोत के नियम से बदलें।"
+],
+"URL se source": [
+"Source from a URL",
+"URL से स्रोत"
+],
+"Us vyakti ne apni jaankari yahan rakhne ki sahmati di hai": [
+"That person has consented to keeping their information here",
+"उस व्यक्ति ने अपनी जानकारी यहाँ रखने की सहमति दी है"
+],
+"Uski ID ya naam (optional)": [
+"Its ID or name (optional)",
+"उसकी ID या नाम (वैकल्पिक)"
+],
+"Uttar Bharatiya (bhava sthir)": [
+"North Indian (houses fixed)",
+"उत्तर भारतीय (भाव स्थिर)"
+],
+"Version save karein": [
+"Save version",
+"संस्करण सहेजें"
+],
+"Virodh": [
+"Dispute",
+"विरोध"
+],
+"Vishleshan ki yojana": [
+"Analysis plan",
+"विश्लेषण की योजना"
+],
+"Wapas liya (sirf deadline se pehle)": [
+"Withdrawn (only before the deadline)",
+"वापस लिया (सिर्फ़ समय-सीमा से पहले)"
+],
+"What-if": [
+null,
+"What-if"
+],
+"Yeh manual registry hai. Probability aapka apna EXPERIMENTAL andaza hai — kisi model ya jyotish se nikli hui nahi. Register hone ke baad forecast badla nahi ja sakta; sirf naya revision ban sakta hai.": [
+"This is a manual registry. The probability is your own EXPERIMENTAL estimate — it does not come from a model or from astrology. Once registered a forecast cannot be changed; only a new revision can be made.",
+"यह हाथ से भरी रजिस्ट्री है। Probability आपका अपना EXPERIMENTAL अंदाज़ा है — किसी मॉडल या ज्योतिष से निकली हुई नहीं। दर्ज होने के बाद forecast बदला नहीं जा सकता; सिर्फ़ नया revision बन सकता है।"
+],
+"Yeh profile kiski hai?": [
+"Whose profile is this?",
+"यह प्रोफ़ाइल किसकी है?"
+],
+"Yeh sirf ganit hai: \"agar yeh ank sach rahein to itna banega\". Koi probability ya bhavishyavani nahi, aur kundali ka koi istemal nahi. Yeh vittiya salah nahi hai.": [
+"This is arithmetic only: \"if these numbers hold, this is the result\". No probability or prediction, and no use of the chart. This is not financial advice.",
+"यह सिर्फ़ गणित है: \"अगर ये अंक सच रहें तो इतना बनेगा\"। कोई probability या भविष्यवाणी नहीं, और कुंडली का कोई इस्तेमाल नहीं। यह वित्तीय सलाह नहीं है।"
+],
+"— custom —": [
+null,
+"— अपना —"
+],
+"— koi nahi (candidate hi rahega) —": [
+"— none (stays candidate) —",
+"— कोई नहीं (candidate ही रहेगा) —"
+],
+"— naya forecast —": [
+"— new forecast —",
+"— नया forecast —"
+],
+"— naya persona —": [
+"— new persona —",
+"— नया persona —"
+],
+" (aaj ke paison mein): in maanyataon par ": [
+" (in today's money): under these assumptions ",
+" (आज के पैसों में): इन मान्यताओं पर "
+],
+" (dobara bani)": [
+" (regenerated)",
+" (दोबारा बनी)"
+],
+" (dobara koshish ho sakti hai)": [
+" (can be retried)",
+" (दोबारा कोशिश हो सकती है)"
+],
+" (jaanch ke khilaf jaakar manzoor)": [
+" (approved against the evaluation)",
+" (जाँच के ख़िलाफ़ जाकर मंज़ूर)"
+],
+" (khoj ka ant)": [
+" (end of search)",
+" (खोज का अंत)"
+],
+" (khoj ki shuruaat)": [
+" (start of search)",
+" (खोज की शुरुआत)"
+],
+" (pehle se maujood)": [
+" (already present)",
+" (पहले से मौजूद)"
+],
+" (seema ke kaaran kata hua)": [
+" (truncated by the limit)",
+" (सीमा के कारण कटा हुआ)"
+],
+" chunks index hue": [
+" chunks indexed",
+" chunks index हुए"
+],
+" claim purane source-version par tike hain": [
+" claims rest on an older source version",
+" claim पुराने source-version पर टिके हैं"
+],
+" claims · ontology v": [
+null,
+" claims · ontology v"
+],
+" din (dusre software mein tithiyan thodi alag ho sakti hain). Teen star: Mahadasha → Antardasha → Pratyantardasha. 120 varsh ka chakra ginti ki paddhati hai, aayu ka anuman nahi.": [
+" days (dates may differ slightly in other software). Three levels: Mahadasha → Antardasha → Pratyantardasha. The 120-year cycle is a counting scheme, not an estimate of lifespan.",
+" दिन (दूसरे सॉफ़्टवेयर में तिथियाँ थोड़ी अलग हो सकती हैं)। तीन स्तर: महादशा → अंतर्दशा → प्रत्यंतर्दशा। 120 वर्ष का चक्र गिनती की पद्धति है, आयु का अनुमान नहीं।"
+],
+" ghante baaki, lagbhag ": [
+" hours left, about ",
+" घंटे बाक़ी, लगभग "
+],
+" hafte, is raftaar par ": [
+" weeks; at this pace ",
+" हफ़्ते, इस रफ़्तार पर "
+],
+" hisse shaamil, ": [
+" sections included, ",
+" हिस्से शामिल, "
+],
+" Isi avadhi mein pahunchne ke liye pehle saal ki maasik bachat ": [
+" To reach it in the same period the first-year monthly saving would be ",
+" इसी अवधि में पहुँचने के लिए पहले साल की मासिक बचत "
+],
+" jode · ausat Brier antar ": [
+" pairs · mean Brier difference ",
+" जोड़े · औसत Brier अंतर "
+],
+" kam rehta hai.": [
+" short.",
+" कम रहता है।"
+],
+" ke liye ek hi maan apekshit (alag maan matbhed mein dikhenge)": [
+" expects a single value (different values appear under conflicts)",
+" के लिए एक ही मान अपेक्षित (अलग मान मतभेद में दिखेंगे)"
+],
+" khaali entities hatayi gayin.": [
+" empty entities removed.",
+" खाली entities हटाई गईं।"
+],
+" Mahadasha, shesh ": [
+" Mahadasha, remaining ",
+" महादशा, शेष "
+],
+" mein pahunchta hai.": [
+" is when it is reached.",
+" में पहुँचता है।"
+],
+" min: Lagna ": [
+null,
+" मिनट: लग्न "
+],
+" niyam chale · ": [
+" rules run · ",
+" नियम चले · "
+],
+" par freeze).": [
+" frozen).",
+" पर freeze)।"
+],
+" passages — ": [
+null,
+" passages — "
+],
+" register hua (persona v": [
+" registered (persona v",
+" दर्ज हुआ (persona v"
+],
+" save hua · calculation hash ": [
+" saved · calculation hash ",
+" सहेजा गया · calculation hash "
+],
+" save hua.": [
+" saved.",
+" सहेजा गया।"
+],
+" section mein text nahi mila (": [
+" sections had no text (",
+" section में text नहीं मिला ("
+],
+" uplabdh nahi.": [
+" not available.",
+" उपलब्ध नहीं।"
+],
+" UTC · content jaisa bana tha waisa hai: ": [
+" UTC · content is as generated: ",
+" UTC · content जैसा बना था वैसा है: "
+],
+" varsh. 1 varsh = ": [
+" years. 1 year = ",
+" वर्ष। 1 वर्ष = "
+],
+" vectors / ": [
+null,
+" vectors / "
+],
+" · anirnayak: ": [
+" · indeterminate: ",
+" · अनिर्णायक: "
+],
+" · antaraal ": [
+" · interval ",
+" · अंतराल "
+],
+" · antaraal nahi: ": [
+" · no interval: ",
+" · अंतराल नहीं: "
+],
+" · Charts: ": [
+null,
+" · चार्ट: "
+],
+" · chhode gaye: ": [
+" · skipped: ",
+" · छोड़े गए: "
+],
+" · Consents: ": [
+null,
+" · सहमतियाँ: "
+],
+" · empirical: ": [
+null,
+" · empirical: "
+],
+" · Gochar samay: ": [
+" · Transit time: ",
+" · गोचर समय: "
+],
+" · Janm Lagna: ": [
+" · Birth Lagna: ",
+" · जन्म लग्न: "
+],
+" · laagu darj: ": [
+" · applied, recorded: ",
+" · लागू दर्ज: "
+],
+" · laagu: ": [
+" · applied: ",
+" · लागू: "
+],
+" · mila: ": [
+" · matched by: ",
+" · मिला: "
+],
+" · model ": [
+null,
+" · मॉडल "
+],
+" · nahi mila: ": [
+" · not supported: ",
+" · समर्थन नहीं: "
+],
+" · nishkarsh: ": [
+" · conclusion: ",
+" · निष्कर्ष: "
+],
+" · Prastaav — ": [
+" · Proposals — ",
+" · प्रस्ताव — "
+],
+" · Rashi: ": [
+" · Sign: ",
+" · राशि: "
+],
+" · source: ": [
+null,
+" · स्रोत: "
+],
+" · sthirta: ": [
+" · stability: ",
+" · स्थिरता: "
+],
+" — charan: ": [
+" — stage: ",
+" — चरण: "
+],
+" — Ingestion jobs mein 'Dobara' daba sakte hain": [
+" — you can press 'Retry' under Ingestion jobs",
+" — Ingestion jobs में 'दोबारा' दबा सकते हैं"
+],
+" — versions": [
+null,
+" — संस्करण"
+],
+" ⚠ source ka naya version hai": [
+" ⚠ the source has a newer version",
+" ⚠ स्रोत का नया संस्करण है"
+],
+", schema v": [
+null,
+", schema v"
+],
+"2014-05-31 (sirf avadhi ke liye)": [
+"2014-05-31 (for a period only)",
+"2014-05-31 (सिर्फ़ अवधि के लिए)"
+],
+"; din ": [
+"; day ",
+"; दिन "
+],
+"; suryoday = ": [
+"; sunrise = ",
+"; सूर्योदय = "
+],
+"Aadhaar: ": [
+"Basis: ",
+"आधार: "
+],
+"Aage kitne varsh (1–60)": [
+"Years ahead (1–60)",
+"आगे कितने वर्ष (1–60)"
+],
+"Aaj ke paison mein (tax ke baad)": [
+"In today's money (after tax)",
+"आज के पैसों में (टैक्स के बाद)"
+],
+"Aakhir mein": [
+"At the end",
+"आख़िर में"
+],
+"Aakhir mein rakam": [
+"Amount at the end",
+"आख़िर में रकम"
+],
+"aapka mool": [
+"your base case",
+"आपका मूल"
+],
+"Aapne kul daala": [
+"You put in, in total",
+"आपने कुल डाला"
+],
+"Abhi calculate nahi hota: ": [
+"Not calculated yet: ",
+"अभी गणना नहीं होती: "
+],
+"Abhi koi experiment nahi.": [
+"No experiments yet.",
+"अभी कोई experiment नहीं।"
+],
+"Abhi koi feedback nahi.": [
+"No feedback yet.",
+"अभी कोई फ़ीडबैक नहीं।"
+],
+"Abhi koi forecast register nahi hua.": [
+"No forecast registered yet.",
+"अभी कोई forecast दर्ज नहीं हुआ।"
+],
+"Abhi koi hisaab save nahi hai.": [
+"No calculation saved yet.",
+"अभी कोई हिसाब सहेजा नहीं है।"
+],
+"Abhi koi job nahi hai.": [
+"No jobs yet.",
+"अभी कोई job नहीं है।"
+],
+"Abhi koi persona nahi hai.": [
+"No persona yet.",
+"अभी कोई persona नहीं है।"
+],
+"Abhi koi prastaav nahi.": [
+"No proposals yet.",
+"अभी कोई प्रस्ताव नहीं।"
+],
+"Abhi koi report nahi bani.": [
+"No report generated yet.",
+"अभी कोई रिपोर्ट नहीं बनी।"
+],
+"Abhi koi source nahi hai.": [
+"No sources yet.",
+"अभी कोई स्रोत नहीं है।"
+],
+"Abhi kuch darj nahi hai.": [
+"Nothing recorded yet.",
+"अभी कुछ दर्ज नहीं है।"
+],
+"Abhi nahi bana": [
+"Not built yet",
+"अभी नहीं बना"
+],
+"abhi register nahi": [
+"not registered yet",
+"अभी दर्ज नहीं"
+],
+"abhi tay nahi": [
+"not decided yet",
+"अभी तय नहीं"
+],
+"Access control": [
+null,
+"पहुँच नियंत्रण"
+],
+"adhyayan ka nateeja": [
+"study finding",
+"अध्ययन का नतीजा"
+],
+"agle suryoday tak": [
+"until the next sunrise",
+"अगले सूर्योदय तक"
+],
+"Alag schools ke vikalp (matbhed nahi)": [
+"Alternatives from different schools (not conflicts)",
+"अलग schools के विकल्प (मतभेद नहीं)"
+],
+"Alias": [
+null,
+"उपनाम"
+],
+"Amaanya / pata nahi / wapas liya": [
+"Invalid / unverifiable / withdrawn",
+"अमान्य / पता नहीं / वापस लिया"
+],
+"Ang": [
+"Element",
+"अंग"
+],
+"Ansh": [
+"Degrees",
+"अंश"
+],
+"Ant": [
+"End",
+"अंत"
+],
+"Ant (avadhi)": [
+"End (period)",
+"अंत (अवधि)"
+],
+"Antar": [
+"Difference",
+"अंतर"
+],
+"Antaraal ka star": [
+"Interval level",
+"अंतराल का स्तर"
+],
+"Arguments": [
+null,
+"Arguments"
+],
+"Arm ": [
+null,
+"आर्म "
+],
+"Asal mein hua": [
+"Actually happened",
+"असल में हुआ"
+],
+"ASANGAT, reindex chahiye": [
+"INCONSISTENT, needs reindex",
+"असंगत, reindex चाहिए"
+],
+"Asweekar": [
+"Reject",
+"अस्वीकार"
+],
+"Asweekar karne ka kaaran?": [
+"Reason for rejecting?",
+"अस्वीकार करने का कारण?"
+],
+"Ausat kaha": [
+"Mean stated",
+"औसत कहा"
+],
+"Avadhi": [
+"Period",
+"अवधि"
+],
+"avadhi (kab se kab tak)": [
+"period (from – to)",
+"अवधि (कब से कब तक)"
+],
+"Background worker": [
+null,
+"Background worker"
+],
+"Badhat (tax se pehle)": [
+"Growth (before tax)",
+"बढ़त (टैक्स से पहले)"
+],
+"Badlav": [
+"Change",
+"बदलाव"
+],
+"Badlav kahan kiya gaya? (jaise: rule xyz version 3)": [
+"Where was the change made? (e.g. rule xyz version 3)",
+"बदलाव कहाँ किया गया? (जैसे: rule xyz version 3)"
+],
+"badlav ke paksh mein": [
+"in favour of the change",
+"बदलाव के पक्ष में"
+],
+"badlav ke paksh mein NAHI": [
+"NOT in favour of the change",
+"बदलाव के पक्ष में नहीं"
+],
+"Badlav: ": [
+"Change: ",
+"बदलाव: "
+],
+"BADLI GAYI": [
+"ALTERED",
+"बदली गई"
+],
+"badli nahi": [
+"unchanged",
+"बदली नहीं"
+],
+"Bana": [
+"Created",
+"बना"
+],
+"Bana (UTC)": [
+"Created (UTC)",
+"बना (UTC)"
+],
+"Bana hua aur test hua": [
+"Built and tested",
+"बना हुआ और जाँचा हुआ"
+],
+"Band hai. Is server ko internet se page laane dene ke liye ENABLE_URL_INGESTION=true set karke server dobara chalayein.": [
+"Off. To let this server fetch pages from the internet, set ENABLE_URL_INGESTION=true and restart the server.",
+"बंद है। इस सर्वर को इंटरनेट से पेज लाने देने के लिए ENABLE_URL_INGESTION=true सेट करके सर्वर दोबारा चलाएँ।"
+],
+"Bani (UTC)": [
+"Generated (UTC)",
+"बनी (UTC)"
+],
+"Baseline": [
+null,
+"बेसलाइन"
+],
+"Baseline / test arm": [
+null,
+"बेसलाइन / टेस्ट आर्म"
+],
+"Baseline ke saath jode": [
+"Pairs with the baseline",
+"बेसलाइन के साथ जोड़े"
+],
+"Bhasha": [
+"Language",
+"भाषा"
+],
+"Bhava": [
+"House",
+"भाव"
+],
+"bina persona": [
+"no persona",
+"बिना persona"
+],
+"Brier (paired) vs baseline": [
+null,
+"Brier (paired) बनाम बेसलाइन"
+],
+"Brier 95% antaraal": [
+"Brier 95% interval",
+"Brier 95% अंतराल"
+],
+"Brier = (probability − outcome)² ka ausat; 0 sabse achha, 0.25 = hamesha 50% bolne jaisa. Skill score 0 se upar = baseline se behtar. Band kiye gaye (amaanya/pata nahi/wapas) forecast gine jaate hain par score nahi hote. ": [
+"Brier = mean of (probability − outcome)²; 0 is best, 0.25 = like always saying 50%. Skill score above 0 = better than the baseline. Closed (invalid/unverifiable/withdrawn) forecasts are counted but not scored. ",
+"Brier = (probability − outcome)² का औसत; 0 सबसे अच्छा, 0.25 = हमेशा 50% बोलने जैसा। Skill score 0 से ऊपर = बेसलाइन से बेहतर। बंद किए गए (अमान्य/पता नहीं/वापस) forecast गिने जाते हैं पर स्कोर नहीं होते। "
+],
+"Brier — latest revision": [
+null,
+"Brier — नवीनतम revision"
+],
+"Brier — pehla registration": [
+"Brier — first registration",
+"Brier — पहला registration"
+],
+"Brier — sirf review se pushti wale": [
+"Brier — review-confirmed only",
+"Brier — सिर्फ़ समीक्षा से पुष्टि वाले"
+],
+"Brier — vivadit hata kar": [
+"Brier — excluding disputed",
+"Brier — विवादित हटाकर"
+],
+"Bytes": [
+null,
+"Bytes"
+],
+"Calculation settings ": [
+null,
+"गणना की सेटिंग "
+],
+"Calibration": [
+null,
+"Calibration"
+],
+"Calibration error (ECE)": [
+null,
+"Calibration error (ECE)"
+],
+"Catalogue khaali hai. Koi niyam pehle se nahi bhara gaya.": [
+"The catalogue is empty. No rule has been pre-loaded.",
+"सूची खाली है। कोई नियम पहले से नहीं भरा गया।"
+],
+"chal raha hai": [
+"running",
+"चल रहा है"
+],
+"Chalane layak koi niyam nahi (reviewed niyam nahi hain).": [
+"No rule to run (there are no reviewed rules).",
+"चलाने लायक़ कोई नियम नहीं (reviewed नियम नहीं हैं)।"
+],
+"Chalu": [
+"Active",
+"चालू"
+],
+"Chandra nakshatra": [
+"Moon nakshatra",
+"चंद्र नक्षत्र"
+],
+"Chandra pada": [
+"Moon pada",
+"चंद्र पाद"
+],
+"Chandra rashi": [
+"Moon sign",
+"चंद्र राशि"
+],
+"Chandra se": [
+"From the Moon",
+"चंद्र से"
+],
+"Chandra se bhava": [
+"House from the Moon",
+"चंद्र से भाव"
+],
+"Charan": [
+"Stage",
+"चरण"
+],
+"Chart ban raha hai…": [
+"Building the chart…",
+"चार्ट बन रहा है…"
+],
+"Chart nahi ban saka: ": [
+"Could not build the chart: ",
+"चार्ट नहीं बन सका: "
+],
+"chart parse nahi hua": [
+"chart could not be parsed",
+"चार्ट parse नहीं हुआ"
+],
+"Chart run ": [
+null,
+"चार्ट run "
+],
+"Cheez": [
+"Item",
+"चीज़"
+],
+"Chhod dein": [
+"Abandon",
+"छोड़ दें"
+],
+"Chhodne ka kaaran: ": [
+"Reason for abandoning: ",
+"छोड़ने का कारण: "
+],
+"Chhodne ka kaaran?": [
+"Reason for abandoning?",
+"छोड़ने का कारण?"
+],
+"Chuni hui tithi (12:00 UTC) par graha kahan hain, janm ke Chandra aur Lagna se kaun sa bhava, aur aage ke varshon mein Shani/Guru/Rahu ke rashi-pravesh.": [
+"Where the grahas are on the chosen date (12:00 UTC), which house from the birth Moon and Lagna, and sign ingresses of Shani/Guru/Rahu in the years ahead.",
+"चुनी हुई तिथि (12:00 UTC) पर ग्रह कहाँ हैं, जन्म के चंद्र और लग्न से कौन सा भाव, और आगे के वर्षों में शनि/गुरु/राहु के राशि-प्रवेश।"
+],
+"Chunks": [
+null,
+"Chunks"
+],
+"Claim": [
+null,
+"Claim"
+],
+"Claim juda (candidate): ": [
+"Claim added (candidate): ",
+"Claim जुड़ा (candidate): "
+],
+"Context ek JSON object hona chahiye, jaise {\"goal\": \"...\"}": [
+"Context must be a JSON object, e.g. {\"goal\": \"...\"}",
+"Context एक JSON object होना चाहिए, जैसे {\"goal\": \"...\"}"
+],
+"Context valid JSON nahi hai": [
+"Context is not valid JSON",
+"Context valid JSON नहीं है"
+],
+"Convention: ": [
+null,
+"परिपाटी: "
+],
+"D1 — Rashi (Lagna) Kundali": [
+"D1 — Rashi (Lagna) chart",
+"D1 — राशि (लग्न) कुंडली"
+],
+"D9 — Navamsa": [
+null,
+"D9 — नवांश"
+],
+"Dakshin Bharatiya: rashiyan sthir hain (upar-baayen Meen, ghadi ki disha mein); Lagna ki rashi par nishaan.": [
+"South Indian: signs are fixed (Meena top-left, clockwise); the Lagna's sign is marked.",
+"दक्षिण भारतीय: राशियाँ स्थिर हैं (ऊपर-बाएँ मीन, घड़ी की दिशा में); लग्न की राशि पर निशान।"
+],
+"Darj forecasts (yeh ghatnayein nahi hain)": [
+"Recorded forecasts (these are not events)",
+"दर्ज forecasts (ये घटनाएँ नहीं हैं)"
+],
+"Darj kiye gaye virodh": [
+"Recorded conflicts",
+"दर्ज किए गए विरोध"
+],
+"Darj nateeja: ": [
+"Recorded outcome: ",
+"दर्ज नतीजा: "
+],
+"Dashamsha lagna": [
+null,
+"दशमांश लग्न"
+],
+"Database": [
+null,
+"डेटाबेस"
+],
+"Deadline (UTC)": [
+null,
+"समय-सीमा (UTC)"
+],
+"Deadline nikli, outcome baaki": [
+"Deadline passed, outcome pending",
+"समय-सीमा निकली, नतीजा बाक़ी"
+],
+"Dekha": [
+"Seen",
+"देखा"
+],
+"Dekhein": [
+"View",
+"देखें"
+],
+"Delete": [
+null,
+"मिटाएँ"
+],
+"Delete draft": [
+null,
+"ड्राफ़्ट मिटाएँ"
+],
+"Dhaiya — ": [
+null,
+"ढैया — "
+],
+"Dhaiya: ": [
+null,
+"ढैया: "
+],
+"Dhanu": [
+null,
+"धनु"
+],
+"Dobara": [
+"Retry",
+"दोबारा"
+],
+"Dobara banayein": [
+"Regenerate",
+"दोबारा बनाएँ"
+],
+"Doori": [
+"Distance",
+"दूरी"
+],
+"Ek hi shart, alag vyakhya: ": [
+"Same condition, different interpretation: ",
+"एक ही शर्त, अलग व्याख्या: "
+],
+"Environment": [
+null,
+"Environment"
+],
+"Ephemeris": [
+null,
+"Ephemeris"
+],
+"Error: ": [
+null,
+"त्रुटि: "
+],
+"Export JSON": [
+null,
+"JSON निर्यात"
+],
+"External providers": [
+null,
+"बाहरी providers"
+],
+"Faisla: ": [
+"Decision: ",
+"फ़ैसला: "
+],
+"Fee": [
+null,
+"फ़ीस"
+],
+"Fee mein gaya": [
+"Went in fees",
+"फ़ीस में गया"
+],
+"Feedback — ": [
+null,
+"फ़ीडबैक — "
+],
+"Forecast ": [
+null,
+"Forecast "
+],
+"Forecast chains": [
+null,
+"Forecast chains"
+],
+"Ganana galat lagi": [
+"The calculation looked wrong",
+"गणना ग़लत लगी"
+],
+"Ganana ho rahi hai…": [
+"Calculating…",
+"गणना हो रही है…"
+],
+"ganana ki paribhasha": [
+"calculation definition",
+"गणना की परिभाषा"
+],
+"Ganana sudhaarna": [
+"Correcting a calculation",
+"गणना सुधारना"
+],
+"Gati": [
+"Speed",
+"गति"
+],
+"Ghatna": [
+"Event",
+"घटना"
+],
+"Goal": [
+null,
+"लक्ष्य"
+],
+"Goals (iraade, tathya nahi)": [
+"Goals (intentions, not facts)",
+"लक्ष्य (इरादे, तथ्य नहीं)"
+],
+"Gochar (transits) aur Sade Sati": [
+"Transits and Sade Sati",
+"गोचर (transits) और साढ़े साती"
+],
+"Gochar nikalein": [
+"Work out transits",
+"गोचर निकालें"
+],
+"Gochar tithi": [
+"Transit date",
+"गोचर तिथि"
+],
+"Gol chakra: baarah sthir rashi-khand (baayen se Mesh, ghadi ke ulte); Lagna ke khand par nishaan.": [
+"Circular wheel: twelve fixed sign sectors (Mesha at the left, anticlockwise); the Lagna's sector is marked.",
+"गोल चक्र: बारह स्थिर राशि-खंड (बाएँ से मेष, घड़ी के उलटे); लग्न के खंड पर निशान।"
+],
+"Graha": [
+null,
+"ग्रह"
+],
+"Graha drishti (D1)": [
+"Graha drishti / aspects (D1)",
+"ग्रह दृष्टि (D1)"
+],
+"Graha sthiti": [
+"Graha positions",
+"ग्रह स्थिति"
+],
+"Graha sthiti (sidereal)": [
+"Graha positions (sidereal)",
+"ग्रह स्थिति (sidereal)"
+],
+"Graha: ": [
+null,
+"ग्रह: "
+],
+"GRAPH ASANGAT: ": [
+"GRAPH INCONSISTENT: ",
+"ग्राफ़ असंगत: "
+],
+"Graph claim badalna": [
+"Changing a graph claim",
+"ग्राफ़ claim बदलना"
+],
+"graph sangat hai": [
+"graph is consistent",
+"ग्राफ़ संगत है"
+],
+"Graph: ": [
+null,
+"ग्राफ़: "
+],
+"haan (hash milta hai)": [
+"yes (hash matches)",
+"हाँ (hash मिलता है)"
+],
+"Hafte": [
+"Weeks",
+"हफ़्ते"
+],
+"Hai?": [
+"Present?",
+"है?"
+],
+"Hal hua": [
+"Resolved",
+"हल हुआ"
+],
+"Har pankti mein sirf ek maanyata badli gayi hai; ank aaj ke paison mein, tax ke baad.": [
+"Each row changes only one assumption; figures are in today's money, after tax.",
+"हर पंक्ति में सिर्फ़ एक मान्यता बदली गई है; अंक आज के पैसों में, टैक्स के बाद।"
+],
+"Hissa": [
+"Section",
+"हिस्सा"
+],
+"House system": [
+null,
+"भाव पद्धति"
+],
+"Hua / nahi hua": [
+"Happened / did not",
+"हुआ / नहीं हुआ"
+],
+"Is filter mein koi claim nahi hai.": [
+"No claims in this filter.",
+"इस filter में कोई claim नहीं है।"
+],
+"Is hisaab ki seemayein": [
+"Limits of this calculation",
+"इस हिसाब की सीमाएँ"
+],
+"Is range mein badal jata hai: ": [
+"Changes within this range: ",
+"इस दायरे में बदल जाता है: "
+],
+"Is server par API token laga hai. Token daalein:": [
+"This server requires an API token. Enter the token:",
+"इस सर्वर पर API token लगा है। Token डालें:"
+],
+"Is version par wapas jayein": [
+"Roll back to this version",
+"इस संस्करण पर वापस जाएँ"
+],
+"Jaanch darj karein": [
+"Record evaluation",
+"जाँच दर्ज करें"
+],
+"Jaanch: ": [
+"Evaluation: ",
+"जाँच: "
+],
+"Jaise pesha, shehar, shiksha ka star — kab se kab tak.": [
+"Such as occupation, city, level of education — from when to when.",
+"जैसे पेशा, शहर, शिक्षा का स्तर — कब से कब तक।"
+],
+"Janm Chandra: ": [
+"Birth Moon: ",
+"जन्म चंद्र: "
+],
+"Janm par ": [
+"At birth ",
+"जन्म पर "
+],
+"Janm samay ± ": [
+"Birth time ± ",
+"जन्म समय ± "
+],
+"Janm tithi ke hisaab se yeh vyakti 18 varsh se kam ka hai. Is profile ke liye koi forecast register nahi hoga.": [
+"By the birth date this person is under 18. No forecast will be registered for this profile.",
+"जन्म तिथि के हिसाब से यह व्यक्ति 18 वर्ष से कम का है। इस प्रोफ़ाइल के लिए कोई forecast दर्ज नहीं होगा।"
+],
+"janm/parivar ka mahaul": [
+"birth/family environment",
+"जन्म/परिवार का माहौल"
+],
+"Jeevan ki ghatnayein": [
+"Life events",
+"जीवन की घटनाएँ"
+],
+"Jo aap chahte hain. Goal kabhi tathya ya bhavishyavani nahi maana jata.": [
+"What you want. A goal is never treated as a fact or a prediction.",
+"जो आप चाहते हैं। लक्ष्य कभी तथ्य या भविष्यवाणी नहीं माना जाता।"
+],
+"Jo hua, utni hi tithi ke saath jitni pakki maloom hai. Forecast ya anuman yahan nahi aate.": [
+"What happened, with the date only as precisely as it is known. Forecasts and guesses do not belong here.",
+"जो हुआ, उतनी ही तिथि के साथ जितनी पक्की मालूम है। Forecast या अनुमान यहाँ नहीं आते।"
+],
+"Job ": [
+null,
+"Job "
+],
+"Job abhi tak poora nahi hua; Ingestion jobs list dekhein": [
+"The job has not finished yet; see the Ingestion jobs list",
+"Job अभी तक पूरा नहीं हुआ; Ingestion jobs सूची देखें"
+],
+"Job qatar mein hai…": [
+"The job is queued…",
+"Job क़तार में है…"
+],
+"Job radd kar diya gaya": [
+"The job was cancelled",
+"Job रद्द कर दिया गया"
+],
+"Jude": [
+"Enrolled",
+"जुड़े"
+],
+"Jude forecast": [
+"Enrolled forecasts",
+"जुड़े forecast"
+],
+"Julian Day (UT)": [
+null,
+"Julian Day (UT)"
+],
+"Kab": [
+"When",
+"कब"
+],
+"Kab (UTC)": [
+"When (UTC)",
+"कब (UTC)"
+],
+"Kab badalta hai (UTC)": [
+"When it changes (UTC)",
+"कब बदलता है (UTC)"
+],
+"Kab se": [
+"From",
+"कब से"
+],
+"Kab tak": [
+"Until",
+"कब तक"
+],
+"Kab tak (sthaniya samay)": [
+"Until (local time)",
+"कब तक (स्थानीय समय)"
+],
+"Kahan": [
+"Where",
+"कहाँ"
+],
+"Kahan laagu kiya, darj karein": [
+"Record where it was applied",
+"कहाँ लागू किया, दर्ज करें"
+],
+"Kahan se": [
+"From where",
+"कहाँ से"
+],
+"Kahi gayi probability": [
+"Stated probability",
+"कही गई probability"
+],
+"Kaise hal hua?": [
+"How was it resolved?",
+"कैसे हल हुआ?"
+],
+"Kam hone par": [
+"If lower",
+"कम होने पर"
+],
+"Kanya": [
+null,
+"कन्या"
+],
+"Karana": [
+null,
+"करण"
+],
+"Kark": [
+null,
+"कर्क"
+],
+"kaun sa dastavez? (pushti ke liye zaroori)": [
+"which document? (required to confirm)",
+"कौन सा दस्तावेज़? (पुष्टि के लिए ज़रूरी)"
+],
+"Kaun si maanyata sabse zyada asar daalti hai": [
+"Which assumption matters most",
+"कौन सी मान्यता सबसे ज़्यादा असर डालती है"
+],
+"Ketu hamesha Rahu ke saamne wali rashi mein usi samay pravesh karta hai. Abhi nahi: ": [
+"Ketu always enters the sign opposite Rahu at the same moment. Not yet: ",
+"केतु हमेशा राहु के सामने वाली राशि में उसी समय प्रवेश करता है। अभी नहीं: "
+],
+"Khaali sections": [
+"Empty sections",
+"खाली sections"
+],
+"Kholein / print": [
+"Open / print",
+"खोलें / print"
+],
+"khud bataya": [
+"self-reported",
+"ख़ुद बताया"
+],
+"Kis par": [
+"On what",
+"किस पर"
+],
+"Kis rashi par (ginti)": [
+"On which sign (count)",
+"किस राशि पर (गिनती)"
+],
+"kisi aur ki — sahmati: ": [
+"another person's — consent: ",
+"किसी और की — सहमति: "
+],
+"Kisi bhi niyam ko asli nateejon par parkha nahi gaya hai (empirical: untested).": [
+"No rule has been tested against real outcomes (empirical: untested).",
+"किसी भी नियम को असली नतीजों पर परखा नहीं गया है (empirical: untested)।"
+],
+"Kitne": [
+"Count",
+"कितने"
+],
+"Koi ghatna darj nahi. Khaali avadhi ka matlab sirf 'darj nahi' hai; kuch anuman nahi lagaya jata.": [
+"No event recorded. An empty period only means 'not recorded'; nothing is inferred.",
+"कोई घटना दर्ज नहीं। खाली अवधि का मतलब सिर्फ़ 'दर्ज नहीं' है; कुछ अनुमान नहीं लगाया जाता।"
+],
+"Koi matbhed darj nahi hai.": [
+"No conflict recorded.",
+"कोई मतभेद दर्ज नहीं है।"
+],
+"koi nahi": [
+"none",
+"कोई नहीं"
+],
+"Koi passage kaafi milta-julta nahi mila. Yeh khoj shabdon aur unki vartani par chalti hai, arth par nahi — doosre shabdon mein ya doosri bhasha mein likha jawab chhoot sakta hai.": [
+"No passage was similar enough. This search works on words and their spelling, not on meaning — an answer written in other words or another language can be missed.",
+"कोई passage काफ़ी मिलता-जुलता नहीं मिला। यह खोज शब्दों और उनकी वर्तनी पर चलती है, अर्थ पर नहीं — दूसरे शब्दों में या दूसरी भाषा में लिखा जवाब छूट सकता है।"
+],
+"Kshetra": [
+"Area",
+"क्षेत्र"
+],
+"Kul daala": [
+"Total put in",
+"कुल डाला"
+],
+"Kumbh": [
+null,
+"कुंभ"
+],
+"Kundali tab mein janm vivaran bharein": [
+"Fill in the birth details in the Kundali tab",
+"कुंडली टैब में जन्म विवरण भरें"
+],
+"Kya": [
+"What",
+"क्या"
+],
+"Kya (key)": [
+"What (key)",
+"क्या (key)"
+],
+"Kya badla": [
+"What changed",
+"क्या बदला"
+],
+"Kya jaancha gaya?": [
+"What was evaluated?",
+"क्या जाँचा गया?"
+],
+"Kya jaankari": [
+"What information",
+"क्या जानकारी"
+],
+"Kya maujood hai, kya nahi": [
+"What exists and what does not",
+"क्या मौजूद है, क्या नहीं"
+],
+"Kya mila, sankshep mein?": [
+"What was found, briefly?",
+"क्या मिला, संक्षेप में?"
+],
+"Kya nateeja badlav ke paksh mein hai? (OK = haan, Cancel = nahi)": [
+"Does the result favour the change? (OK = yes, Cancel = no)",
+"क्या नतीजा बदलाव के पक्ष में है? (OK = हाँ, Cancel = नहीं)"
+],
+"Kya nikla?": [
+"What came out?",
+"क्या निकला?"
+],
+"Kyun asweekar?": [
+"Why rejected?",
+"क्यों अस्वीकार?"
+],
+"Label": [
+null,
+"लेबल"
+],
+"Lagna": [
+null,
+"लग्न"
+],
+"Lagna rashi": [
+"Lagna sign",
+"लग्न राशि"
+],
+"Lagna rashi, Navamsa lagna aur Chandra nakshatra/pada teeno check-points par same hain.": [
+"The Lagna sign, Navamsa lagna and Moon nakshatra/pada are the same at all three check-points.",
+"लग्न राशि, नवांश लग्न और चंद्र नक्षत्र/पाद तीनों check-points पर एक जैसे हैं।"
+],
+"Lagna se bhava": [
+"House from the Lagna",
+"लग्न से भाव"
+],
+"Lakshya": [
+"Target",
+"लक्ष्य"
+],
+"Lakshya ": [
+"Target ",
+"लक्ष्य "
+],
+"Lakshya tithi": [
+"Target date",
+"लक्ष्य तिथि"
+],
+"Lakshya tithi (optional)": [
+"Target date (optional)",
+"लक्ष्य तिथि (वैकल्पिक)"
+],
+"Load error: ": [
+null,
+"लोड त्रुटि: "
+],
+"locator nahi": [
+"no locator",
+"locator नहीं"
+],
+"Log loss (clip ": [
+null,
+"Log loss (clip "
+],
+"Maan": [
+"Value",
+"मान"
+],
+"Maanya": [
+"Valid",
+"मान्य"
+],
+"Maanyata": [
+"Assumption",
+"मान्यता"
+],
+"Maasik bachat": [
+"Monthly saving",
+"मासिक बचत"
+],
+"maasik bachat ": [
+"monthly saving ",
+"मासिक बचत "
+],
+"Makar": [
+null,
+"मकर"
+],
+"Manzoor": [
+"Accept",
+"मंज़ूर"
+],
+"Manzoori ka kaaran?": [
+"Reason for approval?",
+"मंज़ूरी का कारण?"
+],
+"Matbhed sirf dikhaya jata hai; system yeh tay nahi karta ki kaun sahi hai.": [
+"Conflicts are only shown; the system does not decide who is right.",
+"मतभेद सिर्फ़ दिखाया जाता है; सिस्टम यह तय नहीं करता कि कौन सही है।"
+],
+"Matlab": [
+"Meaning",
+"मतलब"
+],
+"Meen": [
+null,
+"मीन"
+],
+"Mehngai": [
+"Inflation",
+"महँगाई"
+],
+"Mesh": [
+null,
+"मेष"
+],
+"Method: ": [
+null,
+"तरीक़ा: "
+],
+"Mitayein": [
+"Delete",
+"मिटाएँ"
+],
+"Mithun": [
+null,
+"मिथुन"
+],
+"Mode": [
+null,
+"Mode"
+],
+"Mool URL: ": [
+"Original URL: ",
+"मूल URL: "
+],
+"Na hone ka asar": [
+"Effect of its absence",
+"न होने का असर"
+],
+"Na Sade Sati, na Dhaiya. ": [
+"Neither Sade Sati nor Dhaiya. ",
+"न साढ़े साती, न ढैया। "
+],
+"nahi (purana)": [
+"no (old)",
+"नहीं (पुराना)"
+],
+"nahi diya: ": [
+"not given: ",
+"नहीं दिया: "
+],
+"nahi hua": [
+"did not happen",
+"नहीं हुआ"
+],
+"nahi pahunchta; ": [
+"is not reached; ",
+"नहीं पहुँचता; "
+],
+"NAHI — content badla gaya hai": [
+"NO — the content has been altered",
+"नहीं — content बदला गया है"
+],
+"NAHI — tay na maanein": [
+"NO — do not treat as settled",
+"नहीं — तय न मानें"
+],
+"Nakshatra": [
+null,
+"नक्षत्र"
+],
+"Nateeja ": [
+"Result ",
+"नतीजा "
+],
+"Nateeja aaya": [
+"Outcome recorded",
+"नतीजा आया"
+],
+"Nateeja likhein: supported / not-supported / inconclusive": [
+"Write the result: supported / not-supported / inconclusive",
+"नतीजा लिखें: supported / not-supported / inconclusive"
+],
+"Nateeje": [
+"Results",
+"नतीजे"
+],
+"Nateeje ka naya saboot": [
+"New evidence about an outcome",
+"नतीजे का नया सबूत"
+],
+"Navamsa": [
+null,
+"नवांश"
+],
+"Navamsa lagna": [
+null,
+"नवांश लग्न"
+],
+"Naya jodein / sudhaarein": [
+"Add new / correct",
+"नया जोड़ें / सुधारें"
+],
+"Naya version": [
+"New version",
+"नया संस्करण"
+],
+"Nikala gaya text galat": [
+"Extracted text is wrong",
+"निकाला गया text ग़लत"
+],
+"Niyam badalna": [
+"Changing a rule",
+"नियम बदलना"
+],
+"Niyam hatayein": [
+"Remove rule",
+"नियम हटाएँ"
+],
+"Niyam: ": [
+"Rule: ",
+"नियम: "
+],
+"Operators: all, any, not · Maan: sach / jhooth / agyaat": [
+"Operators: all, any, not · Values: true / false / unknown",
+"Operators: all, any, not · मान: सच / झूठ / अज्ञात"
+],
+"Original download karein": [
+"Download the original",
+"मूल फ़ाइल डाउनलोड करें"
+],
+"Original rakhi": [
+"Original kept",
+"मूल रखी"
+],
+"Outcome verification": [
+null,
+"नतीजे की पुष्टि"
+],
+"Pada": [
+null,
+"पाद"
+],
+"Padosi": [
+"Neighbours",
+"पड़ोसी"
+],
+"pahunchta hai": [
+"is reached",
+"पहुँचता है"
+],
+"pakka din": [
+"exact day",
+"पक्का दिन"
+],
+"Pakkapan": [
+"Precision",
+"पक्कापन"
+],
+"Panchang error: ": [
+null,
+"पंचांग त्रुटि: "
+],
+"Panchang — janm ke samay ": [
+"Panchang — at the time of birth ",
+"पंचांग — जन्म के समय "
+],
+"Paramparik naam": [
+"Traditional name",
+"पारंपरिक नाम"
+],
+"paramparik vyakhya": [
+"traditional interpretation",
+"पारंपरिक व्याख्या"
+],
+"Parikalpana": [
+"Hypothesis",
+"परिकल्पना"
+],
+"pata nahi": [
+"unknown",
+"पता नहीं"
+],
+"pata nahi chal sakta": [
+"cannot be determined",
+"पता नहीं चल सकता"
+],
+"Pehle Kundali tab mein janm vivaran poora bharein": [
+"First fill in the birth details completely in the Kundali tab",
+"पहले कुंडली टैब में जन्म विवरण पूरा भरें"
+],
+"Pehle Kundali tab mein janm vivaran poora bharein, ya koi persona chunein": [
+"First fill in the birth details completely in the Kundali tab, or choose a persona",
+"पहले कुंडली टैब में जन्म विवरण पूरा भरें, या कोई persona चुनें"
+],
+"Persona ka tathya galat": [
+"A persona fact is wrong",
+"Persona का तथ्य ग़लत"
+],
+"Poora hone ki tithi": [
+"Completion date",
+"पूरा होने की तिथि"
+],
+"Prakar / kaaran": [
+"Type / reason",
+"प्रकार / कारण"
+],
+"Pratyantardasha": [
+null,
+"प्रत्यंतर्दशा"
+],
+"Prayas": [
+"Attempts",
+"प्रयास"
+],
+"Predicate": [
+null,
+"Predicate"
+],
+"Profile ke versions": [
+"Profile versions",
+"प्रोफ़ाइल के संस्करण"
+],
+"Profile: ": [
+null,
+"प्रोफ़ाइल: "
+],
+"Purana record itihaas mein rahega; naya uski jagah lega.": [
+"The old record stays in history; the new one takes its place.",
+"पुराना रिकॉर्ड इतिहास में रहेगा; नया उसकी जगह लेगा।"
+],
+"Purvi Bharatiya: rashiyan sthir hain (upar beech mein Mesh, ghadi ke ulte); Lagna ki rashi par nishaan.": [
+"East Indian: signs are fixed (Mesha top centre, anticlockwise); the Lagna's sign is marked.",
+"पूर्वी भारतीय: राशियाँ स्थिर हैं (ऊपर बीच में मेष, घड़ी के उलटे); लग्न की राशि पर निशान।"
+],
+"Radd": [
+"Cancel",
+"रद्द"
+],
+"Raftaar badalne par": [
+"If the pace changes",
+"रफ़्तार बदलने पर"
+],
+"Rakam": [
+"Amount",
+"रकम"
+],
+"Rashi": [
+"Sign",
+"राशि"
+],
+"Rashi-level dignity": [
+"Sign-level dignity",
+"राशि-स्तर की dignity"
+],
+"Rashi-pravesh (Shani, Guru, Rahu)": [
+"Sign ingresses (Shani, Guru, Rahu)",
+"राशि-प्रवेश (शनि, गुरु, राहु)"
+],
+"Record hatayein": [
+"Remove record",
+"रिकॉर्ड हटाएँ"
+],
+"Register (lock)": [
+null,
+"दर्ज करें (lock)"
+],
+"Register (UTC)": [
+"Registered (UTC)",
+"दर्ज (UTC)"
+],
+"Register karne ke baad yojana badli ya mitayi nahi ja sakegi. Pakka?": [
+"After registering, the plan cannot be changed or deleted. Sure?",
+"दर्ज करने के बाद योजना बदली या मिटाई नहीं जा सकेगी। पक्का?"
+],
+"Reject": [
+null,
+"अस्वीकार"
+],
+"Report bani: ": [
+"Report generated: ",
+"रिपोर्ट बनी: "
+],
+"Report ka saar": [
+"Report summary",
+"रिपोर्ट का सार"
+],
+"Return": [
+null,
+"रिटर्न"
+],
+"Review": [
+null,
+"समीक्षा"
+],
+"review se pushti": [
+"confirmed by review",
+"समीक्षा से पुष्टि"
+],
+"Reviewed": [
+null,
+"Reviewed"
+],
+"Reviewed niyam is daayre mein": [
+"Reviewed rules across this range",
+"Reviewed नियम इस दायरे में"
+],
+"reviewed v": [
+null,
+"reviewed v"
+],
+"Revision ": [
+null,
+"Revision "
+],
+"revision se badla": [
+"replaced by a revision",
+"revision से बदला"
+],
+"Saal": [
+"Year",
+"साल"
+],
+"Saal-dar-saal": [
+"Year by year",
+"साल-दर-साल"
+],
+"Saar dekhein": [
+"View summary",
+"सार देखें"
+],
+"Saboot": [
+"Evidence",
+"सबूत"
+],
+"Saboot ka vivaran": [
+"Description of the evidence",
+"सबूत का विवरण"
+],
+"Sade Sati — ": [
+null,
+"साढ़े साती — "
+],
+"Sade Sati: ": [
+null,
+"साढ़े साती: "
+],
+"Samaapt karein": [
+"Conclude",
+"समाप्त करें"
+],
+"Samarthan mila: ": [
+"Supported: ",
+"समर्थन मिला: "
+],
+"samarthan nahi mila": [
+"not supported",
+"समर्थन नहीं मिला"
+],
+"Samasya": [
+"Problem",
+"समस्या"
+],
+"Samay-rekha": [
+"Timeline",
+"समय-रेखा"
+],
+"Sambhavit matbhed (ek hi school, ek-maan wala sambandh)": [
+"Potential conflicts (same school, single-valued relation)",
+"संभावित मतभेद (एक ही school, एक-मान वाला संबंध)"
+],
+"Save hua (UTC)": [
+"Saved (UTC)",
+"सहेजा गया (UTC)"
+],
+"Scenario": [
+null,
+"Scenario"
+],
+"Scenarios ki tulna": [
+"Scenario comparison",
+"Scenarios की तुलना"
+],
+"School": [
+null,
+"School"
+],
+"Score hue (probability wale)": [
+"Scored (with probability)",
+"स्कोर हुए (probability वाले)"
+],
+"Search index": [
+null,
+"Search index"
+],
+"Search mein": [
+"In search",
+"खोज में"
+],
+"Search mein nahi mila": [
+"Not found in search",
+"खोज में नहीं मिला"
+],
+"Search setting": [
+null,
+"खोज की सेटिंग"
+],
+"Search sirf sabse naye version mein hoti hai; purane versions ka text itihaas ke liye rakha rehta hai.": [
+"Search covers only the newest version; the text of older versions is kept for history.",
+"खोज सिर्फ़ सबसे नए संस्करण में होती है; पुराने संस्करणों का text इतिहास के लिए रखा रहता है।"
+],
+"Shabd / dastavez": [
+"Words / documents",
+"शब्द / दस्तावेज़"
+],
+"Shani abhi Chandra se ": [
+"Shani is now, counted from the Moon, in house ",
+"शनि अभी चंद्र से "
+],
+"Shani ki rashi-avadhi (": [
+"Shani's time in a sign (",
+"शनि की राशि-अवधि ("
+],
+"Shart ka trace:": [
+"Trace of the condition:",
+"शर्त का trace:"
+],
+"Shart ya apvaad valid JSON nahi hai": [
+"The condition or exceptions are not valid JSON",
+"शर्त या अपवाद valid JSON नहीं है"
+],
+"Shodashavarga — 16 divisional charts": [
+null,
+"षोडशवर्ग — 16 वर्ग कुंडलियाँ"
+],
+"Shuru": [
+"Start",
+"शुरू"
+],
+"Shuru (UTC)": [
+"Start (UTC)",
+"शुरू (UTC)"
+],
+"Simha": [
+null,
+"सिंह"
+],
+"sirf candidate": [
+"candidate only",
+"सिर्फ़ candidate"
+],
+"sirf khud bataya": [
+"self-reported only",
+"सिर्फ़ ख़ुद बताया"
+],
+"sirf mahina": [
+"month only",
+"सिर्फ़ महीना"
+],
+"Sirf public http/https pages. Private ya local network ke address, login wale pages aur robots.txt se mana kiye gaye pages fetch nahi hote. Page ki copy store nahi hoti, sirf nikala gaya text.": [
+"Public http/https pages only. Private or local network addresses, pages behind a login and pages disallowed by robots.txt are not fetched. No copy of the page is stored, only the extracted text.",
+"सिर्फ़ सार्वजनिक http/https पेज। निजी या स्थानीय नेटवर्क के पते, login वाले पेज और robots.txt से मना किए गए पेज नहीं लाए जाते। पेज की प्रति नहीं रखी जाती, सिर्फ़ निकाला गया text।"
+],
+"sirf varsh": [
+"year only",
+"सिर्फ़ वर्ष"
+],
+"Skill score (baseline se)": [
+"Skill score (vs baseline)",
+"Skill score (बेसलाइन से)"
+],
+"Software ka istemal (sahi-galat ka saboot nahi)": [
+"Using the software (not evidence of right or wrong)",
+"सॉफ़्टवेयर का इस्तेमाल (सही-ग़लत का सबूत नहीं)"
+],
+"Source badalna": [
+"Changing a source",
+"स्रोत बदलना"
+],
+"Source ke anusar: ": [
+"According to the source: ",
+"स्रोत के अनुसार: "
+],
+"Source ki jaankari galat": [
+"Source information is wrong",
+"स्रोत की जानकारी ग़लत"
+],
+"Sthir?": [
+"Stable?",
+"स्थिर?"
+],
+"Sudhaar radd": [
+"Cancel correction",
+"सुधार रद्द"
+],
+"Sudhaar save karein": [
+"Save correction",
+"सुधार सहेजें"
+],
+"Sudhaarein": [
+"Correct",
+"सुधारें"
+],
+"Surya rashi": [
+"Sun sign (sidereal)",
+"सूर्य राशि"
+],
+"Suryast": [
+"Sunset",
+"सूर्यास्त"
+],
+"Suryoday": [
+"Sunrise",
+"सूर्योदय"
+],
+"swasthya ki aadatein": [
+"health habits",
+"स्वास्थ्य की आदतें"
+],
+"Tark: ": [
+"Rationale: ",
+"तर्क: "
+],
+"Tathya (jo kisi avadhi tak sahi rahe)": [
+"Facts (true for some period)",
+"तथ्य (जो किसी अवधि तक सही रहे)"
+],
+"Tax": [
+null,
+"टैक्स"
+],
+"Tax ke baad": [
+"After tax",
+"टैक्स के बाद"
+],
+"Tax ke baad — aaj ke paison mein": [
+"After tax — in today's money",
+"टैक्स के बाद — आज के पैसों में"
+],
+"Tay kyun nahi: ": [
+"Why undecided: ",
+"तय क्यों नहीं: "
+],
+"tay nahi (suryoday nahi)": [
+"undefined (no sunrise)",
+"तय नहीं (सूर्योदय नहीं)"
+],
+"tay nahi ho sakta": [
+"cannot be decided",
+"तय नहीं हो सकता"
+],
+"text nikalna": [
+"text extraction",
+"text निकालना"
+],
+"Tithi": [
+null,
+"तिथि"
+],
+"Tithi (UTC)": [
+"Date (UTC)",
+"तिथि (UTC)"
+],
+"Tithi / shuruaat": [
+"Date / start",
+"तिथि / शुरुआत"
+],
+"Tithi kitni pakki": [
+"Date precision",
+"तिथि कितनी पक्की"
+],
+"tithi pata nahi": [
+"date unknown",
+"तिथि पता नहीं"
+],
+"Tula": [
+null,
+"तुला"
+],
+"Type": [
+null,
+"प्रकार"
+],
+"Umra": [
+"Age",
+"उम्र"
+],
+"Umra-varg: ": [
+"Age group: ",
+"उम्र-वर्ग: "
+],
+"uplabdh nahi": [
+"not available",
+"उपलब्ध नहीं"
+],
+"Upload formats": [
+null,
+"अपलोड formats"
+],
+"URL ingestion": [
+null,
+"URL ingestion"
+],
+"UTC offset": [
+null,
+"UTC offset"
+],
+"UTC samay": [
+"UTC time",
+"UTC समय"
+],
+"Uttar Bharatiya: ghar apni jagah sthir hain, ank rashi batata hai (1 = Mesh).": [
+"North Indian: houses stay in place, the number gives the sign (1 = Mesha).",
+"उत्तर भारतीय: घर अपनी जगह स्थिर हैं, अंक राशि बताता है (1 = मेष)।"
+],
+"Vakri (R)": [
+"Retrograde (R)",
+"वक्री (R)"
+],
+"Vara": [
+"Weekday",
+"वार"
+],
+"Varga": [
+null,
+"वर्ग"
+],
+"Varga chunein": [
+"Choose a Varga",
+"वर्ग चुनें"
+],
+"Varga matrix (rashi)": [
+"Varga matrix (signs)",
+"वर्ग तालिका (राशि)"
+],
+"ve sthan par. ": [
+". ",
+"वें स्थान पर। "
+],
+"Version": [
+null,
+"संस्करण"
+],
+"Version ": [
+null,
+"संस्करण "
+],
+"Versions": [
+null,
+"संस्करण"
+],
+"Vimshottari Dasha": [
+null,
+"विंशोत्तरी दशा"
+],
+"Vishleshan yojana": [
+"Analysis plan",
+"विश्लेषण योजना"
+],
+"Vivaran": [
+"Details",
+"विवरण"
+],
+"Vivaran (optional)": [
+"Description (optional)",
+"विवरण (वैकल्पिक)"
+],
+"Vrishabh": [
+null,
+"वृषभ"
+],
+"Vrishchik": [
+null,
+"वृश्चिक"
+],
+"Vyakhya (source ke anusar): ": [
+"Interpretation (according to the source): ",
+"व्याख्या (स्रोत के अनुसार): "
+],
+"Vyakhya nahi di gayi": [
+"No interpretation given",
+"व्याख्या नहीं दी गई"
+],
+"Vyakhya par aapatti": [
+"Objection to an interpretation",
+"व्याख्या पर आपत्ति"
+],
+"vyaktigat vikas": [
+"personal development",
+"व्यक्तिगत विकास"
+],
+"Wahan baithe graha": [
+"Grahas placed there",
+"वहाँ बैठे ग्रह"
+],
+"Wapas jaane ka kaaran?": [
+"Reason for rolling back?",
+"वापस जाने का कारण?"
+],
+"Wapas lein": [
+"Retract",
+"वापस लें"
+],
+"Yahi content pehle se maujood hai — dobara index nahi kiya gaya.": [
+"This content already exists — not indexed again.",
+"यही content पहले से मौजूद है — दोबारा index नहीं किया गया।"
+],
+"Yahi content pehle se maujood hai — naya version nahi bana.": [
+"This content already exists — no new version was made.",
+"यही content पहले से मौजूद है — नया संस्करण नहीं बना।"
+],
+"Yeh claim hamesha ke liye hatega. Pakka?": [
+"This claim will be removed permanently. Sure?",
+"यह claim हमेशा के लिए हटेगा। पक्का?"
+],
+"Yeh feedback hatega. Pakka?": [
+"This feedback will be removed. Sure?",
+"यह फ़ीडबैक हटेगा। पक्का?"
+],
+"Yeh nahi batata ki daayre mein asli samay kaun sa hai; darj samay badla nahi jata. Jaanch ke antar se chhota badlav chhoot sakta hai.": [
+"This does not say which time in the range is the true one; the recorded time is not changed. A change shorter than the step can be missed.",
+"यह नहीं बताता कि दायरे में असली समय कौन सा है; दर्ज समय बदला नहीं जाता। जाँच के अंतर से छोटा बदलाव छूट सकता है।"
+],
+"Yeh prastaav record se hatega. Pakka?": [
+"This proposal will be removed from the record. Sure?",
+"यह प्रस्ताव रिकॉर्ड से हटेगा। पक्का?"
+],
+"Yeh record itihaas samet hamesha ke liye mit jayega. Pakka?": [
+"This record and its history will be deleted permanently. Sure?",
+"यह रिकॉर्ड इतिहास समेत हमेशा के लिए मिट जाएगा। पक्का?"
+],
+"Yeh record kyun wapas le rahe hain? (itihaas mein rahega)": [
+"Why are you retracting this record? (it stays in history)",
+"यह रिकॉर्ड क्यों वापस ले रहे हैं? (इतिहास में रहेगा)"
+],
+"Yeh report hamesha ke liye hategi. Pakka?": [
+"This report will be removed permanently. Sure?",
+"यह रिपोर्ट हमेशा के लिए हटेगी। पक्का?"
+],
+"Yeh save kiya hisaab hatega. Pakka?": [
+"This saved calculation will be removed. Sure?",
+"यह सहेजा हुआ हिसाब हटेगा। पक्का?"
+],
+"Yeh sirf ganana hai: Parashari poorn drishti (sab graha 7vin; Mangal 4, 8; Guru 5, 9; Shani 3, 10). Aanshik drishti aur Rahu/Ketu ki drishti shaamil nahi. Iska koi arth ya phal yahan nahi diya jata.": [
+"This is calculation only: Parashari full aspects (all grahas the 7th; Mangala 4, 8; Guru 5, 9; Shani 3, 10). Partial aspects and aspects of Rahu/Ketu are not included. No meaning or result is given for them here.",
+"यह सिर्फ़ गणना है: पाराशरी पूर्ण दृष्टि (सब ग्रह 7वीं; मंगल 4, 8; गुरु 5, 9; शनि 3, 10)। आंशिक दृष्टि और राहु/केतु की दृष्टि शामिल नहीं। इसका कोई अर्थ या फल यहाँ नहीं दिया जाता।"
+],
+"Yeh sirf kamiyon ki soochi hai, koi ank ya bharosa-score nahi.": [
+"This is only a list of gaps, not a number or a confidence score.",
+"यह सिर्फ़ कमियों की सूची है, कोई अंक या भरोसा-स्कोर नहीं।"
+],
+"Yeh sirf Shani ki rashi-sthiti ke paramparik naam hain; jeevan par kisi asar ka daava nahi hai.": [
+"These are only the traditional names for Shani's sign position; no effect on life is claimed.",
+"ये सिर्फ़ शनि की राशि-स्थिति के पारंपरिक नाम हैं; जीवन पर किसी असर का दावा नहीं है।"
+],
+"Yoga": [
+null,
+"योग"
+],
+"Yojana ka hash": [
+"Plan hash",
+"योजना का hash"
+],
+"Zaroori jode": [
+"Pairs required",
+"ज़रूरी जोड़े"
+],
+"Zodiac": [
+null,
+"राशिचक्र"
+],
+"Zyada hone par": [
+"If higher",
+"ज़्यादा होने पर"
+],
+". Content review/fact-check nahi hua hai.": [
+". The content has not been reviewed or fact-checked.",
+"। Content की समीक्षा/तथ्य-जाँच नहीं हुई है।"
+],
+". Dono rakhe gaye hain; system chunta nahi.": [
+". Both are kept; the system does not choose.",
+"। दोनों रखे गए हैं; सिस्टम चुनता नहीं।"
+],
+". Dusre software se milaan abhi nahi hua hai.": [
+". Not yet compared with other software.",
+"। दूसरे सॉफ़्टवेयर से मिलान अभी नहीं हुआ है।"
+],
+". In par aadharit cheezein pakki nahi hain.": [
+". Anything based on these is not settled.",
+"। इन पर आधारित चीज़ें पक्की नहीं हैं।"
+],
+". Lagna: ": [
+null,
+"। लग्न: "
+],
+". Rejected aur superseded claims shaamil nahi.": [
+". Rejected and superseded claims are not included.",
+"। Rejected और superseded claims शामिल नहीं।"
+],
+". Saare samaapt experiment gine jaate hain, woh bhi jinhone parikalpana ka samarthan nahi kiya.": [
+". All concluded experiments are counted, including those that did not support the hypothesis.",
+"। सारे समाप्त experiment गिने जाते हैं, वे भी जिन्होंने परिकल्पना का समर्थन नहीं किया।"
+],
+". Shubh-ashubh (Muhurta) ka koi nirnay nahi diya jata.": [
+". No auspicious/inauspicious (Muhurta) judgement is given.",
+"। शुभ-अशुभ (मुहूर्त) का कोई निर्णय नहीं दिया जाता।"
+],
+". Yeh sirf darj ghatnaon ka samooh hai — na bhavishya ke padaav, na aayu ka anuman.": [
+". This is only a grouping of recorded events — not future stages, not an estimate of lifespan.",
+"। यह सिर्फ़ दर्ज घटनाओं का समूह है — न भविष्य के पड़ाव, न आयु का अनुमान।"
+],
+"Janm ki Mahadasha": [
+"Mahadasha at birth",
+"जन्म की महादशा"
+],
+"amaanya (sawaal galat)": [
+"invalid (question was wrong)",
+"अमान्य (सवाल ग़लत)"
+],
+"apvaad se nirast": [
+"cancelled by an exception",
+"अपवाद से निरस्त"
+],
+"chhod diya": [
+"abandoned",
+"छोड़ दिया"
+],
+"chhoda gaya": [
+"skipped",
+"छोड़ा गया"
+],
+"dastavez se pushti": [
+"confirmed by a document",
+"दस्तावेज़ से पुष्टि"
+],
+"deadline nikli, outcome baaki": [
+"deadline passed, outcome pending",
+"समय-सीमा निकली, नतीजा बाक़ी"
+],
+"dekha gaya": [
+"observed",
+"देखा गया"
+],
+"hal hua": [
+"resolved",
+"हल हुआ"
+],
+"is gehrai mein nahi": [
+"not at this depth",
+"इस गहराई में नहीं"
+],
+"jaanch darj": [
+"evaluation recorded",
+"जाँच दर्ज"
+],
+"poora hua": [
+"completed",
+"पूरा हुआ"
+],
+"qatar mein": [
+"queued",
+"क़तार में"
+],
+"registered (khula)": [
+"registered (open)",
+"registered (खुला)"
+],
+"ruka hua": [
+"paused",
+"रुका हुआ"
+],
+"samarthan mila": [
+"supported",
+"समर्थन मिला"
+],
+"wapas liya": [
+"withdrawn",
+"वापस लिया"
+],
+"\nApvaad: ": [
+"\nExceptions: ",
+"\nअपवाद: "
+],
+" (lagbhag)": [
+" (approx.)",
+" (लगभग)"
+],
+" (samanta ": [
+" (similarity ",
+" (समानता "
+],
+" banaam ": [
+" vs ",
+" बनाम "
+],
+" chahiye.": [
+" required.",
+" चाहिए।"
+],
+" claims": [
+null,
+" claims"
+],
+" entities, ": [
+null,
+" entities, "
+],
+" jaanch)": [
+" checks)",
+" जाँच)"
+],
+" min, ": [
+null,
+" मिनट, "
+],
+" tak.": [
+".",
+" तक।"
+],
+" tak. ": [
+". ",
+" तक। "
+],
+" varsh)": [
+" years)",
+" वर्ष)"
+],
+"mahina ": [
+"month ",
+"महीना "
+],
+"return ": [
+null,
+"रिटर्न "
+],
+" se ": [
+" to ",
+" से "
+],
+" · ek ": [
+" · one ",
+" · एक "
+],
+"Gochar drishti (janm kundali par)": [
+"Transit aspects (on the birth chart)",
+"गोचर दृष्टि (जन्म कुंडली पर)"
+],
+"Wahan janm ke graha": [
+"Natal grahas there",
+"वहाँ जन्म के ग्रह"
+],
+"Gochar ke graha ki poorn drishti janm ke grahon aur bhavon par. Sirf ganana; koi arth ya phal nahi.": [
+"Full aspects of the transiting grahas on the natal grahas and houses. Calculation only; no meaning or result.",
+"गोचर के ग्रह की पूर्ण दृष्टि जन्म के ग्रहों और भावों पर। सिर्फ़ गणना; कोई अर्थ या फल नहीं।"
+],
+"Is samay ki dasha (paanch star)": [
+"Dasha at this moment (five levels)",
+"इस समय की दशा (पाँच स्तर)"
+],
+"Uplabdh nahi: ": [
+"Not available: ",
+"उपलब्ध नहीं: "
+],
+"Star": [
+"Level",
+"स्तर"
+],
+"Swami": [
+"Lord",
+"स्वामी"
+],
+"Din": [
+"Day",
+"दिन"
+],
+"Janm samay ki anishchitata mein tikta hai?": [
+"Holds within the birth-time uncertainty?",
+"जन्म समय की अनिश्चितता में टिकता है?"
+],
+"Janm samay mein 1 minute ki galti se saari dasha tithiyan lagbhag ": [
+"An error of 1 minute in the birth time shifts every Dasha date by about ",
+"जन्म समय में 1 मिनट की ग़लती से सारी दशा तिथियाँ लगभग "
+],
+" din khisakti hain. Jo star isse chhota hai use pakka na maanein.": [
+" days. Do not treat a level shorter than that as settled.",
+" दिन खिसकती हैं। जो स्तर इससे छोटा है उसे पक्का न मानें।"
+],
+"Niyamit kaam (scheduler)": [
+"Recurring tasks (scheduler)",
+"नियमित काम (scheduler)"
+],
+"Yeh kaam sirf tab chalte hain jab server chal raha ho. Kuch bhi is computer se bahar nahi bheja jata. Jab tak aap chalu na karein, koi kaam nahi chalta.": [
+"These tasks run only while the server is running. Nothing is sent outside this computer. No task runs until you switch it on.",
+"ये काम सिर्फ़ तब चलते हैं जब सर्वर चल रहा हो। कुछ भी इस कंप्यूटर से बाहर नहीं भेजा जाता। जब तक आप चालू न करें, कोई काम नहीं चलता।"
+],
+"Yaad-dihani: deadline nikli, nateeja darj nahi": [
+"Reminders: deadline passed, no outcome recorded",
+"याद-दिहानी: समय-सीमा निकली, नतीजा दर्ज नहीं"
+],
+"Scheduler thread: ": [
+null,
+"Scheduler thread: "
+],
+"Kaam": [
+"Task",
+"काम"
+],
+"Har kitne ghante": [
+"Every how many hours",
+"हर कितने घंटे"
+],
+"Agli baar (UTC)": [
+"Next run (UTC)",
+"अगली बार (UTC)"
+],
+"Pichhli baar": [
+"Last run",
+"पिछली बार"
+],
+"Chalu karein": [
+"Switch on",
+"चालू करें"
+],
+"Antar badlein": [
+"Change interval",
+"अंतर बदलें"
+],
+"Abhi chalayein": [
+"Run now",
+"अभी चलाएँ"
+],
+"Koi khuli yaad-dihani nahi.": [
+"No open reminders.",
+"कोई खुली याद-दिहानी नहीं।"
+],
+"Kya karein": [
+"What to do",
+"क्या करें"
+],
+"Forecast Registry mein nateeja darj karein, ya use band karein": [
+"Record the outcome in the Forecast Registry, or close the forecast",
+"Forecast रजिस्ट्री में नतीजा दर्ज करें, या उसे बंद करें"
+],
+"Hata dein": [
+"Dismiss",
+"हटा दें"
+],
+"Is saal ka gochar calendar": [
+"Transit calendar for this year",
+"इस साल का गोचर कैलेंडर"
+],
+"Gochar calendar ": [
+"Transit calendar ",
+"गोचर कैलेंडर "
+],
+" (vakri)": [
+" (retrograde)",
+" (वक्री)"
+],
+"vakri hota hai": [
+"turns retrograde",
+"वक्री होता है"
+],
+"margi hota hai": [
+"turns direct",
+"मार्गी होता है"
+],
+"Chandra ke pravesh shaamil nahi (API mein include_moon se mil sakte hain). Yeh khagoliya ghatnaon ki soochi hai; kisi ka koi arth nahi diya jata.": [
+"The Moon's ingresses are not included (available from the API with include_moon). This is a list of astronomical events; no meaning is given to any of them.",
+"चंद्र के प्रवेश शामिल नहीं (API में include_moon से मिल सकते हैं)। यह खगोलीय घटनाओं की सूची है; किसी का कोई अर्थ नहीं दिया जाता।"
+],
+"Rashi-pravesh": [
+"Sign ingress",
+"राशि-प्रवेश"
+],
+"Chandroday": [
+"Moonrise",
+"चंद्रोदय"
+],
+"Chandrast": [
+"Moonset",
+"चंद्रास्त"
+],
+"Daayre ke saath dohrayein (optional)": [
+"Repeat with ranges (optional)",
+"दायरे के साथ दोहराएँ (वैकल्पिक)"
+],
+"Agar aap return ya mehngai ka nyuntam aur adhiktam bharein, to hisaab 2000 baar dohraya jata hai — har saal ki dar aapke daayre se li jaati hai. Daayra aapki maanyata hai, data nahi.": [
+"If you enter a lowest and highest value for return or inflation, the calculation is repeated 2000 times — each year's rate is drawn from your range. The range is your assumption, not data.",
+"अगर आप रिटर्न या महँगाई का न्यूनतम और अधिकतम भरें, तो हिसाब 2000 बार दोहराया जाता है — हर साल की दर आपके दायरे से ली जाती है। दायरा आपकी मान्यता है, डेटा नहीं।"
+],
+"Return % nyuntam": [
+"Return % lowest",
+"रिटर्न % न्यूनतम"
+],
+"Return % adhiktam": [
+"Return % highest",
+"रिटर्न % अधिकतम"
+],
+"Mehngai % nyuntam": [
+"Inflation % lowest",
+"महँगाई % न्यूनतम"
+],
+"Mehngai % adhiktam": [
+"Inflation % highest",
+"महँगाई % अधिकतम"
+],
+"Daayre ke saath ": [
+"With ranges, repeated ",
+"दायरे के साथ "
+],
+" baar dohraane par": [
+" times",
+" बार दोहराने पर"
+],
+"Sabse kam": [
+"Lowest",
+"सबसे कम"
+],
+"Sabse zyada": [
+"Highest",
+"सबसे ज़्यादा"
+],
+"Chauthai (p25)": [
+"Lower quarter (p25)",
+"चौथाई (p25)"
+],
+"Beech ka (p50)": [
+"Middle (p50)",
+"बीच का (p50)"
+],
+"Teen-chauthai (p75)": [
+"Upper quarter (p75)",
+"तीन-चौथाई (p75)"
+],
+"95% isse neeche (p95)": [
+"95% of runs fall below this (p95)",
+"95% दोहराव इससे नीचे (p95)"
+],
+"Ek hi dar par (upar wala hisaab)": [
+"At a single rate (the calculation above)",
+"एक ही दर पर (ऊपर वाला हिसाब)"
+],
+"In dohraavon mein lakshya tak pahunchne wale: ": [
+"Runs that reach the target: ",
+"इन दोहरावों में लक्ष्य तक पहुँचने वाले: "
+],
+"%. Yeh aapke daayre par nirbhar ginti hai, lakshya milne ki sambhavna nahi.": [
+"%. This is a count that depends on your ranges, not the chance of reaching the target.",
+"%। यह आपके दायरे पर निर्भर गिनती है, लक्ष्य मिलने की संभावना नहीं।"
+],
+"Ank-ganana (naam aur janm tithi ke ank)": [
+"Number sums (name and birth-date numbers)",
+"अंक-गणना (नाम और जन्म तिथि के अंक)"
+],
+"Sirf jod: akshar ki taalika se naam ka ank aur tithi ke ankon ka jod. Iska koi maanak nahi hai aur kisi ank ka koi arth yahan nahi diya jata. Naam save ya log nahi hota.": [
+"Sums only: the name number from a letter table and the sum of the date's digits. There is no standard for this and no meaning is given to any number here. The name is not saved or logged.",
+"सिर्फ़ जोड़: अक्षर की तालिका से नाम का अंक और तिथि के अंकों का जोड़। इसका कोई मानक नहीं है और किसी अंक का कोई अर्थ यहाँ नहीं दिया जाता। नाम सहेजा या लॉग नहीं होता।"
+],
+"Naam (Roman akshar A–Z)": [
+"Name (Latin letters A–Z)",
+"नाम (रोमन अक्षर A–Z)"
+],
+"Akshar taalika": [
+"Letter table",
+"अक्षर तालिका"
+],
+"Pythagorean (A=1 … I=9, J=1 …)": [
+null,
+"Pythagorean (A=1 … I=9, J=1 …)"
+],
+"Chaldean (1–8)": [
+null,
+"Chaldean (1–8)"
+],
+"Janm tithi (optional)": [
+"Birth date (optional)",
+"जन्म तिथि (वैकल्पिक)"
+],
+"Ank nikalein": [
+"Work out the numbers",
+"अंक निकालें"
+],
+"Saare akshar": [
+"All letters",
+"सारे अक्षर"
+],
+"Swar (A E I O U)": [
+"Vowels (A E I O U)",
+"स्वर (A E I O U)"
+],
+"Vyanjan": [
+"Consonants",
+"व्यंजन"
+],
+"Gine nahi gaye akshar": [
+"Letters not counted",
+"गिने नहीं गए अक्षर"
+],
+"Moolank (din)": [
+"Moolank (day)",
+"मूलांक (दिन)"
+],
+"Bhagyank (poori tithi)": [
+"Bhagyank (full date)",
+"भाग्यांक (पूरी तिथि)"
+],
+"Kis se": [
+"From",
+"किस से"
+],
+"Jod → ek ank tak": [
+"Sum → down to one digit",
+"जोड़ → एक अंक तक"
+],
+"5% dohraav isse neeche (p5)": [
+"5% of runs fall below this (p5)",
+"5% दोहराव इससे नीचे (p5)"
+],
+"AI sahayata (haath se)": [
+"AI assistance (by hand)",
+"AI सहायता (हाथ से)"
+],
+"Yeh software kisi AI seva ko khud kuch nahi bhejta. Yahan ek passage ke liye taiyar text banta hai; aap use apni pasand ke assistant mein khud chipkayein aur uska jawab yahan wapas chipkayein. Jawab par bharosa nahi kiya jata: har prastaav ka uddharan passage mein shabdashah milna chahiye, aur manzoor prastaav bhi sirf \"candidate\" claim banta hai.": [
+"This software sends nothing to any AI service itself. It prepares a text for one passage; you paste it into an assistant of your choice and paste its reply back here. The reply is not trusted: each proposal's quote must be found word for word in the passage, and an accepted proposal still only becomes a \"candidate\" claim.",
+"यह सॉफ़्टवेयर किसी AI सेवा को ख़ुद कुछ नहीं भेजता। यहाँ एक passage के लिए तैयार text बनता है; आप उसे अपनी पसंद के assistant में ख़ुद चिपकाएँ और उसका जवाब यहाँ वापस चिपकाएँ। जवाब पर भरोसा नहीं किया जाता: हर प्रस्ताव का उद्धरण passage में शब्दशः मिलना चाहिए, और मंज़ूर प्रस्ताव भी सिर्फ़ \"candidate\" claim बनता है।"
+],
+"Passage": [
+null,
+"Passage"
+],
+"Text taiyar karein": [
+"Prepare the text",
+"Text तैयार करें"
+],
+"Taiyar text (yahi, bina badle, assistant ko dein)": [
+"Prepared text (give exactly this, unchanged, to the assistant)",
+"तैयार text (यही, बिना बदले, assistant को दें)"
+],
+"Assistant ka jawab yahan chipkayein": [
+"Paste the assistant's reply here",
+"Assistant का जवाब यहाँ चिपकाएँ"
+],
+"Jawab jaanchein": [
+"Check the reply",
+"जवाब जाँचें"
+],
+"Automatic provider: ": [
+null,
+"स्वचालित provider: "
+],
+"Chhupaye gaye hisse: ": [
+"Masked parts: ",
+"छुपाए गए हिस्से: "
+],
+"… · sthiti: ": [
+"… · status: ",
+"… · स्थिति: "
+],
+"Jawab padha nahi ja saka: ": [
+"The reply could not be read: ",
+"जवाब पढ़ा नहीं जा सका: "
+],
+"Jawab mein koi prastaav nahi hai.": [
+"The reply contains no proposals.",
+"जवाब में कोई प्रस्ताव नहीं है।"
+],
+"Uddharan": [
+"Quote",
+"उद्धरण"
+],
+"Jaanch": [
+"Checks",
+"जाँच"
+],
+"candidate bana": [
+"candidate created",
+"candidate बना"
+],
+"Candidate claim banayein": [
+"Create candidate claim",
+"Candidate claim बनाएँ"
+],
+"Pehle source aur passage chunein": [
+"Choose a source and a passage first",
+"पहले स्रोत और passage चुनें"
+],
+"Pehle jawab chipkayein": [
+"Paste the reply first",
+"पहले जवाब चिपकाएँ"
+],
+"Yogini Dasha": [
+null,
+"योगिनी दशा"
+],
+" varsh. 36 varsh ka chakra, 8 yogini. Paribhasha aam sandarbhon se li gayi hai; kisi doosre program se abhi milaan nahi hua.": [
+" years. 36-year cycle, 8 yoginis. The definition is taken from common references; not yet compared with another program.",
+" वर्ष। 36 वर्ष का चक्र, 8 योगिनी। परिभाषा आम संदर्भों से ली गई है; किसी दूसरे प्रोग्राम से अभी मिलान नहीं हुआ।"
+],
+"Varshaphal nikalein": [
+"Work out the Varshaphal",
+"वर्षफल निकालें"
+],
+"Surya ki vapasi: ": [
+"Solar return: ",
+"सूर्य की वापसी: "
+],
+" varsh poore · Varsha Lagna: ": [
+" years completed · Varsha Lagna: ",
+" वर्ष पूरे · वर्ष लग्न: "
+],
+" · Muntha: ": [
+null,
+" · मुंथा: "
+],
+" (bhava ": [
+" (house ",
+" (भाव "
+],
+" Abhi nahi: ": [
+" Not yet: ",
+" अभी नहीं: "
+],
+"Varshaphal (Surya ki vapasi)": [
+"Varshaphal (solar return)",
+"वर्षफल (सूर्य की वापसी)"
+],
+"Jis pal Surya janm wale sidereal ansh par lautta hai, us pal ki kundali aur Muntha. Sirf ganana; varsh ka phal nahi.": [
+"The chart for the moment the Sun returns to its sidereal degree at birth, and the Muntha. Calculation only; no reading of the year.",
+"जिस पल सूर्य जन्म वाले sidereal अंश पर लौटता है, उस पल की कुंडली और मुंथा। सिर्फ़ गणना; वर्ष का फल नहीं।"
+],
+"Varsh": [
+"Year",
+"वर्ष"
+],
+"Surya grahan": [
+"Solar eclipse",
+"सूर्य ग्रहण"
+],
+"Chandra grahan": [
+"Lunar eclipse",
+"चंद्र ग्रहण"
+],
+"Chandra maas (amanta)": [
+"Lunar month (amanta)",
+"चंद्र मास (अमांत)"
+],
+" (adhika)": [
+null,
+" (अधिक)"
+],
+"Suryoday par tithi": [
+"Tithi at sunrise",
+"सूर्योदय पर तिथि"
+],
+" — vriddhi (agle suryoday par bhi yahi)": [
+" — vriddhi (also at the next sunrise)",
+" — वृद्धि (अगले सूर्योदय पर भी यही)"
+],
+" — kshaya: ": [
+null,
+" — क्षय: "
+],
+" kisi suryoday par nahi": [
+" prevails at no sunrise",
+" किसी सूर्योदय पर नहीं"
+],
+"Hora (24)": [
+null,
+"होरा (24)"
+],
+"Din/Raat": [
+"Day/Night",
+"दिन/रात"
+],
+"), shesh ": [
+"), remaining ",
+"), शेष "
+],
+"Antardasha": [
+null,
+"अंतर्दशा"
+],
+"Raat": [
+"Night",
+"रात"
+],
+"Kaise bhejein": [
+"How to send",
+"कैसे भेजें"
+],
+"Haath se (main khud chipkaunga)": [
+"By hand (I will paste it myself)",
+"हाथ से (मैं ख़ुद चिपकाऊँगा)"
+],
+"Kundali tab ke ganit ki vyakhya ke liye text": [
+"Text explaining the Kundali tab's calculations",
+"कुंडली टैब के गणित की व्याख्या के लिए text"
+],
+"Provider ko bhejein": [
+"Send to the provider",
+"Provider को भेजें"
+],
+"AI niti aur maasik budget": [
+"AI policy and monthly budget",
+"AI नीति और मासिक बजट"
+],
+"Jab tak automatic bhejna chalu na ho, koi kaam chuna na ho aur budget 0 se zyada na ho, kuch nahi bheja jata. Har bhejne se pehle sabse zyada sambhav kharch jodkar dekha jata hai ki seema paar na ho.": [
+"Nothing is sent until automatic sending is on, a purpose is chosen and the budget is above 0. Before each send the highest possible cost is added to check the limit is not crossed.",
+"जब तक स्वचालित भेजना चालू न हो, कोई काम चुना न हो और बजट 0 से ज़्यादा न हो, कुछ नहीं भेजा जाता। हर भेजने से पहले सबसे ज़्यादा संभव ख़र्च जोड़कर देखा जाता है कि सीमा पार न हो।"
+],
+"Automatic bhejna chalu": [
+"Automatic sending on",
+"स्वचालित भेजना चालू"
+],
+"Passage se claim nikalna": [
+"Extract claims from a passage",
+"Passage से claim निकालना"
+],
+"Kundali ganit ki vyakhya": [
+"Explain chart calculations",
+"कुंडली गणित की व्याख्या"
+],
+"Maasik seema": [
+"Monthly limit",
+"मासिक सीमा"
+],
+"Mudra": [
+"Currency",
+"मुद्रा"
+],
+"Niti save karein": [
+"Save policy",
+"नीति सहेजें"
+],
+" · Is mahine kharch: ": [
+" · Spent this month: ",
+" · इस महीने ख़र्च: "
+],
+"Nahi hua: ": [
+"Did not work: ",
+"नहीं हुआ: "
+],
+"Kharch: ": [
+"Cost: ",
+"ख़र्च: "
+],
+"Upar dikhaya gaya text ": [
+"The text shown above will be sent to ",
+"ऊपर दिखाया गया text "
+],
+" ko bheja jayega aur kharch hoga. Bhejein?": [
+" and will cost money. Send?",
+" को भेजा जाएगा और ख़र्च होगा। भेजें?"
+],
+"Save hua (": [
+"Saved (",
+"सहेजा गया ("
+],
+"Setup": [
+null,
+"सेटअप"
+],
+"Setup — kya taiyar hai, kya baaki": [
+"Setup — what is ready, what is left",
+"सेटअप — क्या तैयार है, क्या बाक़ी"
+],
+"Har line abhi ke database aur is computer se jaanchi jaati hai. \"Aapka kaam\" wali cheezein sirf aap de sakte hain; baaki Claude Code karega.": [
+"Each line is checked against the current database and this computer. Items marked \"Yours\" only you can provide; Claude Code does the rest.",
+"हर लाइन अभी के डेटाबेस और इस कंप्यूटर से जाँची जाती है। \"आपका काम\" वाली चीज़ें सिर्फ़ आप दे सकते हैं; बाक़ी Claude Code करेगा।"
+],
+"Key save karein": [
+"Save key",
+"Key सहेजें"
+],
+"Key jaanchein (muft)": [
+"Check key (free)",
+"Key जाँचें (मुफ़्त)"
+],
+"Key hatayein": [
+"Remove key",
+"Key हटाएँ"
+],
+"Test chalayein": [
+"Run test",
+"टेस्ट चलाएँ"
+],
+"Graha ganana ke liye Swiss Ephemeris (AGPL licence) use hota hai. Sirf apne computer par istemal theek hai; kisi ko dene ya online chalane se pehle licence kharidna ya poora source code AGPL ke tahat chhapna hoga. Yeh faisla sirf darj hota hai.": [
+"Planet positions use the Swiss Ephemeris (AGPL licence). Using it on your own computer is fine; before giving the app to anyone or running it online you must buy the licence or publish the full source under the AGPL. This decision is only recorded.",
+"ग्रह गणना के लिए Swiss Ephemeris (AGPL लाइसेंस) उपयोग होता है। सिर्फ़ अपने कंप्यूटर पर इस्तेमाल ठीक है; किसी को देने या ऑनलाइन चलाने से पहले लाइसेंस ख़रीदना या पूरा source code AGPL के तहत छापना होगा। यह फ़ैसला सिर्फ़ दर्ज होता है।"
+],
+"Faisla save karein": [
+"Save decision",
+"फ़ैसला सहेजें"
+],
+" cheezein baaki": [
+" items left",
+" चीज़ें बाक़ी"
+],
+"Sab taiyar": [
+"All ready",
+"सब तैयार"
+],
+"Kiska kaam": [
+"Whose task",
+"किसका काम"
+],
+"Aapka": [
+"Yours",
+"आपका"
+],
+"Key set hai: ": [
+"Key is set: ",
+"Key set है: "
+],
+"Abhi koi key nahi hai.": [
+"No key yet.",
+"अभी कोई key नहीं है।"
+],
+"Save hua (…": [
+"Saved (…",
+"सहेजा गया (…"
+],
+"). Ab 'Key jaanchein' dabayein.": [
+"). Now press 'Check key'.",
+")। अब 'Key जाँचें' दबाएँ।"
+],
+"Jaanch ho rahi hai…": [
+"Checking…",
+"जाँच हो रही है…"
+],
+"Key memory aur is computer, dono se hategi. Pakka?": [
+"The key will be removed from memory and from this computer. Sure?",
+"Key memory और इस कंप्यूटर, दोनों से हटेगी। पक्का?"
+],
+" · kharch ": [
+" · cost ",
+" · ख़र्च "
+],
+"Yeh AI ka bina jaancha output hai. Kuch bhi apne aap claim nahi bana; Knowledge Studio → AI sahayata mein dekh sakte hain.": [
+"This is unreviewed AI output. Nothing became a claim by itself; see Knowledge Studio → AI assistance.",
+"यह AI का बिना जाँचा output है। कुछ भी अपने आप claim नहीं बना; Knowledge Studio → AI सहायता में देख सकते हैं।"
+],
+"Darj hua.": [
+"Recorded.",
+"दर्ज हुआ।"
+],
+"Haal": [
+"Status",
+"हाल"
+],
+" — vaikalpik": [
+" — optional",
+" — वैकल्पिक"
+],
+"1. AI provider chunein aur uski key daalein": [
+"1. Choose an AI provider and add its key",
+"1. AI provider चुनें और उसकी key डालें"
+],
+"Teen mein se jo provider \"Isse use karein\" par chuna ho, wahi AI ke kaam karega. Key daalne ke baad kabhi wapas dikhayi nahi jaati, log nahi hoti aur backup mein nahi jaati — sirf usi provider ko request ke saath jaati hai. \"Key jaanchein\" muft hai aur koi text nahi bhejta.": [
+"Whichever of the three is marked \"Use this one\" does the AI work. Once entered, a key is never shown again, never logged and never put in backups — it only goes to that provider with a request. \"Check key\" is free and sends no text.",
+"तीन में से जो provider \"इसे उपयोग करें\" पर चुना हो, वही AI के काम करेगा। Key डालने के बाद कभी वापस दिखाई नहीं जाती, लॉग नहीं होती और बैकअप में नहीं जाती — सिर्फ़ उसी provider को request के साथ जाती है। \"Key जाँचें\" मुफ़्त है और कोई text नहीं भेजता।"
+],
+"Pehla AI test": [
+"First AI test",
+"पहला AI टेस्ट"
+],
+"Ek banaya hua (fictional) passage chune gaye provider ko bheja jata hai; koi niji data nahi. Kharch kuch cent, aapki maasik seema mein gina jata hai.": [
+"One invented passage is sent to the chosen provider; no personal data. It costs a few cents, counted in your monthly limit.",
+"एक बनाया हुआ (काल्पनिक) passage चुने गए provider को भेजा जाता है; कोई निजी डेटा नहीं। ख़र्च कुछ cent, आपकी मासिक सीमा में गिना जाता है।"
+],
+"2. AI niti aur maasik budget": [
+"2. AI policy and monthly budget",
+"2. AI नीति और मासिक बजट"
+],
+"Jab tak automatic bhejna chalu na ho, kaam chuna na ho aur budget 0 se zyada na ho, kuch nahi bheja jata. Teeno provider ka kharch USD mein, ek hi seema mein gina jata hai.": [
+"Nothing is sent until automatic sending is on, a purpose is chosen and the budget is above 0. Spending on all three providers is counted in USD against one limit.",
+"जब तक स्वचालित भेजना चालू न हो, काम चुना न हो और बजट 0 से ज़्यादा न हो, कुछ नहीं भेजा जाता। तीनों provider का ख़र्च USD में, एक ही सीमा में गिना जाता है।"
+],
+"Kitaabon se claim aur niyam nikalna": [
+"Extract claims and rules from books",
+"किताबों से claim और नियम निकालना"
+],
+"Maasik seema (USD)": [
+"Monthly limit (USD)",
+"मासिक सीमा (USD)"
+],
+"3. Baaki settings": [
+"3. Other settings",
+"3. बाक़ी सेटिंग"
+],
+"Yeh badlav turant laagu hote hain; server dobara chalane ki zaroorat nahi.": [
+"These changes apply at once; no server restart is needed.",
+"ये बदलाव तुरंत लागू होते हैं; सर्वर दोबारा चलाने की ज़रूरत नहीं।"
+],
+"Roz automatic backup": [
+"Daily automatic backup",
+"रोज़ स्वचालित बैकअप"
+],
+"Deadline nikle forecasts ki yaad-dihani": [
+"Reminders for forecasts past their deadline",
+"समय-सीमा निकले forecasts की याद-दिहानी"
+],
+"Audio/video files lena (ffmpeg chahiye; bolne wali awaaz transcribe nahi hoti)": [
+"Accept audio/video files (needs ffmpeg; speech is not transcribed)",
+"Audio/video फ़ाइलें लेना (ffmpeg चाहिए; बोली गई आवाज़ transcribe नहीं होती)"
+],
+"Web page se source lena (sirf public pages)": [
+"Add sources from web pages (public pages only)",
+"वेब पेज से स्रोत लेना (सिर्फ़ सार्वजनिक पेज)"
+],
+"Ek file ki adhiktam size (MB, 1–200)": [
+"Largest file size (MB, 1–200)",
+"एक फ़ाइल का अधिकतम आकार (MB, 1–200)"
+],
+"Settings save karein": [
+"Save settings",
+"सेटिंग सहेजें"
+],
+"4. Licence ka faisla": [
+"4. Licence decision",
+"4. लाइसेंस का फ़ैसला"
+],
+"Sakriya provider badla.": [
+"Active provider changed.",
+"सक्रिय provider बदला।"
+],
+" — Isse use karein": [
+" — Use this one",
+" — इसे उपयोग करें"
+],
+"Taiyar": [
+"Ready",
+"तैयार"
+],
+"Abhi nahi: ": [
+"Not yet: ",
+"अभी नहीं: "
+],
+" Key kahan milegi: ": [
+" Where to get a key: ",
+" Key कहाँ मिलेगी: "
+],
+" Is computer par yaad rakhein (Windows ki encryption se, sirf aapke Windows account ke liye)": [
+" Remember on this computer (Windows encryption, for your Windows account only)",
+" इस कंप्यूटर पर याद रखें (Windows की encryption से, सिर्फ़ आपके Windows खाते के लिए)"
+],
+"Model badla.": [
+"Model changed.",
+"मॉडल बदला।"
+],
+"Model:": [
+null,
+"मॉडल:"
+],
+"Privacy setting badli.": [
+"Privacy setting changed.",
+"Privacy सेटिंग बदली।"
+],
+"Privacy:": [
+null,
+"Privacy:"
+],
+"Model khojein, jaise claude, deepseek, gemini": [
+"Search models, e.g. claude, deepseek, gemini",
+"मॉडल खोजें, जैसे claude, deepseek, gemini"
+],
+"Model list layein": [
+"Load model list",
+"मॉडल सूची लाएँ"
+],
+"Koi model nahi mila": [
+"No model found",
+"कोई मॉडल नहीं मिला"
+],
+"Yeh model chunein": [
+"Choose this model",
+"यह मॉडल चुनें"
+],
+"Model chuna gaya.": [
+"Model chosen.",
+"मॉडल चुना गया।"
+],
+"Chuna hua model: ": [
+"Chosen model: ",
+"चुना हुआ मॉडल: "
+],
+" · keemat $": [
+" · price $",
+" · क़ीमत $"
+],
+"Is mahine kharch: ": [
+"Spent this month: ",
+"इस महीने ख़र्च: "
+],
+"Ek fictional passage chune gaye provider ko bheja jayega; kharch kuch cent. Chalayein?": [
+"One invented passage will be sent to the chosen provider; it costs a few cents. Run?",
+"एक काल्पनिक passage चुने गए provider को भेजा जाएगा; ख़र्च कुछ cent। चलाएँ?"
+],
+"Jawab aa raha hai… (ek-do minute lag sakte hain)": [
+"Waiting for the answer… (can take a minute or two)",
+"जवाब आ रहा है… (एक-दो मिनट लग सकते हैं)"
+],
+"Provider: ": [
+null,
+"Provider: "
+],
+" · Sthiti: ": [
+" · Status: ",
+" · स्थिति: "
+],
+"Save hua.": [
+"Saved.",
+"सहेजा गया।"
+],
+" prati million token": [
+" per million tokens",
+" प्रति मिलियन token"
+],
+" prati million token (input/output)": [
+" per million tokens (input/output)",
+" प्रति मिलियन token (input/output)"
+],
+"Pustakalay — kitaabein aur notes jodein": [
+"Library — add books and notes",
+"पुस्तकालय — किताबें और नोट्स जोड़ें"
+],
+"Ek saath kai files chunein ya yahan kheench kar chhodein. Har file server ke database mein save hoti hai, uska text nikal kar khojne layak banaya jata hai, aur phir aap use AI se process karke claims aur niyam (candidate) nikal sakte hain. Formats: TXT, MD, DOCX, text wali PDF, HTML, CSV, JSON, SRT/VTT; scan wali PDF ke liye OCR chahiye.": [
+"Choose several files at once or drop them here. Each file is saved in the server's database, its text is extracted and made searchable, and you can then process it with AI to get candidate claims and rules. Formats: TXT, MD, DOCX, text PDF, HTML, CSV, JSON, SRT/VTT; scanned PDFs need OCR.",
+"एक साथ कई फ़ाइलें चुनें या यहाँ खींचकर छोड़ें। हर फ़ाइल सर्वर के डेटाबेस में सहेजी जाती है, उसका text निकालकर खोजने लायक़ बनाया जाता है, और फिर आप उसे AI से process करके claims और नियम (candidate) निकाल सकते हैं। Formats: TXT, MD, DOCX, text वाली PDF, HTML, CSV, JSON, SRT/VTT; स्कैन वाली PDF के लिए OCR चाहिए।"
+],
+"Files yahan chhodein, ya": [
+"Drop files here, or",
+"फ़ाइलें यहाँ छोड़ें, या"
+],
+"files chunein": [
+"choose files",
+"फ़ाइलें चुनें"
+],
+"Kis tarah ka source": [
+"Kind of source",
+"किस तरह का स्रोत"
+],
+"Parampara (jaise Parashari, Jaimini, KP)": [
+"Tradition (e.g. Parashari, Jaimini, KP)",
+"परंपरा (जैसे पाराशरी, जैमिनी, KP)"
+],
+"Lekhak": [
+"Author",
+"लेखक"
+],
+"Sanskaran / anuvaadak": [
+"Edition / translator",
+"संस्करण / अनुवादक"
+],
+"Aapko ise rakhne ka adhikar kyun hai? (jaise \"public domain\", \"meri khareedi kitaab, sirf niji upyog\")": [
+"Why may you keep this? (e.g. \"public domain\", \"my own purchased book, private use only\")",
+"आपको इसे रखने का अधिकार क्यों है? (जैसे \"public domain\", \"मेरी ख़रीदी किताब, सिर्फ़ निजी उपयोग\")"
+],
+"Asli file bhi server par rakhein (baad mein download ke liye)": [
+"Also keep the original file on the server (to download later)",
+"असली फ़ाइल भी सर्वर पर रखें (बाद में डाउनलोड के लिए)"
+],
+"Sab jodein": [
+"Add all",
+"सब जोड़ें"
+],
+"Aapke sources": [
+"Your sources",
+"आपके स्रोत"
+],
+"\"AI se process karein\" har passage chune gaye AI provider ko bhejta hai (Setup tab mein), budget ke andar. Nateeje \"Review\" mein aate hain; aap jo manzoor karein, wahi candidate claim ya niyam banta hai.": [
+"\"Process with AI\" sends each passage to the AI provider chosen in the Setup tab, within the budget. Results appear under \"Review\"; only what you accept becomes a candidate claim or rule.",
+"\"AI से process करें\" हर passage को Setup टैब में चुने गए AI provider को भेजता है, बजट के अंदर। नतीजे \"Review\" में आते हैं; आप जो मंज़ूर करें, वही candidate claim या नियम बनता है।"
+],
+" — bhej rahe hain…": [
+" — sending…",
+" — भेज रहे हैं…"
+],
+"padh rahe hain: ": [
+"reading: ",
+"पढ़ रहे हैं: "
+],
+" — nahi hua: ": [
+" — failed: ",
+" — नहीं हुआ: "
+],
+" — pehle se maujood tha": [
+" — was already there",
+" — पहले से मौजूद था"
+],
+" passages": [
+null,
+" passages"
+],
+" khaali hisse (shayad scan; OCR chahiye)": [
+" empty parts (probably scanned; needs OCR)",
+" ख़ाली हिस्से (शायद स्कैन; OCR चाहिए)"
+],
+"Pehle files chunein": [
+"Choose files first",
+"पहले फ़ाइलें चुनें"
+],
+"Asli file rakhne ke liye adhikar ka kaaran likhein": [
+"To keep the original file, write why you may keep it",
+"असली फ़ाइल रखने के लिए अधिकार का कारण लिखें"
+],
+"Lekhak / parampara": [
+"Author / tradition",
+"लेखक / परंपरा"
+],
+"AI processing": [
+null,
+"AI processing"
+],
+" passages · ": [
+null,
+" passages · "
+],
+"Aage process karein": [
+"Continue processing",
+"आगे process करें"
+],
+"AI se process karein": [
+"Process with AI",
+"AI से process करें"
+],
+" USD (asli aam taur par isse kaafi kam). Is mahine bacha budget: ": [
+" USD (the real cost is usually far lower). Budget left this month: ",
+" USD (असली आम तौर पर इससे काफ़ी कम)। इस महीने बचा बजट: "
+],
+" USD. Shuru karein?": [
+" USD. Start?",
+" USD। शुरू करें?"
+],
+"Rokein": [
+"Stop",
+"रोकें"
+],
+"Parampara": [
+"Tradition",
+"परंपरा"
+],
+"Sanskaran": [
+"Edition",
+"संस्करण"
+],
+"Review: ": [
+null,
+"Review: "
+],
+" claims, ": [
+null,
+" claims, "
+],
+" niyam baaki": [
+" rules open",
+" नियम बाक़ी"
+],
+"Yeh AI ke prastaav hain. Har uddharan passage se shabdashah mila hai aur har niyam app ki niyam-bhasha mein sahi hai — lekin arth sahi hai ya nahi, yeh aapko source dekhkar tay karna hai. Manzoor karne par sirf candidate banta hai.": [
+"These are AI proposals. Every quote was found word for word in its passage and every rule is valid in the app's rule language — but whether the meaning is right is for you to decide against the source. Accepting only creates a candidate.",
+"ये AI के प्रस्ताव हैं। हर उद्धरण passage से शब्दशः मिला है और हर नियम app की नियम-भाषा में सही है — लेकिन अर्थ सही है या नहीं, यह आपको स्रोत देखकर तय करना है। मंज़ूर करने पर सिर्फ़ candidate बनता है।"
+],
+"Koi khula prastaav nahi.": [
+"No open proposals.",
+"कोई खुला प्रस्ताव नहीं।"
+],
+"Sab claims manzoor": [
+"Accept all claims",
+"सब claims मंज़ूर"
+],
+"Sab niyam manzoor": [
+"Accept all rules",
+"सब नियम मंज़ूर"
+],
+"Niyam (": [
+"Rule (",
+"नियम ("
+],
+"Sabhi khule ": [
+"All open ",
+"सभी खुले "
+],
+" candidate ke roop mein ban jaayenge. Aage?": [
+" will be created as candidates. Continue?",
+" candidate के रूप में बन जाएँगे। आगे?"
+],
+"Bane: ": [
+"Created: ",
+"बने: "
+],
+" niyam.": [
+" rules.",
+" नियम।"
+],
+" Kuch nahi bane: ": [
+" Not created: ",
+" कुछ नहीं बने: "
+],
+" Claims ko Graph tab mein aur niyam ko Rules tab mein jaanchein.": [
+" Review claims in the Graph tab and rules in the Rules tab.",
+" Claims को Graph टैब में और नियम को Rules टैब में जाँचें।"
+],
+" passages. Sabse zyada sambhav kharch ": [
+" passages. Highest possible cost ",
+" passages। सबसे ज़्यादा संभव ख़र्च "
+],
+" — Error: ": [
+null,
+" — त्रुटि: "
+],
+"Passages": [
+null,
+"Passages"
+]
+}
+}

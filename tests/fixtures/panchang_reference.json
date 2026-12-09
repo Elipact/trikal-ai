@@ -1,0 +1,223 @@
+{
+ "source": "NASA JPL Horizons API (https://ssd.jpl.nasa.gov/api/horizons.api), observer tables. Sun events: topocentric (coord@399, geodetic, 0 km), quantity 4, airless elevation. Segment ends: geocentric (500@399), quantity 31, apparent ecliptic longitude of date.",
+ "fetched": "2026-12-07",
+ "note": "jd_ut values are instants computed by this project's engine; the JPL values describe the sky at those instants. If the engine's instants change, regenerate this file.",
+ "cases": [
+  {
+   "label": "Delhi 2000-01-01",
+   "local": "2000-01-01 12:00:00",
+   "timezone": "Asia/Kolkata",
+   "latitude": 28.6139,
+   "longitude": 77.209
+  },
+  {
+   "label": "Chennai 2010-06-15",
+   "local": "2010-06-15 09:30:00",
+   "timezone": "Asia/Kolkata",
+   "latitude": 13.0827,
+   "longitude": 80.2707
+  },
+  {
+   "label": "Mumbai 1975-11-20",
+   "local": "1975-11-20 18:00:00",
+   "timezone": "Asia/Kolkata",
+   "latitude": 19.076,
+   "longitude": 72.8777
+  },
+  {
+   "label": "London 2024-03-20",
+   "local": "2024-03-20 12:00:00",
+   "timezone": "Europe/London",
+   "latitude": 51.5074,
+   "longitude": -0.1278
+  }
+ ],
+ "sun_events": [
+  {
+   "case": "Delhi 2000-01-01",
+   "latitude": 28.6139,
+   "longitude": 77.209,
+   "kind": "sunrise",
+   "jd_ut": 2451544.572060455,
+   "jpl_azimuth_deg": 116.005743,
+   "jpl_airless_elevation_deg": -0.829793
+  },
+  {
+   "case": "Delhi 2000-01-01",
+   "latitude": 28.6139,
+   "longitude": 77.209,
+   "kind": "sunset",
+   "jd_ut": 2451545.0034838687,
+   "jpl_azimuth_deg": 244.034684,
+   "jpl_airless_elevation_deg": -0.832156
+  },
+  {
+   "case": "Chennai 2010-06-15",
+   "latitude": 13.0827,
+   "longitude": 80.2707,
+   "kind": "sunrise",
+   "jd_ut": 2455362.5087648453,
+   "jpl_azimuth_deg": 65.835503,
+   "jpl_airless_elevation_deg": -0.82253
+  },
+  {
+   "case": "Chennai 2010-06-15",
+   "latitude": 13.0827,
+   "longitude": 80.2707,
+   "kind": "sunset",
+   "jd_ut": 2455363.0458861026,
+   "jpl_azimuth_deg": 294.188136,
+   "jpl_airless_elevation_deg": -0.822088
+  },
+  {
+   "case": "Mumbai 1975-11-20",
+   "latitude": 19.076,
+   "longitude": 72.8777,
+   "kind": "sunrise",
+   "jd_ut": 2442736.554395828,
+   "jpl_azimuth_deg": 110.389589,
+   "jpl_airless_elevation_deg": -0.830237
+  },
+  {
+   "case": "Mumbai 1975-11-20",
+   "latitude": 19.076,
+   "longitude": 72.8777,
+   "kind": "sunset",
+   "jd_ut": 2442737.020449756,
+   "jpl_azimuth_deg": 249.495859,
+   "jpl_airless_elevation_deg": -0.829108
+  },
+  {
+   "case": "London 2024-03-20",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "kind": "sunrise",
+   "jd_ut": 2460389.7516302294,
+   "jpl_azimuth_deg": 88.884593,
+   "jpl_airless_elevation_deg": -0.827512
+  },
+  {
+   "case": "London 2024-03-20",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "kind": "sunset",
+   "jd_ut": 2460390.259929998,
+   "jpl_azimuth_deg": 271.438193,
+   "jpl_airless_elevation_deg": -0.827544
+  }
+ ],
+ "segment_ends": [
+  {
+   "case": "Delhi 2000-01-01",
+   "anga": "tithi",
+   "jd_ut": 2451545.8262395184,
+   "jpl_sun_ecl_lon": 281.2112371,
+   "jpl_moon_ecl_lon": 233.2113269
+  },
+  {
+   "case": "Delhi 2000-01-01",
+   "anga": "karana",
+   "jd_ut": 2451545.2772847475,
+   "jpl_sun_ecl_lon": 280.6515863,
+   "jpl_moon_ecl_lon": 226.6516382
+  },
+  {
+   "case": "Delhi 2000-01-01",
+   "anga": "nakshatra",
+   "jd_ut": 2451545.044055683,
+   "jpl_sun_ecl_lon": 280.4138211,
+   "jpl_moon_ecl_lon": 223.8532508
+  },
+  {
+   "case": "Delhi 2000-01-01",
+   "anga": "yoga",
+   "jd_ut": 2451544.7968053184,
+   "jpl_sun_ecl_lon": 280.1617677,
+   "jpl_moon_ecl_lon": 220.8779739
+  },
+  {
+   "case": "Chennai 2010-06-15",
+   "anga": "tithi",
+   "jd_ut": 2455363.5470926887,
+   "jpl_sun_ecl_lon": 84.8152041,
+   "jpl_moon_ecl_lon": 132.8150203
+  },
+  {
+   "case": "Chennai 2010-06-15",
+   "anga": "karana",
+   "jd_ut": 2455363.1037058495,
+   "jpl_sun_ecl_lon": 84.3915986,
+   "jpl_moon_ecl_lon": 126.3914448
+  },
+  {
+   "case": "Chennai 2010-06-15",
+   "anga": "nakshatra",
+   "jd_ut": 2455363.3993006363,
+   "jpl_sun_ecl_lon": 84.6740112,
+   "jpl_moon_ecl_lon": 130.674272
+  },
+  {
+   "case": "Chennai 2010-06-15",
+   "anga": "yoga",
+   "jd_ut": 2455362.9245051057,
+   "jpl_sun_ecl_lon": 84.2203787,
+   "jpl_moon_ecl_lon": 123.7949484
+  },
+  {
+   "case": "Mumbai 1975-11-20",
+   "anga": "tithi",
+   "jd_ut": 2442737.494157917,
+   "jpl_sun_ecl_lon": 238.0370541,
+   "jpl_moon_ecl_lon": 82.0367345
+  },
+  {
+   "case": "Mumbai 1975-11-20",
+   "anga": "karana",
+   "jd_ut": 2442737.494157917,
+   "jpl_sun_ecl_lon": 238.0370541,
+   "jpl_moon_ecl_lon": 82.0367345
+  },
+  {
+   "case": "Mumbai 1975-11-20",
+   "anga": "nakshatra",
+   "jd_ut": 2442737.0910558063,
+   "jpl_sun_ecl_lon": 237.6302025,
+   "jpl_moon_ecl_lon": 76.8566174
+  },
+  {
+   "case": "Mumbai 1975-11-20",
+   "anga": "yoga",
+   "jd_ut": 2442737.0350621543,
+   "jpl_sun_ecl_lon": 237.5736937,
+   "jpl_moon_ecl_lon": 76.1398999
+  },
+  {
+   "case": "London 2024-03-20",
+   "anga": "tithi",
+   "jd_ut": 2460390.370440672,
+   "jpl_sun_ecl_lon": 0.7359833,
+   "jpl_moon_ecl_lon": 132.7356843
+  },
+  {
+   "case": "London 2024-03-20",
+   "anga": "karana",
+   "jd_ut": 2460390.370440672,
+   "jpl_sun_ecl_lon": 0.7359833,
+   "jpl_moon_ecl_lon": 132.7356843
+  },
+  {
+   "case": "London 2024-03-20",
+   "anga": "nakshatra",
+   "jd_ut": 2460390.2140624993,
+   "jpl_sun_ecl_lon": 0.5806886,
+   "jpl_moon_ecl_lon": 130.8605364
+  },
+  {
+   "case": "London 2024-03-20",
+   "anga": "yoga",
+   "jd_ut": 2460391.008187862,
+   "jpl_sun_ecl_lon": 1.3691536,
+   "jpl_moon_ecl_lon": 140.3522289
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+"""Measure the retrieval strategies on the project's evaluation set.
+
+    .venv/Scripts/python -m scripts.eval_retrieval            # print the table
+    .venv/Scripts/python -m scripts.eval_retrieval --write    # also write docs/research/retrieval_eval.md
+
+The corpus in tests/fixtures/retrieval_eval.json is ingested into a throwaway
+database; nothing touches the real one. Metrics are computed per question and
+averaged; negative questions (no relevant passage exists) are scored
+separately as the share that correctly returned nothing.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import tempfile
+import time
+
+from core import db
+from services import knowledge, retrieval
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "tests" / "fixtures" / "retrieval_eval.json"
+REPORT = ROOT / "docs" / "research" / "retrieval_eval.md"
+K = 5
+
+
+def build(conn, owner: str, documents: list[dict]) -> dict[str, str]:
+    """Ingest the corpus; return {source_id: document name}."""
+    names = {}
+    for d in documents:
+        out = knowledge.ingest(conn, owner, d["name"], d["text"].encode("utf-8"), d["name"],
+                               "user note", 10_000_000)
+        names[out["id"]] = d["name"]
+    conn.commit()
+    return names
+
+
+def is_relevant(hit: dict, names: dict[str, str], gold: list[dict]) -> bool:
+    return any(names[hit["source_id"]] == g["doc"] and g.get("contains", "") in hit["body"] for g in gold)
+
+
+def evaluate(conn, owner: str, names: dict[str, str], questions: list[dict]) -> dict:
+    results = {}
+    for strategy in retrieval.STRATEGIES:
+        per_question, started = [], time.perf_counter()
+        for q in questions:
+            hits = retrieval.search(conn, owner, q["query"], strategy, limit=K)
+            rel = [is_relevant(h, names, q["gold"]) for h in hits]
+            # Count each gold passage once even if two returned chunks satisfy the same gold item.
+            found = sum(any(names[h["source_id"]] == g["doc"] and g.get("contains", "") in h["body"]
+                            for h in hits) for g in q["gold"])
+            n_gold = len(q["gold"])
+            per_question.append({
+                "id": q["id"], "type": q["type"], "returned": len(hits),
+                "recall@1": (1.0 if rel[:1] == [True] else 0.0) if n_gold else None,
+                f"recall@{K}": found / n_gold if n_gold else None,
+                "rr": retrieval.reciprocal_rank(rel) if n_gold else None,
+                f"ndcg@{K}": retrieval.ndcg_at_k(rel, n_gold, K) if n_gold else None,
+                "top": names[hits[0]["source_id"]] if hits else None,
+            })
+        elapsed_ms = (time.perf_counter() - started) * 1000 / len(questions)
+        results[strategy] = {"questions": per_question, "ms_per_query": elapsed_ms}
+    return results
+
+
+def summarise(results: dict) -> dict:
+    out = {}
+    for strategy, data in results.items():
+        answerable = [q for q in data["questions"] if q["type"] != "negative"]
+        negative = [q for q in data["questions"] if q["type"] == "negative"]
+
+        def mean(rows, key):
+            return sum(r[key] for r in rows) / len(rows) if rows else None
+        by_type = {}
+        for t in sorted({q["type"] for q in answerable}):
+            rows = [q for q in answerable if q["type"] == t]
+            by_type[t] = {"n": len(rows), f"recall@{K}": mean(rows, f"recall@{K}"), "mrr": mean(rows, "rr")}
+        out[strategy] = {
+            "n_answerable": len(answerable), "recall@1": mean(answerable, "recall@1"),
+            f"recall@{K}": mean(answerable, f"recall@{K}"), "mrr": mean(answerable, "rr"),
+            f"ndcg@{K}": mean(answerable, f"ndcg@{K}"),
+            "n_negative": len(negative),
+            "negatives_correctly_empty": sum(q["returned"] == 0 for q in negative) / len(negative),
+            "ms_per_query": data["ms_per_query"], "by_type": by_type,
+            "missed": [q["id"] for q in answerable if q[f"recall@{K}"] == 0],
+        }
+    return out
+
+
+def run() -> tuple[dict, dict, dict]:
+    spec = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory(prefix="trikal-eval-") as tmp:
+        path = pathlib.Path(tmp) / "eval.sqlite3"
+        db.migrate(path)
+        conn = db.connect(path)
+        try:
+            owner = db.local_owner_id(conn)
+            names = build(conn, owner, spec["documents"])
+            results = evaluate(conn, owner, names, spec["questions"])
+            status = retrieval.index_status(conn)
+        finally:
+            conn.close()
+    return spec, results, {"summary": summarise(results), "index": status}
+
+
+def fmt(x) -> str:
+    return "—" if x is None else f"{x:.3f}"
+
+
+def markdown(spec: dict, results: dict, report: dict) -> str:
+    s, idx = report["summary"], report["index"]
+    types = sorted({q["type"] for q in spec["questions"] if q["type"] != "negative"})
+    lines = [
+        "# Retrieval evaluation", "",
+        "Generated by `python -m scripts.eval_retrieval --write`. Do not edit by hand.", "",
+        f"- Corpus: {len(spec['documents'])} documents written for this project "
+        f"({idx['chunks']} passages); {s['hybrid']['n_answerable']} answerable questions and "
+        f"{s['hybrid']['n_negative']} questions with no relevant passage.",
+        f"- Vector model: `{idx['model']}` — {idx['kind']}.",
+        f"- Similarity threshold for vector hits: {retrieval.MIN_SIMILARITY}; fusion: reciprocal rank, k={retrieval.RRF_K}.",
+        f"- Cut-off: top {K} passages per question.", "",
+        "## Read this first", "",
+        spec["about"], "",
+        "## Overall", "",
+        f"| Strategy | Recall@1 | Recall@{K} | MRR | nDCG@{K} | Negatives correctly empty | ms/query |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for name in retrieval.STRATEGIES:
+        r = s[name]
+        lines.append(f"| {name} | {fmt(r['recall@1'])} | {fmt(r[f'recall@{K}'])} | {fmt(r['mrr'])} | "
+                     f"{fmt(r[f'ndcg@{K}'])} | {r['negatives_correctly_empty']:.0%} | {r['ms_per_query']:.1f} |")
+    lines += ["", f"## Recall@{K} by question type", "",
+              "| Type | n | " + " | ".join(retrieval.STRATEGIES) + " |", "|---|---|" + "---|" * len(retrieval.STRATEGIES)]
+    for t in types:
+        n = s["hybrid"]["by_type"][t]["n"]
+        lines.append(f"| {t} | {n} | " + " | ".join(fmt(s[st]["by_type"][t][f"recall@{K}"])
+                                                    for st in retrieval.STRATEGIES) + " |")
+    lines += ["", "## Questions each strategy missed entirely", ""]
+    query = {q["id"]: q["query"] for q in spec["questions"]}
+    for name in retrieval.STRATEGIES:
+        missed = s[name]["missed"]
+        lines.append(f"- **{name}**: " + ("none" if not missed else "; ".join(f"{i} “{query[i]}”" for i in missed)))
+    lines += ["", "## Negative questions", "",
+              "| Question | " + " | ".join(retrieval.STRATEGIES) + " |", "|---|" + "---|" * len(retrieval.STRATEGIES)]
+    for q in spec["questions"]:
+        if q["type"] == "negative":
+            cells = []
+            for st in retrieval.STRATEGIES:
+                row = next(r for r in results[st]["questions"] if r["id"] == q["id"])
+                cells.append("empty" if row["returned"] == 0 else f"{row['returned']} returned (top: {row['top']})")
+            lines.append(f"| {q['query']} | " + " | ".join(cells) + " |")
+    lines += ["", "## What the numbers do and do not show", "",
+              "- Cross-lingual questions (a Hindi question whose answer exists only in English, or the "
+              "reverse) need a multilingual semantic model. Neither keyword search nor character n-grams "
+              "can match across scripts; any hit there is incidental.",
+              "- Paraphrase questions are answered only as far as they share words or word stems with the passage.",
+              "- Timings are for this tiny corpus on one machine; vector search here is a linear scan in "
+              "Python and will slow down in proportion to the number of passages.", ""]
+    return "\n".join(lines)
+
+
+def main(argv: list[str]) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")   # the report has Devanagari; Windows consoles default to cp1252
+    spec, results, report = run()
+    text = markdown(spec, results, report)
+    print(text)
+    if "--write" in argv:
+        REPORT.parent.mkdir(parents=True, exist_ok=True)
+        REPORT.write_text(text, encoding="utf-8")
+        REPORT.with_suffix(".json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+        print(f"\nwrote {REPORT}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

@@ -1,0 +1,173 @@
+{
+ "source": "NASA JPL Horizons API, observer table, geocentric (500@399), quantity 31 (apparent ecliptic lon/lat of date)",
+ "records": [
+  {
+   "body": "Sun",
+   "jd_ut": 2435176.59375,
+   "ecl_lon": 348.7382511,
+   "ecl_lat": -8.7e-05
+  },
+  {
+   "body": "Sun",
+   "jd_ut": 2448026.7708333335,
+   "ecl_lon": 54.1751198,
+   "ecl_lat": -3.18e-05
+  },
+  {
+   "body": "Sun",
+   "jd_ut": 2451545.0,
+   "ecl_lon": 280.3689092,
+   "ecl_lat": 0.0002381
+  },
+  {
+   "body": "Sun",
+   "jd_ut": 2460586.28125,
+   "ecl_lon": 190.0604758,
+   "ecl_lat": 2.35e-05
+  },
+  {
+   "body": "Moon",
+   "jd_ut": 2435176.59375,
+   "ecl_lon": 185.7850831,
+   "ecl_lat": -5.0044044
+  },
+  {
+   "body": "Moon",
+   "jd_ut": 2448026.7708333335,
+   "ecl_lon": 294.3367554,
+   "ecl_lat": -1.3875507
+  },
+  {
+   "body": "Moon",
+   "jd_ut": 2451545.0,
+   "ecl_lon": 223.323786,
+   "ecl_lat": 5.1707422
+  },
+  {
+   "body": "Moon",
+   "jd_ut": 2460586.28125,
+   "ecl_lon": 190.0283808,
+   "ecl_lat": -0.312896
+  },
+  {
+   "body": "Mercury",
+   "jd_ut": 2435176.59375,
+   "ecl_lon": 321.3120794,
+   "ecl_lat": -0.5087592
+  },
+  {
+   "body": "Mercury",
+   "jd_ut": 2448026.7708333335,
+   "ecl_lon": 38.0419915,
+   "ecl_lat": -2.4748085
+  },
+  {
+   "body": "Mercury",
+   "jd_ut": 2451545.0,
+   "ecl_lon": 271.8892699,
+   "ecl_lat": -0.994819
+  },
+  {
+   "body": "Mercury",
+   "jd_ut": 2460586.28125,
+   "ecl_lon": 191.5372691,
+   "ecl_lat": 1.1253268
+  },
+  {
+   "body": "Venus",
+   "jd_ut": 2435176.59375,
+   "ecl_lon": 306.0664213,
+   "ecl_lat": 0.7817945
+  },
+  {
+   "body": "Venus",
+   "jd_ut": 2448026.7708333335,
+   "ecl_lon": 12.5569469,
+   "ecl_lat": -1.7900562
+  },
+  {
+   "body": "Venus",
+   "jd_ut": 2451545.0,
+   "ecl_lon": 241.5657794,
+   "ecl_lat": 2.0663548
+  },
+  {
+   "body": "Venus",
+   "jd_ut": 2460586.28125,
+   "ecl_lon": 221.7731032,
+   "ecl_lat": -0.3560101
+  },
+  {
+   "body": "Mars",
+   "jd_ut": 2435176.59375,
+   "ecl_lon": 38.1392711,
+   "ecl_lat": 0.4590819
+  },
+  {
+   "body": "Mars",
+   "jd_ut": 2448026.7708333335,
+   "ecl_lon": 348.1636226,
+   "ecl_lat": -1.7276552
+  },
+  {
+   "body": "Mars",
+   "jd_ut": 2451545.0,
+   "ecl_lon": 327.9632921,
+   "ecl_lat": -1.0677752
+  },
+  {
+   "body": "Mars",
+   "jd_ut": 2460586.28125,
+   "ecl_lon": 105.7779341,
+   "ecl_lat": 0.5715961
+  },
+  {
+   "body": "Jupiter",
+   "jd_ut": 2435176.59375,
+   "ecl_lon": 109.9548951,
+   "ecl_lat": 0.4840919
+  },
+  {
+   "body": "Jupiter",
+   "jd_ut": 2448026.7708333335,
+   "ecl_lon": 99.4984067,
+   "ecl_lat": 0.1422807
+  },
+  {
+   "body": "Jupiter",
+   "jd_ut": 2451545.0,
+   "ecl_lon": 25.2530685,
+   "ecl_lat": -1.2621868
+  },
+  {
+   "body": "Jupiter",
+   "jd_ut": 2460586.28125,
+   "ecl_lon": 81.2669591,
+   "ecl_lat": -0.7148765
+  },
+  {
+   "body": "Saturn",
+   "jd_ut": 2435176.59375,
+   "ecl_lon": 231.1107002,
+   "ecl_lat": 2.4173425
+  },
+  {
+   "body": "Saturn",
+   "jd_ut": 2448026.7708333335,
+   "ecl_lon": 295.2532339,
+   "ecl_lat": 0.1553578
+  },
+  {
+   "body": "Saturn",
+   "jd_ut": 2451545.0,
+   "ecl_lon": 40.3956366,
+   "ecl_lat": -2.4448533
+  },
+  {
+   "body": "Saturn",
+   "jd_ut": 2460586.28125,
+   "ecl_lon": 344.2416564,
+   "ecl_lat": -2.1905292
+  }
+ ]
+}

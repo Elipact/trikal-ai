@@ -1,0 +1,34 @@
+# TRIKAL AI container image.
+# NOTE: written but never built: Docker is not installed on the development machine.
+# Build from the project root:  docker build -f deploy/Dockerfile -t trikal-ai .
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    APP_ENV=production TRIKAL_DB=/data/trikal.sqlite3
+
+RUN useradd --create-home --uid 10001 trikal && mkdir /data && chown trikal /data
+WORKDIR /app
+
+# pyswisseph has no wheel for every platform; a compiler is needed only while installing.
+COPY requirements.txt .
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
+ && pip install --no-cache-dir -r requirements.txt \
+ && apt-get purge -y build-essential && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
+
+COPY apps apps
+COPY astrology_engine astrology_engine
+COPY astronomy_engine astronomy_engine
+COPY core core
+COPY migrations migrations
+COPY services services
+COPY scripts scripts
+
+USER trikal
+VOLUME /data
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready').status==200 else 1)"
+
+# Inside a container the app must listen on all interfaces; the compose file publishes the port
+# on the host's loopback only, and APP_ENV=production refuses to start without TRIKAL_API_TOKEN.
+CMD ["python", "-m", "uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

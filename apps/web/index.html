@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIKAL AI</title>
+<style>
+  :root { --bg:#faf7f2; --card:#ffffff; --ink:#1f2330; --muted:#6b7080; --line:#d9d3c7;
+          --accent:#b4531a; --accent-ink:#ffffff; --warn-bg:#fff4d6; --warn-ink:#6b4a00; --err:#b3261e; --good:#226b40; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12141c; --card:#1b1e29; --ink:#e9e6df; --muted:#9a9fb0; --line:#343949;
+            --accent:#e08a4a; --accent-ink:#12141c; --warn-bg:#3a3010; --warn-ink:#f1dc9a; --err:#ff9a8f; --good:#8fd6a8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  header { padding:20px 24px 8px; }
+  h1 { margin:0; font-size:1.5rem; letter-spacing:.02em; }
+  h2 { font-size:1.05rem; margin:0 0 10px; }
+  .sub { color:var(--muted); font-size:.9rem; }
+  main { display:grid; gap:16px; padding:16px 24px 40px; grid-template-columns: 320px 1fr; align-items:start; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  label { display:block; font-size:.82rem; color:var(--muted); margin:10px 0 3px; }
+  input, select { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font:inherit; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  button { margin-top:16px; width:100%; padding:10px; border:0; border-radius:6px; background:var(--accent); color:var(--accent-ink); font:inherit; font-weight:600; cursor:pointer; }
+  main > *, #out > * { min-width:0; }
+  #out { display:grid; gap:16px; }
+  .charts { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  svg.chart { width:100%; max-width:420px; height:auto; display:block; margin:auto; color:var(--ink); }
+  svg.chart line, svg.chart rect, svg.chart circle, svg.chart path { stroke:currentColor; stroke-width:1.5; fill:none; }
+  svg.chart text { font-size:13px; text-anchor:middle; fill:currentColor; }
+  svg.chart text.small { font-size:11px; }
+  svg.chart text.sign { fill:var(--accent); font-size:10px; }
+  svg.chart text.centre { font-size:12px; opacity:.75; }
+  svg.chart .lagna { stroke:var(--accent); stroke-width:3; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .skip { position:absolute; left:-999px; top:0; background:var(--card); color:var(--ink); padding:8px 12px; border:2px solid var(--accent); z-index:10; }
+  .skip:focus { left:8px; top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:.88rem; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; }
+  .scroll { overflow-x:auto; }
+  .tag { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.05em; padding:2px 8px; border-radius:99px; border:1px solid var(--accent); color:var(--accent); }
+  .warn { background:var(--warn-bg); color:var(--warn-ink); padding:10px 12px; border-radius:8px; font-size:.88rem; }
+  .err { color:var(--err); font-size:.9rem; margin-top:10px; }
+  details { margin:4px 0; } summary { cursor:pointer; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:3px 14px; margin:0; font-size:.88rem; }
+  dt { color:var(--muted); } dd { margin:0; }
+  nav { display:flex; flex-wrap:wrap; gap:6px; padding:8px 24px 0; }
+  nav button { width:auto; margin:0; padding:7px 14px; background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:500; }
+  nav button[aria-selected="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+  section.tab { display:none; } section.tab.on { display:block; }
+  .grid2 { display:grid; gap:16px; padding:16px 24px 40px; grid-template-columns: 340px 1fr; align-items:start; }
+  .grid2 > * { min-width:0; } .stack { display:grid; gap:16px; } .stack > * { min-width:0; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font:inherit; resize:vertical; }
+  input[type=checkbox] { width:auto; margin-right:6px; }
+  button.small { width:auto; margin:0 4px 0 0; padding:4px 10px; font-size:.8rem; font-weight:500; }
+  button.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  button.danger { background:transparent; color:var(--err); border:1px solid var(--err); }
+  td.wrap { white-space:normal; min-width:220px; }
+  .ok { color:var(--good); font-size:.9rem; margin-top:10px; }
+  .hit { border-top:1px solid var(--line); padding:8px 0; font-size:.9rem; }
+  .hit .meta { color:var(--muted); font-size:.8rem; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.8rem; max-height:320px; overflow:auto; margin:8px 0 0; }
+  svg.graph { width:100%; max-height:320px; } svg.graph line { stroke:var(--muted); } svg.graph circle { fill:var(--accent); }
+  svg.graph text { fill:var(--ink); font-size:10px; text-anchor:middle; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; } .stat { border:1px solid var(--line); border-radius:8px; padding:8px 12px; min-width:100px; font-size:.8rem; color:var(--muted); }
+  .stat strong { display:block; font-size:1.3rem; color:var(--accent); }
+  ul.plain { margin:6px 0 0; padding-left:18px; font-size:.88rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Seedhe mukhya hisse par jayein</a>
+<header>
+  <h1>TRIKAL AI</h1>
+  <div class="sub">Local research foundation v0.24 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a></div>
+  <div class="sub" data-no-i18n style="margin-top:6px"><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></div>
+</header>
+<nav role="tablist" aria-label="Modules" id="tabs">
+  <button role="tab" id="tabbtn-kundali" data-tab="kundali" aria-controls="tab-kundali" aria-selected="true" tabindex="0">Kundali</button>
+  <button role="tab" id="tabbtn-personas" data-tab="personas" aria-controls="tab-personas" aria-selected="false" tabindex="-1">Personas</button>
+  <button role="tab" id="tabbtn-knowledge" data-tab="knowledge" aria-controls="tab-knowledge" aria-selected="false" tabindex="-1">Knowledge Studio</button>
+  <button role="tab" id="tabbtn-graph" data-tab="graph" aria-controls="tab-graph" aria-selected="false" tabindex="-1">Graph</button>
+  <button role="tab" id="tabbtn-rules" data-tab="rules" aria-controls="tab-rules" aria-selected="false" tabindex="-1">Rules</button>
+  <button role="tab" id="tabbtn-forecasts" data-tab="forecasts" aria-controls="tab-forecasts" aria-selected="false" tabindex="-1">Forecast Registry</button>
+  <button role="tab" id="tabbtn-whatif" data-tab="whatif" aria-controls="tab-whatif" aria-selected="false" tabindex="-1">What-if</button>
+  <button role="tab" id="tabbtn-learning" data-tab="learning" aria-controls="tab-learning" aria-selected="false" tabindex="-1">Feedback</button>
+  <button role="tab" id="tabbtn-research" data-tab="research" aria-controls="tab-research" aria-selected="false" tabindex="-1">Research</button>
+  <button role="tab" id="tabbtn-reports" data-tab="reports" aria-controls="tab-reports" aria-selected="false" tabindex="-1">Reports</button>
+  <button role="tab" id="tabbtn-system" data-tab="system" aria-controls="tab-system" aria-selected="false" tabindex="-1">System</button>
+  <button role="tab" id="tabbtn-setup" data-tab="setup" aria-controls="tab-setup" aria-selected="false" tabindex="-1">Setup</button>
+</nav>
+<section class="tab on" id="tab-kundali" role="tabpanel" aria-labelledby="tabbtn-kundali" tabindex="0">
+<main id="content">
+  <form class="card" id="form">
+    <h2>Janm vivaran</h2>
+    <div class="row">
+      <div><label for="d">Janm tithi</label><input id="d" type="date" required></div>
+      <div><label for="t">Janm samay</label><input id="t" type="time" step="1" required></div>
+    </div>
+    <label for="unc">Samay kitna pakka hai? (± minute)</label>
+    <input id="unc" type="number" min="0" max="720" value="0">
+    <label for="city">Shehar (list se chunein, ya neeche lat/long khud bharein)</label>
+    <select id="city"><option value="">— custom —</option></select>
+    <div class="row">
+      <div><label for="lat">Latitude (N +)</label><input id="lat" type="number" step="any" min="-66" max="66" required></div>
+      <div><label for="lon">Longitude (E +)</label><input id="lon" type="number" step="any" min="-180" max="180" required></div>
+    </div>
+    <label for="tz">Time zone (IANA)</label>
+    <input id="tz" value="Asia/Kolkata" required>
+    <div class="row">
+      <div><label for="ay">Ayanamsha</label>
+        <select id="ay"><option value="lahiri">Lahiri</option><option value="raman">Raman</option><option value="kp">KP</option></select></div>
+      <div><label for="node">Rahu/Ketu</label>
+        <select id="node"><option value="mean">Mean node</option><option value="true">True node</option></select></div>
+    </div>
+    <label for="fold">Ghadi peeche hui thi? (sirf jab samay do baar aaya ho)</label>
+    <select id="fold"><option value="">Laagu nahi</option><option value="0">Pehli baar (fold 0)</option><option value="1">Doosri baar (fold 1)</option></select>
+    <label for="chartStyle">Chart ki shaili</label>
+    <select id="chartStyle"><option value="north">Uttar Bharatiya (bhava sthir)</option><option value="south">Dakshin Bharatiya (rashi sthir)</option><option value="east">Purvi Bharatiya (rashi sthir)</option><option value="circular">Gol chakra</option></select>
+    <label for="savePersona">Chart save karein (optional)</label>
+    <select id="savePersona"><option value="">Save na karein</option><option value="-">Save karein, persona ke bina</option></select>
+    <button type="submit">Kundali banayein</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <div id="out"><div class="card sub">Janm vivaran bharkar "Kundali banayein" dabayein.</div></div>
+</main>
+<div class="card" style="margin-top:16px"><h2>Ank-ganana (naam aur janm tithi ke ank)</h2>
+  <div class="sub" style="margin-bottom:8px">Sirf jod: akshar ki taalika se naam ka ank aur tithi ke ankon ka jod. Iska koi maanak nahi hai aur kisi ank ka koi arth yahan nahi diya jata. Naam save ya log nahi hota.</div>
+  <form id="numForm"><div class="row">
+    <div><label for="numName">Naam (Roman akshar A–Z)</label><input id="numName" type="text" maxlength="200" autocomplete="off"></div>
+    <div><label for="numSystem">Akshar taalika</label><select id="numSystem"><option value="pythagorean">Pythagorean (A=1 … I=9, J=1 …)</option><option value="chaldean">Chaldean (1–8)</option></select></div>
+    <div><label for="numDate">Janm tithi (optional)</label><input id="numDate" type="date"></div>
+  </div><button type="submit" style="max-width:220px">Ank nikalein</button></form>
+  <div id="numErr" class="err" role="alert"></div><div id="numOut"></div>
+</div>
+</section>
+
+<section class="tab" id="tab-personas" role="tabpanel" aria-labelledby="tabbtn-personas" tabindex="0"><div class="grid2">
+  <form class="card" id="pForm">
+    <h2>Persona snapshot</h2>
+    <div class="sub">Har save ek naya, badla na ja sakne wala version banata hai. Yeh jaankari SELF-REPORTED hai, verified nahi.</div>
+    <label for="pId">Maujooda persona (naya version) ya naya</label>
+    <select id="pId"><option value="">— naya persona —</option></select>
+    <label for="pAlias">Alias (asli naam zaroori nahi)</label><input id="pAlias" maxlength="100" required>
+    <label for="pCtx">Context (JSON object — goals, shiksha, kaam…)</label>
+    <textarea id="pCtx" rows="5">{}</textarea>
+    <label><input type="checkbox" id="pBirth">Kundali tab mein bhara janm vivaran is snapshot mein jodein</label>
+    <div id="pNewOnly">
+      <label for="pOf">Yeh profile kiski hai?</label>
+      <select id="pOf"><option value="self">Meri apni</option><option value="other">Kisi aur vyakti ki</option></select>
+      <div id="pAuthRow" hidden>
+        <label><input type="checkbox" id="pAuth">Us vyakti ne apni jaankari yahan rakhne ki sahmati di hai</label>
+        <label for="pAuthNote">Sahmati kaise mili? (jaise "saamne poochha, haan kaha")</label><input id="pAuthNote" maxlength="300">
+      </div>
+    </div>
+    <label id="pConsentRow"><input type="checkbox" id="pConsent">Main is profile ko is computer par store karne ki anumati deta/deti hoon</label>
+    <button type="submit">Version save karein</button>
+    <div class="err" id="pErr" role="alert"></div><div class="ok" id="pOk" role="status"></div>
+  </form>
+  <div class="stack"><div class="card"><h2>Personas</h2><div id="pList" class="sub">Loading…</div></div>
+    <div class="card" id="pDetail" hidden></div></div>
+</div></section>
+
+<section class="tab" id="tab-knowledge" role="tabpanel" aria-labelledby="tabbtn-knowledge" tabindex="0">
+<div class="card" id="libCard" style="margin:16px 24px"><h2>Pustakalay — kitaabein aur notes jodein</h2>
+  <div class="sub" style="margin-bottom:8px">Ek saath kai files chunein ya yahan kheench kar chhodein. Har file server ke database mein save hoti hai, uska text nikal kar khojne layak banaya jata hai, aur phir aap use AI se process karke claims aur niyam (candidate) nikal sakte hain. Formats: TXT, MD, DOCX, text wali PDF, HTML, CSV, JSON, SRT/VTT; scan wali PDF ke liye OCR chahiye.</div>
+  <div id="libDrop" tabindex="0" style="border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;margin-bottom:10px">
+    <div>Files yahan chhodein, ya</div>
+    <label for="libFiles" style="display:inline">files chunein</label>
+    <input id="libFiles" type="file" multiple>
+  </div>
+  <div class="row">
+    <div><label for="libClass">Kis tarah ka source</label><select id="libClass"><option value="classical text">classical text</option><option value="commentary">commentary</option><option value="research paper">research paper</option><option value="expert lecture">expert lecture</option><option value="user note">user note</option><option value="unreviewed">unreviewed</option></select></div>
+    <div><label for="libTradition">Parampara (jaise Parashari, Jaimini, KP)</label><input id="libTradition" maxlength="100"></div>
+    <div><label for="libAuthor">Lekhak</label><input id="libAuthor" maxlength="200"></div>
+    <div><label for="libLang">Bhasha</label><input id="libLang" maxlength="60" placeholder="Hindi / Sanskrit / English"></div>
+    <div><label for="libEdition">Sanskaran / anuvaadak</label><input id="libEdition" maxlength="200"></div>
+  </div>
+  <label for="libRights">Aapko ise rakhne ka adhikar kyun hai? (jaise "public domain", "meri khareedi kitaab, sirf niji upyog")</label>
+  <input id="libRights" maxlength="500">
+  <label><input type="checkbox" id="libKeep"> Asli file bhi server par rakhein (baad mein download ke liye)</label>
+  <button type="button" id="libUpload" style="max-width:220px">Sab jodein</button>
+  <div id="libQueue" style="margin-top:10px"></div>
+</div>
+<div class="card" id="libListCard" style="margin:16px 24px"><h2>Aapke sources</h2>
+  <div class="sub" style="margin-bottom:8px">"AI se process karein" har passage chune gaye AI provider ko bhejta hai (Setup tab mein), budget ke andar. Nateeje "Review" mein aate hain; aap jo manzoor karein, wahi candidate claim ya niyam banta hai.</div>
+  <div id="libList">Loading…</div>
+  <div id="libReview" style="margin-top:12px"></div>
+</div>
+<div class="grid2">
+  <div class="stack">
+    <form class="card" id="kForm">
+      <h2>Source upload</h2>
+      <div class="sub">TXT, MD, CSV, TSV, JSON, XML, YAML, SRT, VTT, HTML, text-PDF, DOCX. Scanned PDF (OCR) abhi nahi. Asli file tab tak hi rehti hai jab tak job chal raha ho — jab tak aap neeche "original rakhein" na chunein.</div>
+      <label for="kTitle">Title</label><input id="kTitle" maxlength="300" required>
+      <label for="kClass">Classification (aapka label)</label>
+      <select id="kClass"><option>unreviewed</option><option>classical text</option><option>commentary</option><option>research paper</option><option>expert lecture</option><option>user note</option></select>
+      <label for="kFile">File</label><input id="kFile" type="file" required>
+      <label><input type="checkbox" id="kKeep">Original file bhi is computer par rakhein</label>
+      <div id="kRightsRow" hidden><label for="kRights">Aapko ise rakhne ka adhikar kyun hai? (jaise "mere apne notes", "public domain")</label><input id="kRights" maxlength="500"></div>
+      <button type="submit">Extract aur index karein</button>
+      <div class="err" id="kErr" role="alert"></div><div class="ok" id="kOk" role="status"></div>
+    </form>
+    <form class="card" id="uForm">
+      <h2>URL se source</h2>
+      <div class="sub" id="uNote">Loading…</div>
+      <div id="uFields" hidden>
+        <label for="uUrl">Public web page ka URL (http/https)</label><input id="uUrl" type="url" maxlength="2000">
+        <label for="uTitle">Title</label><input id="uTitle" maxlength="300">
+        <button type="submit">Page fetch karke index karein</button>
+      </div>
+      <div class="err" id="uErr" role="alert"></div><div class="ok" id="uOk" role="status"></div>
+    </form>
+    <form class="card" id="sForm">
+      <h2>Passage search</h2>
+      <label for="sQ">Sawaal ya shabd</label><input id="sQ" required>
+      <label for="sStrategy">Tareeqa</label>
+      <select id="sStrategy"><option value="hybrid">Hybrid (shabd + vartani-sahishnu)</option><option value="keyword">Sirf exact shabd</option><option value="vector">Sirf n-gram vector</option></select>
+      <button type="submit">Passages khojein</button>
+      <div class="sub" id="sNote"></div>
+    </form>
+  </div>
+  <div class="stack"><div class="card"><h2>Sources</h2><div id="kList" class="sub">Loading…</div>
+      <input type="file" id="kVerFile" hidden aria-label="Naye version ki file"><div class="err" id="kListErr" role="alert"></div></div>
+    <div class="card" id="kDetail" hidden></div>
+    <div class="card"><h2>Ingestion jobs</h2><div id="jList" class="sub">Loading…</div></div>
+    <div class="card" id="sOut" hidden></div></div>
+</div><div class="card" id="aiCard" style="margin-top:16px"><h2>AI sahayata (haath se)</h2>
+  <div class="sub" style="margin-bottom:8px">Yeh software kisi AI seva ko khud kuch nahi bhejta. Yahan ek passage ke liye taiyar text banta hai; aap use apni pasand ke assistant mein khud chipkayein aur uska jawab yahan wapas chipkayein. Jawab par bharosa nahi kiya jata: har prastaav ka uddharan passage mein shabdashah milna chahiye, aur manzoor prastaav bhi sirf "candidate" claim banta hai.</div>
+  <div id="aiStatus" class="sub" style="margin-bottom:8px"></div>
+  <div class="row">
+    <div><label for="aiSource">Source</label><select id="aiSource"></select></div>
+    <div><label for="aiChunk">Passage</label><select id="aiChunk"></select></div>
+  </div>
+  <div class="row">
+    <div><label for="aiProvider">Kaise bhejein</label><select id="aiProvider"><option value="manual">Haath se (main khud chipkaunga)</option></select></div>
+  </div>
+  <button type="button" id="aiPrepare" style="max-width:240px">Text taiyar karein</button>
+  <button type="button" id="aiChart" class="ghost" style="max-width:340px;margin-left:8px">Kundali tab ke ganit ki vyakhya ke liye text</button>
+  <div class="sub" id="aiChartNote" style="margin-top:6px"></div>
+  <div id="aiErr" class="err" role="alert"></div>
+  <div id="aiWork" hidden>
+    <label for="aiPrompt" style="margin-top:10px">Taiyar text (yahi, bina badle, assistant ko dein)</label>
+    <textarea id="aiPrompt" rows="8" readonly data-no-i18n></textarea>
+    <div id="aiMeta" class="sub"></div>
+    <label for="aiReply" style="margin-top:10px">Assistant ka jawab yahan chipkayein</label>
+    <textarea id="aiReply" rows="6" data-no-i18n></textarea>
+    <button type="button" id="aiCheck" style="max-width:240px">Jawab jaanchein</button>
+    <button type="button" id="aiSend" style="max-width:240px;margin-left:8px" hidden>Provider ko bhejein</button>
+    <div id="aiOut" style="margin-top:10px"></div>
+  </div>
+  <details style="margin-top:12px"><summary>AI niti aur maasik budget</summary>
+    <div class="sub" style="margin:6px 0">Jab tak automatic bhejna chalu na ho, koi kaam chuna na ho aur budget 0 se zyada na ho, kuch nahi bheja jata. Har bhejne se pehle sabse zyada sambhav kharch jodkar dekha jata hai ki seema paar na ho.</div>
+    <label><input type="checkbox" id="aiAllow"> Automatic bhejna chalu</label>
+    <label><input type="checkbox" id="aiPurClaims"> Passage se claim nikalna</label>
+    <label><input type="checkbox" id="aiPurChart"> Kundali ganit ki vyakhya</label>
+    <div class="row">
+      <div><label for="aiBudget">Maasik seema</label><input id="aiBudget" type="number" min="0" max="1000000" step="any"></div>
+      <div><label for="aiCurrency">Mudra</label><input id="aiCurrency" type="text" maxlength="8" value="USD"></div>
+    </div>
+    <button type="button" id="aiPolicySave" style="max-width:220px">Niti save karein</button>
+    <div id="aiPolicyOut" class="sub"></div>
+  </details>
+</div>
+</section>
+
+<section class="tab" id="tab-graph" role="tabpanel" aria-labelledby="tabbtn-graph" tabindex="0"><div class="grid2">
+  <form class="card" id="gForm">
+    <h2>Naya claim</h2>
+    <div class="sub">Claim yeh darj karta hai ki kisi source mein kya <em>likha</em> hai. Yeh sach ya karan-parinaam ka daava nahi hai. Har claim "candidate" se shuru hota hai; "reviewed" ka matlab sirf itna ki kisi ne source se milakar dekha.</div>
+    <label for="gSource">Source</label><select id="gSource" required></select>
+    <label for="gL">Source mein kahan (page, shloka, chars…)</label><input id="gL" maxlength="200" required>
+    <div class="row">
+      <div><label for="gST">Subject ka prakar</label><select id="gST"></select></div>
+      <div><label for="gS">Subject</label><input id="gS" maxlength="200" required></div>
+    </div>
+    <label for="gP">Sambandh</label><select id="gP"></select>
+    <div class="sub" id="gPHelp"></div>
+    <div id="gLabelRow"><label for="gPL">Source ke apne shabdon mein sambandh</label><input id="gPL" maxlength="200"></div>
+    <div class="row">
+      <div><label for="gOT">Object ka prakar</label><select id="gOT"></select></div>
+      <div><label for="gO">Object</label><input id="gO" maxlength="200" required></div>
+    </div>
+    <div class="row">
+      <div><label for="gCT">Kathan ka prakar</label><select id="gCT"></select></div>
+      <div><label for="gSchool">School / parampara (optional)</label><input id="gSchool" maxlength="100"></div>
+    </div>
+    <div class="row">
+      <div><label for="gVF">Maanya kab se (optional)</label><input id="gVF" type="date"></div>
+      <div><label for="gVT">Maanya kab tak (optional)</label><input id="gVT" type="date"></div>
+    </div>
+    <button type="submit">Claim jodein</button>
+    <div class="err" id="gErr" role="alert"></div><div class="ok" id="gOk" role="status"></div>
+  </form>
+  <div class="stack">
+    <div class="card"><h2>Matbhed (conflicts)</h2><div id="gConf" class="sub">Loading…</div></div>
+    <div class="card"><h2>Claims</h2>
+      <div class="row" style="max-width:520px">
+        <div><label for="gFilter">Sthiti</label><select id="gFilter"><option value="">Sab chalu (candidate + reviewed + rejected)</option><option value="candidate">candidate</option><option value="reviewed">reviewed</option><option value="rejected">rejected</option></select></div>
+        <div><label for="gHist"><input type="checkbox" id="gHist">Purane (superseded) bhi dikhayein</label></div>
+      </div>
+      <div id="gList" class="sub" style="margin-top:10px">Loading…</div>
+      <div class="sub" id="gCons" style="margin-top:8px"></div>
+      <button type="button" class="small ghost" id="gPrune" style="margin-top:8px">Bina claim wali entities hatayein</button></div>
+    <div class="card"><h2>Padosi (neighbourhood)</h2>
+      <div class="sub" id="gViewNote">Kisi claim ke "Padosi" button se us entity ke aas-paas ka graph yahan dikhega.</div><div id="gView"></div></div>
+  </div>
+</div></section>
+
+<section class="tab" id="tab-rules" role="tabpanel" aria-labelledby="tabbtn-rules" tabindex="0"><div class="grid2">
+  <div class="stack">
+    <form class="card" id="rForm">
+      <h2>Naya niyam (rule)</h2>
+      <div class="sub">Rule catalogue khaali aati hai — koi shastriya niyam pehle se nahi bhara gaya. Niyam ek chhoti JSON bhasha mein likha jata hai; usme koi code nahi chalta. Bina source, locator aur vyakhya ke niyam "reviewed" nahi ho sakta.</div>
+      <div class="row">
+        <div><label for="rKey">Key (chhote akshar, ank, hyphen)</label><input id="rKey" maxlength="80" required placeholder="example-rule"></div>
+        <div><label for="rKind">Prakar</label><select id="rKind"><option>yoga</option><option>dosha</option><option>strength</option><option>general</option></select></div>
+      </div>
+      <label for="rTitle">Naam</label><input id="rTitle" maxlength="200" required>
+      <label for="rSchool">School / parampara</label><input id="rSchool" maxlength="100" required placeholder="parashari">
+      <label for="rCond">Shart (condition) — JSON</label>
+      <textarea id="rCond" rows="6" required spellcheck="false">{"op": "all", "args": [
+  {"pred": "graha_in_sign", "graha": "Surya", "signs": ["Mesha"]},
+  {"pred": "graha_in_house", "graha": "Chandra", "houses": [1, 5, 9]}
+]}</textarea>
+      <div class="sub">Upar wala sirf bhasha ka namoona hai, koi shastriya niyam nahi. Apne source ke niyam se badlein.</div>
+      <label for="rExc">Apvaad (exceptions) — JSON list, khaali ho to []</label>
+      <textarea id="rExc" rows="3" spellcheck="false">[]</textarea>
+      <label for="rInterp">Source is yog ke baare mein kya kehta hai (vyakhya)</label><textarea id="rInterp" rows="2"></textarea>
+      <div class="row">
+        <div><label for="rSource">Source</label><select id="rSource"><option value="">— koi nahi (candidate hi rahega) —</option></select></div>
+        <div><label for="rLoc">Source mein kahan</label><input id="rLoc" maxlength="200"></div>
+      </div>
+      <button type="submit">Candidate niyam save karein</button>
+      <div class="err" id="rErr" role="alert"></div><div class="ok" id="rOk" role="status"></div>
+      <details style="margin-top:10px"><summary>Niyam ki bhasha (vocabulary)</summary><div id="rVocab" class="sub"></div></details>
+    </form>
+  </div>
+  <div class="stack">
+    <div class="card"><h2>Niyam</h2><div id="rList" class="sub">Loading…</div><div class="sub" id="rConf" style="margin-top:8px"></div></div>
+    <div class="card"><h2>Kundali par jaanch</h2>
+      <div class="sub">Kundali tab mein bhare janm vivaran par niyam chalte hain. Nateeja sirf yeh batata hai ki niyam ki shartein is kundali mein poori hoti hain ya nahi — yeh bhavishyavani nahi hai.</div>
+      <label><input type="checkbox" id="rCand">Bina review wale (candidate) niyam bhi parkhein</label>
+      <button type="button" id="rEval" style="max-width:240px">Niyam chalayein</button>
+      <div class="err" id="rEvalErr" role="alert"></div><div id="rOut"></div></div>
+    <div class="card"><h2>Janm samay ki anishchitata</h2>
+      <div class="sub">Kundali tab ke "± minute" ke poore daayre mein (ya samay pata na ho to poore din mein) dekhta hai ki kaun si cheezein badalti hain aur kab.</div>
+      <div class="row" style="max-width:460px">
+        <div><label for="rStep">Har kitne minute par jaanch</label><input id="rStep" type="number" min="0.25" max="60" step="0.25" value="2"></div>
+        <div><label for="rUnknown"><input type="checkbox" id="rUnknown">Janm samay bilkul pata nahi</label></div>
+      </div>
+      <button type="button" id="rWalk" style="max-width:240px">Daayra jaanchein</button>
+      <div class="err" id="rWalkErr" role="alert"></div><div id="rWalkOut"></div></div>
+  </div>
+</div></section>
+
+<section class="tab" id="tab-forecasts" role="tabpanel" aria-labelledby="tabbtn-forecasts" tabindex="0"><div class="grid2">
+  <div class="stack">
+    <form class="card" id="fForm">
+      <h2>Forecast register karein</h2>
+      <div class="sub">Yeh manual registry hai. Probability aapka apna EXPERIMENTAL andaza hai — kisi model ya jyotish se nikli hui nahi. Register hone ke baad forecast badla nahi ja sakta; sirf naya revision ban sakta hai.</div>
+      <label for="fRevise">Naya forecast ya kisi ka revision</label>
+      <select id="fRevise"><option value="">— naya forecast —</option></select>
+      <label for="fPersona">Persona</label><select id="fPersona" required></select>
+      <label for="fQ">Naapne-yogya sawaal</label><input id="fQ" maxlength="1000" required>
+      <label for="fC">Resolution criteria (kya gina jayega)</label><textarea id="fC" rows="2" required></textarea>
+      <label for="fD">Deadline (aapka local samay)</label><input id="fD" type="datetime-local" required>
+      <label for="fCat">Category</label>
+      <select id="fCat"><option value="experimental">experimental (manual andaza)</option><option value="traditional">traditional (koi probability nahi)</option><option value="scenario">scenario (koi probability nahi)</option></select>
+      <div class="row">
+        <div><label for="fP">Probability 0–1 (optional)</label><input id="fP" type="number" min="0" max="1" step="any"></div>
+        <div><label for="fB">Baseline 0–1 (optional)</label><input id="fB" type="number" min="0" max="1" step="any"></div>
+      </div>
+      <label for="fBasis">Aadhaar aur assumptions</label><textarea id="fBasis" rows="2" required></textarea>
+      <button type="submit">Register karein</button>
+      <div class="err" id="fErr" role="alert"></div><div class="ok" id="fOk" role="status"></div>
+    </form>
+    <form class="card" id="oForm">
+      <h2>Outcome darj karein</h2>
+      <label for="oF">Forecast</label><select id="oF" required></select>
+      <label for="oOcc">Kya hua?</label>
+      <select id="oOcc"><option value="true">Hua</option><option value="false">Nahi hua (sirf deadline ke baad)</option></select>
+      <label for="oDate">Asli tithi (optional)</label><input id="oDate" type="date">
+      <label for="oEv">Saboot (user-reported)</label><textarea id="oEv" rows="2" required></textarea>
+      <button type="submit">Outcome save karein</button>
+      <div class="err" id="oErr" role="alert"></div>
+    </form>
+    <form class="card" id="vForm">
+      <h2>Bina nateeje ke band karein</h2>
+      <div class="sub">Forecast record mein rehta hai aur gina jata hai, lekin score nahi hota.</div>
+      <label for="vF">Forecast</label><select id="vF" required></select>
+      <label for="vState">Kyun band?</label>
+      <select id="vState"><option value="cancelled">Wapas liya (sirf deadline se pehle)</option><option value="unverifiable">Pata nahi chal sakta (sirf deadline ke baad)</option><option value="invalid">Sawaal ya criteria hi galat the</option></select>
+      <label for="vReason">Kaaran</label><textarea id="vReason" rows="2" required></textarea>
+      <button type="submit">Band karein</button>
+      <div class="err" id="vErr" role="alert"></div>
+    </form>
+    <form class="card" id="wForm">
+      <h2>Darj nateeje ki jaanch (review)</h2>
+      <div class="sub">Koi vyakti saboot dekhkar nateeje ki pushti ya virodh darj karta hai. Asli nateeja badalta nahi. System yeh nahi jaanch sakta ki jaanchne wala kaun hai.</div>
+      <label for="wF">Nateeja wala forecast</label><select id="wF" required></select>
+      <label for="wVerdict">Nishkarsh</label><select id="wVerdict"><option value="confirms">Pushti</option><option value="disputes">Virodh</option></select>
+      <label for="wWho">Kisne jaancha</label><input id="wWho" maxlength="200" required>
+      <label for="wBasis">Kis saboot ke aadhaar par</label><textarea id="wBasis" rows="2" required></textarea>
+      <button type="submit">Review darj karein</button>
+      <div class="err" id="wErr" role="alert"></div>
+    </form>
+  </div>
+  <div class="stack"><div class="card"><h2>Registry</h2><div id="fList" class="sub">Loading…</div>
+      <button type="button" class="small ghost" id="fCsv" style="margin-top:8px">Poori registry CSV mein download karein</button></div>
+    <div class="card"><h2>Scoring</h2><div id="mOut" class="sub">Loading…</div></div></div>
+</div></section>
+
+<section class="tab" id="tab-whatif" role="tabpanel" aria-labelledby="tabbtn-whatif" tabindex="0"><div class="grid2">
+  <div class="stack">
+    <form class="card" id="wiForm">
+      <h2>Bachat ka hisaab (what-if)</h2>
+      <div class="sub">Yeh sirf ganit hai: "agar yeh ank sach rahein to itna banega". Koi probability ya bhavishyavani nahi, aur kundali ka koi istemal nahi. Yeh vittiya salah nahi hai.</div>
+      <div class="row">
+        <div><label for="wiStart">Abhi ki rakam</label><input id="wiStart" type="number" min="0" step="any" value="0" required></div>
+        <div><label for="wiMonthly">Har mahine bachat</label><input id="wiMonthly" type="number" min="0" step="any" value="5000" required></div>
+      </div>
+      <div class="row">
+        <div><label for="wiYears">Kitne saal</label><input id="wiYears" type="number" min="1" max="60" step="1" value="10" required></div>
+        <div><label for="wiStep">Har saal bachat kitne % badhegi</label><input id="wiStep" type="number" min="-50" max="100" step="any" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label for="wiReturn">Maana hua salana return %</label><input id="wiReturn" type="number" min="-50" max="50" step="any" value="7" required></div>
+        <div><label for="wiInfl">Maani hui mehngai %</label><input id="wiInfl" type="number" min="-10" max="50" step="any" value="5" required></div>
+      </div>
+      <div class="row">
+        <div><label for="wiFee">Salana fee %</label><input id="wiFee" type="number" min="0" max="10" step="any" value="0"></div>
+        <div><label for="wiTax">Munafe par tax %</label><input id="wiTax" type="number" min="0" max="60" step="any" value="0"></div>
+      </div>
+      <label for="wiGoal">Lakshya (aaj ke paison mein; khaali chhod sakte hain)</label><input id="wiGoal" type="number" min="0" step="any">
+      <h2 style="margin-top:14px">Tulna ke liye doosre scenario (optional)</h2>
+      <div class="row">
+        <div><label for="wiAltReturn">Agar return % yeh ho</label><input id="wiAltReturn" type="number" min="-50" max="50" step="any"></div>
+        <div><label for="wiAltMonthly">Agar maasik bachat yeh ho</label><input id="wiAltMonthly" type="number" min="0" step="any"></div>
+      </div>
+      <fieldset style="border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0"><legend>Daayre ke saath dohrayein (optional)</legend>
+        <div class="sub" style="margin-bottom:8px">Agar aap return ya mehngai ka nyuntam aur adhiktam bharein, to hisaab 2000 baar dohraya jata hai — har saal ki dar aapke daayre se li jaati hai. Daayra aapki maanyata hai, data nahi.</div>
+        <div class="row">
+          <div><label for="wiRetLow">Return % nyuntam</label><input id="wiRetLow" type="number" min="-50" max="50" step="any"></div>
+          <div><label for="wiRetHigh">Return % adhiktam</label><input id="wiRetHigh" type="number" min="-50" max="50" step="any"></div>
+          <div><label for="wiInfLow">Mehngai % nyuntam</label><input id="wiInfLow" type="number" min="-10" max="50" step="any"></div>
+          <div><label for="wiInfHigh">Mehngai % adhiktam</label><input id="wiInfHigh" type="number" min="-10" max="50" step="any"></div>
+        </div></fieldset>
+      <label><input type="checkbox" id="wiSave">Is hisaab ko save karein</label>
+      <button type="submit">Hisaab lagayein</button>
+      <div class="err" id="wiErr" role="alert"></div>
+    </form>
+    <form class="card" id="msForm">
+      <h2>Kaam kab poora hoga (milestone)</h2>
+      <div class="sub">Kul ghante aur har hafte ke ghante se tareekh nikalta hai. Yeh tareekh ka ganit hai, kaam poora hone ki bhavishyavani nahi.</div>
+      <label for="msLabel">Kaam ka naam (optional)</label><input id="msLabel" maxlength="200">
+      <div class="row">
+        <div><label for="msTotal">Kul ghante</label><input id="msTotal" type="number" min="0.5" step="any" required></div>
+        <div><label for="msDone">Ho chuke ghante</label><input id="msDone" type="number" min="0" step="any" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label for="msPace">Har hafte ghante</label><input id="msPace" type="number" min="0.1" max="168" step="any" required></div>
+        <div><label for="msOff">Saal mein chhutti ke hafte</label><input id="msOff" type="number" min="0" max="51" step="any" value="0"></div>
+      </div>
+      <label for="msStart">Shuruaat ki tithi</label><input id="msStart" type="date" required>
+      <button type="submit">Tareekh nikalein</button>
+      <div class="err" id="msErr" role="alert"></div>
+    </form>
+  </div>
+  <div class="stack">
+    <div class="card" id="wiOut"><h2>Nateeja</h2><div class="sub">Form bharkar "Hisaab lagayein" dabayein.</div></div>
+    <div class="card"><h2>Save kiye gaye hisaab</h2><div id="wiSaved" class="sub">Loading…</div></div>
+  </div>
+</div></section>
+
+<section class="tab" id="tab-learning" role="tabpanel" aria-labelledby="tabbtn-learning" tabindex="0"><div class="grid2">
+  <div class="stack">
+    <form class="card" id="fbForm">
+      <h2>Feedback darj karein</h2>
+      <div class="sub">Jo galat ya adhoora laga use yahan likhein. Feedback se system apne aap nahi badalta — yeh sirf record hai jis par aap baad mein faisla lete hain.</div>
+      <label for="fbType">Kis baare mein</label><select id="fbType"></select>
+      <div class="row">
+        <div><label for="fbTarget">Kis cheez par</label><select id="fbTarget"></select></div>
+        <div><label for="fbTargetId">Uski ID ya naam (optional)</label><input id="fbTargetId" maxlength="100"></div>
+      </div>
+      <label for="fbText">Kya dekha</label><textarea id="fbText" rows="3" required></textarea>
+      <button type="submit">Feedback save karein</button>
+      <div class="err" id="fbErr" role="alert"></div>
+    </form>
+    <form class="card" id="lcForm">
+      <h2>Badlav ka prastaav</h2>
+      <div class="sub">Prastaav manzoor hone se bhi kuch apne aap laagu nahi hota. Manzoori se pehle jaanch (evaluation) darj karna zaroori hai. Asweekrit prastaav bhi record mein rehte hain.</div>
+      <label for="lcKind">Kis tarah ka badlav</label><select id="lcKind"></select>
+      <label for="lcTitle">Sheershak</label><input id="lcTitle" maxlength="300" required>
+      <label for="lcWhy">Kyun (tark)</label><textarea id="lcWhy" rows="2" required></textarea>
+      <label for="lcChange">Kya badalna hai</label><textarea id="lcChange" rows="2" required></textarea>
+      <label for="lcFeedback">Kis feedback par aadharit (Ctrl dabakar kai chunein; optional)</label>
+      <select id="lcFeedback" multiple size="4"></select>
+      <button type="submit">Prastaav save karein</button>
+      <div class="err" id="lcErr" role="alert"></div>
+    </form>
+  </div>
+  <div class="stack">
+    <div class="card"><h2>Saar</h2><div id="lrnSummary" class="sub">Loading…</div></div>
+    <div class="card"><h2>Feedback</h2><div id="fbList" class="sub">Loading…</div></div>
+    <div class="card"><h2>Prastaav</h2><div id="lcList" class="sub">Loading…</div><div class="err" id="lcListErr" role="alert"></div></div>
+  </div>
+</div></section>
+
+<section class="tab" id="tab-research" role="tabpanel" aria-labelledby="tabbtn-research" tabindex="0"><div class="grid2">
+  <div class="stack">
+    <form class="card" id="exForm">
+      <h2>Naya experiment (pehle se darj yojana)</h2>
+      <div class="sub">Experiment ki yojana data aane se PEHLE likhi jaati hai. "Register" karne ke baad yojana badli ya mitayi nahi ja sakti. Yahan do arms ki tulna hoti hai (API zyada arms leti hai).</div>
+      <label for="exTitle">Sheershak</label><input id="exTitle" maxlength="300" required>
+      <label for="exQ">Sawaal</label><textarea id="exQ" rows="2" required></textarea>
+      <label for="exH">Parikalpana (hypothesis)</label><textarea id="exH" rows="2" required></textarea>
+      <label for="exDesign">Design</label><select id="exDesign"><option value="prospective">Prospective (forecast experiment ke baad, nateeje se pehle)</option><option value="backtest">Backtest (pehle ke forecast; kamzor saboot)</option></select>
+      <div class="row">
+        <div><label for="exBase">Baseline arm</label><select id="exBase"></select></div>
+        <div><label for="exTest">Test arm</label><select id="exTest"></select></div>
+      </div>
+      <label for="exBaseAccess">Baseline arm kaun si jaankari use kar sakta hai</label><input id="exBaseAccess" maxlength="500" required>
+      <label for="exTestAccess">Test arm kaun si jaankari use kar sakta hai</label><input id="exTestAccess" maxlength="500" required>
+      <label for="exMin">Kam se kam kitne jode (paired cases) chahiye</label><input id="exMin" type="number" min="10" step="1" value="30" required>
+      <label for="exPlan">Vishleshan ki yojana</label><textarea id="exPlan" rows="2" required>Brier score ka ausat joda-wise antar, bootstrap antaraal ke saath.</textarea>
+      <button type="submit">Draft save karein</button>
+      <div class="err" id="exErr" role="alert"></div>
+    </form>
+    <form class="card" id="enForm">
+      <h2>Forecast ko arm mein jodein</h2>
+      <div class="sub">Sirf wahi forecast jud sakta hai jiska nateeja abhi darj nahi hua. Ek hi ghatna ke liye dono arms ka "case" naam same rakhein.</div>
+      <label for="enExp">Experiment (registered)</label><select id="enExp" required></select>
+      <label for="enForecast">Forecast (probability wala, khula)</label><select id="enForecast" required></select>
+      <div class="row">
+        <div><label for="enArm">Arm</label><select id="enArm" required></select></div>
+        <div><label for="enCase">Case ka naam</label><input id="enCase" maxlength="200" required></div>
+      </div>
+      <button type="submit">Jodein</button>
+      <div class="err" id="enErr" role="alert"></div>
+    </form>
+  </div>
+  <div class="stack">
+    <div class="card"><h2>Experiments</h2><div id="exList" class="sub">Loading…</div><div class="err" id="exListErr" role="alert"></div></div>
+    <div class="card" id="exDetail" hidden></div>
+    <div class="card"><h2>Nateejon ka register</h2><div id="exFindings" class="sub">Loading…</div></div>
+  </div>
+</div></section>
+
+<section class="tab" id="tab-reports" role="tabpanel" aria-labelledby="tabbtn-reports" tabindex="0"><div class="grid2">
+  <form class="card" id="repForm">
+    <h2>Report banayein</h2>
+    <div class="sub">Report sirf wahi jodti hai jo ganana se nikla hai ya aapne darj kiya hai. Isme koi reading, salah ya bhavishyavani nahi hoti. Jo hissa bana hi nahi, uska naam aur kaaran likha aata hai.</div>
+    <label for="repPersona">Kiske liye</label>
+    <select id="repPersona"><option value="">Kundali tab mein bhara janm vivaran (bina persona)</option></select>
+    <div class="row">
+      <div><label for="repDepth">Gehrai</label><select id="repDepth"><option value="concise">Sankshipt</option><option value="standard" selected>Standard</option><option value="research">Research (sab kuch, trace samet)</option></select></div>
+      <div><label for="repLang">Sheershakon ki bhasha</label><select id="repLang"><option value="hinglish">Hinglish</option><option value="hi">Hindi</option><option value="en">English</option></select></div>
+    </div>
+    <label for="repDate">Dasha/gochar kis tithi ke liye (khaali = aaj)</label><input id="repDate" type="date">
+    <button type="submit">Report banayein</button>
+    <div class="err" id="repErr" role="alert"></div><div class="ok" id="repOk" role="status"></div>
+  </form>
+  <div class="stack">
+    <div class="card"><h2>Bani hui reports</h2><div id="repList" class="sub">Loading…</div>
+      <div class="sub" style="margin-top:8px">Report banne ke baad badli nahi ja sakti; "Dobara banayein" nayi report banata hai aur purani rakhta hai. PDF ke liye report kholkar browser ka Print → "Save as PDF" use karein.</div></div>
+    <div class="card" id="repView" hidden></div>
+  </div>
+</div></section>
+
+<section class="tab" id="tab-setup" role="tabpanel" aria-labelledby="tabbtn-setup" tabindex="0"><div class="grid2" style="grid-template-columns:1fr">
+  <div class="card"><h2>Setup — kya taiyar hai, kya baaki</h2>
+    <div class="sub" style="margin-bottom:8px">Har line abhi ke database aur is computer se jaanchi jaati hai. "Aapka kaam" wali cheezein sirf aap de sakte hain; baaki Claude Code karega.</div>
+    <div id="setupList" class="sub">Loading…</div></div>
+  <div class="card"><h2>1. AI provider chunein aur uski key daalein</h2>
+    <div class="sub" style="margin-bottom:8px">Teen mein se jo provider "Isse use karein" par chuna ho, wahi AI ke kaam karega. Key daalne ke baad kabhi wapas dikhayi nahi jaati, log nahi hoti aur backup mein nahi jaati — sirf usi provider ko request ke saath jaati hai. "Key jaanchein" muft hai aur koi text nahi bhejta.</div>
+    <div id="setupProviders">Loading…</div>
+    <div id="setupProvOut" class="sub" role="status"></div>
+    <h2 style="margin-top:14px">Pehla AI test</h2>
+    <div class="sub" style="margin-bottom:8px">Ek banaya hua (fictional) passage chune gaye provider ko bheja jata hai; koi niji data nahi. Kharch kuch cent, aapki maasik seema mein gina jata hai.</div>
+    <button type="button" id="setupTest" style="max-width:240px">Test chalayein</button>
+    <div id="setupTestOut" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><h2>2. AI niti aur maasik budget</h2>
+    <div class="sub" style="margin-bottom:8px">Jab tak automatic bhejna chalu na ho, kaam chuna na ho aur budget 0 se zyada na ho, kuch nahi bheja jata. Teeno provider ka kharch USD mein, ek hi seema mein gina jata hai.</div>
+    <label><input type="checkbox" id="spAllow"> Automatic bhejna chalu</label>
+    <label><input type="checkbox" id="spClaims"> Kitaabon se claim aur niyam nikalna</label>
+    <label><input type="checkbox" id="spChart"> Kundali ganit ki vyakhya</label>
+    <div class="row" style="max-width:420px"><div><label for="spBudget">Maasik seema (USD)</label><input id="spBudget" type="number" min="0" max="1000000" step="any"></div></div>
+    <div id="spSpent" class="sub"></div>
+    <button type="button" id="spSave" style="max-width:200px">Niti save karein</button>
+    <div id="spOut" class="sub" role="status"></div>
+  </div>
+  <div class="card"><h2>3. Baaki settings</h2>
+    <div class="sub" style="margin-bottom:8px">Yeh badlav turant laagu hote hain; server dobara chalane ki zaroorat nahi.</div>
+    <label><input type="checkbox" id="swBackup"> Roz automatic backup</label>
+    <label><input type="checkbox" id="swRemind"> Deadline nikle forecasts ki yaad-dihani</label>
+    <label><input type="checkbox" id="swMedia"> Audio/video files lena (ffmpeg chahiye; bolne wali awaaz transcribe nahi hoti)</label>
+    <label><input type="checkbox" id="swUrl"> Web page se source lena (sirf public pages)</label>
+    <div class="row" style="max-width:420px"><div><label for="swUpload">Ek file ki adhiktam size (MB, 1–200)</label><input id="swUpload" type="number" min="1" max="200" step="1"></div></div>
+    <button type="button" id="swSave" style="max-width:200px">Settings save karein</button>
+    <div id="swOut" class="sub" role="status"></div>
+  </div>
+  <div class="card"><h2>4. Licence ka faisla</h2>
+    <div class="sub" style="margin-bottom:8px">Graha ganana ke liye Swiss Ephemeris (AGPL licence) use hota hai. Sirf apne computer par istemal theek hai; kisi ko dene ya online chalane se pehle licence kharidna ya poora source code AGPL ke tahat chhapna hoga. Yeh faisla sirf darj hota hai.</div>
+    <div id="setupLicence"></div>
+    <button type="button" id="setupLicenceSave" style="max-width:200px;margin-top:8px">Faisla save karein</button>
+    <div id="setupLicenceOut" class="sub"></div>
+  </div>
+</div></section>
+<section class="tab" id="tab-system" role="tabpanel" aria-labelledby="tabbtn-system" tabindex="0"><div class="grid2" style="grid-template-columns:1fr">
+  <div class="card"><h2>System status</h2><div id="sysOut" class="sub">Loading…</div></div>
+  <div class="card"><h2>Niyamit kaam (scheduler)</h2>
+    <div class="sub" style="margin-bottom:8px">Yeh kaam sirf tab chalte hain jab server chal raha ho. Kuch bhi is computer se bahar nahi bheja jata. Jab tak aap chalu na karein, koi kaam nahi chalta.</div>
+    <div id="schedOut" class="sub">Loading…</div></div>
+  <div class="card"><h2>Yaad-dihani: deadline nikli, nateeja darj nahi</h2><div id="remOut" class="sub">Loading…</div></div>
+</div></section>
+<script>
+/* ---- display language -------------------------------------------------------------------
+   The page is written in Hinglish. /i18n.json maps each source string to English and Hindi.
+   Translation happens on the rendered text only: form values, API payloads and stored data
+   are never touched. Engine names (graha, rashi, nakshatra) and user-entered text are data. */
+const I18N = {lang: "hinglish", exact: null, frags: [], seen: new WeakMap(), attrs: new WeakMap()};
+const I18N_ATTRS = ["placeholder", "title", "aria-label"];
+function trString(s) {
+  if (I18N.lang === "hinglish" || !I18N.exact || !s) return s;
+  const i = I18N.lang === "en" ? 0 : 1;
+  const flat = s.replace(/\s+/g, " ").trim();
+  if (!flat) return s;
+  const hit = I18N.exact.get(flat);
+  if (hit) return hit[i] ? s.replace(/^(\s*)[\s\S]*?(\s*)$/, (m, a, b) => a + hit[i] + b) : s;
+  let out = s;
+  for (const [k, v] of I18N.frags) if (v[i] && out.includes(k)) out = out.split(k).join(v[i]);
+  return out;
+}
+function i18nAttrs(e) {
+  let recs = I18N.attrs.get(e);
+  for (const a of I18N_ATTRS) {
+    if (!e.hasAttribute(a)) continue;
+    const now = e.getAttribute(a);
+    if (!recs) I18N.attrs.set(e, recs = {});
+    if (!recs[a] || recs[a].shown !== now) recs[a] = {orig: now, shown: now};
+    const t = trString(recs[a].orig);
+    recs[a].shown = t;
+    if (now !== t) e.setAttribute(a, t);
+  }
+}
+function i18nNode(n) {
+  if (n.nodeType === 3) {
+    const p = n.parentElement;
+    if (!p || p.closest("script,style,textarea,[data-no-i18n]")) return;
+    let rec = I18N.seen.get(n);
+    if (!rec || n.nodeValue !== rec.shown) rec = {orig: n.nodeValue, shown: n.nodeValue};
+    I18N.seen.set(n, rec);
+    const t = trString(rec.orig);
+    if (t !== n.nodeValue && p.tagName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.value);
+    rec.shown = t;
+    if (n.nodeValue !== t) n.nodeValue = t;
+  } else if (n.nodeType === 1) {
+    if (n.matches("script,style,textarea,[data-no-i18n]") || n.closest("[data-no-i18n]")) return;
+    i18nAttrs(n);
+    for (const c of n.childNodes) i18nNode(c);
+  }
+}
+function setLang(lang) {
+  I18N.lang = ["hinglish", "en", "hi"].includes(lang) ? lang : "hinglish";
+  try { localStorage.setItem("trikal_ui_lang", I18N.lang); } catch (e) { /* private mode */ }
+  document.documentElement.lang = {hinglish: "hi-Latn", en: "en", hi: "hi"}[I18N.lang];
+  document.getElementById("uiLang").value = I18N.lang;
+  i18nNode(document.body);
+}
+for (const f of ["confirm", "prompt", "alert"]) {
+  const native = window[f].bind(window);
+  window[f] = (m, ...rest) => native(trString(String(m === undefined ? "" : m)), ...rest);
+}
+(async () => {
+  const pick = document.getElementById("uiLang");
+  try {
+    const r = await fetch("/i18n.json");
+    if (!r.ok) throw new Error(String(r.status));
+    const strings = (await r.json()).strings;
+    I18N.exact = new Map();
+    for (const [k, v] of Object.entries(strings)) {
+      const flat = k.replace(/\s+/g, " ").trim();
+      I18N.exact.set(flat, v.map(x => x ? x.trim() : x));
+      if (k !== k.trim() || /[(\[]$| v$/.test(k) || k.trim().includes(" ")) I18N.frags.push([k, v]);
+    }
+    I18N.frags.sort((a, b) => b[0].length - a[0].length);
+    new MutationObserver(ms => {
+      for (const m of ms) {
+        if (m.type === "childList") for (const n of m.addedNodes) i18nNode(n);
+        else if (m.type === "characterData") i18nNode(m.target);
+        else i18nAttrs(m.target);
+      }
+    }).observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: I18N_ATTRS});
+    pick.addEventListener("change", () => setLang(pick.value));
+    let saved = "hinglish";
+    try { saved = localStorage.getItem("trikal_ui_lang") || "hinglish"; } catch (e) { /* private mode */ }
+    setLang(saved);
+  } catch (e) { pick.disabled = true; }
+})();
+const $ = id => document.getElementById(id);
+const SVGNS = "http://www.w3.org/2000/svg";
+const ABBR = {Surya:"Su", Chandra:"Ch", Mangala:"Ma", Budha:"Bu", Guru:"Gu", Shukra:"Sk", Shani:"Sa", Rahu:"Ra", Ketu:"Ke"};
+// North Indian layout: house 1 at top centre, houses run anticlockwise.
+const POS = [[200,105],[100,48],[48,105],[100,200],[48,300],[100,358],[200,300],[300,358],[352,300],[300,200],[352,105],[300,48]];
+
+function el(tag, props = {}, children = []) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k === "class" ? e.className = v : e[k] = v;
+  if (tag === "th") e.scope = "col";
+  for (const c of [].concat(children)) e.append(c);
+  return e;
+}
+function svg(tag, attrs = {}, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const CHART_NOTE = {north:"Uttar Bharatiya: ghar apni jagah sthir hain, ank rashi batata hai (1 = Mesh).", south:"Dakshin Bharatiya: rashiyan sthir hain (upar-baayen Meen, ghadi ki disha mein); Lagna ki rashi par nishaan.",
+  east:"Purvi Bharatiya: rashiyan sthir hain (upar beech mein Mesh, ghadi ke ulte); Lagna ki rashi par nishaan.", circular:"Gol chakra: baarah sthir rashi-khand (baayen se Mesh, ghadi ke ulte); Lagna ke khand par nishaan."};
+function chartStyle() { return $("chartStyle").value; }
+function northChart(houses, title) {
+  // Name kept from the first version; the drawing now comes from the server in the chosen layout.
+  const holder = el("div", {class:"sub", textContent:"Chart ban raha hai…"}), card = el("div", {class:"card"}, [el("h2", {textContent:title}), holder]);
+  const draw = async () => {
+    try {
+      const r = await api("/api/v1/charts/render", post({houses:houses.map(h => ({rashi_index:h.rashi_index, grahas:h.grahas})), style:chartStyle(), title:title.split(" — ")[0]}));
+      const doc = new DOMParser().parseFromString(r.svg, "image/svg+xml");
+      if (doc.querySelector("parsererror")) throw new Error("chart parse nahi hua");
+      holder.className = ""; holder.replaceChildren(document.importNode(doc.documentElement, true), el("div", {class:"sub", textContent:CHART_NOTE[r.style]}));
+    } catch (ex) { holder.className = "err"; holder.textContent = "Chart nahi ban saka: " + ex.message; }
+  };
+  card.redraw = draw; card.classList.add("chartcard"); draw();
+  return card;
+}
+function table(headers, rows) {
+  const t = el("table");
+  t.append(el("tr", {}, headers.map(h => el("th", {textContent:h}))));
+  for (const r of rows) t.append(el("tr", {}, r.map(c => c instanceof Node ? el("td", {}, [c]) : el("td", {textContent:c ?? "—"}))));
+  return el("div", {class:"scroll"}, t);
+}
+function render(k) {
+  const out = $("out"); out.replaceChildren();
+  const s = k.settings, inp = k.input, sens = k.birth_time_sensitivity;
+
+  const dl = el("dl");
+  const facts = [["UTC samay", inp.utc_datetime], ["UTC offset", inp.utc_offset_hours + " h"], ["Julian Day (UT)", inp.julian_day_ut],
+    ["Zodiac", s.zodiac], ["Ayanamsha", s.ayanamsha + " (" + s.ayanamsha_value + ")"], ["Rahu/Ketu", s.node_type + " node"],
+    ["House system", s.house_system], ["Navamsa", s.navamsa_method], ["Ephemeris", s.ephemeris]];
+  for (const [a, b] of facts) dl.append(el("dt", {textContent:a}), el("dd", {textContent:String(b)}));
+  out.append(el("div", {class:"card"}, [el("h2", {}, ["Calculation settings ", el("span", {class:"tag", textContent:k.category})]), dl]));
+
+  if (sens.checked) {
+    const unstable = [["Lagna rashi", sens.lagna_rashi_stable], ["Navamsa lagna", sens.navamsa_lagna_stable],
+      ["Chandra nakshatra", sens.moon_nakshatra_stable], ["Chandra pada", sens.moon_pada_stable]].filter(x => !x[1]).map(x => x[0]);
+    out.append(el("div", {class:"warn", textContent:
+      "Janm samay ± " + sens.uncertainty_minutes + " min: Lagna " + sens.lagna_range[0] + " se " + sens.lagna_range[1] + " tak. " +
+      (unstable.length ? "Is range mein badal jata hai: " + unstable.join(", ") + ". In par aadharit cheezein pakki nahi hain."
+                       : "Lagna rashi, Navamsa lagna aur Chandra nakshatra/pada teeno check-points par same hain.")}));
+  }
+
+  out.append(el("div", {class:"charts"}, [northChart(k.d1_houses, "D1 — Rashi (Lagna) Kundali"), northChart(k.d9_houses, "D9 — Navamsa")]));
+
+  const keys = Object.keys(k.vargas), pick = el("select", {id:"vargaPick", style:"max-width:340px"});
+  for (const key of keys) pick.append(el("option", {value:key, textContent:key + " — " + k.vargas[key].name}));
+  pick.setAttribute("aria-label", "Varga chunein");
+  const vChart = el("div"), vNote = el("div", {class:"sub"});
+  const showVarga = () => { const v = k.vargas[pick.value];
+    vChart.replaceChildren(northChart(v.houses, pick.value + " — " + v.name));
+    vNote.textContent = "Niyam: " + v.method + ". Lagna: " + v.lagna_rashi + "."; };
+  pick.addEventListener("change", showVarga); pick.value = "D10"; showVarga();
+  const SIGN3 = ["Mesh", "Vrishabh", "Mithun", "Kark", "Simha", "Kanya", "Tula", "Vrishchik", "Dhanu", "Makar", "Kumbh", "Meen"];
+  const who = ["Lagna"].concat(k.grahas.map(g => g.name));
+  const matrix = table(["Varga"].concat(who), keys.map(key => [key].concat(
+    [SIGN3[k.vargas[key].lagna_rashi_index - 1]], k.grahas.map(g => SIGN3[k.vargas[key].placements[g.name] - 1]))));
+  out.append(el("div", {class:"card"}, [el("h2", {textContent:"Shodashavarga — 16 divisional charts"}),
+    el("div", {class:"sub", textContent:k.varga_school + ". Dusre software se milaan abhi nahi hua hai."}),
+    pick, vNote, el("div", {class:"charts", style:"margin-top:10px"}, [vChart, el("div", {class:"card"}, [el("h2", {textContent:"Varga matrix (rashi)"}), matrix])])]));
+
+  const rows = [["Lagna", k.lagna.rashi, k.lagna.degree_in_rashi, k.lagna.nakshatra.name, k.lagna.nakshatra.pada, 1, k.lagna.navamsa_rashi, "", ""]]
+    .concat(k.grahas.map(g => [g.name, g.rashi, g.degree_in_rashi, g.nakshatra.name, g.nakshatra.pada, g.house, g.navamsa_rashi,
+      g.retrograde === true ? "Vakri (R)" : "", g.dignity || ""]));
+  out.append(el("div", {class:"card"}, [el("h2", {textContent:"Graha sthiti (sidereal)"}),
+    table(["Graha", "Rashi", "Ansh", "Nakshatra", "Pada", "Bhava", "Navamsa", "Gati", "Rashi-level dignity"], rows)]));
+
+  const gd = k.graha_drishti;
+  out.append(el("div", {class:"card"}, [el("h2", {textContent:"Graha drishti (D1)"}),
+    table(["Graha", "Kahan se", "Kis rashi par (ginti)", "Bhava", "Wahan baithe graha"], gd.table.flatMap(r => r.aspects.map(a =>
+      [r.graha, r.from_rashi, a.rashi + " (" + a.count_from_graha + ")", a.house, a.grahas.join(", ") || "—"]))),
+    el("div", {class:"sub", style:"margin-top:8px", textContent:"Yeh sirf ganana hai: Parashari poorn drishti (sab graha 7vin; Mangal 4, 8; Guru 5, 9; Shani 3, 10). Aanshik drishti aur Rahu/Ketu ki drishti shaamil nahi. Iska koi arth ya phal yahan nahi diya jata."})]));
+
+  const d = k.vimshottari_dasha;
+  const dcard = el("div", {class:"card"}, [el("h2", {textContent:"Vimshottari Dasha"}),
+    el("div", {class:"sub", textContent:"Janm par " + d.birth_dasha_lord + " Mahadasha, shesh " + d.balance_at_birth_years +
+      " varsh. 1 varsh = " + d.year_length_days + " din (dusre software mein tithiyan thodi alag ho sakti hain). Teen star: Mahadasha → Antardasha → Pratyantardasha. 120 varsh ka chakra ginti ki paddhati hai, aayu ka anuman nahi."})]);
+  for (const m of d.mahadashas) {
+    const det = el("details", {}, [el("summary", {textContent:m.lord + " — " + m.start.slice(0,10) + " se " + m.end.slice(0,10)}),
+      el("div", {style:"margin:4px 0 8px 14px"}, m.antardashas.map(a => el("details", {}, [
+        el("summary", {textContent:m.lord + " / " + a.lord + " — " + a.start.slice(0,10) + " se " + a.end.slice(0,10)}),
+        table(["Pratyantardasha", "Shuru", "Ant"], a.pratyantardashas.map(x => [a.lord + " / " + x.lord, x.start.slice(0,10), x.end.slice(0,10)]))])))]);
+    dcard.append(det);
+  }
+  out.append(dcard);
+
+  const y = k.yogini_dasha;
+  const ycard = el("div", {class:"card"}, [el("h2", {textContent:"Yogini Dasha"}),
+    el("div", {class:"sub", textContent:"Janm par " + y.birth_yogini + " (" + y.birth_yogini_lord + "), shesh " + y.balance_at_birth_years +
+      " varsh. 36 varsh ka chakra, 8 yogini. Paribhasha aam sandarbhon se li gayi hai; kisi doosre program se abhi milaan nahi hua."})]);
+  for (const m of y.mahadashas) ycard.append(el("details", {}, [el("summary", {textContent:m.yogini + " (" + m.lord + ", " + m.years + ") — " + m.start.slice(0,10) + " se " + m.end.slice(0,10)}),
+    table(["Antardasha", "Shuru", "Ant"], m.antardashas.map(a => [a.yogini + " (" + a.lord + ")", a.start.slice(0,10), a.end.slice(0,10)]))]));
+  out.append(ycard);
+
+  out.append(transitCard());
+  out.append(varshaphalCard());
+  out.append(el("div", {class:"card sub"}, ["Abhi calculate nahi hota: " + k.not_calculated.join("; ") + "."]));
+}
+
+async function api(path, opts = {}) {
+  const headers = Object.assign({}, opts.headers);
+  const token = sessionStorage.getItem("trikalToken");
+  if (token) headers.Authorization = "Bearer " + token;
+  const r = await fetch(path, Object.assign({}, opts, {headers}));
+  let j = null; try { j = await r.json(); } catch (_) {}
+  if (r.status === 401 && !opts.retried) {
+    const t = prompt("Is server par API token laga hai. Token daalein:");
+    if (t) { sessionStorage.setItem("trikalToken", t.trim()); return api(path, Object.assign({}, opts, {retried:true})); }
+  }
+  if (!r.ok) {
+    const e = j && j.error;
+    throw new Error(e ? e.message + (e.field ? " [" + e.field + "]" : "") : (j && typeof j.detail === "string" ? j.detail : "HTTP " + r.status));
+  }
+  return j;
+}
+const post = body => ({method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+const short = id => id ? id.slice(0, 8) : "";
+const day = ts => ts ? ts.slice(0, 16).replace("T", " ") : "";
+function btn(text, cls, fn) { const b = el("button", {type:"button", className:"small " + cls, textContent:text}); b.addEventListener("click", fn); return b; }
+function fill(select, items, keep) {
+  for (const o of [...select.options].slice(keep)) o.remove();
+  for (const [value, text] of items) select.append(el("option", {value, textContent:text}));
+}
+function birthBody() {
+  let t = $("t").value; if (t.length === 5) t += ":00";
+  const b = {birth_date:$("d").value, birth_time:t, timezone:$("tz").value.trim(),
+    latitude:Number($("lat").value), longitude:Number($("lon").value), ayanamsha:$("ay").value,
+    node_type:$("node").value, birth_time_uncertainty_minutes:Number($("unc").value || 0)};
+  if ($("fold").value !== "") b.fold = Number($("fold").value);
+  return b;
+}
+
+// ---- Personas
+let personas = [];
+async function loadPersonas() {
+  personas = await api("/api/v1/personas");
+  const opts = personas.map(p => [p.id, p.alias + " (v" + p.latest_version + ")"]);
+  fill($("pId"), opts, 1); fill($("savePersona"), opts, 2); fill($("fPersona"), opts, 0);
+  const box = $("pList"); box.replaceChildren();
+  if (!personas.length) { box.textContent = "Abhi koi persona nahi hai."; return; }
+  const t = el("table");
+  t.append(el("tr", {}, ["Alias", "Versions", "Bana", ""].map(h => el("th", {textContent:h}))));
+  for (const p of personas) t.append(el("tr", {}, [el("td", {textContent:p.alias}), el("td", {textContent:String(p.latest_version)}),
+    el("td", {textContent:day(p.created_at)}), el("td", {}, [
+      btn("Dekhein", "ghost", () => showPersona(p.id)),
+      btn("Export JSON", "ghost", () => exportPersona(p.id, p.alias)),
+      btn("Delete", "danger", () => deletePersona(p))])]));
+  box.append(el("div", {class:"scroll"}, t));
+}
+let VOCAB = null;
+const DOMAIN_HI = {"birth-family":"janm/parivar ka mahaul", education:"shiksha", career:"naukri/career", business:"vyavsay", finance:"vitt", relationships:"rishte", family:"parivar",
+  "travel-relocation":"yatra/sthan-parivartan", property:"ghar/sampatti", "wellness-habits":"swasthya ki aadatein", "personal-growth":"vyaktigat vikas", other:"anya"};
+const PREC_HI = {day:"pakka din", month:"sirf mahina", year:"sirf varsh", range:"avadhi (kab se kab tak)", approximate:"lagbhag", unknown:"tithi pata nahi"};
+const EV_HI = {"self-reported":"khud bataya", verified:"dastavez se pushti", disputed:"vivadit", unknown:"pata nahi"};
+const GS_HI = {active:"chalu", paused:"ruka hua", achieved:"poora hua", dropped:"chhod diya"};
+function field(label, input) { const id = "tw" + Math.random().toString(36).slice(2, 9); input.id = id; return el("div", {}, [el("label", {htmlFor:id, textContent:label}), input]); }
+function sel(map, value) { const x = el("select"); for (const [v, t] of Object.entries(map)) x.append(el("option", {value:v, textContent:t})); if (value) x.value = value; return x; }
+function twinSection(pid, kind, title, intro, build, columns, rowOf) {
+  const box = el("div", {style:"margin-top:18px"}), err = el("div", {class:"err", role:"alert"}), list = el("div", {class:"sub"});
+  const form = el("form"), state = {correcting:null}, note = el("div", {class:"sub"});
+  const {fields, read, fillFrom} = build();
+  const submit = el("button", {type:"submit", textContent:"Jodein"}); submit.style.maxWidth = "220px";
+  const cancel = btn("Sudhaar radd", "ghost", () => { state.correcting = null; form.reset(); submit.textContent = "Jodein"; note.textContent = ""; });
+  form.append(...fields, note, submit, cancel);
+  const base = "/api/v1/personas/" + pid + "/" + kind;
+  async function refresh() {
+    const rows = await api(base); list.replaceChildren();
+    if (!rows.length) { list.textContent = "Abhi kuch darj nahi hai."; return; }
+    const t = el("table"); t.append(el("tr", {}, columns.concat([""]).map(h => el("th", {textContent:h}))));
+    for (const r of rows) t.append(el("tr", {}, rowOf(r).map(c => el("td", {class:"wrap", textContent:c ?? "—"})).concat(el("td", {}, [
+      btn("Sudhaarein", "ghost", () => { state.correcting = r.id; fillFrom(r); submit.textContent = "Sudhaar save karein"; note.textContent = "Purana record itihaas mein rahega; naya uski jagah lega."; form.scrollIntoView({block:"nearest"}); }),
+      btn("Wapas lein", "ghost", async () => { const reason = prompt("Yeh record kyun wapas le rahe hain? (itihaas mein rahega)"); if (!reason) return;
+        try { await api(base + "/" + r.id + "/retract", post({reason})); await refreshAll(); } catch (ex) { err.textContent = "Error: " + ex.message; } }),
+      btn("Mitayein", "danger", async () => { if (!confirm("Yeh record itihaas samet hamesha ke liye mit jayega. Pakka?")) return; await api(base + "/" + r.id, {method:"DELETE"}); await refreshAll(); })]))));
+    list.append(el("div", {class:"scroll"}, t));
+  }
+  async function refreshAll() { await refresh(); await personaOverview(pid); }
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.textContent = "";
+    try {
+      await api(state.correcting ? base + "/" + state.correcting + "/correct" : base, post(read()));
+      state.correcting = null; form.reset(); submit.textContent = "Jodein"; note.textContent = ""; await refreshAll();
+    } catch (ex) { err.textContent = "Error: " + ex.message; }
+  });
+  box.append(el("h2", {textContent:title}), el("div", {class:"sub", textContent:intro}), list, el("details", {}, [el("summary", {textContent:"Naya jodein / sudhaarein"}), form]), err);
+  refresh();
+  return box;
+}
+async function personaOverview(pid) {
+  const [c, t] = await Promise.all([api("/api/v1/personas/" + pid + "/completeness"), api("/api/v1/personas/" + pid + "/timeline")]);
+  const box = $("pOverview"); if (!box) return; box.replaceChildren();
+  box.append(el("h2", {textContent:"Kya maujood hai, kya nahi", style:"margin-top:14px"}),
+    table(["Cheez", "Hai?", "Na hone ka asar", "Vivaran"], c.items.map(i => [i.item, i.present ? "haan" : "NAHI", i.present ? "" : i.effect_if_missing, i.detail || ""])),
+    el("div", {class:"sub", textContent:"Yeh sirf kamiyon ki soochi hai, koi ank ya bharosa-score nahi."}));
+  box.append(el("h2", {textContent:"Samay-rekha", style:"margin-top:14px"}));
+  if (!t.events.length) box.append(el("div", {class:"sub", textContent:"Koi ghatna darj nahi. Khaali avadhi ka matlab sirf 'darj nahi' hai; kuch anuman nahi lagaya jata."}));
+  else box.append(table(["Kab", "Umra", "Ghatna", "Kshetra", "Saboot"], t.events.map(e => [e.date_start ? e.date_start + (e.date_end ? " → " + e.date_end : "") + (e.date_precision === "approximate" ? " (lagbhag)" : "") : "tithi pata nahi",
+    e.age === null ? "—" : e.age, e.title, DOMAIN_HI[e.domain], e.category])));
+  if (t.age_bands.length) box.append(el("div", {class:"sub", style:"margin-top:6px", textContent:"Umra-varg: " + t.age_bands.map(b => b.ages + " (" + b.events.length + ")").join(" · ") + ". Yeh sirf darj ghatnaon ka samooh hai — na bhavishya ke padaav, na aayu ka anuman."}));
+  if (t.predictions.length) box.append(el("h2", {textContent:"Darj forecasts (yeh ghatnayein nahi hain)", style:"margin-top:14px"}),
+    table(["Register (UTC)", "Sawaal", "Category", "Nateeja"], t.predictions.map(f => [day(f.created_at), f.question, f.category, f.superseded ? "revision se badla" : f.occurred === null ? "abhi tay nahi" : (f.occurred ? "hua" : "nahi hua") + " (" + f.verification_class + ")"])));
+}
+async function showPersona(id) {
+  if (!VOCAB) VOCAB = await api("/api/v1/twin/vocabulary");
+  const p = await api("/api/v1/personas/" + id), box = $("pDetail");
+  box.hidden = false; box.replaceChildren(el("h2", {}, [p.alias + " ", el("span", {class:"tag", textContent:p.fact_category})]));
+  box.append(el("div", {class:"sub", textContent:"Profile: " + (p.profile_of === "other" ? "kisi aur ki — sahmati: " + p.authorization_note : "apni") + " · Consents: " + p.consents.map(c => c.purpose + (c.revoked_at ? " (revoked)" : "")).join(", ")}));
+  if (p.is_minor) box.append(el("div", {class:"warn", style:"margin-top:8px", textContent:"Janm tithi ke hisaab se yeh vyakti 18 varsh se kam ka hai. Is profile ke liye koi forecast register nahi hoga."}));
+  box.append(el("div", {id:"pOverview"}));
+  const D = () => sel(DOMAIN_HI), E = () => sel(EV_HI);
+  box.append(twinSection(id, "events", "Jeevan ki ghatnayein", "Jo hua, utni hi tithi ke saath jitni pakki maloom hai. Forecast ya anuman yahan nahi aate.", () => {
+    const title = el("input", {maxLength:300, required:true}), dom = D(), prec = sel(PREC_HI), ds = el("input", {placeholder:"2012-06-30 / 2012-06 / 2012"}), de = el("input", {placeholder:"2014-05-31 (sirf avadhi ke liye)"}),
+      ev = E(), en = el("input", {maxLength:500, placeholder:"kaun sa dastavez? (pushti ke liye zaroori)"}), desc = el("input", {maxLength:2000});
+    return {fields:[field("Ghatna", title), el("div", {class:"row"}, [field("Kshetra", dom), field("Tithi kitni pakki", prec)]), el("div", {class:"row"}, [field("Tithi / shuruaat", ds), field("Ant (avadhi)", de)]),
+        el("div", {class:"row"}, [field("Saboot", ev), field("Saboot ka vivaran", en)]), field("Vivaran (optional)", desc)],
+      read:() => { const b = {title:title.value, domain:dom.value, date_precision:prec.value, evidence_state:ev.value}; if (ds.value.trim()) b.date_start = ds.value.trim(); if (de.value.trim()) b.date_end = de.value.trim();
+        if (en.value.trim()) b.evidence_note = en.value; if (desc.value.trim()) b.description = desc.value; return b; },
+      fillFrom:r => { title.value = r.title; dom.value = r.domain; prec.value = r.date_precision; ds.value = r.date_start || ""; de.value = r.date_end || ""; ev.value = r.evidence_state; en.value = r.evidence_note || ""; desc.value = r.description || ""; }};
+  }, ["Kab", "Ghatna", "Kshetra", "Pakkapan", "Saboot"], r => [r.date_start ? r.date_start + (r.date_end ? " → " + r.date_end : "") : null, r.title, DOMAIN_HI[r.domain], PREC_HI[r.date_precision], EV_HI[r.evidence_state] + (r.evidence_note ? ": " + r.evidence_note : "")]));
+  box.append(twinSection(id, "facts", "Tathya (jo kisi avadhi tak sahi rahe)", "Jaise pesha, shehar, shiksha ka star — kab se kab tak.", () => {
+    const key = el("input", {maxLength:100, required:true, placeholder:"profession / city / …"}), val = el("input", {maxLength:1000, required:true}), vf = el("input", {type:"date"}), vt = el("input", {type:"date"}), ev = E(), en = el("input", {maxLength:500});
+    return {fields:[el("div", {class:"row"}, [field("Kya (key)", key), field("Maan", val)]), el("div", {class:"row"}, [field("Kab se", vf), field("Kab tak", vt)]), el("div", {class:"row"}, [field("Saboot", ev), field("Saboot ka vivaran", en)])],
+      read:() => { const b = {key:key.value, value:val.value, evidence_state:ev.value}; if (vf.value) b.valid_from = vf.value; if (vt.value) b.valid_to = vt.value; if (en.value.trim()) b.evidence_note = en.value; return b; },
+      fillFrom:r => { key.value = r.key; val.value = r.value; vf.value = r.valid_from || ""; vt.value = r.valid_to || ""; ev.value = r.evidence_state; en.value = r.evidence_note || ""; }};
+  }, ["Kya", "Maan", "Kab se", "Kab tak", "Saboot"], r => [r.key, r.value, r.valid_from, r.valid_to, EV_HI[r.evidence_state]]));
+  box.append(twinSection(id, "goals", "Goals (iraade, tathya nahi)", "Jo aap chahte hain. Goal kabhi tathya ya bhavishyavani nahi maana jata.", () => {
+    const title = el("input", {maxLength:300, required:true}), dom = D(), td = el("input", {type:"date"}), st = sel(GS_HI), desc = el("input", {maxLength:2000});
+    return {fields:[field("Goal", title), el("div", {class:"row"}, [field("Kshetra", dom), field("Sthiti", st)]), el("div", {class:"row"}, [field("Lakshya tithi (optional)", td), field("Vivaran (optional)", desc)])],
+      read:() => { const b = {title:title.value, domain:dom.value, status:st.value}; if (td.value) b.target_date = td.value; if (desc.value.trim()) b.description = desc.value; return b; },
+      fillFrom:r => { title.value = r.title; dom.value = r.domain; st.value = r.status; td.value = r.target_date || ""; desc.value = r.description || ""; }};
+  }, ["Goal", "Kshetra", "Lakshya tithi", "Sthiti"], r => [r.title, DOMAIN_HI[r.domain], r.target_date, GS_HI[r.status]]));
+  box.append(el("h2", {textContent:"Profile ke versions", style:"margin-top:18px"}));
+  for (const v of p.versions) box.append(el("details", {}, [el("summary", {textContent:"Version " + v.version_no + " — " + day(v.created_at) + " UTC"}),
+    el("pre", {textContent:JSON.stringify(v.data, null, 2)})]));
+  await personaOverview(id);
+}
+async function exportPersona(id, alias) {
+  const data = await api("/api/v1/personas/" + id + "/export");
+  const a = el("a", {href:URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"})),
+    download:"persona-" + alias.replace(/[^\w-]+/g, "_") + ".json"});
+  a.click(); URL.revokeObjectURL(a.href);
+}
+async function deletePersona(p) {
+  if (!confirm('"' + p.alias + '" aur usse jude saare versions, charts, forecasts aur outcomes hamesha ke liye delete honge. Pakka?')) return;
+  try { await api("/api/v1/personas/" + p.id, {method:"DELETE"}); $("pDetail").hidden = true; await Promise.all([loadPersonas(), loadForecasts()]); }
+  catch (ex) { $("pErr").textContent = "Error: " + ex.message; }
+}
+$("pOf").addEventListener("change", e => { $("pAuthRow").hidden = e.target.value !== "other"; });
+$("pId").addEventListener("change", e => {
+  $("pConsentRow").hidden = !!e.target.value; $("pNewOnly").hidden = !!e.target.value;
+  const p = personas.find(x => x.id === e.target.value); if (p) $("pAlias").value = p.alias;
+});
+$("pForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("pErr").textContent = ""; $("pOk").textContent = "";
+  try {
+    let context; try { context = JSON.parse($("pCtx").value || "{}"); } catch (_) { throw new Error("Context valid JSON nahi hai"); }
+    if (context === null || typeof context !== "object" || Array.isArray(context)) throw new Error("Context ek JSON object hona chahiye, jaise {\"goal\": \"...\"}");
+    const body = {alias:$("pAlias").value.trim(), context};
+    if ($("pBirth").checked) { if (!$("form").reportValidity()) throw new Error("Pehle Kundali tab mein janm vivaran poora bharein"); body.birth = birthBody(); }
+    const id = $("pId").value;
+    if (!id) { body.consent_store_profile = $("pConsent").checked; body.profile_of = $("pOf").value;
+      if (body.profile_of === "other") { body.third_party_authorized = $("pAuth").checked; body.authorization_note = $("pAuthNote").value; } }
+    const r = await api(id ? "/api/v1/personas/" + id + "/versions" : "/api/v1/personas", post(body));
+    $("pOk").textContent = "Version " + r.version_no + " save hua.";
+    await loadPersonas(); $("pId").value = r.id; $("pConsentRow").hidden = true; $("pNewOnly").hidden = true; await showPersona(r.id);
+  } catch (ex) { $("pErr").textContent = "Error: " + ex.message; }
+});
+
+// ---- Knowledge
+let sources = [], versionTarget = null;
+const JOB_HI = {queued:"qatar mein", running:"chal raha hai", succeeded:"safal", failed:"asafal", cancelled:"radd"};
+const STAGE_HI = {received:"mila", validate:"jaanch", acquire:"fetch", extract:"text nikalna", chunk:"tukde", index:"index", publish:"publish", published:"poora"};
+async function loadSources() {
+  sources = await api("/api/v1/sources");
+  fill($("gSource"), sources.map(s => [s.id, s.title]), 0);
+  const box = $("kList"); box.replaceChildren();
+  if (!sources.length) { box.textContent = "Abhi koi source nahi hai."; return; }
+  const t = el("table");
+  t.append(el("tr", {}, ["Title", "Type", "Label", "Review", "Version", "Chunks", "Khaali sections", "SHA-256", ""].map(h => el("th", {textContent:h}))));
+  for (const s of sources) t.append(el("tr", {}, [el("td", {textContent:s.title}), el("td", {textContent:s.source_type}), el("td", {textContent:s.classification}),
+    el("td", {textContent:s.review_state}), el("td", {textContent:"v" + s.latest_version}), el("td", {textContent:String(s.coverage.chunks ?? "—")}),
+    el("td", {textContent:s.coverage.empty_sections ? String(s.coverage.empty_sections.length) : "—"}), el("td", {textContent:s.sha256.slice(0, 12) + "…"}),
+    el("td", {}, [btn("Versions", "ghost", () => showSource(s.id)),
+      btn("Naya version", "ghost", () => { versionTarget = s.id; $("kVerFile").value = ""; $("kVerFile").click(); }),
+      btn("Delete", "danger", async () => {
+        if (!confirm('"' + s.title + '" ke saare versions, rakhi hui original file aur usse jude graph edges delete honge. Pakka?')) return;
+        await api("/api/v1/sources/" + s.id, {method:"DELETE"}); $("sOut").hidden = true; $("kDetail").hidden = true; await Promise.all([loadSources(), loadGraph()]); })])]));
+  box.append(el("div", {class:"scroll"}, t));
+}
+async function showSource(id) {
+  const s = await api("/api/v1/sources/" + id), box = $("kDetail");
+  box.hidden = false; box.replaceChildren(el("h2", {textContent:s.title + " — versions"}));
+  if (s.origin_url) box.append(el("div", {class:"sub", textContent:"Mool URL: " + s.origin_url}));
+  box.append(table(["Version", "File", "Bytes", "Chunks", "Search mein", "Original rakhi", "Bana (UTC)"], s.versions.map(v =>
+    ["v" + v.version_no, v.filename, v.byte_length, v.chunks, v.searchable ? "haan" : "nahi (purana)", v.raw_object_retained ? "haan" : "nahi", day(v.created_at)])));
+  if (s.versions[0].raw_object_retained) box.append(btn("Original download karein", "ghost", async () => {
+    const headers = {}, tok = sessionStorage.getItem("trikalToken"); if (tok) headers.Authorization = "Bearer " + tok;
+    const r = await fetch("/api/v1/sources/" + id + "/original", {headers}); if (!r.ok) return;
+    const a = el("a", {href:URL.createObjectURL(await r.blob()), download:s.versions[0].filename || "original"}); a.click(); URL.revokeObjectURL(a.href); }));
+  box.append(el("div", {class:"sub", style:"margin-top:8px", textContent:"Search sirf sabse naye version mein hoti hai; purane versions ka text itihaas ke liye rakha rehta hai."}));
+}
+async function loadJobs() {
+  const jobs = await api("/api/v1/ingestion-jobs?limit=15"), box = $("jList"); box.replaceChildren();
+  if (!jobs.length) { box.textContent = "Abhi koi job nahi hai."; return jobs; }
+  const t = el("table");
+  t.append(el("tr", {}, ["Shuru (UTC)", "Kya", "Sthiti", "Charan", "Prayas", "Samasya", ""].map(h => el("th", {textContent:h}))));
+  for (const j of jobs) {
+    const actions = [];
+    if (j.can_retry) actions.push(btn("Dobara", "ghost", async () => { await api("/api/v1/ingestion-jobs/" + j.id + "/retry", {method:"POST"}); await watchJobs(); }));
+    if (j.status === "queued" || j.status === "running" || j.can_retry) actions.push(btn("Radd", "danger", async () => { await api("/api/v1/ingestion-jobs/" + j.id + "/cancel", {method:"POST"}); await loadJobs(); }));
+    if (["succeeded", "failed", "cancelled"].includes(j.status)) actions.push(btn("Record hatayein", "ghost", async () => { await api("/api/v1/ingestion-jobs/" + j.id, {method:"DELETE"}); await loadJobs(); }));
+    t.append(el("tr", {}, [el("td", {textContent:day(j.created_at)}), el("td", {class:"wrap", textContent:(j.kind === "url" ? "URL: " + j.url : j.filename) + " → " + j.title}),
+      el("td", {textContent:JOB_HI[j.status] + (j.duplicate ? " (pehle se maujood)" : "")}), el("td", {textContent:STAGE_HI[j.stage] || j.stage}),
+      el("td", {textContent:j.attempts + "/" + j.max_attempts}), el("td", {class:"wrap", textContent:j.error_message ? j.error_message + (j.retryable ? " (dobara koshish ho sakti hai)" : "") : ""}),
+      el("td", {}, actions)]));
+  }
+  box.append(el("div", {class:"scroll"}, t));
+  return jobs;
+}
+let watching = false;
+async function watchJobs() {
+  if (watching) return; watching = true;
+  try {
+    for (let i = 0; i < 300; i++) {
+      const jobs = await loadJobs();
+      if (!jobs.some(j => j.status === "queued" || j.status === "running")) break;
+      await new Promise(r => setTimeout(r, 700));
+    }
+    await loadSources();
+  } finally { watching = false; }
+}
+async function waitForJob(id) {
+  for (let i = 0; i < 400; i++) {
+    const j = await api("/api/v1/ingestion-jobs/" + id);
+    if (["succeeded", "failed", "cancelled"].includes(j.status)) return j;
+    $("kOk").textContent = "Job " + JOB_HI[j.status] + " — charan: " + (STAGE_HI[j.stage] || j.stage) + "…";
+    await new Promise(r => setTimeout(r, 500));
+  }
+  throw new Error("Job abhi tak poora nahi hua; Ingestion jobs list dekhein");
+}
+function jobMessage(j) {
+  if (j.status === "failed") throw new Error(j.error_message + (j.can_retry ? " — Ingestion jobs mein 'Dobara' daba sakte hain" : ""));
+  if (j.status === "cancelled") throw new Error("Job radd kar diya gaya");
+  if (j.duplicate) return "Yahi content pehle se maujood hai — dobara index nahi kiya gaya.";
+  const c = j.coverage;
+  return c.chunks + " chunks index hue" + (c.empty_sections.length ? "; " + c.empty_sections.length + " section mein text nahi mila (" + c.empty_sections.slice(0, 5).join(", ") + ")" : "") + ". Content review/fact-check nahi hua hai.";
+}
+$("kKeep").addEventListener("change", e => { $("kRightsRow").hidden = !e.target.checked; });
+$("kForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("kErr").textContent = ""; $("kOk").textContent = "";
+  const fd = new FormData(); fd.append("file", $("kFile").files[0]); fd.append("title", $("kTitle").value); fd.append("classification", $("kClass").value);
+  if ($("kKeep").checked) { fd.append("retain_original", "true"); fd.append("rights_note", $("kRights").value); }
+  try {
+    const job = await api("/api/v1/ingestion-jobs/upload", {method:"POST", body:fd, headers:{"Idempotency-Key":crypto.randomUUID()}});
+    $("kOk").textContent = "Job qatar mein hai…"; loadJobs();
+    const msg = jobMessage(await waitForJob(job.id));
+    $("kOk").textContent = msg; e.target.reset(); $("kRightsRow").hidden = true;
+  } catch (ex) { $("kOk").textContent = ""; $("kErr").textContent = "Error: " + ex.message; }
+  await Promise.all([loadSources(), loadJobs()]);
+});
+$("kVerFile").addEventListener("change", async e => {
+  if (!e.target.files.length || !versionTarget) return;
+  $("kListErr").textContent = "";
+  const fd = new FormData(); fd.append("file", e.target.files[0]);
+  try {
+    const r = await api("/api/v1/sources/" + versionTarget + "/versions", {method:"POST", body:fd});
+    if (r.duplicate) $("kListErr").textContent = "Yahi content pehle se maujood hai — naya version nahi bana.";
+    await Promise.all([loadSources(), loadJobs()]); await showSource(versionTarget);
+  } catch (ex) { $("kListErr").textContent = "Error: " + ex.message; await loadJobs(); }
+});
+async function loadUrlForm() {
+  const st = await api("/api/v1/system/status"), on = st.url_ingestion === "enabled";
+  $("uFields").hidden = !on;
+  $("uNote").textContent = on ? "Sirf public http/https pages. Private ya local network ke address, login wale pages aur robots.txt se mana kiye gaye pages fetch nahi hote. Page ki copy store nahi hoti, sirf nikala gaya text."
+    : "Band hai. Is server ko internet se page laane dene ke liye ENABLE_URL_INGESTION=true set karke server dobara chalayein.";
+}
+$("uForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("uErr").textContent = ""; $("uOk").textContent = "";
+  if ($("uFields").hidden) return;
+  try {
+    const job = await api("/api/v1/ingestion-jobs/url", post({url:$("uUrl").value, title:$("uTitle").value}));
+    $("uOk").textContent = "Job qatar mein hai…"; loadJobs();
+    let j; for (let i = 0; i < 200; i++) { j = await api("/api/v1/ingestion-jobs/" + job.id); if (["succeeded", "failed", "cancelled"].includes(j.status)) break; await new Promise(r => setTimeout(r, 600)); }
+    $("uOk").textContent = jobMessage(j); $("uUrl").value = ""; $("uTitle").value = "";
+  } catch (ex) { $("uOk").textContent = ""; $("uErr").textContent = "Error: " + ex.message; }
+  await Promise.all([loadSources(), loadJobs()]);
+});
+$("sForm").addEventListener("submit", async e => {
+  e.preventDefault(); const box = $("sOut"); box.hidden = false;
+  try {
+    const r = await api("/api/v1/knowledge/search?q=" + encodeURIComponent($("sQ").value) + "&strategy=" + $("sStrategy").value);
+    $("sNote").textContent = "Method: " + r.method;
+    box.replaceChildren(el("h2", {textContent:r.results.length + ' passage — "' + r.query + '"'}));
+    if (!r.results.length) box.append(el("div", {class:"sub", textContent:"Koi passage kaafi milta-julta nahi mila. Yeh khoj shabdon aur unki vartani par chalti hai, arth par nahi — doosre shabdon mein ya doosri bhasha mein likha jawab chhoot sakta hai."}));
+    for (const h of r.results) box.append(el("div", {class:"hit"}, [el("div", {class:"meta", textContent:h.title + " (v" + h.version_no + ") · " + h.locator + " · " + h.classification + " · " + h.review_state + " · mila: " + h.matched_by.join("+") + (h.similarity !== undefined ? " (samanta " + h.similarity + ")" : "")}), el("div", {textContent:h.body})]));
+  } catch (ex) { box.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+});
+
+// ---- Graph
+let ONT = null;
+const CT_HI = {"calculation-definition":"ganana ki paribhasha", "traditional-interpretation":"paramparik vyakhya", "commentary":"tika", "empirical-finding":"adhyayan ka nateeja", "hypothesis":"parikalpana"};
+async function loadOntology() {
+  if (ONT) return;
+  ONT = await api("/api/v1/graph/ontology");
+  const types = ONT.entity_types.map(t => [t, t]);
+  fill($("gST"), types, 0); fill($("gOT"), types, 0);
+  fill($("gP"), Object.keys(ONT.relations).map(r => [r, r]), 0);
+  fill($("gCT"), Object.keys(ONT.claim_types).map(t => [t, CT_HI[t] + " (" + t + ")"]), 0);
+  $("gCT").value = "traditional-interpretation"; relationHelp();
+}
+function relationHelp() {
+  const r = ONT.relations[$("gP").value];
+  $("gPHelp").textContent = r.description + (r.functional ? " · ek " + r.functional + " ke liye ek hi maan apekshit (alag maan matbhed mein dikhenge)" : "");
+  $("gLabelRow").hidden = $("gP").value !== "ASSOCIATED_WITH";
+}
+$("gP").addEventListener("change", relationHelp);
+const claimText = c => c.subject + " —" + (c.predicate_label || c.predicate) + "→ " + c.object;
+async function loadGraph() {
+  await loadOntology();
+  const params = new URLSearchParams();
+  if ($("gFilter").value) params.set("status", $("gFilter").value);
+  if ($("gHist").checked && !$("gFilter").value) params.set("include_superseded", "true");
+  const [claims, conf, cons] = await Promise.all([api("/api/v1/graph/claims?" + params), api("/api/v1/graph/conflicts"), api("/api/v1/graph/consistency")]);
+  const list = $("gList"); list.replaceChildren();
+  if (!claims.length) list.textContent = "Is filter mein koi claim nahi hai.";
+  else {
+    const t = el("table");
+    t.append(el("tr", {}, ["Subject", "Sambandh", "Object", "Prakar", "School", "Source", "Kahan", "Maanya", "Sthiti", ""].map(h => el("th", {textContent:h}))));
+    for (const c of claims) {
+      const acts = [];
+      if (c.status !== "superseded") {
+        if (c.status !== "reviewed") acts.push(btn("Reviewed", "ghost", () => review(c.id, "reviewed")));
+        if (c.status !== "rejected") acts.push(btn("Reject", "ghost", () => review(c.id, "rejected")));
+        acts.push(btn("Padosi", "ghost", () => showNeighbors(c.subject_id, c.subject)));
+      }
+      acts.push(btn("Delete", "danger", async () => { if (!confirm("Yeh claim hamesha ke liye hatega. Pakka?")) return; await api("/api/v1/graph/claims/" + c.id, {method:"DELETE"}); await loadGraph(); }));
+      t.append(el("tr", {}, [el("td", {textContent:c.subject + " (" + c.subject_type + ")"}), el("td", {textContent:c.predicate_label ? c.predicate_label + " [" + c.predicate + "]" : c.predicate}),
+        el("td", {textContent:c.object + " (" + c.object_type + ")"}), el("td", {textContent:CT_HI[c.claim_type]}), el("td", {textContent:c.school || "—"}),
+        el("td", {textContent:c.source_title + " v" + c.source_version_no + (c.source_stale ? " ⚠ source ka naya version hai" : "")}), el("td", {textContent:c.locator}),
+        el("td", {textContent:(c.valid_from || "…") + " → " + (c.valid_to || "…")}), el("td", {textContent:c.status + (c.review_note ? " — " + c.review_note : "")}), el("td", {}, acts)]));
+    }
+    list.append(el("div", {class:"scroll"}, t));
+  }
+  const cb = $("gConf"); cb.replaceChildren();
+  const groups = [["Darj kiye gaye virodh", conf.recorded, x => x.note || ""], ["Sambhavit matbhed (ek hi school, ek-maan wala sambandh)", conf.potential, x => x.relation],
+    ["Alag schools ke vikalp (matbhed nahi)", conf.school_alternatives, x => x.relation]];
+  let any = false;
+  for (const [title, items, extra] of groups) {
+    if (!items.length) continue; any = true;
+    cb.append(el("h2", {textContent:title + " — " + items.length, style:"font-size:.95rem;margin-top:8px"}));
+    for (const it of items) cb.append(el("div", {class:"hit"}, [el("div", {class:"meta", textContent:extra(it)})].concat(it.claims.map(c =>
+      el("div", {textContent:"• " + claimText(c) + "  — " + c.source_title + ", " + c.locator + (c.school ? " [" + c.school + "]" : "") + " (" + c.status + ")"})))));
+  }
+  if (!any) cb.textContent = "Koi matbhed darj nahi hai.";
+  else cb.append(el("div", {class:"sub", style:"margin-top:8px", textContent:"Matbhed sirf dikhaya jata hai; system yeh tay nahi karta ki kaun sahi hai."}));
+  $("gCons").textContent = cons.counts.entities + " entities, " + cons.counts.claims + " claims · ontology v" + cons.ontology_version + " · " + (cons.consistent ? "graph sangat hai" : "GRAPH ASANGAT: " + JSON.stringify(cons.problems)) +
+    (cons.live_claims_citing_an_older_source_version ? " · " + cons.live_claims_citing_an_older_source_version + " claim purane source-version par tike hain" : "");
+}
+async function review(id, decision) {
+  $("gErr").textContent = "";
+  try { await api("/api/v1/graph/claims/" + id + "/review", post({decision})); await loadGraph(); }
+  catch (ex) { $("gErr").textContent = "Error: " + ex.message; $("gErr").scrollIntoView({block:"nearest"}); }
+}
+async function showNeighbors(entityId, name) {
+  const n = await api("/api/v1/graph/entities/" + entityId + "/neighbors?depth=2"), view = $("gView"); view.replaceChildren();
+  $("gViewNote").textContent = '"' + name + '" se 2 kadam tak: ' + n.entities.length + " entities, " + n.claims.length + " claims" + (n.truncated ? " (seema ke kaaran kata hua)" : "") + ". Rejected aur superseded claims shaamil nahi.";
+  const pos = new Map(), others = n.entities.filter(e => e.id !== entityId);
+  pos.set(entityId, [260, 160]);
+  others.forEach((e, i) => { const a = i * 2 * Math.PI / Math.max(others.length, 1); pos.set(e.id, [260 + 200 * Math.cos(a), 160 + 120 * Math.sin(a)]); });
+  const g = svg("svg", {viewBox:"0 0 520 320", class:"graph", role:"img", "aria-label":"Graph: " + n.entities.length + " entities, " + n.claims.length + " claims"});
+  for (const c of n.claims) { const a = pos.get(c.subject_id), b = pos.get(c.object_id); if (!a || !b) continue;
+    g.append(svg("line", {x1:a[0], y1:a[1], x2:b[0], y2:b[1]}), svg("text", {x:(a[0] + b[0]) / 2, y:(a[1] + b[1]) / 2 - 4}, (c.predicate_label || c.predicate).slice(0, 22))); }
+  for (const e of n.entities) { const a = pos.get(e.id); g.append(svg("circle", {cx:a[0], cy:a[1], r:e.id === entityId ? 10 : 7}), svg("text", {x:a[0], y:a[1] + 22}, e.name.slice(0, 24))); }
+  view.append(g, table(["Doori", "Claim", "Source", "Kahan", "Sthiti"], n.claims.map(c => [c.distance, claimText(c), c.source_title + " v" + c.source_version_no, c.locator, c.status])));
+}
+$("gPrune").addEventListener("click", async () => { const r = await api("/api/v1/graph/entities/prune-unused", {method:"POST"}); await loadGraph(); $("gOk").textContent = r.deleted_entities + " khaali entities hatayi gayin."; });
+$("gFilter").addEventListener("change", () => loadGraph()); $("gHist").addEventListener("change", () => loadGraph());
+$("gForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("gErr").textContent = ""; $("gOk").textContent = "";
+  const body = {subject:{type:$("gST").value, name:$("gS").value}, predicate:$("gP").value, object:{type:$("gOT").value, name:$("gO").value},
+    claim_type:$("gCT").value, source_id:$("gSource").value, locator:$("gL").value};
+  if ($("gPL").value.trim()) body.predicate_label = $("gPL").value;
+  if ($("gSchool").value.trim()) body.school = $("gSchool").value;
+  if ($("gVF").value) body.valid_from = $("gVF").value;
+  if ($("gVT").value) body.valid_to = $("gVT").value;
+  try {
+    const c = await api("/api/v1/graph/claims", post(body));
+    $("gOk").textContent = "Claim juda (candidate): " + claimText(c);
+    for (const id of ["gS", "gO", "gPL", "gL"]) $(id).value = ""; await loadGraph();
+  } catch (ex) { $("gErr").textContent = "Error: " + ex.message; }
+});
+
+// ---- Rules
+const OUT_HI = {present:"maujood", cancelled:"apvaad se nirast", absent:"nahi", indeterminate:"tay nahi ho sakta"};
+const VAL_HI = {"true":"sach", "false":"jhooth", "unknown":"agyaat"};
+function traceNode(t) {
+  const li = el("li");
+  if (t.pred) li.textContent = "[" + VAL_HI[t.value] + "] " + t.pred + " " + JSON.stringify(t.args) + (Object.keys(t.used || {}).length ? "  ← " + JSON.stringify(t.used) : "") + (t.reason ? "  — " + t.reason : "");
+  else { li.textContent = "[" + VAL_HI[t.value] + "] " + t.op + (t.reason ? "  — " + t.reason : ""); const ul = el("ul", {class:"plain"}); for (const c of t.children) ul.append(traceNode(c)); li.append(ul); }
+  return li;
+}
+async function loadRules() {
+  await loadSources();
+  fill($("rSource"), sources.map(x => [x.id, x.title]), 1);
+  if (!$("rVocab").textContent) { const v = await api("/api/v1/rules/vocabulary");
+    $("rVocab").replaceChildren(el("div", {textContent:"Operators: all, any, not · Maan: sach / jhooth / agyaat"}),
+      table(["Predicate", "Arguments", "Matlab"], Object.entries(v.predicates).map(([k, p]) => [k, Object.entries(p.args).map(([a, t]) => a + ":" + t).join(", "), p.doc])),
+      el("div", {textContent:"Graha: " + v.grahas.join(", ") + " · Charts: " + v.charts.join(", ") + " · Rashi: " + v.signs.join(", ")})); }
+  const [list, conf] = await Promise.all([api("/api/v1/rules"), api("/api/v1/rules/conflicts")]);
+  const box = $("rList"); box.replaceChildren();
+  if (!list.length) box.textContent = "Catalogue khaali hai. Koi niyam pehle se nahi bhara gaya.";
+  for (const r of list) {
+    const head = el("summary", {textContent:r.rule_key + " — " + r.title + " [" + r.school + ", " + r.kind + "] · " + (r.active_version ? "reviewed v" + r.active_version : "sirf candidate")});
+    const d = el("details", {}, [head]);
+    for (const v of r.versions) {
+      const acts = [];
+      if (v.status === "candidate") acts.push(btn("Reviewed", "ghost", () => reviewRule(r.rule_key, v.version_no, "reviewed")), btn("Reject", "ghost", () => reviewRule(r.rule_key, v.version_no, "rejected")));
+      if (v.status === "superseded" && v.reviewed_at) acts.push(btn("Is version par wapas jayein", "ghost", async () => { const note = prompt("Wapas jaane ka kaaran?"); if (!note) return;
+        try { await api("/api/v1/rules/" + r.rule_key + "/rollback", post({to_version:v.version_no, note})); await loadRules(); } catch (ex) { $("rErr").textContent = "Error: " + ex.message; } }));
+      d.append(el("div", {class:"hit"}, [el("div", {class:"meta", textContent:"v" + v.version_no + " · " + v.status + " · empirical: " + v.empirical_status + " · source: " + (v.source_title ? v.source_title + ", " + (v.locator || "locator nahi") : "koi nahi") + (v.source_stale ? " ⚠ source ka naya version hai" : "")}),
+        el("pre", {textContent:JSON.stringify(v.condition, null, 1) + (v.exceptions.length ? "\nApvaad: " + JSON.stringify(v.exceptions, null, 1) : "")}),
+        el("div", {textContent:v.interpretation ? "Vyakhya (source ke anusar): " + v.interpretation : "Vyakhya nahi di gayi"}), el("div", {}, acts)]));
+    }
+    d.append(btn("Niyam hatayein", "danger", async () => { if (!confirm('"' + r.rule_key + '" aur uske saare versions hatenge. Pakka?')) return;
+      try { await api("/api/v1/rules/" + r.rule_key, {method:"DELETE"}); await loadRules(); } catch (ex) { $("rErr").textContent = "Error: " + ex.message; } }));
+    box.append(d);
+  }
+  const c = conf.same_condition_different_interpretation;
+  $("rConf").textContent = c.length ? "Ek hi shart, alag vyakhya: " + c.map(g => g.rules.map(x => x.rule_key).join(" vs ")).join("; ") + ". Dono rakhe gaye hain; system chunta nahi." : "";
+}
+async function reviewRule(key, n, decision) {
+  $("rErr").textContent = "";
+  try { await api("/api/v1/rules/" + key + "/versions/" + n + "/review", post({decision})); await loadRules(); }
+  catch (ex) { $("rErr").textContent = "Error: " + ex.message; $("rErr").scrollIntoView({block:"nearest"}); }
+}
+$("rForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("rErr").textContent = ""; $("rOk").textContent = "";
+  try {
+    let condition, exceptions;
+    try { condition = JSON.parse($("rCond").value); exceptions = JSON.parse($("rExc").value || "[]"); } catch (_) { throw new Error("Shart ya apvaad valid JSON nahi hai"); }
+    const body = {rule_key:$("rKey").value.trim(), title:$("rTitle").value, school:$("rSchool").value, kind:$("rKind").value, condition, exceptions};
+    if ($("rInterp").value.trim()) body.interpretation = $("rInterp").value;
+    if ($("rSource").value) body.source_id = $("rSource").value;
+    if ($("rLoc").value.trim()) body.locator = $("rLoc").value;
+    const r = await api("/api/v1/rules", post(body));
+    $("rOk").textContent = 'Niyam "' + r.rule_key + '" candidate ke roop mein save hua.'; await loadRules();
+  } catch (ex) { $("rErr").textContent = "Error: " + ex.message; }
+});
+$("rEval").addEventListener("click", async () => {
+  $("rEvalErr").textContent = ""; const out = $("rOut"); out.replaceChildren();
+  try {
+    if (!$("form").reportValidity()) throw new Error("Pehle Kundali tab mein janm vivaran poora bharein");
+    const r = await api("/api/v1/rules/evaluate", post({birth:birthBody(), include_candidates:$("rCand").checked}));
+    out.append(el("div", {class:"sub", style:"margin:8px 0", textContent:r.rules_evaluated + " niyam chale · " + Object.entries(r.outcome_counts).map(([k, v]) => OUT_HI[k] + ": " + v).join(" · ") + " · sthirta: " + r.stability_check}));
+    if (!r.results.length) out.append(el("div", {class:"sub", textContent:"Chalane layak koi niyam nahi (reviewed niyam nahi hain)."}));
+    for (const x of r.results) {
+      const d = el("details", {}, [el("summary", {textContent:x.rule_key + " → " + OUT_HI[x.outcome] + "  [" + x.category + ", v" + x.version_no + "]"})]);
+      if (x.interpretation) d.append(el("div", {textContent:"Source ke anusar: " + x.interpretation + " — " + (x.citation.source_title || "") + ", " + (x.citation.locator || "")}));
+      if (x.unknown_because.length) d.append(el("div", {class:"warn", textContent:"Tay kyun nahi: " + x.unknown_because.join("; ")}));
+      const ul = el("ul", {class:"plain"}); ul.append(traceNode(x.condition_trace)); d.append(el("div", {class:"sub", textContent:"Shart ka trace:"}), ul);
+      for (const ex of x.exceptions) { const u = el("ul", {class:"plain"}); u.append(traceNode(ex.trace)); d.append(el("div", {class:"sub", textContent:"Apvaad \"" + ex.label + "\": " + VAL_HI[ex.value]}), u); }
+      out.append(d);
+    }
+    out.append(el("div", {class:"sub", style:"margin-top:8px", textContent:"Kisi bhi niyam ko asli nateejon par parkha nahi gaya hai (empirical: untested)."}));
+  } catch (ex) { $("rEvalErr").textContent = "Error: " + ex.message; }
+});
+const FEAT_HI = {lagna_rashi:"Lagna rashi", navamsa_lagna:"Navamsa lagna", dashamsha_lagna:"Dashamsha lagna", moon_rashi:"Chandra rashi", moon_nakshatra:"Chandra nakshatra", moon_pada:"Chandra pada", birth_dasha_lord:"Janm ki Mahadasha", sun_rashi:"Surya rashi"};
+$("rWalk").addEventListener("click", async () => {
+  $("rWalkErr").textContent = ""; const out = $("rWalkOut"); out.replaceChildren(el("div", {class:"sub", textContent:"Ganana ho rahi hai…"}));
+  try {
+    if (!$("form").reportValidity()) throw new Error("Pehle Kundali tab mein janm vivaran poora bharein");
+    const u = await api("/api/v1/charts/uncertainty", post({birth:birthBody(), step_minutes:Number($("rStep").value), time_unknown:$("rUnknown").checked}));
+    out.replaceChildren(el("div", {class:"sub", style:"margin:8px 0", textContent:u.mode + " · " + u.range.from_utc + " se " + u.range.to_utc + " (" + u.range.minutes + " min, " + u.range.samples + " jaanch)"}),
+      table(["Cheez", "Sthir?", "Maan", "Kab badalta hai (UTC)"], Object.entries(u.features).map(([k, f]) => [FEAT_HI[k] || k, f.stable ? "haan" : "NAHI", f.values.join(", "), f.segments.slice(1).map(sg => sg.from_utc.slice(11, 19) + " → " + sg.value).join("; ")])));
+    if (u.rules && u.rules.length) out.append(el("h2", {textContent:"Reviewed niyam is daayre mein", style:"margin-top:12px"}), table(["Niyam", "Sthir?", "Nateeje"], u.rules.map(r => [r.rule_key, r.stable ? "haan" : "NAHI — tay na maanein", r.outcomes_in_range.map(o => OUT_HI[o]).join(", ")])));
+    out.append(el("div", {class:"sub", style:"margin-top:8px", textContent:"Yeh nahi batata ki daayre mein asli samay kaun sa hai; darj samay badla nahi jata. Jaanch ke antar se chhota badlav chhoot sakta hai."}));
+  } catch (ex) { out.replaceChildren(); $("rWalkErr").textContent = "Error: " + ex.message; }
+});
+
+// ---- Forecasts
+const STATUS_HI = {active:"chalu", unresolved:"deadline nikli, outcome baaki", occurred:"hua", "did-not-occur":"nahi hua", superseded:"revision se badla",
+  invalid:"amaanya (sawaal galat)", unverifiable:"pata nahi chal sakta", cancelled:"wapas liya"};
+const VER_HI = {"user-reported":"sirf khud bataya", "confirmed-by-review":"review se pushti", disputed:"vivadit"};
+const num = v => v === null || v === undefined ? "—" : String(Math.round(v * 10000) / 10000);
+async function loadForecasts() {
+  const [fs, m] = await Promise.all([api("/api/v1/forecasts"), api("/api/v1/evaluation/metrics")]);
+  const open = fs.filter(f => f.status === "active" || f.status === "unresolved").map(f => [f.id, short(f.id) + " · " + f.question.slice(0, 50)]);
+  fill($("oF"), open, 0); fill($("fRevise"), open, 1); fill($("vF"), open, 0);
+  fill($("wF"), fs.filter(f => f.occurred !== null && f.status !== "superseded").map(f => [f.id, short(f.id) + " · " + f.question.slice(0, 50)]), 0);
+  const box = $("fList"); box.replaceChildren();
+  if (!fs.length) box.textContent = "Abhi koi forecast register nahi hua.";
+  else {
+    const t = el("table");
+    t.append(el("tr", {}, ["ID", "Persona", "Sawaal", "Category", "P", "Baseline", "Deadline (UTC)", "Sthiti", "Register (UTC)"].map(h => el("th", {textContent:h}))));
+    for (const f of fs) t.append(el("tr", {}, [el("td", {textContent:short(f.id) + (f.prior_forecast_id ? " ← " + short(f.prior_forecast_id) : "")}),
+      el("td", {textContent:f.persona_alias + " v" + f.persona_version_no}), el("td", {class:"wrap", textContent:f.question}), el("td", {textContent:f.category}),
+      el("td", {textContent:num(f.probability)}), el("td", {textContent:num(f.baseline)}), el("td", {textContent:day(f.deadline)}),
+      el("td", {class:"wrap", textContent:STATUS_HI[f.status] + (f.verification ? " (" + VER_HI[f.verification] + ")" : "") + (f.void_reason ? " — " + f.void_reason : "")}), el("td", {textContent:day(f.created_at)})]));
+    box.append(el("div", {class:"scroll"}, t));
+  }
+  const sc = m.status_counts, dl = el("dl");
+  for (const [a, b] of [["Forecast chains", m.forecast_chains], ["Chalu", sc.active], ["Deadline nikli, outcome baaki", sc.unresolved],
+    ["Hua / nahi hua", sc.occurred + " / " + sc["did-not-occur"]], ["Amaanya / pata nahi / wapas liya", sc.invalid + " / " + sc.unverifiable + " / " + sc.cancelled],
+    ["Score hue (probability wale)", m.resolved_scored], ["Brier — latest revision", num(m.brier_latest_revision)], ["Brier — pehla registration", num(m.brier_original_registration)],
+    ["Brier 95% antaraal", m.brier_interval_95.available ? num(m.brier_interval_95.low) + " – " + num(m.brier_interval_95.high) : "nahi diya: " + m.brier_interval_95.reason],
+    ["Log loss (clip " + m.log_loss.clip + ")", num(m.log_loss.value)], ["Calibration error (ECE)", num(m.expected_calibration_error)],
+    ["Baseline ke saath jode", m.paired_n], ["Brier (paired) vs baseline", num(m.paired_brier) + " vs " + num(m.paired_baseline_brier)],
+    ["Skill score (baseline se)", num(m.brier_skill_score_vs_baseline)], ["Brier — sirf review se pushti wale", num(m.brier_confirmed_by_review_only)],
+    ["Brier — vivadit hata kar", num(m.brier_excluding_disputed)], ["Outcome verification", m.outcome_verification]]) dl.append(el("dt", {textContent:a}), el("dd", {textContent:String(b)}));
+  $("mOut").replaceChildren(dl, el("h2", {textContent:"Calibration", style:"margin-top:12px;font-size:.95rem"}),
+    table(["Kahi gayi probability", "Kitne", "Ausat kaha", "Asal mein hua"], m.calibration.map(r => [r.range, r.n, num(r.mean_forecast), r.observed_rate === null ? "—" : Math.round(r.observed_rate * 100) + "%"])),
+    el("div", {class:"sub", style:"margin-top:8px", textContent:"Brier = (probability − outcome)² ka ausat; 0 sabse achha, 0.25 = hamesha 50% bolne jaisa. Skill score 0 se upar = baseline se behtar. Band kiye gaye (amaanya/pata nahi/wapas) forecast gine jaate hain par score nahi hote. " + m.note}));
+}
+$("fCsv").addEventListener("click", async () => {
+  const headers = {}, tok = sessionStorage.getItem("trikalToken"); if (tok) headers.Authorization = "Bearer " + tok;
+  const r = await fetch("/api/v1/forecasts.csv", {headers}); if (!r.ok) return;
+  const a = el("a", {href:URL.createObjectURL(await r.blob()), download:"forecast-registry.csv"}); a.click(); URL.revokeObjectURL(a.href);
+});
+$("vForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("vErr").textContent = "";
+  try { await api("/api/v1/forecasts/" + $("vF").value + "/void", post({state:$("vState").value, reason:$("vReason").value})); e.target.reset(); await loadForecasts(); }
+  catch (ex) { $("vErr").textContent = "Error: " + ex.message; }
+});
+$("wForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("wErr").textContent = "";
+  try { await api("/api/v1/forecasts/" + $("wF").value + "/outcome/reviews", post({verdict:$("wVerdict").value, basis:$("wBasis").value, adjudicator:$("wWho").value})); e.target.reset(); await loadForecasts(); }
+  catch (ex) { $("wErr").textContent = "Error: " + ex.message; }
+});
+$("fRevise").addEventListener("change", e => { $("fPersona").disabled = !!e.target.value; });
+$("fForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("fErr").textContent = ""; $("fOk").textContent = "";
+  try {
+    const body = {question:$("fQ").value, criteria:$("fC").value, deadline:new Date($("fD").value).toISOString(), category:$("fCat").value,
+      probability:$("fP").value === "" ? null : Number($("fP").value), baseline:$("fB").value === "" ? null : Number($("fB").value), basis:$("fBasis").value};
+    const prior = $("fRevise").value;
+    if (!prior) body.persona_id = $("fPersona").value;
+    const r = await api(prior ? "/api/v1/forecasts/" + prior + "/revisions" : "/api/v1/forecasts", post(body));
+    $("fOk").textContent = (prior ? "Revision " : "Forecast ") + short(r.id) + " register hua (persona v" + r.persona_version_no + " par freeze).";
+    e.target.reset(); $("fPersona").disabled = false; await loadForecasts();
+  } catch (ex) { $("fErr").textContent = "Error: " + ex.message; }
+});
+$("oForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("oErr").textContent = "";
+  try {
+    const body = {occurred:$("oOcc").value === "true", evidence:$("oEv").value};
+    if ($("oDate").value) body.actual_date = $("oDate").value;
+    await api("/api/v1/forecasts/" + $("oF").value + "/outcome", post(body));
+    e.target.reset(); await loadForecasts();
+  } catch (ex) { $("oErr").textContent = "Error: " + ex.message; }
+});
+
+// ---- What-if
+const money = (v, cur) => v === null || v === undefined ? "—" : new Intl.NumberFormat("en-IN", {maximumFractionDigits:0}).format(v) + " " + cur;
+const ASSUME_HI = {annual_return_pct:"Return", annual_inflation_pct:"Mehngai", annual_fee_pct:"Fee", monthly_contribution:"Maasik bachat", horizon_months:"Avadhi"};
+async function loadSimulations() {
+  const list = await api("/api/v1/simulations"), box = $("wiSaved"); box.replaceChildren();
+  if (!list.length) { box.textContent = "Abhi koi hisaab save nahi hai."; return; }
+  const t = el("table");
+  t.append(el("tr", {}, ["Save hua (UTC)", "Prakar", "Naam", ""].map(h => el("th", {textContent:h}))));
+  for (const r of list) t.append(el("tr", {}, [el("td", {textContent:day(r.created_at)}), el("td", {textContent:r.kind === "savings" ? "bachat" : "milestone"}), el("td", {textContent:r.label || "—"}),
+    el("td", {}, [btn("Dekhein", "ghost", async () => { const x = await api("/api/v1/simulations/" + r.id); x.kind === "savings" ? showSavings(x.result) : showMilestone(x.result); }),
+      btn("Delete", "danger", async () => { if (!confirm("Yeh save kiya hisaab hatega. Pakka?")) return; await api("/api/v1/simulations/" + r.id, {method:"DELETE"}); await loadSimulations(); })])]));
+  box.append(el("div", {class:"scroll"}, t));
+}
+function showSavingsRange(r) {
+  const cur = r.inputs.currency, q = r.final_after_tax_in_todays_money, box = $("wiOut");
+  box.append(el("h2", {textContent:"Daayre ke saath " + r.runs + " baar dohraane par", style:"margin-top:14px"}),
+    table(["Sthiti", "Tax ke baad — aaj ke paison mein"], [["Sabse kam", money(q.lowest, cur)], ["5% dohraav isse neeche (p5)", money(q.p5, cur)], ["Chauthai (p25)", money(q.p25, cur)],
+      ["Beech ka (p50)", money(q.p50, cur)], ["Teen-chauthai (p75)", money(q.p75, cur)], ["95% isse neeche (p95)", money(q.p95, cur)], ["Sabse zyada", money(q.highest, cur)],
+      ["Ek hi dar par (upar wala hisaab)", money(r.single_value_result_in_todays_money, cur)]]));
+  if (r.share_of_runs_reaching_goal !== null) box.append(el("div", {class:"warn", style:"margin-top:8px", textContent:"In dohraavon mein lakshya tak pahunchne wale: " + (r.share_of_runs_reaching_goal * 100).toFixed(1) + "%. Yeh aapke daayre par nirbhar ginti hai, lakshya milne ki sambhavna nahi."}));
+  const ul = el("ul", {class:"plain"}); for (const l of r.limits) ul.append(el("li", {textContent:l})); box.append(ul);
+}
+function showSavings(r) {
+  const cur = r.inputs.currency, x = r.result, box = $("wiOut");
+  box.replaceChildren(el("h2", {}, ["Nateeja ", el("span", {class:"tag", textContent:r.category})]));
+  const dl = el("dl");
+  for (const [a, b] of [["Aakhir mein rakam", money(x.final_balance, cur)], ["Aapne kul daala", money(x.total_paid_in, cur)], ["Badhat (tax se pehle)", money(x.growth_before_tax, cur)],
+    ["Fee mein gaya", money(x.fees_paid, cur)], ["Tax", money(x.tax_on_gains, cur)], ["Tax ke baad", money(x.final_after_tax, cur)],
+    ["Tax ke baad — aaj ke paison mein", money(x.final_after_tax_in_todays_money, cur)]]) dl.append(el("dt", {textContent:a}), el("dd", {textContent:b}));
+  box.append(dl);
+  if (x.goal_in_todays_money) box.append(el("div", {class:"warn", style:"margin-top:10px", textContent:
+    "Lakshya " + money(x.goal_in_todays_money, cur) + " (aaj ke paison mein): in maanyataon par " + (x.goal_reached ? "mahina " + x.goal_first_reached_in_month + " mein pahunchta hai." : "nahi pahunchta; " + money(x.shortfall_in_todays_money, cur) + " kam rehta hai.") +
+    (r.required_monthly_contribution_for_goal !== null ? " Isi avadhi mein pahunchne ke liye pehle saal ki maasik bachat " + money(r.required_monthly_contribution_for_goal, cur) + " chahiye." : "")}));
+  if (r.scenarios.length > 1) box.append(el("h2", {textContent:"Scenarios ki tulna", style:"margin-top:14px"}),
+    table(["Scenario", "Kya badla", "Aakhir mein", "Aaj ke paison mein (tax ke baad)", "Lakshya"], r.scenarios.map(sc => [sc.name === "base" ? "aapka mool" : sc.name,
+      Object.entries(sc.changes).map(([k, v]) => (ASSUME_HI[k] || k) + " = " + v).join(", ") || "—", money(sc.final_balance, cur), money(sc.final_after_tax_in_todays_money, cur),
+      sc.goal_reached === null ? "—" : sc.goal_reached ? "pahunchta hai" : "nahi"])));
+  box.append(el("h2", {textContent:"Kaun si maanyata sabse zyada asar daalti hai", style:"margin-top:14px"}),
+    table(["Maanyata", "Badlav", "Kam hone par", "Zyada hone par", "Antar"], r.sensitivity.map(sv => [ASSUME_HI[sv.assumption], sv.change, money(sv.lower, cur), money(sv.higher, cur), money(sv.swing, cur)])),
+    el("div", {class:"sub", textContent:"Har pankti mein sirf ek maanyata badli gayi hai; ank aaj ke paison mein, tax ke baad."}));
+  box.append(el("h2", {textContent:"Saal-dar-saal", style:"margin-top:14px"}),
+    table(["Saal", "Maasik bachat", "Kul daala", "Rakam", "Aaj ke paison mein (tax ke baad)"], r.yearly.map(y => [y.years, money(y.monthly_contribution, cur), money(y.paid_in, cur), money(y.balance, cur), money(y.after_tax_in_todays_money, cur)])));
+  const ul = el("ul", {class:"plain"}); for (const l of r.limits) ul.append(el("li", {textContent:l}));
+  box.append(el("h2", {textContent:"Is hisaab ki seemayein", style:"margin-top:14px"}), ul, el("div", {class:"sub", textContent:r.probability_note}));
+}
+function showMilestone(r) {
+  const box = $("wiOut");
+  box.replaceChildren(el("h2", {}, ["Nateeja ", el("span", {class:"tag", textContent:r.category})]),
+    el("div", {textContent:(r.inputs.label ? r.inputs.label + ": " : "") + r.result.hours_remaining + " ghante baaki, lagbhag " + r.result.calendar_weeks + " hafte, is raftaar par " + r.result.finish_date + " tak."}),
+    el("h2", {textContent:"Raftaar badalne par", style:"margin-top:14px"}), table(["Har hafte ghante", "Hafte", "Poora hone ki tithi"], r.pace_variations.map(v => [v.hours_per_week, v.calendar_weeks, v.finish_date])));
+  const ul = el("ul", {class:"plain"}); for (const l of r.limits) ul.append(el("li", {textContent:l})); box.append(ul);
+}
+$("wiForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("wiErr").textContent = "";
+  const n = id => Number($(id).value || 0);
+  const inputs = {starting_amount:n("wiStart"), monthly_contribution:n("wiMonthly"), contribution_step_up_pct:n("wiStep"), annual_return_pct:n("wiReturn"),
+    annual_inflation_pct:n("wiInfl"), annual_fee_pct:n("wiFee"), tax_on_gains_pct:n("wiTax"), goal_amount_today:n("wiGoal"), horizon_months:Math.round(n("wiYears") * 12)};
+  const variants = {};
+  if ($("wiAltReturn").value !== "") variants["return " + $("wiAltReturn").value + "%"] = {annual_return_pct:n("wiAltReturn")};
+  if ($("wiAltMonthly").value !== "") variants["maasik bachat " + $("wiAltMonthly").value] = {monthly_contribution:n("wiAltMonthly")};
+  try {
+    showSavings(await api("/api/v1/simulations/savings", post({inputs, variants, save:$("wiSave").checked}))); if ($("wiSave").checked) await loadSimulations();
+    const ranges = {}, has = (a, b) => $(a).value !== "" && $(b).value !== "";
+    if (has("wiRetLow", "wiRetHigh")) ranges.annual_return_pct = {low:n("wiRetLow"), high:n("wiRetHigh")};
+    if (has("wiInfLow", "wiInfHigh")) ranges.annual_inflation_pct = {low:n("wiInfLow"), high:n("wiInfHigh")};
+    if (Object.keys(ranges).length) showSavingsRange(await api("/api/v1/simulations/savings/range", post({inputs, ranges})));
+  }
+  catch (ex) { $("wiErr").textContent = "Error: " + ex.message; }
+});
+$("msForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("msErr").textContent = "";
+  const inputs = {total_hours:Number($("msTotal").value), hours_done:Number($("msDone").value || 0), hours_per_week:Number($("msPace").value), weeks_off_per_year:Number($("msOff").value || 0), start_date:$("msStart").value, label:$("msLabel").value};
+  try { showMilestone(await api("/api/v1/simulations/milestone", post({inputs}))); } catch (ex) { $("msErr").textContent = "Error: " + ex.message; }
+});
+
+// ---- Learning
+const FB_HI = {"source-correction":"Source ki jaankari galat", "extraction-error":"Nikala gaya text galat", "calculation-error":"Ganana galat lagi", "retrieval-miss":"Search mein nahi mila",
+  "factual-correction":"Persona ka tathya galat", "interpretation-dispute":"Vyakhya par aapatti", "outcome-evidence":"Nateeje ka naya saboot", usability:"Software ka istemal (sahi-galat ka saboot nahi)"};
+const KIND_HI = {"rule-change":"Niyam badalna", "claim-change":"Graph claim badalna", "calculation-fix":"Ganana sudhaarna", "retrieval-setting":"Search setting", "source-update":"Source badalna", documentation:"Shabd / dastavez"};
+const FBS_HI = {open:"khula", triaged:"dekha gaya", resolved:"hal hua", rejected:"asweekar"}, LCS_HI = {candidate:"prastaav", evaluated:"jaanch darj", approved:"manzoor", rejected:"asweekar"};
+let LVOCAB = null;
+async function loadLearning() {
+  if (!LVOCAB) { LVOCAB = await api("/api/v1/learning/vocabulary");
+    fill($("fbType"), Object.keys(LVOCAB.feedback_types).map(t => [t, FB_HI[t]]), 0); fill($("fbTarget"), LVOCAB.target_types.map(t => [t, t]), 0); $("fbTarget").value = "application";
+    fill($("lcKind"), Object.keys(LVOCAB.candidate_kinds).map(t => [t, KIND_HI[t]]), 0); }
+  const [fb, lc, sm] = await Promise.all([api("/api/v1/feedback"), api("/api/v1/learning/candidates"), api("/api/v1/learning/summary")]);
+  fill($("lcFeedback"), fb.map(f => [f.id, FB_HI[f.type] + ": " + f.text.slice(0, 60)]), 0);
+  $("lrnSummary").textContent = "Feedback — " + Object.entries(sm.feedback_by_status).map(([k, v]) => FBS_HI[k] + ": " + v).join(", ") + " · Prastaav — " + Object.entries(sm.candidates_by_status).map(([k, v]) => LCS_HI[k] + ": " + v).join(", ") +
+    " · laagu darj: " + sm.approved_and_applied + ". " + sm.learning_level_reached;
+  const fbox = $("fbList"); fbox.replaceChildren();
+  if (!fb.length) fbox.textContent = "Abhi koi feedback nahi.";
+  else { const t = el("table"); t.append(el("tr", {}, ["Kab (UTC)", "Prakar", "Kis par", "Kya", "Sthiti", ""].map(h => el("th", {textContent:h}))));
+    for (const f of fb) { const acts = [];
+      if (f.status === "open") acts.push(btn("Dekha", "ghost", () => fbStatus(f.id, "triaged")));
+      if (f.status === "open" || f.status === "triaged") acts.push(btn("Hal hua", "ghost", () => { const n = prompt("Kaise hal hua?"); if (n) fbStatus(f.id, "resolved", n); }), btn("Asweekar", "ghost", () => { const n = prompt("Kyun asweekar?"); if (n) fbStatus(f.id, "rejected", n); }));
+      acts.push(btn("Delete", "danger", async () => { if (!confirm("Yeh feedback hatega. Pakka?")) return; await api("/api/v1/feedback/" + f.id, {method:"DELETE"}); await loadLearning(); }));
+      t.append(el("tr", {}, [el("td", {textContent:day(f.created_at)}), el("td", {class:"wrap", textContent:FB_HI[f.type]}), el("td", {textContent:f.target_type + (f.target_id ? " " + f.target_id : "")}),
+        el("td", {class:"wrap", textContent:f.text}), el("td", {class:"wrap", textContent:FBS_HI[f.status] + (f.resolution ? " — " + f.resolution : "")}), el("td", {}, acts)])); }
+    fbox.append(el("div", {class:"scroll"}, t)); }
+  const cbox = $("lcList"); cbox.replaceChildren();
+  if (!lc.length) cbox.textContent = "Abhi koi prastaav nahi.";
+  for (const c of lc) {
+    const d = el("details", {}, [el("summary", {textContent:c.title + " — " + KIND_HI[c.kind] + " · " + LCS_HI[c.status] + (c.applied_reference ? " · laagu: " + c.applied_reference : "")})]);
+    d.append(el("div", {class:"sub", textContent:"Tark: " + c.rationale}), el("div", {class:"sub", textContent:"Badlav: " + (c.proposed_change.description || JSON.stringify(c.proposed_change))}));
+    if (c.feedback.length) d.append(el("div", {class:"sub", textContent:"Aadhaar: " + c.feedback.map(f => FB_HI[f.type]).join("; ")}));
+    if (c.evaluation) d.append(el("div", {class:c.evaluation.supports_change ? "sub" : "warn", textContent:"Jaanch: " + c.evaluation.method + " → " + c.evaluation.result + " (" + (c.evaluation.supports_change ? "badlav ke paksh mein" : "badlav ke paksh mein NAHI") + ")" + (c.evaluation.caution ? " · " + c.evaluation.caution : "")}));
+    if (c.decision_note) d.append(el("div", {class:"sub", textContent:"Faisla: " + c.decision_note + (c.overrode_evaluation ? " (jaanch ke khilaf jaakar manzoor)" : "")}));
+    const acts = [];
+    if (c.status === "candidate" || c.status === "evaluated") {
+      acts.push(btn("Jaanch darj karein", "ghost", async () => { const method = prompt("Kya jaancha gaya?"); if (!method) return; const result = prompt("Kya nikla?"); if (!result) return;
+        const supports = confirm("Kya nateeja badlav ke paksh mein hai? (OK = haan, Cancel = nahi)");
+        await lcCall("/api/v1/learning/candidates/" + c.id + "/evaluation", {method, result, supports_change:supports}); }));
+      acts.push(btn("Manzoor", "ghost", () => { const n = prompt("Manzoori ka kaaran?"); if (n) lcCall("/api/v1/learning/candidates/" + c.id + "/decision", {decision:"approved", note:n}); }));
+      acts.push(btn("Asweekar", "ghost", () => { const n = prompt("Asweekar karne ka kaaran?"); if (n) lcCall("/api/v1/learning/candidates/" + c.id + "/decision", {decision:"rejected", note:n}); }));
+    }
+    if (c.status === "approved" && !c.applied_reference) acts.push(btn("Kahan laagu kiya, darj karein", "ghost", () => { const n = prompt("Badlav kahan kiya gaya? (jaise: rule xyz version 3)"); if (n) lcCall("/api/v1/learning/candidates/" + c.id + "/applied", {reference:n}); }));
+    acts.push(btn("Delete", "danger", async () => { if (!confirm("Yeh prastaav record se hatega. Pakka?")) return; await api("/api/v1/learning/candidates/" + c.id, {method:"DELETE"}); await loadLearning(); }));
+    d.append(el("div", {style:"margin-top:6px"}, acts)); cbox.append(d);
+  }
+}
+async function fbStatus(id, status, resolution) { await api("/api/v1/feedback/" + id + "/status", post({status, resolution})); await loadLearning(); }
+async function lcCall(path, body) {
+  $("lcListErr").textContent = "";
+  try { const r = await api(path, post(body)); await loadLearning(); if (r.what_happens_now) $("lcListErr").textContent = r.what_happens_now; }
+  catch (ex) { $("lcListErr").textContent = "Error: " + ex.message; }
+}
+$("fbForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("fbErr").textContent = "";
+  try { const body = {type:$("fbType").value, target_type:$("fbTarget").value, text:$("fbText").value}; if ($("fbTargetId").value.trim()) body.target_id = $("fbTargetId").value.trim();
+    await api("/api/v1/feedback", post(body)); $("fbText").value = ""; $("fbTargetId").value = ""; await loadLearning(); }
+  catch (ex) { $("fbErr").textContent = "Error: " + ex.message; }
+});
+$("lcForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("lcErr").textContent = "";
+  try { await api("/api/v1/learning/candidates", post({kind:$("lcKind").value, title:$("lcTitle").value, rationale:$("lcWhy").value, proposed_change:{description:$("lcChange").value},
+      feedback_ids:[...$("lcFeedback").selectedOptions].map(o => o.value)}));
+    for (const id of ["lcTitle", "lcWhy", "lcChange"]) $(id).value = ""; await loadLearning(); }
+  catch (ex) { $("lcErr").textContent = "Error: " + ex.message; }
+});
+
+// ---- Research
+const EX_HI = {draft:"draft", registered:"registered (khula)", concluded:"samaapt", abandoned:"chhoda gaya"};
+const FIND_HI = {supported:"samarthan mila", "not-supported":"samarthan nahi mila", inconclusive:"anirnayak"};
+let EXVOCAB = null, experiments = [];
+async function loadResearch() {
+  if (!EXVOCAB) { EXVOCAB = await api("/api/v1/experiments/vocabulary"); const arms = Object.entries(EXVOCAB.arms).map(([k, v]) => [k, k + " — " + v]);
+    fill($("exBase"), arms, 0); fill($("exTest"), arms, 0); $("exBase").value = "A"; $("exTest").value = "B"; }
+  const [list, reg, fs] = await Promise.all([api("/api/v1/experiments"), api("/api/v1/experiments/findings"), api("/api/v1/forecasts")]);
+  experiments = list;
+  fill($("enExp"), list.filter(e => e.status === "registered").map(e => [e.id, e.title]), 0);
+  fill($("enForecast"), fs.filter(f => (f.status === "active" || f.status === "unresolved") && f.probability !== null).map(f => [f.id, short(f.id) + " · p=" + f.probability + " · " + f.question.slice(0, 40)]), 0);
+  await armOptions();
+  const box = $("exList"); box.replaceChildren();
+  if (!list.length) box.textContent = "Abhi koi experiment nahi.";
+  else { const t = el("table"); t.append(el("tr", {}, ["Sheershak", "Design", "Sthiti", "Jude forecast", "Nateeja", ""].map(h => el("th", {textContent:h}))));
+    for (const e of list) { const acts = [btn("Dekhein", "ghost", () => showExperiment(e.id))];
+      if (e.status === "draft") acts.push(btn("Register (lock)", "ghost", async () => { if (!confirm("Register karne ke baad yojana badli ya mitayi nahi ja sakegi. Pakka?")) return; await exCall("/api/v1/experiments/" + e.id + "/register", null); }),
+        btn("Delete draft", "danger", async () => { await api("/api/v1/experiments/" + e.id, {method:"DELETE"}); await loadResearch(); }));
+      if (e.status === "registered") acts.push(
+        btn("Samaapt karein", "ghost", async () => { const f = prompt("Nateeja likhein: supported / not-supported / inconclusive"); if (!f) return; const sm = prompt("Kya mila, sankshep mein?"); if (!sm) return;
+          await exCall("/api/v1/experiments/" + e.id + "/conclude", {finding:f.trim(), summary:sm}); }),
+        btn("Chhod dein", "ghost", async () => { const r = prompt("Chhodne ka kaaran?"); if (r) await exCall("/api/v1/experiments/" + e.id + "/abandon", {reason:r}); }));
+      t.append(el("tr", {}, [el("td", {class:"wrap", textContent:e.title}), el("td", {textContent:e.design}), el("td", {textContent:EX_HI[e.status]}), el("td", {textContent:String(e.enrolled)}),
+        el("td", {textContent:e.finding ? FIND_HI[e.finding] : "—"}), el("td", {}, acts)])); }
+    box.append(el("div", {class:"scroll"}, t)); }
+  const c = reg.counts;
+  $("exFindings").textContent = "Samarthan mila: " + c.supported + " · nahi mila: " + c["not-supported"] + " · anirnayak: " + c.inconclusive + " · chhode gaye: " + c.abandoned + ". Saare samaapt experiment gine jaate hain, woh bhi jinhone parikalpana ka samarthan nahi kiya.";
+}
+async function armOptions() {
+  const id = $("enExp").value; if (!id) { fill($("enArm"), [], 0); return; }
+  const e = await api("/api/v1/experiments/" + id); fill($("enArm"), e.protocol.arms.map(a => [a.code, a.code + " — " + a.name]), 0);
+}
+$("enExp").addEventListener("change", () => armOptions());
+async function exCall(path, body) {
+  $("exListErr").textContent = "";
+  try { await api(path, body ? post(body) : {method:"POST"}); await loadResearch(); } catch (ex) { $("exListErr").textContent = "Error: " + ex.message; }
+}
+async function showExperiment(id) {
+  const [e, a] = await Promise.all([api("/api/v1/experiments/" + id), api("/api/v1/experiments/" + id + "/analysis")]), box = $("exDetail"), p = e.protocol;
+  box.hidden = false; box.replaceChildren(el("h2", {textContent:e.title + " — " + EX_HI[e.status]}));
+  const dl = el("dl");
+  for (const [k, v] of [["Sawaal", p.question], ["Parikalpana", p.hypothesis], ["Design", p.design], ["Baseline / test arm", p.baseline_arm + " / " + p.test_arm],
+    ["Zaroori jode", p.min_paired_cases], ["Antaraal ka star", p.interval_level], ["Vishleshan yojana", p.analysis_plan],
+    ["Yojana ka hash", e.protocol_sha256 ? e.protocol_sha256.slice(0, 16) + "… (" + (e.protocol_unchanged_since_registration ? "badli nahi" : "BADLI GAYI") + ")" : "abhi register nahi"]]) dl.append(el("dt", {textContent:k}), el("dd", {textContent:String(v)}));
+  box.append(dl, table(["Arm", "Kya jaankari", "Jude", "Nateeja aaya", "Brier"], p.arms.map(x => [x.code + " — " + x.name, x.information_access, a.arms[x.code].enrolled, a.arms[x.code].resolved, num(a.arms[x.code].brier)])));
+  for (const [code, cmp] of Object.entries(a.comparisons)) box.append(el("div", {class:"warn", style:"margin-top:8px", textContent:"Arm " + code + " banaam " + cmp.against + ": " + cmp.paired_cases + " jode · ausat Brier antar " + num(cmp.mean_brier_difference) +
+    (cmp.interval.available ? " · antaraal " + num(cmp.interval.low) + " se " + num(cmp.interval.high) : " · antaraal nahi: " + cmp.interval.reason) + " · nishkarsh: " + cmp.verdict}));
+  if (e.conclusion) box.append(el("div", {style:"margin-top:8px", textContent:(e.conclusion.finding ? "Darj nateeja: " + FIND_HI[e.conclusion.finding] + " — " : "Chhodne ka kaaran: ") + e.conclusion.summary}));
+  const ul = el("ul", {class:"plain"}); for (const c of a.cautions) ul.append(el("li", {textContent:c})); box.append(el("div", {class:"sub", textContent:a.difference_sign}), ul);
+}
+$("exForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("exErr").textContent = "";
+  const protocol = {title:$("exTitle").value, question:$("exQ").value, hypothesis:$("exH").value, design:$("exDesign").value,
+    arms:[{code:$("exBase").value, information_access:$("exBaseAccess").value}, {code:$("exTest").value, information_access:$("exTestAccess").value}],
+    baseline_arm:$("exBase").value, test_arm:$("exTest").value, min_paired_cases:Number($("exMin").value), analysis_plan:$("exPlan").value};
+  try { const r = await api("/api/v1/experiments", post({protocol})); for (const id of ["exTitle", "exQ", "exH", "exBaseAccess", "exTestAccess"]) $(id).value = ""; await loadResearch(); await showExperiment(r.id); }
+  catch (ex) { $("exErr").textContent = "Error: " + ex.message; }
+});
+$("enForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("enErr").textContent = "";
+  try { await api("/api/v1/experiments/" + $("enExp").value + "/enrolments", post({forecast_id:$("enForecast").value, arm:$("enArm").value, case_key:$("enCase").value})); const id = $("enExp").value; await loadResearch(); $("enExp").value = id; await armOptions(); await showExperiment(id); }
+  catch (ex) { $("enErr").textContent = "Error: " + ex.message; }
+});
+
+// ---- Reports
+const DEPTH_HI = {concise:"sankshipt", standard:"standard", research:"research"};
+async function authedBlob(path) {
+  const headers = {}, tok = sessionStorage.getItem("trikalToken"); if (tok) headers.Authorization = "Bearer " + tok;
+  const r = await fetch(path, {headers}); if (!r.ok) throw new Error("HTTP " + r.status); return r.blob();
+}
+async function loadReports() {
+  await loadPersonas();
+  fill($("repPersona"), personas.map(p => [p.id, p.alias + " (v" + p.latest_version + ")"]), 1);
+  const list = await api("/api/v1/reports"), box = $("repList"); box.replaceChildren();
+  if (!list.length) { box.textContent = "Abhi koi report nahi bani."; return; }
+  const t = el("table");
+  t.append(el("tr", {}, ["Bani (UTC)", "Kiske liye", "Gehrai", "Bhasha", "SHA-256", ""].map(h => el("th", {textContent:h}))));
+  for (const r of list) t.append(el("tr", {}, [el("td", {textContent:day(r.created_at)}), el("td", {textContent:r.persona_alias || "bina persona"}), el("td", {textContent:DEPTH_HI[r.depth]}),
+    el("td", {textContent:r.language}), el("td", {textContent:r.content_sha256.slice(0, 12) + "…" + (r.regenerated_from ? " (dobara bani)" : "")}), el("td", {}, [
+      btn("Saar dekhein", "ghost", () => showReport(r.id)),
+      btn("CSV", "ghost", async () => { const b = await authedBlob("/api/v1/reports/" + r.id + "/csv"); const a = el("a", {href:URL.createObjectURL(b), download:"report-" + r.id.slice(0, 8) + ".csv"}); document.body.append(a); a.click(); a.remove(); }),
+      btn("Kholein / print", "ghost", async () => { const b = await authedBlob("/api/v1/reports/" + r.id + "/html?chart=" + chartStyle()); window.open(URL.createObjectURL(b), "_blank", "noopener"); }),
+      btn("JSON", "ghost", async () => { const data = await api("/api/v1/reports/" + r.id); const a = el("a", {href:URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"})), download:"report-" + r.id.slice(0, 8) + ".json"}); a.click(); URL.revokeObjectURL(a.href); }),
+      btn("Dobara banayein", "ghost", async () => { try { const body = {depth:r.depth, language:r.language, regenerated_from:r.id};
+          if (r.persona_id) body.persona_id = r.persona_id; else { if (!$("form").reportValidity()) throw new Error("Kundali tab mein janm vivaran bharein"); body.birth = birthBody(); }
+          await api("/api/v1/reports", post(body)); await loadReports(); } catch (ex) { $("repErr").textContent = "Error: " + ex.message; } }),
+      btn("Delete", "danger", async () => { if (!confirm("Yeh report hamesha ke liye hategi. Pakka?")) return; await api("/api/v1/reports/" + r.id, {method:"DELETE"}); $("repView").hidden = true; await loadReports(); })])]));
+  box.append(el("div", {class:"scroll"}, t));
+}
+async function showReport(id) {
+  const r = await api("/api/v1/reports/" + id), box = $("repView"), lang = r.language;
+  const ST = {included:"shaamil", unavailable:"uplabdh nahi", omitted:"is gehrai mein nahi"};
+  box.hidden = false; box.replaceChildren(el("h2", {textContent:"Report ka saar"}),
+    el("div", {class:"sub", textContent:"ID " + r.id + " · " + day(r.created_at) + " UTC · content jaisa bana tha waisa hai: " + (r.integrity_ok ? "haan (hash milta hai)" : "NAHI — content badla gaya hai")}),
+    el("div", {class:"warn", style:"margin:8px 0", textContent:r.sections[0].content.what_this_is}),
+    table(["#", "Hissa", "Sthiti", "Prakar / kaaran"], r.sections.map(x => [x.no, x.title[lang], ST[x.status], x.status === "included" ? (x.category || "") : x.reason])));
+}
+$("repForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("repErr").textContent = ""; $("repOk").textContent = "";
+  try {
+    const body = {depth:$("repDepth").value, language:$("repLang").value};
+    if ($("repDate").value) body.transit_date = $("repDate").value;
+    if ($("repPersona").value) body.persona_id = $("repPersona").value;
+    else { if (!$("form").reportValidity()) throw new Error("Pehle Kundali tab mein janm vivaran poora bharein, ya koi persona chunein"); body.birth = birthBody(); }
+    const r = await api("/api/v1/reports", post(body));
+    const inc = r.sections.filter(x => x.status === "included").length, un = r.sections.filter(x => x.status === "unavailable").length;
+    $("repOk").textContent = "Report bani: " + inc + " hisse shaamil, " + un + " uplabdh nahi.";
+    await loadReports(); await showReport(r.id);
+  } catch (ex) { $("repErr").textContent = "Error: " + ex.message; }
+});
+
+// ---- System
+async function loadSystem() {
+  loadScheduler().catch(() => {}); loadReminders().catch(() => {});
+  const s = await api("/api/v1/system/status"), box = $("sysOut"); box.replaceChildren();
+  const dl = el("dl");
+  for (const [a, b] of [["Version", s.version], ["Environment", s.environment], ["Mode", s.mode], ["Access control", s.auth],
+    ["Database", s.database + ", schema v" + s.schema_version], ["External providers", s.external_providers],
+    ["Search index", s.search_index.vectors + " vectors / " + s.search_index.chunks + " passages — " + (s.search_index.consistent ? "sangat" : "ASANGAT, reindex chahiye") + " · model " + s.search_index.model],
+    ["URL ingestion", s.url_ingestion], ["Background worker", s.background_worker], ["Upload formats", s.supported_upload_formats.join(" ")]]) dl.append(el("dt", {textContent:a}), el("dd", {textContent:String(b)}));
+  box.append(dl, el("div", {class:"stats", style:"margin:12px 0"}, Object.entries(s.counts).map(([k, v]) => el("div", {class:"stat"}, [el("strong", {textContent:String(v)}), k]))));
+  for (const [title, items] of [["Bana hua aur test hua", s.implemented], ["Abhi nahi bana", s.not_implemented]]) {
+    const ul = el("ul", {class:"plain"}); for (const i of items) ul.append(el("li", {textContent:i}));
+    box.append(el("h2", {textContent:title, style:"margin-top:14px"}), ul);
+  }
+}
+
+$("numForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("numErr").textContent = ""; $("numOut").replaceChildren();
+  const body = {system:$("numSystem").value};
+  if ($("numName").value.trim()) body.name = $("numName").value.trim();
+  if ($("numDate").value) body.birth_date = $("numDate").value;
+  try {
+    const r = await api("/api/v1/numerology", post(body)), rows = [], chain = x => x.reduction_steps.join(" → ");
+    if (r.name) {
+      rows.push(["Saare akshar", r.name.letters.map(l => l.letter + "=" + l.value).join(" "), chain(r.name.all_letters)],
+        ["Swar (A E I O U)", "", chain(r.name.vowels)], ["Vyanjan", "", chain(r.name.consonants)]);
+      if (r.name.ignored_letters.length) rows.push(["Gine nahi gaye akshar", r.name.ignored_letters.join(" "), ""]);
+    }
+    if (r.birth) rows.push(["Moolank (din)", r.birth.date, chain(r.birth.day_number)], ["Bhagyank (poori tithi)", r.birth.date, chain(r.birth.full_date_number)]);
+    $("numOut").append(table(["Kya", "Kis se", "Jod → ek ank tak"], rows), el("div", {class:"sub", style:"margin-top:8px", textContent:r.evidence_note}));
+  } catch (ex) { $("numErr").textContent = "Error: " + ex.message; }
+});
+
+let aiCurrent = null;
+async function loadAi() {
+  const st = await api("/api/v1/ai/status");
+  $("aiStatus").textContent = "Automatic provider: " + (st.automated_providers.length ? st.automated_providers.map(p => p + " (" + st.provider_details[p].model + ")").join(", ") : "koi nahi") + " · " + st.automated_providers_note + " · Is mahine kharch: " + st.spent_this_month + " " + st.policy.currency;
+  $("aiChartNote").textContent = st.chart_privacy_note;
+  const sel = $("aiProvider"), keep = sel.value; sel.replaceChildren(el("option", {value:"manual", textContent:"Haath se (main khud chipkaunga)"}));
+  for (const p of st.automated_providers) sel.append(el("option", {value:p, textContent:p + " (" + st.provider_details[p].model + ")"}));
+  sel.value = [...sel.options].some(o => o.value === keep) ? keep : "manual";
+  const pol = st.policy; $("aiAllow").checked = pol.allow_automated; $("aiPurClaims").checked = pol.allowed_purposes.includes("claim_extraction");
+  $("aiPurChart").checked = pol.allowed_purposes.includes("chart_explanation"); $("aiBudget").value = pol.monthly_budget; $("aiCurrency").value = pol.currency;
+  fill($("aiSource"), sources.map(x => [x.id, x.title]), 0);
+  await loadAiPassages();
+}
+async function loadAiPassages() {
+  const sid = $("aiSource").value; $("aiChunk").replaceChildren();
+  if (!sid) return;
+  const ps = await api("/api/v1/ai/passages?source_id=" + encodeURIComponent(sid));
+  for (const p of ps) $("aiChunk").append(el("option", {value:String(p.chunk_id), textContent:p.locator + " — " + p.preview.slice(0, 60)}));
+}
+function showAi(r) {
+  aiCurrent = r; $("aiWork").hidden = false; $("aiPrompt").value = r.prompt;
+  $("aiSend").hidden = !(r.provider !== "manual" && r.status === "prepared");
+  $("aiCheck").hidden = r.provider !== "manual";
+  if (r.status === "failed") $("aiErr").textContent = "Nahi hua: " + r.failure;
+  $("aiMeta").textContent = "Chhupaye gaye hisse: " + r.redactions + " · SHA-256 " + r.prompt_sha256.slice(0, 16) + "… · sthiti: " + r.status;
+  const box = $("aiOut"); box.replaceChildren();
+  if (r.status !== "answered") return;
+  if (r.purpose === "chart_explanation") { box.append(el("div", {class:"warn", textContent:r.label}), el("div", {style:"white-space:pre-wrap;margin-top:8px", "data-no-i18n":"", textContent:r.response}), el("div", {class:"sub", textContent:"Kharch: " + r.cost})); return; }
+  if (r.proposals.parse_error) { box.append(el("div", {class:"err", textContent:"Jawab padha nahi ja saka: " + r.proposals.parse_error})); return; }
+  if (!r.proposals.items.length) { box.append(el("div", {class:"sub", textContent:"Jawab mein koi prastaav nahi hai."})); return; }
+  box.append(el("div", {class:"warn", textContent:r.label}), table(["Subject", "Sambandh", "Object", "Uddharan", "Jaanch", ""], r.proposals.items.map(x =>
+    [x.subject ? x.subject.type + ": " + x.subject.name : "—", (x.predicate || "—") + (x.predicate_label ? " (" + x.predicate_label + ")" : ""), x.object ? x.object.type + ": " + x.object.name : "—",
+     x.quote || "—", x.acceptable ? "theek" : x.problems.join("; "),
+     x.accepted_claim_id ? el("span", {textContent:"candidate bana"}) : x.acceptable ? btn("Candidate claim banayein", "", () =>
+       api("/api/v1/ai/requests/" + r.id + "/proposals/" + x.index + "/accept", {method:"POST"}).then(() => api("/api/v1/ai/requests/" + r.id)).then(showAi).catch(ex => { $("aiErr").textContent = "Error: " + ex.message; })) : el("span", {textContent:"—"})])));
+}
+$("aiSource").addEventListener("change", () => loadAiPassages().catch(ex => { $("aiErr").textContent = "Error: " + ex.message; }));
+$("aiPrepare").addEventListener("click", async () => {
+  $("aiErr").textContent = "";
+  if (!$("aiChunk").value) { $("aiErr").textContent = "Pehle source aur passage chunein"; return; }
+  try { $("aiReply").value = ""; showAi(await api("/api/v1/ai/requests", post({source_id:$("aiSource").value, chunk_id:Number($("aiChunk").value), provider:$("aiProvider").value}))); }
+  catch (ex) { $("aiErr").textContent = "Error: " + ex.message; }
+});
+$("aiChart").addEventListener("click", async () => {
+  $("aiErr").textContent = "";
+  try { $("aiReply").value = ""; showAi(await api("/api/v1/ai/requests/chart", post({birth:birthBody(), language:{en:"en", hi:"hi"}[document.getElementById("uiLang").value] || "hinglish", provider:$("aiProvider").value}))); }
+  catch (ex) { $("aiErr").textContent = "Error: " + ex.message; }
+});
+$("aiSend").addEventListener("click", async () => {
+  $("aiErr").textContent = "";
+  if (!aiCurrent) return;
+  if (!confirm("Upar dikhaya gaya text " + aiCurrent.provider + " ko bheja jayega aur kharch hoga. Bhejein?")) return;
+  try { showAi(await api("/api/v1/ai/requests/" + aiCurrent.id + "/send", {method:"POST"})); await loadAi(); }
+  catch (ex) { $("aiErr").textContent = "Error: " + ex.message; }
+});
+$("aiPolicySave").addEventListener("click", async () => {
+  const purposes = []; if ($("aiPurClaims").checked) purposes.push("claim_extraction"); if ($("aiPurChart").checked) purposes.push("chart_explanation");
+  try {
+    const p = await api("/api/v1/ai/policy", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({allow_automated:$("aiAllow").checked, allowed_purposes:purposes, monthly_budget:Number($("aiBudget").value || 0), currency:$("aiCurrency").value.trim() || "USD"})});
+    $("aiPolicyOut").textContent = "Save hua (" + p.updated_at + ")."; await loadAi();
+  } catch (ex) { $("aiPolicyOut").textContent = "Error: " + ex.message; }
+});
+$("aiCheck").addEventListener("click", async () => {
+  $("aiErr").textContent = "";
+  if (!aiCurrent || !$("aiReply").value.trim()) { $("aiErr").textContent = "Pehle jawab chipkayein"; return; }
+  try { showAi(await api("/api/v1/ai/requests/" + aiCurrent.id + "/answer", post({text:$("aiReply").value}))); }
+  catch (ex) { $("aiErr").textContent = "Error: " + ex.message; }
+});
+
+async function loadScheduler() {
+  const s = await api("/api/v1/scheduler/tasks"), box = $("schedOut"); box.replaceChildren();
+  box.append(el("div", {class:"sub", style:"margin-bottom:8px", textContent:"Scheduler thread: " + s.scheduler_thread}));
+  box.append(table(["Kaam", "Chalu", "Har kitne ghante", "Agli baar (UTC)", "Pichhli baar", ""], s.tasks.map(t => {
+    const hours = el("input", {type:"number", min:1, max:8760, value:t.interval_hours || 24, style:"width:90px"});
+    hours.setAttribute("aria-label", "Har kitne ghante");
+    const save = on => api("/api/v1/scheduler/tasks/" + t.kind, {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({interval_hours:Number(hours.value), enabled:on})}).then(loadScheduler).catch(ex => alert("Error: " + ex.message));
+    const acts = el("div", {}, [btn(t.enabled ? "Band karein" : "Chalu karein", "", () => save(!t.enabled))]);
+    if (t.enabled) acts.append(" ", btn("Antar badlein", "", () => save(true)));
+    if (t.configured) acts.append(" ", btn("Abhi chalayein", "", () => api("/api/v1/scheduler/tasks/" + t.kind + "/run", {method:"POST"}).then(() => Promise.all([loadScheduler(), loadReminders()])).catch(ex => alert("Error: " + ex.message))));
+    return [t.what_it_does, t.enabled ? "haan" : "nahi", hours, t.next_run_at ? t.next_run_at.slice(0, 16).replace("T", " ") : "—",
+      t.last_run ? t.last_run.finished_at.slice(0, 16).replace("T", " ") + " · " + t.last_run.status + " · " + t.last_run.detail : "—", acts];
+  })));
+}
+async function loadReminders() {
+  const r = await api("/api/v1/reminders"), box = $("remOut"); box.replaceChildren();
+  if (!r.length) { box.textContent = "Koi khuli yaad-dihani nahi."; return; }
+  box.append(table(["Sawaal", "Deadline (UTC)", "Kya karein", ""], r.map(x =>
+    [x.question, x.deadline.slice(0, 16).replace("T", " "), "Forecast Registry mein nateeja darj karein, ya use band karein",
+     btn("Hata dein", "", () => api("/api/v1/reminders/" + x.id + "/dismiss", {method:"POST"}).then(loadReminders).catch(ex => alert("Error: " + ex.message)))])));
+}
+
+// ---- Tabs
+async function setupCall(method, url, body, outId, okText) {
+  try {
+    const r = await api(url, body === undefined ? {method} : {method, headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    if (outId) $(outId).textContent = okText || "Save hua.";
+    await loadSetup(); return r;
+  } catch (ex) { if (outId) $(outId).textContent = "Error: " + ex.message; return null; }
+}
+function providerCard(pr, active) {
+  const card = el("div", {class:"card", style:"margin:10px 0;" + (pr.name === active ? "border:2px solid var(--accent)" : "")});
+  const radio = el("input", {type:"radio", name:"setupActive", value:pr.name, id:"act-" + pr.name}); radio.checked = pr.name === active;
+  radio.addEventListener("change", () => setupCall("PUT", "/api/v1/setup/active-provider", {provider:pr.name}, "setupProvOut", "Sakriya provider badla."));
+  card.append(el("div", {style:"display:flex;gap:8px;align-items:center;flex-wrap:wrap"}, [radio,
+    el("label", {htmlFor:"act-" + pr.name, style:"display:inline;font-weight:600;margin:0", textContent:pr.label + " — Isse use karein"}),
+    el("span", {class:"tag", textContent:pr.ready ? "Taiyar" : "Abhi nahi: " + pr.not_ready_because})]));
+  card.append(el("div", {class:"sub", style:"margin-top:6px", textContent:pr.privacy}),
+    el("div", {class:"sub", textContent:pr.billing + " Key kahan milegi: " + pr.where_to_get_key}));
+  const k = pr.key, kname = k.provider;
+  card.append(el("div", {class:"sub", style:"margin-top:6px", textContent:k.set ? "Key set hai: " + k.source + " · …" + k.ends_with : "Abhi koi key nahi hai."}));
+  const input = el("input", {type:"password", autocomplete:"new-password", spellcheck:false, maxLength:400});
+  input.setAttribute("aria-label", pr.label + " API key");
+  const remember = el("input", {type:"checkbox"}); remember.disabled = !k.remember_supported;
+  const out = el("div", {class:"sub", role:"status"});
+  const save = btn("Key save karein", "", async () => {
+    const key = input.value; input.value = "";
+    try { const r = await api("/api/v1/setup/ai-key/" + kname, {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({key, remember:remember.checked})});
+      out.textContent = "Save hua (…" + r.ends_with + "). Ab 'Key jaanchein' dabayein."; await loadSetup(); }
+    catch (ex) { out.textContent = "Error: " + ex.message; }
+  });
+  const check = btn("Key jaanchein (muft)", "ghost", async () => {
+    out.textContent = "Jaanch ho rahi hai…";
+    try { const r = await api("/api/v1/setup/ai-key/" + kname + "/check", {method:"POST"}); out.textContent = (r.ok ? "✔ " : "✖ ") + r.message; }
+    catch (ex) { out.textContent = "Error: " + ex.message; }
+  });
+  const clear = btn("Key hatayein", "ghost", async () => {
+    if (!confirm("Key memory aur is computer, dono se hategi. Pakka?")) return;
+    try { await api("/api/v1/setup/ai-key/" + kname, {method:"DELETE"}); await loadSetup(); } catch (ex) { out.textContent = "Error: " + ex.message; }
+  });
+  card.append(el("form", {autocomplete:"off", onsubmit:e => e.preventDefault()}, [input,
+    el("label", {}, [remember, " Is computer par yaad rakhein (Windows ki encryption se, sirf aapke Windows account ke liye)"]),
+    el("div", {style:"display:flex;gap:8px;flex-wrap:wrap"}, [save, check, clear])]), out);
+  if (pr.model_choices) {
+    const sel = el("select"); for (const [v, t] of Object.entries(pr.model_choices)) sel.append(el("option", {value:v, textContent:t}));
+    sel.value = pr.model; sel.setAttribute("aria-label", pr.label + " model");
+    sel.addEventListener("change", () => setupCall("PUT", "/api/v1/setup/providers/" + pr.name + "/config", {model:sel.value}, "setupProvOut", "Model badla."));
+    card.append(el("div", {style:"margin-top:8px"}, [el("div", {class:"sub", textContent:"Model:"}), sel]));
+  }
+  if (pr.privacy_choices) {
+    const priv = el("select"); for (const [v, t] of Object.entries(pr.privacy_choices)) priv.append(el("option", {value:v, textContent:t}));
+    priv.value = pr.config.privacy || "no_data_collection"; priv.setAttribute("aria-label", "OpenRouter privacy");
+    priv.addEventListener("change", () => setupCall("PUT", "/api/v1/setup/providers/openrouter/config", {privacy:priv.value}, "setupProvOut", "Privacy setting badli."));
+    const q = el("input", {type:"search", placeholder:"Model khojein, jaise claude, deepseek, gemini"}); q.setAttribute("aria-label", "OpenRouter model search");
+    const list = el("select", {size:6, style:"width:100%"}); list.setAttribute("aria-label", "OpenRouter models");
+    const load = btn("Model list layein", "ghost", async () => {
+      list.replaceChildren(el("option", {textContent:"Loading…"}));
+      try { const ms = await api("/api/v1/setup/openrouter/models?q=" + encodeURIComponent(q.value));
+        list.replaceChildren(...ms.slice(0, 300).map(m => el("option", {value:m.id, textContent:m.id + " — $" + m.usd_per_million.input + " / $" + m.usd_per_million.output + " prati million token"})));
+        if (!ms.length) list.replaceChildren(el("option", {textContent:"Koi model nahi mila"})); }
+      catch (ex) { list.replaceChildren(el("option", {textContent:"Error: " + ex.message})); }
+    });
+    const pick = btn("Yeh model chunein", "", () => { if (list.value) setupCall("PUT", "/api/v1/setup/providers/openrouter/config", {model:list.value}, "setupProvOut", "Model chuna gaya."); });
+    card.append(el("div", {style:"margin-top:8px"}, [el("div", {class:"sub", textContent:"Privacy:"}), priv]),
+      el("div", {style:"margin-top:8px"}, [el("div", {class:"sub", textContent:"Chuna hua model: " + (pr.config.model || "koi nahi") + (pr.config.model ? " · keemat $" + (pr.config.prompt_price * 1e6).toFixed(4) + " / $" + (pr.config.completion_price * 1e6).toFixed(4) + " prati million token (input/output)" : "")}),
+        el("div", {style:"display:flex;gap:8px;flex-wrap:wrap"}, [q, load]), list, pick]));
+  }
+  return card;
+}
+async function loadSetup() {
+  const s = await api("/api/v1/setup/status"), box = $("setupList"); box.replaceChildren();
+  box.append(el("div", {style:"margin-bottom:8px;font-weight:600", textContent:s.remaining ? s.remaining + " cheezein baaki" : "Sab taiyar"}),
+    table(["", "Kya", "Haal", "Kiska kaam"], s.items.map(i => [i.state === "done" ? "✔" : "○", i.title + (i.optional ? " — vaikalpik" : ""), i.detail, i.state === "done" ? "—" : i.who === "you" ? "Aapka" : i.who])));
+  $("setupProviders").replaceChildren(...s.providers.providers.map(p => providerCard(p, s.providers.active)));
+  const pol = s.policy;
+  $("spAllow").checked = pol.allow_automated; $("spClaims").checked = pol.allowed_purposes.includes("claim_extraction");
+  $("spChart").checked = pol.allowed_purposes.includes("chart_explanation"); $("spBudget").value = pol.monthly_budget;
+  $("spSpent").textContent = "Is mahine kharch: " + s.spent_this_month + " " + pol.currency;
+  const w = s.switches;
+  $("swBackup").checked = w.backup; $("swRemind").checked = w.outcome_reminders; $("swMedia").checked = w.enable_media; $("swMedia").disabled = !w.ffmpeg;
+  $("swUrl").checked = w.enable_url_ingestion; $("swUpload").value = w.max_upload_mb;
+  const lic = $("setupLicence"); lic.replaceChildren();
+  for (const [v, t] of Object.entries(s.licence_choices)) {
+    const r = el("input", {type:"radio", name:"setupLic", value:v, id:"lic-" + v}); r.checked = v === s.licence;
+    lic.append(el("div", {}, [r, " ", el("label", {htmlFor:"lic-" + v, style:"display:inline", textContent:t})]));
+  }
+}
+$("spSave").addEventListener("click", () => {
+  const purposes = []; if ($("spClaims").checked) purposes.push("claim_extraction", "book_extraction"); if ($("spChart").checked) purposes.push("chart_explanation");
+  setupCall("PUT", "/api/v1/ai/policy", {allow_automated:$("spAllow").checked, allowed_purposes:purposes, monthly_budget:Number($("spBudget").value || 0), currency:"USD"}, "spOut");
+});
+$("swSave").addEventListener("click", () => setupCall("PUT", "/api/v1/setup/switches", {backup:$("swBackup").checked, outcome_reminders:$("swRemind").checked,
+  enable_media:$("swMedia").checked, enable_url_ingestion:$("swUrl").checked, max_upload_mb:Math.round(Number($("swUpload").value || 10))}, "swOut"));
+$("setupTest").addEventListener("click", async () => {
+  if (!confirm("Ek fictional passage chune gaye provider ko bheja jayega; kharch kuch cent. Chalayein?")) return;
+  const box = $("setupTestOut"); box.replaceChildren(el("div", {class:"sub", textContent:"Jawab aa raha hai… (ek-do minute lag sakte hain)"}));
+  try {
+    const r = await api("/api/v1/setup/ai-test", {method:"POST"});
+    box.replaceChildren(el("div", {class:r.status === "answered" ? "sub" : "err", textContent:"Provider: " + r.provider + " · Sthiti: " + r.status + " · kharch " + r.cost + " USD" + (r.failure ? " · " + r.failure : "")}));
+    if (r.status === "answered") box.append(table(["Subject", "Sambandh", "Object", "Uddharan", "Jaanch"], r.proposals.items.map(x =>
+      [x.subject ? x.subject.name : "—", x.predicate || "—", x.object ? x.object.name : "—", x.quote || "—", x.acceptable ? "theek" : x.problems.join("; ")])),
+      el("div", {class:"sub", textContent:"Yeh AI ka bina jaancha output hai. Kuch bhi apne aap claim nahi bana; Knowledge Studio → AI sahayata mein dekh sakte hain."}));
+    await loadSetup();
+  } catch (ex) { box.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+});
+$("setupLicenceSave").addEventListener("click", async () => {
+  const c = document.querySelector("input[name=setupLic]:checked"); if (!c) return;
+  setupCall("PUT", "/api/v1/setup/licence", {choice:c.value}, "setupLicenceOut", "Darj hua.");
+});
+
+// ---- Library (Knowledge Studio)
+const LIB_TERMINAL = ["succeeded", "failed", "cancelled"];
+async function libUploadFiles(files) {
+  const q = $("libQueue");
+  const meta = {author:$("libAuthor").value.trim(), tradition:$("libTradition").value.trim(), language:$("libLang").value.trim(), edition:$("libEdition").value.trim()};
+  for (const f of files) {
+    const line = el("div", {class:"sub", textContent:f.name + " — bhej rahe hain…"}); q.append(line);
+    try {
+      const fd = new FormData(); fd.append("file", f); fd.append("title", f.name.replace(/\.[^.]+$/, ""));
+      fd.append("classification", $("libClass").value); fd.append("retain_original", $("libKeep").checked ? "true" : "false");
+      fd.append("rights_note", $("libRights").value.trim());
+      let job = await api("/api/v1/ingestion-jobs/upload", {method:"POST", body:fd});
+      while (!LIB_TERMINAL.includes(job.status)) {
+        line.textContent = f.name + " — " + (job.status === "queued" ? "qatar mein" : "padh rahe hain: " + (job.stage || "")) + "…";
+        await new Promise(r => setTimeout(r, 1500));
+        job = await api("/api/v1/ingestion-jobs/" + job.id);
+      }
+      if (job.status !== "succeeded") { line.className = "err"; line.textContent = f.name + " — nahi hua: " + (job.error_message || job.status); continue; }
+      const m = {}; for (const [k, v] of Object.entries(meta)) if (v) m[k] = v;
+      if (Object.keys(m).length) await api("/api/v1/sources/" + job.source_id + "/metadata", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(m)});
+      const cov = job.coverage || {};
+      line.textContent = "✔ " + f.name + (job.duplicate ? " — pehle se maujood tha" : " — " + (cov.chunks || 0) + " passages" + (cov.empty_sections && cov.empty_sections.length ? ", " + cov.empty_sections.length + " khaali hisse (shayad scan; OCR chahiye)" : ""));
+    } catch (ex) { line.className = "err"; line.textContent = f.name + " — Error: " + ex.message; }
+  }
+  await Promise.all([loadLibrary(), loadSources().catch(() => {})]);
+}
+$("libUpload").addEventListener("click", () => {
+  const files = [...$("libFiles").files]; if (!files.length) { alert("Pehle files chunein"); return; }
+  if ($("libKeep").checked && !$("libRights").value.trim()) { alert("Asli file rakhne ke liye adhikar ka kaaran likhein"); return; }
+  libUploadFiles(files).then(() => { $("libFiles").value = ""; });
+});
+for (const ev of ["dragenter", "dragover"]) $("libDrop").addEventListener(ev, e => { e.preventDefault(); $("libDrop").style.borderColor = "var(--accent)"; });
+$("libDrop").addEventListener("dragleave", () => { $("libDrop").style.borderColor = ""; });
+$("libDrop").addEventListener("drop", e => {
+  e.preventDefault(); $("libDrop").style.borderColor = "";
+  const files = [...e.dataTransfer.files]; if (!files.length) return;
+  if ($("libKeep").checked && !$("libRights").value.trim()) { alert("Asli file rakhne ke liye adhikar ka kaaran likhein"); return; }
+  libUploadFiles(files);
+});
+let libPoll = null;
+async function loadLibrary() {
+  const [srcs, batches] = await Promise.all([api("/api/v1/sources"), api("/api/v1/ai/batches")]);
+  const box = $("libList"); box.replaceChildren();
+  if (!srcs.length) { box.textContent = "Abhi koi source nahi hai."; return; }
+  const latest = {}; for (const b of batches) if (!latest[b.source_id]) latest[b.source_id] = b;
+  box.append(table(["Sheershak", "Lekhak / parampara", "Passages", "AI processing", ""], srcs.map(src => {
+    const m = src.metadata || {}, b = latest[src.id], cov = src.coverage || {};
+    const state = b ? b.status + " · " + b.answered + "/" + b.total + " passages · " + b.cost + " USD" + (b.stop_reason ? " · " + b.stop_reason : "") : "—";
+    const acts = el("div", {style:"display:flex;gap:6px;flex-wrap:wrap"});
+    if (!b || ["done", "stopped", "paused"].includes(b.status)) acts.append(btn(b && b.status !== "done" ? "Aage process karein" : "AI se process karein", "", async () => {
+      try {
+        if (b && b.status !== "done") { await api("/api/v1/ai/batches/" + b.id + "/resume", {method:"POST"}); return loadLibrary(); }
+        const est = await api("/api/v1/ai/batches/estimate?source_id=" + src.id);
+        if (!confirm(src.title + ": " + est.passages + " passages. Sabse zyada sambhav kharch " + est.upper_bound_cost + " USD (asli aam taur par isse kaafi kam). Is mahine bacha budget: " + est.budget_left_this_month + " USD. Shuru karein?")) return;
+        await api("/api/v1/ai/batches", post({source_id:src.id})); loadLibrary();
+      } catch (ex) { alert("Error: " + ex.message); }
+    }));
+    if (b && ["queued", "running"].includes(b.status)) acts.append(btn("Rokein", "ghost", () => api("/api/v1/ai/batches/" + b.id + "/stop", {method:"POST"}).then(loadLibrary)));
+    if (b && b.answered) acts.append(btn("Review", "ghost", () => libReview(b)));
+    acts.append(btn("Vivaran", "ghost", async () => {
+      const fields = [["author", "Lekhak"], ["tradition", "Parampara"], ["language", "Bhasha"], ["edition", "Sanskaran"], ["year", "Varsh"]];
+      const out = {}; for (const [k, label] of fields) { const v = prompt(label + ":", m[k] || ""); if (v === null) return; out[k] = v; }
+      try { await api("/api/v1/sources/" + src.id + "/metadata", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(out)}); loadLibrary(); }
+      catch (ex) { alert("Error: " + ex.message); }
+    }));
+    return [src.title, [m.author, m.tradition, m.language].filter(Boolean).join(" · ") || "—", cov.chunks ?? "—", state, acts];
+  })));
+  clearTimeout(libPoll);
+  if (batches.some(b => ["queued", "running", "stopping"].includes(b.status)) && document.getElementById("tab-knowledge").classList.contains("on")) libPoll = setTimeout(() => loadLibrary().catch(() => {}), 4000);
+}
+async function libReview(b) {
+  const box = $("libReview"); box.replaceChildren(el("div", {class:"sub", textContent:"Loading…"}));
+  try {
+    const p = await api("/api/v1/ai/batches/" + b.id + "/proposals");
+    box.replaceChildren(el("h2", {textContent:"Review: " + b.source_title + " — " + p.counts.claims + " claims, " + p.counts.rules + " niyam baaki"}),
+      el("div", {class:"warn", textContent:"Yeh AI ke prastaav hain. Har uddharan passage se shabdashah mila hai aur har niyam app ki niyam-bhasha mein sahi hai — lekin arth sahi hai ya nahi, yeh aapko source dekhkar tay karna hai. Manzoor karne par sirf candidate banta hai."}));
+    if (!p.items.length) { box.append(el("div", {class:"sub", textContent:"Koi khula prastaav nahi."})); return; }
+    box.append(el("div", {style:"display:flex;gap:8px;margin:8px 0;flex-wrap:wrap"}, [
+      btn("Sab claims manzoor", "", () => libAcceptAll(b, ["claim"])), btn("Sab niyam manzoor", "", () => libAcceptAll(b, ["rule"]))]));
+    box.append(table(["Prakar", "Kya", "Uddharan", "Kahan", ""], p.items.map(i => [
+      i.kind === "rule" ? "Niyam (" + i.rule_kind + ")" : "Claim",
+      i.kind === "rule" ? i.title + " — " + JSON.stringify(i.condition) : (i.subject.name + " " + i.predicate + (i.predicate_label ? " (" + i.predicate_label + ")" : "") + " " + i.object.name),
+      i.quote, i.locator,
+      btn("Manzoor", "ghost", () => api("/api/v1/ai/requests/" + i.request_id + "/proposals/" + i.index + "/accept", {method:"POST"}).then(() => libReview(b)).catch(ex => alert("Error: " + ex.message)))])));
+  } catch (ex) { box.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+}
+async function libAcceptAll(b, kinds) {
+  if (!confirm("Sabhi khule " + (kinds[0] === "rule" ? "niyam" : "claims") + " candidate ke roop mein ban jaayenge. Aage?")) return;
+  try { const r = await api("/api/v1/ai/batches/" + b.id + "/accept-all", post({kinds}));
+    alert("Bane: " + r.claims_created + " claims, " + r.rules_created + " niyam." + (r.problems.length ? " Kuch nahi bane: " + r.problems.length : "") + " Claims ko Graph tab mein aur niyam ko Rules tab mein jaanchein."); libReview(b); }
+  catch (ex) { alert("Error: " + ex.message); }
+}
+
+const LOADERS = {setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
+const tabButtons = [...document.querySelectorAll("nav button[role=tab]")];
+function selectTab(b, focus) {
+  for (const x of tabButtons) { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; }
+  for (const sct of document.querySelectorAll("section.tab")) sct.classList.toggle("on", sct.id === "tab-" + b.dataset.tab);
+  if (focus) b.focus();
+  const load = LOADERS[b.dataset.tab]; if (load) load().catch(ex => alert("Load error: " + ex.message));
+}
+for (const b of tabButtons) {
+  b.addEventListener("click", () => selectTab(b, false));
+  b.addEventListener("keydown", e => {
+    const i = tabButtons.indexOf(b), n = tabButtons.length;
+    const to = {ArrowRight:(i + 1) % n, ArrowLeft:(i - 1 + n) % n, Home:0, End:n - 1}[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); selectTab(tabButtons[to], true);
+  });
+}
+loadPersonas().catch(() => {});
+
+function varshaphalCard() {
+  const yr = el("input", {type:"number", id:"vpYear", min:1800, max:2199, value:new Date().getFullYear()});
+  const go = el("button", {type:"button", textContent:"Varshaphal nikalein"}), res = el("div");
+  go.style.maxWidth = "220px";
+  go.addEventListener("click", async () => {
+    res.replaceChildren(el("div", {class:"sub", textContent:"Ganana ho rahi hai…"}));
+    try {
+      const v = await api("/api/v1/varshaphal", post({birth:birthBody(), year:Number(yr.value)}));
+      res.replaceChildren(el("div", {class:"sub", style:"margin:10px 0", textContent:"Surya ki vapasi: " + v.return_moment.local + " (" + v.return_moment.timezone + ") · " + v.years_completed + " varsh poore · Varsha Lagna: " + v.varsha_lagna.rashi + " · Muntha: " + v.muntha.rashi + " (bhava " + v.muntha.house_from_varsha_lagna + ")"}),
+        table(["Graha", "Rashi", "Ansh", "Bhava"], v.grahas.map(g => [g.name + (g.retrograde ? " (R)" : ""), g.rashi, String(g.degree_in_rashi), g.house])),
+        el("div", {class:"sub", style:"margin-top:8px", textContent:v.notes.join(" ") + " Abhi nahi: " + v.not_calculated.join("; ") + "."}));
+    } catch (ex) { res.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+  });
+  return el("div", {class:"card"}, [el("h2", {textContent:"Varshaphal (Surya ki vapasi)"}),
+    el("div", {class:"sub", textContent:"Jis pal Surya janm wale sidereal ansh par lautta hai, us pal ki kundali aur Muntha. Sirf ganana; varsh ka phal nahi."}),
+    el("div", {class:"row", style:"max-width:260px"}, [el("div", {}, [el("label", {htmlFor:"vpYear", textContent:"Varsh"}), yr])]), go, res]);
+}
+
+function transitCard() {
+  const today = new Date().toISOString().slice(0, 10);
+  const date = el("input", {type:"date", id:"trDate", value:today}), years = el("input", {type:"number", id:"trYears", min:1, max:60, value:10});
+  const go = el("button", {type:"button", textContent:"Gochar nikalein"}), res = el("div", {id:"trOut"});
+  const card = el("div", {class:"card"}, [el("h2", {textContent:"Gochar (transits) aur Sade Sati"}),
+    el("div", {class:"sub", textContent:"Chuni hui tithi (12:00 UTC) par graha kahan hain, janm ke Chandra aur Lagna se kaun sa bhava, aur aage ke varshon mein Shani/Guru/Rahu ke rashi-pravesh."}),
+    el("div", {class:"row", style:"max-width:420px"}, [el("div", {}, [el("label", {htmlFor:"trDate", textContent:"Gochar tithi"}), date]),
+      el("div", {}, [el("label", {htmlFor:"trYears", textContent:"Aage kitne varsh (1–60)"}), years])]), go, res]);
+  go.style.maxWidth = "220px";
+  const cal = el("button", {type:"button", className:"ghost", textContent:"Is saal ka gochar calendar"}), calOut = el("div");
+  cal.style.maxWidth = "260px"; cal.style.marginLeft = "8px";
+  cal.addEventListener("click", async () => {
+    calOut.replaceChildren(el("div", {class:"sub", textContent:"Ganana ho rahi hai…"}));
+    try {
+      const c = await api("/api/v1/transits/calendar", post({birth:birthBody(), year:Number(date.value.slice(0, 4))}));
+      calOut.replaceChildren(el("h2", {textContent:"Gochar calendar " + date.value.slice(0, 4) + " (UTC)", style:"margin-top:14px"}),
+        table(["Tithi (UTC)", "Graha", "Ghatna", "Rashi", "Chandra se bhava", "Lagna se bhava"], c.events.map(e =>
+          [e.utc.slice(0, 16), e.graha, e.kind === "eclipse" ? (e.graha === "Surya" ? "Surya grahan" : "Chandra grahan") + " (" + e.eclipse_type + ")" : e.kind === "ingress" ? "Rashi-pravesh" + (e.motion === "retrograde" ? " (vakri)" : "") : e.turns === "retrograde" ? "vakri hota hai" : "margi hota hai",
+           e.kind === "ingress" ? e.from_rashi + " → " + e.rashi : e.rashi + " " + e.degree_in_rashi.toFixed(2) + "°", e.house_from_moon, e.house_from_lagna])),
+        el("div", {class:"sub", style:"margin-top:8px", textContent:"Chandra ke pravesh shaamil nahi (API mein include_moon se mil sakte hain). Yeh khagoliya ghatnaon ki soochi hai; kisi ka koi arth nahi diya jata."}));
+    } catch (ex) { calOut.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+  });
+  res.after(calOut);
+  go.after(cal);
+  go.addEventListener("click", async () => {
+    res.replaceChildren(el("div", {class:"sub", textContent:"Ganana ho rahi hai…"}));
+    try { renderTransits(res, await api("/api/v1/transits", post({birth:birthBody(), transit_date:date.value, horizon_years:Number(years.value)}))); }
+    catch (ex) { res.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+  });
+  return card;
+}
+function renderTransits(box, t) {
+  const d = x => x.slice(0, 10), s = t.saturn_now, edge = (p, k) => p[k + "_at_window_edge"];
+  box.replaceChildren(el("div", {class:"sub", style:"margin:10px 0", textContent:"Janm Chandra: " + t.natal_reference.moon_rashi + " · Janm Lagna: " + t.natal_reference.lagna_rashi + " · Gochar samay: " + t.transit_moment.utc}));
+  box.append(el("div", {class:"warn", textContent:"Shani abhi Chandra se " + s.saturn_house_from_moon + "ve sthan par. " +
+    (s.sade_sati ? "Sade Sati: " + s.sade_sati_phase + ". " : s.dhaiya ? "Dhaiya: " + s.dhaiya_type + ". " : "Na Sade Sati, na Dhaiya. ") +
+    "Yeh sirf Shani ki rashi-sthiti ke paramparik naam hain; jeevan par kisi asar ka daava nahi hai."}));
+  box.append(el("h2", {textContent:"Graha sthiti", style:"margin-top:14px"}),
+    table(["Graha", "Rashi", "Ansh", "Gati", "Chandra se bhava", "Lagna se bhava"], t.positions.map(p =>
+      [p.name, p.rashi, p.degree_in_rashi.toFixed(2) + "°", p.retrograde === true ? "Vakri (R)" : "", p.house_from_moon, p.house_from_lagna])));
+  box.append(el("h2", {textContent:"Gochar drishti (janm kundali par)", style:"margin-top:14px"}),
+    table(["Graha", "Kahan se", "Kis rashi par (ginti)", "Lagna se bhava", "Wahan janm ke graha"], t.transit_drishti.table.flatMap(r => r.aspects.map(a =>
+      [r.graha, r.from_rashi, a.rashi + " (" + a.count_from_graha + ")", a.house, a.grahas.join(", ") || "—"]))),
+    el("div", {class:"sub", style:"margin-top:8px", textContent:"Gochar ke graha ki poorn drishti janm ke grahon aur bhavon par. Sirf ganana; koi arth ya phal nahi."}));
+  const rd = t.running_dasha;
+  box.append(el("h2", {textContent:"Is samay ki dasha (paanch star)", style:"margin-top:14px"}));
+  if (!rd.available) box.append(el("div", {class:"sub", textContent:"Uplabdh nahi: " + rd.reason}));
+  else box.append(
+    table(["Star", "Swami", "Kab se", "Kab tak", "Din", "Janm samay ki anishchitata mein tikta hai?"], rd.levels.map(l =>
+      [l.level, l.lord, l.start, l.end, l.duration_days, l.resolvable === null ? "—" : l.resolvable ? "haan" : "NAHI — tay na maanein"])),
+    el("div", {class:"warn", style:"margin-top:8px", textContent:"Janm samay mein 1 minute ki galti se saari dasha tithiyan lagbhag " + rd.shift_days_per_minute_of_birth_time_error + " din khisakti hain. Jo star isse chhota hai use pakka na maanein."}));
+  box.append(el("h2", {textContent:"Shani ki rashi-avadhi (" + t.horizon.years + " varsh)", style:"margin-top:14px"}),
+    table(["Rashi", "Kab se", "Kab tak", "Chandra se", "Paramparik naam"], t.saturn_periods.map(p =>
+      [p.rashi, d(p.from_utc) + (edge(p, "starts") ? " (khoj ki shuruaat)" : ""), d(p.to_utc) + (edge(p, "ends") ? " (khoj ka ant)" : ""),
+       p.saturn_house_from_moon, p.sade_sati ? "Sade Sati — " + p.sade_sati_phase.split(" (")[0] : p.dhaiya ? "Dhaiya — " + p.dhaiya_type.split(" (")[0] : ""])));
+  const ing = [].concat(t.ingresses.Shani, t.ingresses.Guru, t.ingresses.Rahu).sort((a, b) => a.utc < b.utc ? -1 : 1);
+  box.append(el("h2", {textContent:"Rashi-pravesh (Shani, Guru, Rahu)", style:"margin-top:14px"}),
+    table(["Tithi (UTC)", "Graha", "Kahan se", "Kahan", "Gati"], ing.map(e => [e.utc.slice(0, 16), e.graha, e.from_rashi, e.to_rashi, e.motion === "retrograde" ? "vakri" : "margi"])),
+    el("div", {class:"sub", style:"margin-top:8px", textContent:"Ketu hamesha Rahu ke saamne wali rashi mein usi samay pravesh karta hai. Abhi nahi: " + t.not_calculated.join("; ") + "."}));
+}
+
+function panchangCard(p) {
+  const st = p.settings, hhmm = x => x ? x.local.slice(0, 16) : "—";
+  const rows = [["Tithi", p.tithi.paksha + " " + p.tithi.name + " (" + p.tithi.number + "/30)", hhmm(p.tithi.ends)],
+    ["Vara", p.vara ? p.vara.name + " (" + p.vara.english + ")" : "tay nahi (suryoday nahi)", "agle suryoday tak"],
+    ["Nakshatra", p.nakshatra.name + " (" + p.nakshatra.number + "/27)", hhmm(p.nakshatra.ends)],
+    ["Yoga", p.yoga.name + " (" + p.yoga.number + "/27)", hhmm(p.yoga.ends)],
+    ["Karana", p.karana.name + " (" + p.karana.number + "/60)", hhmm(p.karana.ends)],
+    ["Suryoday", hhmm(p.sunrise), ""], ["Suryast", hhmm(p.sunset), ""],
+    ["Chandroday", p.moonrise ? p.moonrise.local.slice(0, 16) : "—", ""], ["Chandrast", p.moonset ? p.moonset.local.slice(0, 16) : "—", ""],
+    ["Chandra maas (amanta)", p.lunar_month.name + (p.lunar_month.adhika ? " (adhika)" : ""), hhmm(p.lunar_month.ends)]];
+  if (p.tithi_at_sunrises) rows.push(["Suryoday par tithi", p.tithi_at_sunrises.at_sunrise.paksha + " " + p.tithi_at_sunrises.at_sunrise.name +
+    (p.tithi_at_sunrises.vriddhi ? " — vriddhi (agle suryoday par bhi yahi)" : p.tithi_at_sunrises.kshaya_tithi ? " — kshaya: " + p.tithi_at_sunrises.kshaya_tithi.name + " kisi suryoday par nahi" : ""), ""]);
+  const card = el("div", {class:"card"}, [el("h2", {}, ["Panchang — janm ke samay ", el("span", {class:"tag", textContent:p.category})]),
+    table(["Ang", "Maan", "Kab tak (sthaniya samay)"], rows),
+    el("div", {class:"sub", style:"margin-top:8px", textContent:"Convention: " + st.month_reckoning + "; din " + st.day_boundary + "; suryoday = " + st.sun_event + ". " + p.vara_note + ". Shubh-ashubh (Muhurta) ka koi nirnay nahi diya jata."})]);
+  if (p.hora) card.append(el("details", {style:"margin-top:8px"}, [el("summary", {textContent:"Hora (24)"}),
+    table(["#", "Din/Raat", "Swami", "Shuru", "Ant"], p.hora.map(h => [h.number + (h.contains_requested_time ? " ◀" : ""), h.part === "day" ? "Din" : "Raat", h.lord, hhmm(h.start), hhmm(h.end)])),
+    el("div", {class:"sub", textContent:p.hora_note})]));
+  const charts = $("out").querySelector(".charts");
+  charts ? charts.before(card) : $("out").append(card);
+}
+
+$("chartStyle").value = localStorage.getItem("trikalChartStyle") || "north";
+$("chartStyle").addEventListener("change", e => {
+  localStorage.setItem("trikalChartStyle", e.target.value);
+  for (const c of document.querySelectorAll(".chartcard")) if (c.redraw) c.redraw();
+});
+
+fetch("/api/cities").then(r => r.json()).then(list => {
+  for (const c of list) $("city").append(el("option", {value:c.lat + "," + c.lon, textContent:c.name}));
+});
+$("city").addEventListener("change", e => {
+  if (!e.target.value) return;
+  const [la, lo] = e.target.value.split(",");
+  $("lat").value = la; $("lon").value = lo;
+});
+$("form").addEventListener("submit", async e => {
+  e.preventDefault(); $("err").textContent = "";
+  const body = birthBody(), save = $("savePersona").value;
+  if (save) { body.save = true; if (save !== "-") body.persona_id = save; }
+  try {
+    const k = await api("/api/v1/charts/calculate", post(body));
+    render(k);
+    try {
+      const pb = {date:body.birth_date, time:body.birth_time, timezone:body.timezone, latitude:body.latitude, longitude:body.longitude, ayanamsha:body.ayanamsha};
+      if (body.fold !== undefined) pb.fold = body.fold;
+      panchangCard(await api("/api/v1/panchang", post(pb)));
+    } catch (ex) { $("out").append(el("div", {class:"card err", textContent:"Panchang error: " + ex.message})); }
+    if (k.saved) $("out").prepend(el("div", {class:"card sub", textContent:"Chart run " + short(k.saved.chart_run_id) + " save hua · calculation hash " + k.saved.calculation_hash.slice(0, 16) + "…"}));
+  } catch (ex) { $("err").textContent = "Error: " + ex.message; }
+});
+</script>
+</body>
+</html>
