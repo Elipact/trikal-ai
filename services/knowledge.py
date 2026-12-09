@@ -1,6 +1,6 @@
 """Knowledge Studio: extract -> chunk -> keyword index, with versioned sources.
 
-Supported: UTF-8 TXT/MD/CSV/TSV/JSON/XML/YAML/SRT/VTT, HTML, text PDF, DOCX.
+Supported: UTF-8 TXT/MD/CSV/TSV/JSON/XML/YAML/SRT/VTT, HTML, text PDF, DOCX, EPUB.
 No OCR, no semantic embeddings. Uploaded and fetched text is data to be
 searched and cited; it is never treated as instructions.
 
@@ -26,7 +26,8 @@ from core.errors import ApiError, invalid, not_found
 
 TEXT_SUFFIXES = {".txt", ".md", ".csv", ".tsv", ".json", ".xml", ".yaml", ".yml", ".srt", ".vtt"}
 HTML_SUFFIXES = {".html", ".htm"}
-ISOLATED_SUFFIXES = {".pdf", ".docx"}  # parsed by third-party libraries -> separate process
+ISOLATED_SUFFIXES = {".pdf", ".docx", ".epub"}  # parsed in a separate, time-limited process
+MAX_EPUB_PART_BYTES = 20_000_000
 SUPPORTED = sorted(TEXT_SUFFIXES | HTML_SUFFIXES | ISOLATED_SUFFIXES)
 CLASSIFICATIONS = ("unreviewed", "classical text", "commentary", "research paper",
                    "expert lecture", "user note")
@@ -80,6 +81,69 @@ def _decode(data: bytes) -> str:
         raise invalid("Text is not valid UTF-8", "file", "encoding") from exc
 
 
+def _xml(data: bytes):
+    import xml.etree.ElementTree as ET
+    if b"<!ENTITY" in data or b"<!DOCTYPE" in data[:2000] and b"[" in data[:2000]:
+        raise invalid("EPUB XML declares entities; refused", "file", "corrupt")
+    try:
+        return ET.fromstring(data)
+    except ET.ParseError as exc:
+        raise invalid("EPUB XML could not be read", "file", "corrupt") from exc
+
+
+def _epub_sections(data: bytes) -> list[tuple[str, str]]:
+    """Text of an EPUB's reading order (spine). Only XHTML/HTML parts listed in the package are read;
+    nothing is written to disk and no path from the archive is trusted."""
+    import posixpath
+    from services.book_hunter.files import Rejected, check_epub_archive
+    try:
+        check_epub_archive(data)
+    except Rejected as exc:
+        raise invalid(exc.message, "file", "corrupt" if exc.code == "corrupt" else "unsafe_archive") from exc
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        names = set(z.namelist())
+
+        def read(name: str) -> bytes:
+            if name not in names:
+                raise invalid(f"EPUB part {name[:80]} is missing", "file", "corrupt")
+            if z.getinfo(name).file_size > MAX_EPUB_PART_BYTES:
+                raise invalid("An EPUB part is too large", "file", "too_large")
+            return z.read(name)
+
+        container = _xml(read("META-INF/container.xml"))
+        rootfile = next((e.get("full-path") for e in container.iter() if e.tag.endswith("rootfile")), None)
+        if not rootfile:
+            raise invalid("EPUB has no package file", "file", "corrupt")
+        opf = _xml(read(rootfile))
+        base = posixpath.dirname(rootfile)
+        manifest = {e.get("id"): (e.get("href") or "", e.get("media-type") or "")
+                    for e in opf.iter() if e.tag.endswith("}item") or e.tag == "item"}
+        spine = [e.get("idref") for e in opf.iter() if e.tag.endswith("itemref") or e.tag == "itemref"]
+        sections: list[tuple[str, str]] = []
+        for n, idref in enumerate(spine, 1):
+            href, media = manifest.get(idref, ("", ""))
+            if not href or "html" not in media:
+                continue
+            path = posixpath.normpath(posixpath.join(base, urllib_unquote(href.split("#")[0])))
+            if path.startswith("../") or path.startswith("/"):
+                continue
+            markup = read(path).decode("utf-8", "replace")
+            heading = re.search(r"<h[1-3][^>]*>(.*?)</h[1-3]>", markup, re.S | re.I)
+            label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", heading.group(1))).strip() if heading else ""
+            label = html.unescape(label)[:80] or posixpath.basename(path)[:80]
+            text = html_to_text(markup)
+            if text.strip():
+                sections.append((f"part {n}: {label}", text))
+        if not sections:
+            raise invalid("No readable text was found in this EPUB", "file", "no_text")
+        return sections
+
+
+def urllib_unquote(s: str) -> str:
+    import urllib.parse
+    return urllib.parse.unquote(s)
+
+
 def extract(filename: str, data: bytes) -> list[tuple[str, str]]:
     """Return [(locator, text)] sections, parsing in this process."""
     suffix = pathlib.PurePath(filename).suffix.lower()
@@ -115,6 +179,8 @@ def extract(filename: str, data: bytes) -> list[tuple[str, str]]:
             sections.append((f"table {i + 1}",
                              "\n".join(" | ".join(c.text for c in r.cells) for r in t.rows)))
         return sections
+    if suffix == ".epub":
+        return _epub_sections(data)
     if suffix in HTML_SUFFIXES:
         return [("page text", html_to_text(_decode(data)))]
     if suffix in TEXT_SUFFIXES:

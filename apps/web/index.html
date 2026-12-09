@@ -75,7 +75,7 @@
 <a class="skip" href="#content">Seedhe mukhya hisse par jayein</a>
 <header>
   <h1>TRIKAL AI</h1>
-  <div class="sub">Local research foundation v0.26 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.27 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a></div>
   <div class="sub" data-no-i18n style="margin-top:6px"><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></div>
 </header>
@@ -166,6 +166,64 @@
 </div></section>
 
 <section class="tab" id="tab-knowledge" role="tabpanel" aria-labelledby="tabbtn-knowledge" tabindex="0">
+<div class="card" id="bhCard" style="margin:16px 24px"><h2>Book Hunter — kitaab dhoondhein aur library mein jodein</h2>
+  <div class="sub" style="margin-bottom:8px">Kai public catalogue ek saath dhoondhe jaate hain. Sirf woh kitaab download hoti hai jiske record mein public domain ya khuli licence saaf likhi ho; "free", "preview", "borrow" ya "open access" licence nahi maane jaate. Judi hui kitaab "Kitaabon se poochhein" mein turant milti hai. Dhoondhne aur download mein AI ka koi kharch nahi.</div>
+  <div id="bhOff" class="warn" hidden>Book Hunter band hai. Setup tab mein "Book Hunter chalu" par tick karke Save karein.</div>
+  <form id="bhForm" novalidate>
+    <label for="bhQ">Kitaab, lekhak, ISBN ya vishay</label>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input id="bhQ" maxlength="300" style="flex:1;min-width:200px" placeholder="Jaise: Brihat Samhita / Cheiro / 9780140449198">
+      <button type="submit" id="bhGo" style="width:auto;margin:0;padding:8px 18px">Dhoondhein</button>
+      <label for="bhDeep" style="display:inline;margin:0"><input type="checkbox" id="bhDeep"> Deep Search</label>
+    </div>
+    <details id="bhAdv" style="margin-top:8px"><summary>Advanced filters</summary>
+      <div class="row">
+        <div><label for="bhTitle">Title</label><input id="bhTitle" maxlength="300"></div>
+        <div><label for="bhAuthor">Lekhak</label><input id="bhAuthor" maxlength="200"></div>
+        <div><label for="bhIsbn">ISBN</label><input id="bhIsbn" maxlength="20" inputmode="numeric"></div>
+        <div><label for="bhSubject">Vishay / category</label><input id="bhSubject" maxlength="100"></div>
+        <div><label for="bhPub">Prakashak</label><input id="bhPub" maxlength="200"></div>
+        <div><label for="bhLang">Bhasha</label><select id="bhLang"><option value="">Koi bhi</option><option value="en">English</option><option value="hi">हिंदी</option><option value="sa">संस्कृतम्</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="pa">ਪੰਜਾਬੀ</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
+        <div><label for="bhYf">Saal se</label><input id="bhYf" type="number" min="1000" max="2100"></div>
+        <div><label for="bhYt">Saal tak</label><input id="bhYt" type="number" min="1000" max="2100"></div>
+        <div><label for="bhFmt">Format</label><select id="bhFmt"><option value="">Koi bhi</option><option value="pdf">PDF</option><option value="epub">EPUB</option><option value="txt">TXT</option></select></div>
+      </div>
+      <fieldset style="border:1px solid var(--line);border-radius:6px;margin-top:10px"><legend class="sub">Catalogue</legend>
+        <label style="display:inline;margin-right:12px"><input type="checkbox" class="bhProvider" value="internet_archive" checked> Internet Archive</label>
+        <label style="display:inline;margin-right:12px"><input type="checkbox" class="bhProvider" value="open_library" checked> Open Library</label>
+        <label style="display:inline;margin-right:12px"><input type="checkbox" class="bhProvider" value="google_books" checked> Google Books</label>
+        <label style="display:inline;margin-right:12px"><input type="checkbox" class="bhProvider" value="doab" checked> DOAB / OAPEN</label>
+      </fieldset>
+      <label for="bhOnly" style="display:inline-block;margin-top:8px"><input type="checkbox" id="bhOnly"> Sirf download ho sakne wali kitaabein</label>
+    </details>
+  </form>
+  <div id="bhProgWrap" style="margin-top:10px" hidden>
+    <progress id="bhBar" max="100" style="width:100%"></progress>
+    <div id="bhProg" class="sub" role="status" aria-live="polite"></div>
+    <button type="button" class="small danger" id="bhStop">Search rokein</button>
+  </div>
+  <div id="bhProv" class="sub" style="margin-top:6px"></div>
+  <div id="bhTools" hidden style="margin-top:10px">
+    <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <div><label for="bhFilter">Nateejon mein filter</label><input id="bhFilter" maxlength="200" placeholder="title, lekhak, vishay…"></div>
+      <div><label for="bhSort">Kram</label><select id="bhSort"><option value="relevance">Relevance</option><option value="downloadable">Download hone wali pehle</option><option value="title">Title</option><option value="author">Lekhak</option><option value="year_asc">Saal (purani pehle)</option><option value="year_desc">Saal (nayi pehle)</option><option value="source">Catalogue</option><option value="recent">Library mein judi pehle</option></select></div>
+      <div><label for="bhElig">Haal</label><select id="bhElig"><option value="">Sab</option><option value="eligible">Download ho sakti hai</option><option value="review_required">Jaanch zaroori</option><option value="not_available">File nahi</option><option value="restricted">Pratibandhit</option></select></div>
+      <div><label for="bhSrcF">Catalogue</label><select id="bhSrcF"><option value="">Sab</option><option value="internet_archive">Internet Archive</option><option value="open_library">Open Library</option><option value="google_books">Google Books</option><option value="doab">DOAB / OAPEN</option></select></div>
+      <div><label for="bhDone">Library</label><select id="bhDone"><option value="">Sab</option><option value="yes">Judi hui</option><option value="no">Nahi judi</option></select></div>
+      <div><label for="bhFFmt">File</label><select id="bhFFmt"><option value="">Sab</option><option value="pdf">PDF</option><option value="epub">EPUB</option><option value="txt">TXT</option></select></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+      <button type="button" id="bhAll" style="width:auto;margin:0;padding:8px 14px">Saari eligible download karein</button>
+      <button type="button" id="bhSel" class="ghost" style="width:auto;margin:0;padding:8px 14px" disabled>Chuni hui download karein</button>
+      <span id="bhCount" class="sub" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <div id="bhDl" class="sub" role="status" aria-live="polite" style="margin-top:8px"></div>
+  <div id="bhList"></div>
+  <div id="bhPager" style="margin-top:8px"></div>
+  <details style="margin-top:8px"><summary>Doosre catalogue (sirf link, wahan khud dekhein)</summary><div id="bhOther" class="sub"></div></details>
+  <details style="margin-top:4px"><summary>Pichhli searches</summary><div id="bhHist" class="sub"></div></details>
+</div>
 <div class="card" id="askCard" style="margin:16px 24px"><h2>Kitaabon se poochhein</h2>
   <div class="sub" style="margin-bottom:8px">Sawaal aapki library ki kitaabon se hi answer hota hai: pehle mel khaate passages dhoondhe jaate hain, phir chuna gaya AI sirf unhi se jawab likhta hai, har baat ke saath [n] hawala. App har hawala aur uddharan ko passage se milata hai. Kharch AI budget mein gina jata hai.</div>
   <label for="askQ">Sawaal</label>
@@ -615,6 +673,15 @@
     <label><input type="checkbox" id="swRemind"> Deadline nikle forecasts ki yaad-dihani</label>
     <label><input type="checkbox" id="swMedia"> Audio/video files lena (ffmpeg chahiye; bolne wali awaaz transcribe nahi hoti)</label>
     <label><input type="checkbox" id="swUrl"> Web page se source lena (sirf public pages)</label>
+    <label><input type="checkbox" id="swBook"> Book Hunter chalu (public catalogue mein kitaab dhoondhna aur sirf khuli licence wali download karna)</label>
+    <label><input type="checkbox" id="swBookNc"> CC non-commercial (NC) licence wali kitaabein bhi lena — sirf tab jab aapka upyog vyavsayik nahi hai</label>
+    <label for="gbKey">Google Books API key (vaikalpik) — iske bina Google Books ki search aksar "quota khatam" batati hai. Key Google Cloud Console se muft milti hai (Books API chalu karke).</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:640px">
+      <input id="gbKey" type="password" autocomplete="off" maxlength="300" style="flex:1;min-width:200px" placeholder="AIza…">
+      <button type="button" class="small" id="gbSave">Key save karein</button>
+      <button type="button" class="small danger" id="gbClear">Key hatayein</button>
+    </div>
+    <div id="gbState" class="sub" role="status"></div>
     <div class="row" style="max-width:420px"><div><label for="swUpload">Ek file ki adhiktam size (MB, 1–200)</label><input id="swUpload" type="number" min="1" max="200" step="1"></div></div>
     <button type="button" id="swSave" style="max-width:200px">Settings save karein</button>
     <div id="swOut" class="sub" role="status"></div>
@@ -1843,6 +1910,8 @@ async function loadSetup() {
   const w = s.switches;
   $("swBackup").checked = w.backup; $("swRemind").checked = w.outcome_reminders; $("swMedia").checked = w.enable_media; $("swMedia").disabled = !w.ffmpeg;
   $("swUrl").checked = w.enable_url_ingestion; $("swUpload").value = w.max_upload_mb;
+  $("swBook").checked = w.book_hunter_enabled; $("swBookNc").checked = w.book_hunter_allow_noncommercial;
+  const gk = s.google_books_key; $("gbState").textContent = gk.set ? "Key lagi hai (…" + gk.ends_with + ")" : "Koi key nahi lagi"; $("gbClear").disabled = !gk.set;
   const lic = $("setupLicence"); lic.replaceChildren();
   for (const [v, t] of Object.entries(s.licence_choices)) {
     const r = el("input", {type:"radio", name:"setupLic", value:v, id:"lic-" + v}); r.checked = v === s.licence;
@@ -1854,7 +1923,12 @@ $("spSave").addEventListener("click", () => {
   setupCall("PUT", "/api/v1/ai/policy", {allow_automated:$("spAllow").checked, allowed_purposes:purposes, monthly_budget:Number($("spBudget").value || 0), currency:"USD"}, "spOut");
 });
 $("swSave").addEventListener("click", () => setupCall("PUT", "/api/v1/setup/switches", {backup:$("swBackup").checked, outcome_reminders:$("swRemind").checked,
-  enable_media:$("swMedia").checked, enable_url_ingestion:$("swUrl").checked, max_upload_mb:Math.round(Number($("swUpload").value || 10))}, "swOut"));
+  enable_media:$("swMedia").checked, enable_url_ingestion:$("swUrl").checked, book_hunter_enabled:$("swBook").checked, book_hunter_allow_noncommercial:$("swBookNc").checked, max_upload_mb:Math.round(Number($("swUpload").value || 10))}, "swOut"));
+$("gbSave").addEventListener("click", async () => {
+  const key = $("gbKey").value.trim(); if (!key) { $("gbState").textContent = "Key likhein"; return; }
+  const r = await setupCall("PUT", "/api/v1/setup/ai-key/google_books", {key, remember:true}, "swOut"); if (r) $("gbKey").value = "";
+});
+$("gbClear").addEventListener("click", () => setupCall("DELETE", "/api/v1/setup/ai-key/google_books", undefined, "swOut", "Key hata di."));
 $("setupTest").addEventListener("click", async () => {
   if (!confirm("Ek fictional passage chune gaye provider ko bheja jayega; kharch kuch cent. Chalayein?")) return;
   const box = $("setupTestOut"); box.replaceChildren(el("div", {class:"sub", textContent:"Jawab aa raha hai… (ek-do minute lag sakte hain)"}));
@@ -1871,6 +1945,156 @@ $("setupLicenceSave").addEventListener("click", async () => {
   const c = document.querySelector("input[name=setupLic]:checked"); if (!c) return;
   setupCall("PUT", "/api/v1/setup/licence", {choice:c.value}, "setupLicenceOut", "Darj hua.");
 });
+
+// ---- Book Hunter
+const BH = {search:null, page:1, timer:null, dlTimer:null, status:null, picked:new Set()};
+function bhPickCount() { $("bhSel").disabled = !BH.picked.size; $("bhSel").textContent = BH.picked.size ? "Chuni hui download karein: " + BH.picked.size : "Chuni hui download karein"; }
+const BH_STATE = {eligible:"Download ho sakti hai", review_required:"Jaanch zaroori", not_available:"File nahi", restricted:"Pratibandhit"};
+const BH_COLOR = {eligible:"var(--good)", review_required:"var(--warn-ink)", not_available:"var(--muted)", restricted:"var(--err)"};
+const BH_STAGE = {queued:"line mein", checking_rights:"rights dobara jaanch rahe hain", fetching:"file aa rahi hai", validating_file:"file ki jaanch",
+  ingesting:"library mein ja rahi hai", indexing:"padhi aur index ho rahi hai", succeeded:"library mein jud gayi", failed:"nahi hui",
+  skipped:"chhodi gayi", cancelled:"roki gayi", running:"chal rahi hai"};
+function bhDlText(d) { return ["queued", "running"].includes(d.status) ? (BH_STAGE[d.stage] || BH_STAGE[d.status]) : (BH_STAGE[d.status] || d.status); }
+function bhUrl(u) { return typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u) ? u : null; }
+function bhLink(u, text) { const h = bhUrl(u); return h ? el("a", {href:h, target:"_blank", rel:"noopener noreferrer", textContent:text}) : el("span", {textContent:text}); }
+function bhMB(n) { return n ? (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + " MB" : ""; }
+async function bhLoad() {
+  const st = await api("/api/v1/book-hunter/status"); BH.status = st;
+  $("bhOff").hidden = st.enabled; $("bhForm").hidden = !st.enabled;
+  $("bhOther").replaceChildren(...st.other_catalogues.map(c => el("div", {}, [bhLink(c.url.replace("{q}", encodeURIComponent($("bhQ").value.trim() || "")), c.name), document.createTextNode(" — " + c.note)])));
+  if (!st.enabled) return;
+  const hist = await api("/api/v1/book-hunter/searches");
+  $("bhHist").replaceChildren(...(hist.length ? hist.map(h => el("div", {}, [btn(bhLabel(h.query), "ghost", () => bhOpen(h.id)), document.createTextNode(" " + h.created_at.slice(0, 16).replace("T", " ") + " · " + h.result_count + " nateeje · " + h.status)])) : [el("div", {textContent:"Abhi koi search nahi."})]));
+  const want = sessionStorage.getItem("bhSearch");
+  if (!BH.search && want && hist.some(h => h.id === want)) bhOpen(want);
+}
+function bhLabel(q) { return [q.query, q.title, q.author, q.isbn, (q.subjects || []).join(", "), q.publisher].filter(Boolean).join(" · ").slice(0, 60) || "—"; }
+function bhBody() {
+  const v = id => $(id).value.trim() || null, num = id => $(id).value ? Number($(id).value) : null;
+  const body = {query:v("bhQ"), title:v("bhTitle"), author:v("bhAuthor"), isbn:v("bhIsbn"), publisher:v("bhPub"), language:v("bhLang"),
+    year_from:num("bhYf"), year_to:num("bhYt"), deep_search:$("bhDeep").checked, downloadable_only:$("bhOnly").checked,
+    subjects:v("bhSubject") ? [v("bhSubject")] : [], formats:v("bhFmt") ? [v("bhFmt")] : [],
+    providers:[...document.querySelectorAll(".bhProvider:checked")].map(x => x.value)};
+  for (const k of Object.keys(body)) if (body[k] === null) delete body[k];
+  return body;
+}
+$("bhForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const body = bhBody();
+  if (!body.query && !body.title && !body.author && !body.isbn && !body.publisher && !body.subjects.length) { $("bhProv").replaceChildren(el("div", {class:"err", textContent:"Kitaab, lekhak, ISBN ya vishay likhein"})); return; }
+  if (!body.providers.length) { $("bhProv").replaceChildren(el("div", {class:"err", textContent:"Kam se kam ek catalogue chunein"})); return; }
+  try { const s = await api("/api/v1/book-hunter/searches", post(body)); bhOpen(s.id); }
+  catch (ex) { $("bhProv").replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+});
+async function bhOpen(id) {
+  BH.search = id; BH.page = 1; BH.added = undefined; BH.picked.clear(); bhPickCount(); sessionStorage.setItem("bhSearch", id); clearTimeout(BH.timer);
+  $("bhList").replaceChildren(); $("bhPager").replaceChildren(); $("bhDl").textContent = "";
+  bhPoll();
+}
+async function bhPoll() {
+  clearTimeout(BH.timer);
+  if (!BH.search) return;
+  let s; try { s = await api("/api/v1/book-hunter/searches/" + BH.search); } catch (ex) { $("bhProv").replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); return; }
+  const live = s.status === "queued" || s.status === "running";
+  $("bhProgWrap").hidden = !live; $("bhStop").disabled = s.cancel_requested;
+  $("bhBar").value = s.progress_percent;
+  $("bhProg").textContent = (s.status === "queued" ? "Line mein hai…" : s.stage === "checking_rights" ? "Har kitaab ke rights jaanche ja rahe hain: " + s.steps_done + " / " + s.steps_total :
+    s.stage === "saving_results" ? "Nateeje save ho rahe hain" : "Catalogue dhoondhe ja rahe hain: " + s.steps_done + " / " + s.steps_total + " kaam poore") + " (" + s.progress_percent + "%)";
+  $("bhProv").replaceChildren(...s.provider_status.map(p => el("span", {style:"margin-right:12px", textContent:p.label + ": " + (p.status === "ok" ? p.results + " nateeje" : p.status === "partial" ? p.results + " nateeje (kuch galti: " + p.message + ")" : p.status === "error" ? "nahi chala — " + (p.message || "") : p.status)})),
+    ...(s.error_message ? [el("div", {class:"err", textContent:s.error_message})] : []));
+  if (live) { BH.timer = setTimeout(() => bhPoll().catch(() => {}), 1500); return; }
+  $("bhTools").hidden = false;
+  const n = s.counts.eligible;
+  $("bhCount").textContent = s.result_count + " nateeje · " + n + " download ho sakti hain · " + s.counts.review_required + " jaanch zaroori · " + s.counts.restricted + " pratibandhit" + (s.merged_count ? " · " + s.merged_count + " dohraaye records milaaye gaye" : "");
+  $("bhAll").disabled = !n; BH.eligible = n;
+  await bhResults(); bhWatchDownloads();
+}
+$("bhStop").addEventListener("click", async () => { try { await api("/api/v1/book-hunter/searches/" + BH.search + "/cancel", {method:"POST"}); bhPoll(); } catch (ex) { alert(ex.message); } });
+async function bhResults() {
+  if (!BH.search) return;
+  const q = new URLSearchParams({sort:$("bhSort").value, page:BH.page, page_size:25});
+  for (const [k, id] of [["text", "bhFilter"], ["eligibility", "bhElig"], ["provider", "bhSrcF"], ["downloaded", "bhDone"], ["format", "bhFFmt"]]) if ($(id).value.trim()) q.set(k, $(id).value.trim());
+  const r = await api("/api/v1/book-hunter/searches/" + BH.search + "/results?" + q);
+  const box = $("bhList"); box.replaceChildren();
+  if (!r.total) box.append(el("div", {class:"sub", style:"margin-top:8px", textContent:"Is filter se koi nateeja nahi."}));
+  for (const x of r.items) box.append(bhRow(x));
+  const pages = Math.ceil(r.total / r.page_size);
+  $("bhPager").replaceChildren(...(pages > 1 ? [btn("Pichhla", "ghost", () => { BH.page = Math.max(1, BH.page - 1); bhResults(); }),
+    el("span", {class:"sub", textContent:" Panna " + r.page + " / " + pages + " (" + r.total + " nateeje) "}),
+    btn("Agla", "ghost", () => { BH.page = Math.min(pages, BH.page + 1); bhResults(); })] : []));
+  $("bhPager").querySelectorAll("button")[0]?.toggleAttribute("disabled", r.page <= 1);
+  $("bhPager").querySelectorAll("button")[1]?.toggleAttribute("disabled", r.page >= pages);
+}
+function bhRow(x) {
+  const badge = el("span", {class:"tag", style:"border-color:" + BH_COLOR[x.download_eligibility] + ";color:" + BH_COLOR[x.download_eligibility], textContent:BH_STATE[x.download_eligibility]});
+  const meta = [x.authors.slice(0, 3).join(", "), x.year, x.provider_label, x.file_format ? x.file_format.toUpperCase() + (x.file_size ? " " + bhMB(x.file_size) : "") : "", x.license_name].filter(Boolean).join(" · ");
+  const acts = el("div", {style:"margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"});
+  acts.append(bhLink(x.landing_url, "Source page kholein"));
+  const d = x.download;
+  if (d) {
+    acts.append(el("span", {class:d.status === "failed" ? "err" : "sub", style:"margin:0", textContent:"Download: " + (bhDlText(d)) + (d.status === "failed" && d.error_message ? " — " + d.error_message : "")}));
+    if (d.status === "succeeded" && d.source_id) acts.append(btn("Is kitaab se poochhein", "ghost", () => bhAsk(d.source_id)));
+    if (d.status === "queued" || d.status === "running") acts.append(btn("Rokein", "danger", () => bhAct("/api/v1/book-hunter/downloads/" + d.id + "/cancel")));
+    if (d.status === "failed") acts.append(btn("Dobara koshish", "ghost", () => bhAct("/api/v1/book-hunter/downloads/" + d.id + "/retry")));
+    if (d.status === "cancelled" && x.download_eligibility === "eligible") acts.append(btn("Download karein", "", () => bhAct("/api/v1/book-hunter/results/" + x.id + "/download")));
+  } else if (x.download_eligibility === "eligible") {
+    const pick = el("input", {type:"checkbox", className:"bhPick", value:x.id, title:"Is kitaab ko chunein"}); pick.checked = BH.picked.has(x.id);
+    pick.addEventListener("change", () => { pick.checked ? BH.picked.add(x.id) : BH.picked.delete(x.id); bhPickCount(); });
+    acts.prepend(el("label", {style:"display:inline;margin:0"}, [pick, "Chunein"]));
+    acts.append(btn("Download karke library mein jodein", "", () => bhAct("/api/v1/book-hunter/results/" + x.id + "/download")));
+  }
+  const info = el("dl", {}, [
+    el("dt", {textContent:"Kyon"}), el("dd", {textContent:x.eligibility_reason}),
+    el("dt", {textContent:"Rights ka saboot"}), el("dd", {"data-no-i18n":"", textContent:x.rights_evidence || "—"}),
+    el("dt", {textContent:"Uplabdhta"}), el("dd", {"data-no-i18n":"", textContent:x.availability}),
+    el("dt", {textContent:"ISBN"}), el("dd", {"data-no-i18n":"", textContent:x.isbns.join(", ") || "—"}),
+    el("dt", {textContent:"Prakashak"}), el("dd", {"data-no-i18n":"", textContent:x.publisher || "—"}),
+    el("dt", {textContent:"Vishay"}), el("dd", {"data-no-i18n":"", textContent:x.subjects.slice(0, 8).join(", ") || "—"}),
+    el("dt", {textContent:"Aur kahan mila"}), el("dd", {}, x.also_found.length ? x.also_found.map(a => el("div", {}, [bhLink(a.landing_url, a.provider + " " + a.external_id)])) : ["—"]),
+    el("dt", {textContent:"Licence"}), el("dd", {}, [x.license_url ? bhLink(x.license_url, x.license_name || x.license_url) : document.createTextNode(x.license_name || "—")])]);
+  if (x.description) info.append(el("dt", {textContent:"Vivaran"}), el("dd", {"data-no-i18n":"", textContent:x.description.slice(0, 600)}));
+  return el("div", {class:"hit"}, [el("div", {}, [badge, " ", el("strong", {"data-no-i18n":"", textContent:x.title})]),
+    el("div", {class:"meta", "data-no-i18n":"", textContent:meta}), acts, el("details", {}, [el("summary", {textContent:"Poora vivaran"}), info])]);
+}
+async function bhAct(path) {
+  try { await api(path, {method:"POST"}); await bhResults(); bhWatchDownloads(); } catch (ex) { alert("Error: " + ex.message); }
+}
+async function bhAsk(sourceId) {
+  const sel = $("askSrc");
+  if (![...sel.options].some(o => o.value === sourceId)) await loadLibrary().catch(() => {});
+  sel.value = sourceId; $("askCard").scrollIntoView({behavior:"smooth"}); $("askQ").focus();
+}
+$("bhAll").addEventListener("click", async () => {
+  const n = BH.eligible || 0; if (!n) return;
+  if (!confirm("Is search ki SAARI " + n + " eligible kitaabein download hokar library mein judengi (sirf is panne par dikh rahi nahi, poori list). Har kitaab ki licence aur source record hoga; inhein apne nijee research ke liye use karein. Aage badhein?")) return;
+  try { const r = await api("/api/v1/book-hunter/searches/" + BH.search + "/download-all", {method:"POST"});
+    $("bhDl").textContent = r.queued + " kitaabein line mein lagi · " + r.already + " pehle se line mein ya library mein"; await bhResults(); bhWatchDownloads();
+  } catch (ex) { alert("Error: " + ex.message); }
+});
+$("bhSel").addEventListener("click", async () => {
+  const ids = [...BH.picked]; if (!ids.length) return;
+  let done = 0, failed = 0;
+  for (const id of ids) { try { await api("/api/v1/book-hunter/results/" + id + "/download", {method:"POST"}); done++; BH.picked.delete(id); } catch (ex) { failed++; } }
+  bhPickCount(); $("bhDl").textContent = done + " kitaabein line mein lagi" + (failed ? " · " + failed + " nahi lag saki" : "");
+  await bhResults(); bhWatchDownloads();
+});
+async function bhWatchDownloads() {
+  clearTimeout(BH.dlTimer);
+  if (!BH.search) return;
+  const r = await api("/api/v1/book-hunter/downloads?search_id=" + BH.search);
+  const c = r.counts, open = c.queued + c.running, total = r.items.length;
+  $("bhAll").disabled = !BH.eligible || open > 0;
+  if (BH.added !== undefined && c.succeeded > BH.added) loadLibrary().catch(() => {});  // a new book: refresh the library and the ask list
+  BH.added = c.succeeded;
+  if (!total) { $("bhDl").textContent = ""; return; }
+  const act = r.items.find(d => d.status === "running");
+  $("bhDl").textContent = "Downloads: " + (c.succeeded + c.failed + c.skipped + c.cancelled) + " / " + total + " poore (" + c.succeeded + " library mein, " + c.failed + " nahi hue)" +
+    (act ? " · abhi: " + (act.title || "").slice(0, 50) + " — " + bhDlText(act) + (act.progress_percent != null ? " " + act.progress_percent + "%" : act.bytes_received ? " " + bhMB(act.bytes_received) : "") : "");
+  if (open) { BH.dlTimer = setTimeout(async () => { await bhResults().catch(() => {}); bhWatchDownloads().catch(() => {}); }, 2500); }
+}
+let bhFilterT = null;
+for (const id of ["bhSort", "bhElig", "bhSrcF", "bhDone", "bhFFmt"]) $(id).addEventListener("change", () => { BH.page = 1; bhResults().catch(() => {}); });
+$("bhFilter").addEventListener("input", () => { clearTimeout(bhFilterT); bhFilterT = setTimeout(() => { BH.page = 1; bhResults().catch(() => {}); }, 300); });
 
 // ---- Ask the library
 async function loadAskHistory() {
@@ -1998,7 +2222,7 @@ async function libAcceptAll(b, kinds) {
   catch (ex) { alert("Error: " + ex.message); }
 }
 
-const LOADERS = {setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
+const LOADERS = {setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
 const tabButtons = [...document.querySelectorAll("nav button[role=tab]")];
 function selectTab(b, focus) {
   for (const x of tabButtons) { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; }

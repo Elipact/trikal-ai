@@ -1,7 +1,7 @@
 """Switches the owner can change in the Setup tab without restarting the server.
 
 They override the matching environment settings (ENABLE_MEDIA, ENABLE_URL_INGESTION,
-MAX_UPLOAD_BYTES) once set; until then the environment value applies. Stored in owner_settings.
+BOOK_HUNTER_ENABLED, BOOK_HUNTER_ALLOW_NONCOMMERCIAL, MAX_UPLOAD_BYTES) once set; until then the environment value applies. Stored in owner_settings.
 """
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ from core.config import Settings
 SWITCHES = {
     "enable_media": "rt_enable_media",
     "enable_url_ingestion": "rt_enable_url_ingestion",
+    "book_hunter_enabled": "rt_book_hunter_enabled",
+    "book_hunter_allow_noncommercial": "rt_book_hunter_allow_nc",
 }
 UPLOAD_KEY = "rt_max_upload_mb"
 UPLOAD_MB_RANGE = (1, 200)

@@ -64,12 +64,32 @@ def _queries(reply: str, question: str) -> list[str]:
     return out
 
 
+# Words that carry no topic in a question (English, Hinglish, Hindi). Removing them gives a second,
+# keyword-style search, so "What does the book say about X?" finds passages about X without any AI call.
+_FILLER = frozenset("""a an the of in on at to for from by with about into is are was were be been do does did what which who whom
+whose when where why how say says said tell tells told give gives mean means meaning explain describe according book books text
+passage author write writes written wrote there this that these those it its and or as can could should would will please me my
+kya kaun kab kahan kyon kyun kaise kaisa kaisi kitna kitne ka ki ke ko se mein me par hai hain tha thi the ho hota hoti hote
+aur ya bhi yeh ye woh wo is us in un kitaab kitab likha likhi kehta kehti kehte batao bataiye bare baare anusaar
+क्या कौन कब कहाँ कहां क्यों कैसे कैसा कैसी कितना कितने का की के को से में पर है हैं था थी थे हो होता होती होते और या भी यह वह इस उस
+किताब लिखा लिखी कहता कहती कहते बताओ बताइए बारे अनुसार""".split())
+
+
+def content_query(question: str) -> str:
+    """The question's topic words, in order, without filler words. Empty if nothing is left."""
+    from services import embedding
+    kept = [w for w in embedding.words(question) if w not in _FILLER and len(w) > 1]
+    return " ".join(dict.fromkeys(kept))[:200]
+
+
 def _passages(conn, owner_id: str, queries: list[str], source_ids: set[str] | None) -> list[dict]:
     best: dict[int, dict] = {}
     for q in queries:
-        for rank, hit in enumerate(retrieval.search(conn, owner_id, q, "hybrid", PER_QUERY)):
-            if source_ids and hit["source_id"] not in source_ids:
-                continue
+        # With a source filter, look deeper: the chosen book's passages may rank below other books'.
+        hits = retrieval.search(conn, owner_id, q, "hybrid", 50 if source_ids else PER_QUERY)
+        if source_ids:
+            hits = [h for h in hits if h["source_id"] in source_ids][:PER_QUERY]
+        for rank, hit in enumerate(hits):
             score = hit.get("score", 0) + (1.0 / (60 + rank) if q == queries[0] else 0)
             if hit["chunk_id"] not in best or best[hit["chunk_id"]]["_score"] < score:
                 best[hit["chunk_id"]] = {**hit, "_score": score}
@@ -87,14 +107,25 @@ def _flat(t: str) -> str:
     return " ".join(str(t).split()).lower()
 
 
+def _letters(t: str) -> str:
+    """Only letters, combining marks and digits, case-folded (so Devanagari vowel signs are kept)."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKC", str(t)).casefold() if unicodedata.category(c)[0] in "LMN")
+
+
 def check_answer(answer: str, passages: list[dict]) -> dict:
     n = len(passages)
     cited = sorted({int(x) for x in re.findall(r"\[(\d{1,2})\]", answer)})
     bodies = [_flat(p["body"]) for p in passages]
+    # Scanned books break words at line ends ("influ-\nences") and vary in punctuation. A quotation
+    # counts as found when it matches exactly, or when its letters and digits match in the same
+    # order (nothing but punctuation, spacing and line breaks may differ). Wording is never ignored.
+    letters = [_letters(p["body"]) for p in passages]
     quotes = [q for q in re.findall(r"[\"“]([^\"”]{12,400})[\"”]", answer)]
     verified, missing = [], []
     for q in quotes:
-        (verified if any(_flat(q) in b for b in bodies) else missing).append(q)
+        found = any(_flat(q) in b for b in bodies) or (len(_letters(q)) >= 12 and any(_letters(q) in b for b in letters))
+        (verified if found else missing).append(q)
     return {"cited": [c for c in cited if 1 <= c <= n], "invalid_citations": [c for c in cited if not 1 <= c <= n],
             "quotes_verified": verified, "quotes_not_found": missing,
             "has_citations": bool(cited)}
@@ -119,6 +150,9 @@ def ask(conn: sqlite3.Connection, owner_id: str, question: str, language: str, p
         cost += out["cost"]
         if out["status"] == "answered":
             queries = _queries(out["response"] or "", question)
+    topic = content_query(question)
+    if topic and topic.casefold() not in {q.casefold() for q in queries}:
+        queries.insert(1, topic)
     passages = _passages(conn, owner_id, queries, set(source_ids) if source_ids else None)
     base = {"question": question, "search_queries": queries, "request_ids": request_ids}
     if not passages:

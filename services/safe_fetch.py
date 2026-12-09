@@ -188,6 +188,114 @@ def robots_allows(target: Target, timeout: float, resolver: Resolver, connector:
     return parser.can_fetch(USER_AGENT, target.url)
 
 
+BOOK_USER_AGENT = "TRIKAL-AI-BookHunter/1.0"
+
+
+@dataclass
+class StreamResponse:
+    """An open response whose body the caller reads in pieces (book downloads)."""
+    status: int
+    headers: dict[str, str]
+    read: Callable[[int], bytes]
+    close: Callable[[], None]
+
+
+StreamConnector = Callable[[Target, str, float], StreamResponse]
+
+
+def system_stream_connector(target: Target, ip: str, timeout: float) -> StreamResponse:
+    if target.scheme != "https":
+        raise FetchError("scheme_not_allowed", "File downloads use https only")
+    conn = _PinnedHTTPSConnection(target.host, ip, timeout)
+    try:
+        conn.request("GET", target.path, headers={"User-Agent": BOOK_USER_AGENT, "Accept": "*/*",
+                                                  "Accept-Encoding": "identity", "Connection": "close"})
+        resp = conn.getresponse()
+    except ssl.SSLError as exc:
+        conn.close()
+        raise FetchError("tls_error", "TLS certificate or handshake failed") from exc
+    except (OSError, http.client.HTTPException) as exc:
+        conn.close()
+        raise FetchError("network_error", f"Connection failed ({type(exc).__name__})", retryable=True) from exc
+
+    def read(n: int) -> bytes:
+        try:
+            return resp.read(n)
+        except (OSError, http.client.HTTPException) as exc:
+            raise FetchError("network_error", f"Connection dropped ({type(exc).__name__})", retryable=True) from exc
+    return StreamResponse(resp.status, {k.lower(): v for k, v in resp.getheaders()}, read, conn.close)
+
+
+def host_allowed(host: str, allowed: set[str] | frozenset[str]) -> bool:
+    host = host.casefold().rstrip(".")
+    return any(host == d or host.endswith("." + d) for d in allowed)
+
+
+def fetch_file(url: str, max_bytes: int, allowed_hosts: set[str] | frozenset[str], *, timeout: float = 30.0,
+               on_progress: Callable[[int, int | None], None] | None = None,
+               resolver: Resolver = system_resolver, connector: StreamConnector = system_stream_connector,
+               robots_connector: Connector = system_connector, chunk: int = 1 << 20) -> FetchResult:
+    """Download one file from an allow-listed host over https, in pieces.
+
+    Every hop (the first URL and each redirect) must be https on port 443, inside ``allowed_hosts``,
+    and resolve only to public addresses. robots.txt of the first host is respected. ``on_progress``
+    gets (bytes so far, total or None) after each piece and may raise to cancel the download."""
+    target = parse_url(url)
+    if target.scheme != "https":
+        raise FetchError("scheme_not_allowed", "File downloads use https only")
+    if not host_allowed(target.host, allowed_hosts):
+        raise FetchError("host_not_allowed", "That host is not on this provider's download list")
+    if not robots_allows(target, timeout, resolver, robots_connector):
+        raise FetchError("robots_disallowed", "The site's robots.txt does not allow fetching this file")
+    hops: list[str] = []
+    for _ in range(MAX_REDIRECTS + 1):
+        if target.scheme != "https" or not host_allowed(target.host, allowed_hosts):
+            raise FetchError("host_not_allowed", "A redirect left this provider's download hosts")
+        ip = checked_address(target, resolver)
+        hops.append(target.url)
+        resp = connector(target, ip, timeout)
+        if resp.status in (301, 302, 303, 307, 308):
+            location = resp.headers.get("location")
+            resp.close()
+            if not location:
+                raise FetchError("bad_redirect", "Redirect without a Location header")
+            target = parse_url(urllib.parse.urljoin(target.url, location))
+            continue
+        break
+    else:
+        raise FetchError("too_many_redirects", f"More than {MAX_REDIRECTS} redirects")
+    try:
+        if resp.status in (401, 403):
+            raise FetchError("access_denied", "The file needs a login or is refused; it will not be bypassed")
+        if resp.status == 429 or resp.status >= 500:
+            raise FetchError("server_error", f"The site answered with status {resp.status}", retryable=True)
+        if resp.status != 200:
+            raise FetchError("http_error", f"The site answered with status {resp.status}")
+        total = None
+        length = resp.headers.get("content-length", "")
+        if length.isdigit():
+            total = int(length)
+            if total > max_bytes:
+                raise FetchError("too_large", f"The file is larger than {max_bytes} bytes")
+        parts, got = [], 0
+        while True:
+            piece = resp.read(chunk)
+            if not piece:
+                break
+            got += len(piece)
+            if got > max_bytes:
+                raise FetchError("too_large", f"The file is larger than {max_bytes} bytes")
+            parts.append(piece)
+            if on_progress:
+                on_progress(got, total)
+        if total is not None and got != total:
+            raise FetchError("incomplete", "The download ended early", retryable=True)
+        content_type = resp.headers.get("content-type", "").split(";")[0].strip().lower()
+        return FetchResult(target.url, content_type, "", b"".join(parts), hops)
+    finally:
+        resp.close()
+
+
 def fetch(url: str, max_bytes: int, timeout: float = 20.0, resolver: Resolver = system_resolver,
           connector: Connector = system_connector) -> FetchResult:
     target = parse_url(url)

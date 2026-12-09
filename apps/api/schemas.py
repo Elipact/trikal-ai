@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import date, time
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Strict(BaseModel):
@@ -60,6 +60,47 @@ class AiKeyIn(Strict):
     remember: bool = False
 
 
+class BookSearchIn(Strict):
+    """A Book Hunter search. At least one of query/title/author/isbn/subjects/publisher."""
+    query: str | None = Field(default=None, max_length=300)
+    title: str | None = Field(default=None, max_length=300)
+    author: str | None = Field(default=None, max_length=200)
+    isbn: str | None = Field(default=None, max_length=20)
+    subjects: list[str] = Field(default_factory=list, max_length=8)
+    publisher: str | None = Field(default=None, max_length=200)
+    language: Literal["en", "hi", "sa", "ur", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "fr", "de", "es",
+                      "it"] | None = None
+    year_from: int | None = Field(default=None, ge=1000, le=2100)
+    year_to: int | None = Field(default=None, ge=1000, le=2100)
+    formats: list[Literal["pdf", "epub", "txt"]] = Field(default_factory=list, max_length=3)
+    providers: list[Literal["internet_archive", "open_library", "google_books", "doab"]] = Field(
+        default_factory=lambda: ["internet_archive", "open_library", "google_books", "doab"], min_length=1, max_length=4)
+    results_per_provider: int | None = Field(default=None, ge=1, le=40)
+    deep_search: bool = False
+    downloadable_only: bool = False
+
+    @model_validator(mode="after")
+    def _check(self) -> "BookSearchIn":
+        from services.book_hunter.providers import isbn_ok
+        for name in ("query", "title", "author", "publisher", "isbn"):
+            v = getattr(self, name)
+            if v is not None:
+                v = " ".join(v.split())
+                setattr(self, name, v or None)
+        self.subjects = [s for s in (" ".join(x.split())[:100] for x in self.subjects) if s]
+        if not any((self.query, self.title, self.author, self.isbn, self.subjects, self.publisher)):
+            raise ValueError("Type a book, author, ISBN or subject")
+        if self.query is not None and len(self.query) < 2:
+            raise ValueError("The search text is too short")
+        if self.isbn and not isbn_ok(self.isbn):
+            raise ValueError("ISBN must be a valid ISBN-10 or ISBN-13 (check digit included)")
+        if self.year_from is not None and self.year_to is not None and self.year_from > self.year_to:
+            raise ValueError("year_from must not be after year_to")
+        self.providers = list(dict.fromkeys(self.providers))
+        self.formats = list(dict.fromkeys(self.formats))
+        return self
+
+
 class AskIn(Strict):
     question: str = Field(min_length=3, max_length=1000)
     language: str = "hinglish"
@@ -100,6 +141,8 @@ class ProviderConfigIn(Strict):
 class SwitchesIn(Strict):
     enable_media: bool | None = None
     enable_url_ingestion: bool | None = None
+    book_hunter_enabled: bool | None = None
+    book_hunter_allow_noncommercial: bool | None = None
     max_upload_mb: int | None = None
     backup: bool | None = None
     outcome_reminders: bool | None = None

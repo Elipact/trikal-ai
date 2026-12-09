@@ -23,6 +23,8 @@ PROVIDERS = {
     "anthropic": {"env": "ANTHROPIC_API_KEY", "prefix": "sk-ant-", "label": "Anthropic Claude"},
     "deepseek": {"env": "DEEPSEEK_API_KEY", "prefix": None, "label": "DeepSeek"},      # format not documented
     "openrouter": {"env": "OPENROUTER_API_KEY", "prefix": "sk-or-v1-", "label": "OpenRouter"},
+    # Not an AI provider: the optional catalogue key for Book Hunter's Google Books search.
+    "google_books": {"env": "GOOGLE_BOOKS_API_KEY", "prefix": "AIza", "label": "Google Books"},
 }
 FILE_NAME = "ai_keys.dat"
 

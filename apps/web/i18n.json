@@ -528,9 +528,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.26 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.26 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.26 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.27 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.27 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.27 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -3770,7 +3770,7 @@ null,
 ],
 "Key save karein": [
 "Save key",
-"Key सहेजें"
+"Key सेव करें"
 ],
 "Key jaanchein (muft)": [
 "Check key (free)",
@@ -4407,6 +4407,502 @@ null,
 "Provider": [
 null,
 "Provider"
+],
+" MB": [
+null,
+" MB"
+],
+" Panna ": [
+" Page ",
+" पन्ना "
+],
+" dohraaye records milaaye gaye": [
+" duplicate records merged",
+" दोहराए रिकॉर्ड मिलाए गए"
+],
+" download ho sakti hain · ": [
+" can be downloaded · ",
+" डाउनलोड हो सकती हैं · "
+],
+" eligible kitaabein download hokar library mein judengi (sirf is panne par dikh rahi nahi, poori list). Har kitaab ki licence aur source record hoga; inhein apne nijee research ke liye use karein. Aage badhein?": [
+" eligible books will be downloaded and added to the library (the whole list, not only this page). Each book's licence and source are recorded; use them for your own research. Continue?",
+" योग्य किताबें डाउनलोड होकर लाइब्रेरी में जुड़ेंगी (सिर्फ़ इस पन्ने पर दिख रही नहीं, पूरी सूची)। हर किताब की लाइसेंस और स्रोत दर्ज होगा; इन्हें अपने निजी शोध के लिए उपयोग करें। आगे बढ़ें?"
+],
+" jaanch zaroori · ": [
+" need review · ",
+" जाँच ज़रूरी · "
+],
+" kaam poore": [
+" steps done",
+" काम पूरे"
+],
+" kitaabein line mein lagi · ": [
+" books queued · ",
+" किताबें कतार में लगीं · "
+],
+" library mein, ": [
+" in the library, ",
+" लाइब्रेरी में, "
+],
+" nahi hue)": [
+" failed)",
+" नहीं हुए)"
+],
+" nateeje": [
+" results",
+" नतीजे"
+],
+" nateeje (kuch galti: ": [
+" results (some errors: ",
+" नतीजे (कुछ ग़लती: "
+],
+" nateeje · ": [
+" results · ",
+" नतीजे · "
+],
+" nateeje) ": [
+" results) ",
+" नतीजे) "
+],
+" pehle se line mein ya library mein": [
+" already queued or in the library",
+" पहले से कतार में या लाइब्रेरी में"
+],
+" poore (": [
+" finished (",
+" पूरे ("
+],
+" pratibandhit": [
+" restricted",
+" प्रतिबंधित"
+],
+" · abhi: ": [
+" · now: ",
+" · अभी: "
+],
+"Abhi koi search nahi.": [
+"No searches yet.",
+"अभी कोई खोज नहीं।"
+],
+"Advanced filters": [
+null,
+"उन्नत फ़िल्टर"
+],
+"Agla": [
+"Next",
+"अगला"
+],
+"Aur kahan mila": [
+"Also found at",
+"और कहाँ मिला"
+],
+"Book Hunter band hai. Setup tab mein \"Book Hunter chalu\" par tick karke Save karein.": [
+"Book Hunter is off. In the Setup tab tick \"Book Hunter on\" and press Save.",
+"Book Hunter बंद है। Setup टैब में \"Book Hunter चालू\" पर टिक करके Save करें।"
+],
+"Book Hunter chalu (public catalogue mein kitaab dhoondhna aur sirf khuli licence wali download karna)": [
+"Book Hunter on (search public catalogues and download only openly licensed books)",
+"Book Hunter चालू (पब्लिक कैटलॉग में किताब ढूँढना और सिर्फ़ खुली लाइसेंस वाली डाउनलोड करना)"
+],
+"Book Hunter — kitaab dhoondhein aur library mein jodein": [
+"Book Hunter — find books and add them to the library",
+"Book Hunter — किताब ढूँढें और लाइब्रेरी में जोड़ें"
+],
+"CC non-commercial (NC) licence wali kitaabein bhi lena — sirf tab jab aapka upyog vyavsayik nahi hai": [
+"Also take books under a CC non-commercial (NC) licence — only if your use is not commercial",
+"CC non-commercial (NC) लाइसेंस वाली किताबें भी लेना — सिर्फ़ तब जब आपका उपयोग व्यावसायिक नहीं है"
+],
+"Catalogue": [
+null,
+"कैटलॉग"
+],
+"Catalogue dhoondhe ja rahe hain: ": [
+"Searching catalogues: ",
+"कैटलॉग खोजे जा रहे हैं: "
+],
+"DOAB / OAPEN": [
+null,
+"DOAB / OAPEN"
+],
+"Deep Search": [
+null,
+"गहरी खोज (Deep Search)"
+],
+"Deutsch": [
+null,
+"Deutsch"
+],
+"Dhoondhein": [
+"Search",
+"ढूँढें"
+],
+"Dobara koshish": [
+"Retry",
+"दोबारा कोशिश"
+],
+"Doosre catalogue (sirf link, wahan khud dekhein)": [
+"Other catalogues (links only; look there yourself)",
+"दूसरे कैटलॉग (सिर्फ़ लिंक, वहाँ ख़ुद देखें)"
+],
+"Download ho sakti hai": [
+"Can be downloaded",
+"डाउनलोड हो सकती है"
+],
+"Download hone wali pehle": [
+"Downloadable first",
+"डाउनलोड होने वाली पहले"
+],
+"Download karein": [
+"Download",
+"डाउनलोड करें"
+],
+"Download karke library mein jodein": [
+"Download and add to library",
+"डाउनलोड करके लाइब्रेरी में जोड़ें"
+],
+"Download: ": [
+null,
+"डाउनलोड: "
+],
+"Downloads: ": [
+null,
+"डाउनलोड: "
+],
+"EPUB": [
+null,
+"EPUB"
+],
+"File nahi": [
+"No file",
+"फ़ाइल नहीं"
+],
+"Format": [
+null,
+"फ़ॉर्मेट"
+],
+"Français": [
+null,
+"Français"
+],
+"Google Books": [
+null,
+"Google Books"
+],
+"ISBN": [
+null,
+"ISBN"
+],
+"Internet Archive": [
+null,
+"Internet Archive"
+],
+"Is filter se koi nateeja nahi.": [
+"No results match this filter.",
+"इस फ़िल्टर से कोई नतीजा नहीं।"
+],
+"Is kitaab se poochhein": [
+"Ask this book",
+"इस किताब से पूछें"
+],
+"Is search ki SAARI ": [
+"ALL ",
+"इस खोज की सारी "
+],
+"Jaanch zaroori": [
+"Needs review",
+"जाँच ज़रूरी"
+],
+"Jaise: Brihat Samhita / Cheiro / 9780140449198": [
+"E.g.: Brihat Samhita / Cheiro / 9780140449198",
+"जैसे: बृहत् संहिता / Cheiro / 9780140449198"
+],
+"Judi hui": [
+"Added",
+"जुड़ी हुई"
+],
+"Kai public catalogue ek saath dhoondhe jaate hain. Sirf woh kitaab download hoti hai jiske record mein public domain ya khuli licence saaf likhi ho; \"free\", \"preview\", \"borrow\" ya \"open access\" licence nahi maane jaate. Judi hui kitaab \"Kitaabon se poochhein\" mein turant milti hai. Dhoondhne aur download mein AI ka koi kharch nahi.": [
+"Several public catalogues are searched at once. A book is downloaded only when its record clearly states public domain or an open licence; \"free\", \"preview\", \"borrow\" or \"open access\" do not count as a licence. An added book is available in \"Ask your books\" straight away. Searching and downloading cost no AI money.",
+"कई पब्लिक कैटलॉग एक साथ खोजे जाते हैं। सिर्फ़ वह किताब डाउनलोड होती है जिसके रिकॉर्ड में पब्लिक डोमेन या खुली लाइसेंस साफ़ लिखी हो; \"free\", \"preview\", \"borrow\" या \"open access\" लाइसेंस नहीं माने जाते। जुड़ी हुई किताब \"किताबों से पूछें\" में तुरंत मिलती है। ढूँढने और डाउनलोड में AI का कोई ख़र्च नहीं।"
+],
+"Kam se kam ek catalogue chunein": [
+"Choose at least one catalogue",
+"कम से कम एक कैटलॉग चुनें"
+],
+"Kitaab, lekhak, ISBN ya vishay": [
+"Book, author, ISBN or subject",
+"किताब, लेखक, ISBN या विषय"
+],
+"Kitaab, lekhak, ISBN ya vishay likhein": [
+"Type a book, author, ISBN or subject",
+"किताब, लेखक, ISBN या विषय लिखें"
+],
+"Koi bhi": [
+"Any",
+"कोई भी"
+],
+"Kram": [
+"Sort",
+"क्रम"
+],
+"Kyon": [
+"Why",
+"क्यों"
+],
+"Library": [
+null,
+"लाइब्रेरी"
+],
+"Library mein judi pehle": [
+"Added to library first",
+"लाइब्रेरी में जुड़ी पहले"
+],
+"Licence": [
+null,
+"लाइसेंस"
+],
+"Line mein hai…": [
+"Queued…",
+"कतार में है…"
+],
+"Nahi judi": [
+"Not added",
+"नहीं जुड़ी"
+],
+"Nateejon mein filter": [
+"Filter results",
+"नतीजों में फ़िल्टर"
+],
+"Open Library": [
+null,
+"Open Library"
+],
+"PDF": [
+null,
+"PDF"
+],
+"Pichhla": [
+"Previous",
+"पिछला"
+],
+"Pichhli searches": [
+"Earlier searches",
+"पिछली खोजें"
+],
+"Poora vivaran": [
+"Full details",
+"पूरा विवरण"
+],
+"Prakashak": [
+"Publisher",
+"प्रकाशक"
+],
+"Pratibandhit": [
+"Restricted",
+"प्रतिबंधित"
+],
+"Relevance": [
+null,
+"प्रासंगिकता"
+],
+"Rights ka saboot": [
+"Rights evidence",
+"अधिकार का सबूत"
+],
+"Saal (nayi pehle)": [
+"Year (newest first)",
+"साल (नई पहले)"
+],
+"Saal (purani pehle)": [
+"Year (oldest first)",
+"साल (पुरानी पहले)"
+],
+"Saal se": [
+"Year from",
+"साल से"
+],
+"Saal tak": [
+"Year to",
+"साल तक"
+],
+"Saari eligible download karein": [
+"Download all eligible",
+"सारी योग्य डाउनलोड करें"
+],
+"Sab": [
+"All",
+"सब"
+],
+"Search rokein": [
+"Stop search",
+"खोज रोकें"
+],
+"Sirf download ho sakne wali kitaabein": [
+"Only books that can be downloaded",
+"सिर्फ़ डाउनलोड हो सकने वाली किताबें"
+],
+"Source page kholein": [
+"Open source page",
+"स्रोत पेज खोलें"
+],
+"TXT": [
+null,
+"TXT"
+],
+"Uplabdhta": [
+"Availability",
+"उपलब्धता"
+],
+"Vishay / category": [
+"Subject / category",
+"विषय / श्रेणी"
+],
+"chal rahi hai": [
+"running",
+"चल रही है"
+],
+"chhodi gayi": [
+"skipped",
+"छोड़ी गई"
+],
+"file aa rahi hai": [
+"fetching the file",
+"फ़ाइल आ रही है"
+],
+"file ki jaanch": [
+"checking the file",
+"फ़ाइल की जाँच"
+],
+"library mein ja rahi hai": [
+"adding to the library",
+"लाइब्रेरी में जा रही है"
+],
+"library mein jud gayi": [
+"added to the library",
+"लाइब्रेरी में जुड़ गई"
+],
+"line mein": [
+"queued",
+"कतार में"
+],
+"nahi chala — ": [
+"failed — ",
+"नहीं चला — "
+],
+"nahi hui": [
+"failed",
+"नहीं हुई"
+],
+"padhi aur index ho rahi hai": [
+"being read and indexed",
+"पढ़ी और इंडेक्स हो रही है"
+],
+"rights dobara jaanch rahe hain": [
+"re-checking rights",
+"अधिकार दोबारा जाँच रहे हैं"
+],
+"roki gayi": [
+"cancelled",
+"रोकी गई"
+],
+"title, lekhak, vishay…": [
+"title, author, subject…",
+"शीर्षक, लेखक, विषय…"
+],
+"اردو": [
+null,
+"اردو"
+],
+"मराठी": [
+null,
+"मराठी"
+],
+"संस्कृतम्": [
+null,
+"संस्कृतम्"
+],
+"বাংলা": [
+null,
+"বাংলা"
+],
+"ਪੰਜਾਬੀ": [
+null,
+"ਪੰਜਾਬੀ"
+],
+"ગુજરાતી": [
+null,
+"ગુજરાતી"
+],
+"தமிழ்": [
+null,
+"தமிழ்"
+],
+"తెలుగు": [
+null,
+"తెలుగు"
+],
+"ಕನ್ನಡ": [
+null,
+"ಕನ್ನಡ"
+],
+"മലയാളം": [
+null,
+"മലയാളം"
+],
+"Google Books API key (vaikalpik) — iske bina Google Books ki search aksar \"quota khatam\" batati hai. Key Google Cloud Console se muft milti hai (Books API chalu karke).": [
+"Google Books API key (optional) — without it the Google Books search often reports \"quota exceeded\". The key is free from the Google Cloud Console (enable the Books API).",
+"Google Books API key (वैकल्पिक) — इसके बिना Google Books की खोज अक्सर \"quota ख़त्म\" बताती है। Key Google Cloud Console से मुफ़्त मिलती है (Books API चालू करके)।"
+],
+"Key lagi hai (…": [
+"A key is set (…",
+"Key लगी है (…"
+],
+"Koi key nahi lagi": [
+"No key set",
+"कोई key नहीं लगी"
+],
+"Key likhein": [
+"Type the key",
+"Key लिखें"
+],
+"Key hata di.": [
+"Key removed.",
+"Key हटा दी।"
+],
+"AIza…": [
+"AIza…",
+"AIza…"
+],
+"Har kitaab ke rights jaanche ja rahe hain: ": [
+"Checking each book's rights: ",
+"हर किताब के अधिकार जाँचे जा रहे हैं: "
+],
+"Nateeje save ho rahe hain": [
+"Saving results",
+"नतीजे सेव हो रहे हैं"
+],
+"Chuni hui download karein": [
+"Download selected",
+"चुनी हुई डाउनलोड करें"
+],
+"Is kitaab ko chunein": [
+"Select this book",
+"इस किताब को चुनें"
+],
+"Chunein": [
+"Select",
+"चुनें"
+],
+" kitaabein line mein lagi": [
+" books queued",
+" किताबें कतार में लगीं"
+],
+" nahi lag saki": [
+" could not be queued",
+" नहीं लग सकीं"
+],
+"Chuni hui download karein: ": [
+"Download selected: ",
+"चुनी हुई डाउनलोड करें: "
 ]
 }
 }

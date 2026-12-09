@@ -29,6 +29,7 @@ from core.errors import ApiError
 from services import graph, ingestion, retrieval
 from services import ai_batches, keystore
 from services import scheduler
+from services.book_hunter import jobs as book_jobs
 
 from . import v1
 from .schemas import BirthInput
@@ -36,7 +37,7 @@ from .schemas import BirthInput
 WEB_DIR = pathlib.Path(__file__).resolve().parents[1] / "web"
 ACCESS_LOG = logging.getLogger("trikal.access")
 OPEN_PATHS = ("/api/v1/health", "/api/v1/ready")
-VERSION = "0.26.0"
+VERSION = "0.27.0"
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
 
@@ -74,11 +75,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @contextlib.asynccontextmanager
     async def lifespan(app: FastAPI):
-        worker = None
+        worker = books = None
         if settings.enable_worker:
             worker = ingestion.Worker(settings)
             worker.start()
+            books = book_jobs.Worker(settings)  # Book Hunter searches and downloads (one at a time)
+            books.start()
         app.state.worker = worker
+        app.state.book_worker = books
         sched = None
         if settings.enable_scheduler:
             sched = scheduler.Scheduler(settings)
@@ -89,6 +93,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             if worker:
                 worker.stop()
+            if books:
+                books.stop()
             if sched:
                 sched.stop()
 

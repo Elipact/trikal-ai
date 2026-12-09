@@ -13,6 +13,8 @@ anthropic>=1,<2
 pypdfium2>=4
 pillow>=10
 cryptography>=42
+# Fast vector search over a large library (optional at run time: a plain-Python path gives the same results)
+numpy>=2.3
 # Tests
 pytest>=8,<10
 httpx>=0.27,<1

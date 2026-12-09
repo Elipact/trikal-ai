@@ -2,6 +2,42 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-10 — Session 30: Book Hunter, EPUB, faster retrieval
+
+### Baseline
+`pytest -q` before any change: 776 passed. Checkout: branch main at 1857b50 plus uncommitted doc edits.
+
+### Implemented
+- `services/book_hunter/` (providers, rights, search, files, jobs), migration `0018_book_hunter.sql`,
+  13 routes under `/api/v1/book-hunter/`, the Book Hunter card in Knowledge Studio, two Setup switches and
+  an optional Google Books key in Setup (kept in the existing key store, sent in a header).
+- `safe_fetch.fetch_file` for book files; EPUB parsing in the isolated parser (`.epub` uploads work too).
+- Retrieval: an in-memory numpy index for the vector part. On 16,669 real passages a vector search went
+  from 5.5–7 s to 0.15 s with identical results; the plain-Python path remains for machines without numpy.
+- Ask your books: the question's topic words are searched as well (a full-sentence question found nothing
+  before unless the AI expanded it); with a source filter the search looks deeper; quotation checks accept
+  words broken across lines in scans (letters must still match in order).
+- The owner's reference kit (`TRIKAL_AI_Book_Hunter_Integration_Kit`) was read as a starting point. Changes
+  made against it: Internet Archive uploader-set licences are not trusted without a publication year up to
+  1929; lending items are marked restricted; DOAB fields follow its real record; Google keys go in a header.
+
+### Live checks (2026-12-10, development computer)
+- Internet Archive and Open Library: real search (27 merged results for one query), record checks, one real
+  12 MB public-domain download, ingestion with OCR, search hit, and a real cited answer (DeepSeek, 0.0011 USD).
+- Google Books: HTTP 429 without an API key. DOAB and OAPEN REST: HTTP 403 "address not allowed".
+- 24 public-domain/open files from `docs/BOOK_SOURCES.md` were uploaded to the server (37,238 passages).
+  Search there took 7–8 s on v0.26.0, which is what the numpy index fixes once deployed.
+
+### Mistake made and fixed
+- `PARSER_TIMEOUT_SECONDS=900` was set on the server; the limit is 600, so the server did not start for a few
+  minutes. Set to 600.
+
+### Verification
+`pytest -q` → 851 passed (75 new, in `tests/test_book_hunter.py`).
+
+### Needs the owner
+- Deploying v0.27.0 and switching Book Hunter on for the server.
+
 ## 2026-12-09 — Session 29: real provider runs, ask-your-books, subject-aware processing
 
 ### Real AI runs (owner's keys, saved by the owner in the local app; invented test passage)
@@ -16,6 +52,13 @@ Dated record of what was actually done. Newest first.
 - Book subjects (`metadata.subject`, 13 values) with subject-specific extraction instructions; rules are drafted
   only for Jyotish and Lal Kitab books.
 - Setup's OCR line now uses the same detection as the OCR code (it said "not installed" on Windows).
+
+### Library books
+- The owner's 40-book list was checked for legal sources; see `docs/BOOK_SOURCES.md`. 24 public-domain or
+  open-licence files (18 works) were downloaded from archive.org, Project Gutenberg and OpenStax and uploaded
+  to the server with subject, translator, edition and a rights note. Lal Kitab (5 volumes) and 10 other titles
+  are in copyright and must be bought by the owner; 7 were left out because their status is not confirmed.
+- Server switches: upload limit 200 MB, `PARSER_TIMEOUT_SECONDS=900`.
 
 ### Not possible / not done
 - Fine-tuning or "training" the providers' models: not offered by these APIs to this app. The app instead grounds

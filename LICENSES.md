@@ -18,6 +18,7 @@ legal advice, and transitive dependencies have not been reviewed one by one.
 | tzdata | 2026.6 | Apache-2.0 | IANA time zones on Windows |
 | anthropic (Anthropic Python SDK) | 1.17.0 | MIT | Claude provider chosen by the owner (added 2026-12-09) |
 | httpx2, httpcore2, jiter, sniffio, truststore, docstring_parser | 2.18.1, 2.18.1, 0.19.0, 1.3.1, 0.10.5, 0.18.0 | BSD-3-Clause, BSD-3-Clause, MIT, MIT/Apache-2.0, MIT, MIT | used by anthropic |
+| numpy | 2.5.5 | BSD-3-Clause | in-memory vector index for retrieval (added 2026-12-10) |
 | pytest, httpx | 9.2.0, 0.29.0 | MIT, BSD-3-Clause | tests only |
 
 ## Release blocker: Swiss Ephemeris

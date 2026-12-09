@@ -18,6 +18,9 @@ from services import (chart_svg, charts, evaluation, forecasting, graph, ingesti
 from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
+from services.book_hunter import jobs as book_jobs
+from services.book_hunter import providers as book_providers
+from services.book_hunter import rights as book_rights
 from services import scheduler
 
 from . import schemas as S
@@ -264,6 +267,103 @@ def setup_ai_test(request: Request) -> dict:
 @router.put("/setup/licence")
 def setup_licence(body: S.LicenceIn, request: Request) -> dict:
     return tx(request, lambda c, o: setup.set_licence(c, o, body.choice))
+
+
+# ---- Book Hunter: catalogue search and rights-checked downloads into the library -------------
+
+def _bh(request: Request, fn: Callable):
+    """Run a Book Hunter action if the feature is switched on (Setup tab or BOOK_HUNTER_ENABLED)."""
+    eff = _eff(request)
+    book_jobs.require_enabled(eff)
+    return tx(request, lambda c, o: fn(c, o, eff))
+
+
+@router.get("/book-hunter/status")
+def book_hunter_status(request: Request) -> dict:
+    eff = _eff(request)
+    return {"enabled": eff.book_hunter_enabled, "allow_noncommercial": eff.book_hunter_allow_noncommercial,
+            "max_file_mb": min(eff.book_hunter_max_file_bytes, eff.max_upload_bytes) // 1_000_000,
+            "results_per_provider": eff.book_hunter_max_results_per_provider,
+            "providers": [{"name": p, "label": book_providers.LABELS[p], "search": True,
+                           "downloads": p in book_rights.DOWNLOAD_HOSTS,
+                           "note": {"open_library": "Catalogue and availability only; never downloads",
+                                    "google_books": ("API key set" if book_jobs.google_key(eff) else
+                                                     "No API key (add one in Setup); Google's shared free quota "
+                                                     "is often used up"),
+                                    "internet_archive": f"Downloads need explicit rights and a publication year up to "
+                                                        f"{book_rights.IA_PUBLIC_DOMAIN_YEAR}",
+                                    "doab": "Downloads need an explicit licence on the record"}[p]}
+                          for p in book_providers.PROVIDERS],
+            "other_catalogues": book_providers.OTHER_CATALOGUES,
+            "rules": "Only results marked eligible are downloaded. Free, preview, borrow or 'open access' wording is "
+                     "not a licence. Files are kept privately in your library for your own research."}
+
+
+@router.post("/book-hunter/searches", status_code=202)
+def book_search_create(body: S.BookSearchIn, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.create_search(c, o, body.model_dump(), eff))
+
+
+@router.get("/book-hunter/searches")
+def book_search_list(request: Request) -> list[dict]:
+    return _bh(request, lambda c, o, eff: book_jobs.list_searches(c, o))
+
+
+@router.get("/book-hunter/searches/{sid}")
+def book_search_get(sid: str, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.get_search(c, o, sid))
+
+
+@router.post("/book-hunter/searches/{sid}/cancel")
+def book_search_cancel(sid: str, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.cancel_search(c, o, sid))
+
+
+@router.delete("/book-hunter/searches/{sid}")
+def book_search_delete(sid: str, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.delete_search(c, o, sid))
+
+
+@router.get("/book-hunter/searches/{sid}/results")
+def book_search_results(sid: str, request: Request, text: str = "", eligibility: str = "", provider: str = "",
+                        language: str = "", format: str = "", year_from: int | None = None,
+                        year_to: int | None = None, downloaded: str = "", sort: str = "relevance", page: int = 1,
+                        page_size: int = 50) -> dict:
+    if len(text) > 200:
+        raise invalid("Filter text is too long", "text")
+    return _bh(request, lambda c, o, eff: book_jobs.results(
+        c, o, sid, text=text, eligibility=eligibility, provider=provider, language=language[:20], fmt=format[:10],
+        year_from=year_from, year_to=year_to, downloaded=downloaded, sort=sort, page=page, page_size=page_size))
+
+
+@router.post("/book-hunter/results/{rid}/download", status_code=202)
+def book_result_download(rid: str, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.request_download(c, o, rid))
+
+
+@router.post("/book-hunter/searches/{sid}/download-all", status_code=202)
+def book_search_download_all(sid: str, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.download_all(c, o, sid))
+
+
+@router.get("/book-hunter/downloads")
+def book_download_list(request: Request, search_id: str | None = None) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.list_downloads(c, o, search_id))
+
+
+@router.get("/book-hunter/downloads/{did}")
+def book_download_get(did: str, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.get_download(c, o, did))
+
+
+@router.post("/book-hunter/downloads/{did}/cancel")
+def book_download_cancel(did: str, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.cancel_download(c, o, did))
+
+
+@router.post("/book-hunter/downloads/{did}/retry", status_code=202)
+def book_download_retry(did: str, request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_jobs.retry_download(c, o, did))
 
 
 @router.post("/ask")

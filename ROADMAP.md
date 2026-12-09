@@ -44,6 +44,15 @@ recorded as partial. Last updated 2026-12-07.
    re-versioning; then URL ingestion behind `ENABLE_URL_INGESTION` with SSRF tests.
 5. **Phase 09 — typed life events and goals** with date precision and as-of queries.
 
+## Book Hunter follow-ups (after v0.27.0)
+
+- Try DOAB and Google Books from the deployed server (DOAB refused the development computer's address;
+  Google Books needs the owner's API key).
+- Adapters for Project Gutenberg (through its robot/mirror procedure) and Standard Ebooks (public feeds only).
+- Let the owner pick among several files of one catalogue record.
+- Bulk list of titles (search and queue many books at once) and CSV export of results, as in the
+  owner's Windows Book Hunter tool.
+
 ## Decisions that need the owner
 
 - **Swiss Ephemeris licence** before any distribution or hosting (AGPL or paid

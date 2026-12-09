@@ -42,6 +42,13 @@ class Settings:
     enable_media: bool = False
     rate_limit_per_minute: int = 600
     parser_timeout_seconds: float = 60.0
+    book_hunter_enabled: bool = False
+    book_hunter_allow_noncommercial: bool = False
+    book_hunter_max_results_per_provider: int = 20
+    book_hunter_max_file_bytes: int = 200_000_000
+    book_hunter_provider_timeout_seconds: float = 20.0
+    contact_email: str | None = None
+    google_books_api_key: str | None = None
 
     def __post_init__(self) -> None:
         if self.app_env not in ENVIRONMENTS:
@@ -56,6 +63,14 @@ class Settings:
             raise ConfigError("RATE_LIMIT_PER_MINUTE must be between 0 (off) and 100000")
         if not 1 <= self.parser_timeout_seconds <= 600:
             raise ConfigError("PARSER_TIMEOUT_SECONDS must be between 1 and 600")
+        if not 1 <= self.book_hunter_max_results_per_provider <= 40:
+            raise ConfigError("BOOK_HUNTER_MAX_RESULTS_PER_PROVIDER must be between 1 and 40")
+        if not 1_000_000 <= self.book_hunter_max_file_bytes <= 500_000_000:
+            raise ConfigError("BOOK_HUNTER_MAX_FILE_BYTES must be between 1000000 and 500000000")
+        if not 2 <= self.book_hunter_provider_timeout_seconds <= 60:
+            raise ConfigError("BOOK_HUNTER_PROVIDER_TIMEOUT_SECONDS must be between 2 and 60")
+        if self.contact_email is not None and ("@" not in self.contact_email or any(c in self.contact_email for c in " <>()\r\n")):
+            raise ConfigError("TRIKAL_CONTACT_EMAIL must be a plain e-mail address")
 
     @property
     def auth_mode(self) -> str:
@@ -82,7 +97,23 @@ class Settings:
             rate_limit = int(env.get("RATE_LIMIT_PER_MINUTE", "600"))
         except ValueError as exc:
             raise ConfigError("RATE_LIMIT_PER_MINUTE must be an integer") from exc
+        def _int(name: str, default: int) -> int:
+            try:
+                return int(env.get(name, str(default)))
+            except ValueError as exc:
+                raise ConfigError(f"{name} must be an integer") from exc
+        try:
+            bh_timeout = float(env.get("BOOK_HUNTER_PROVIDER_TIMEOUT_SECONDS", "20"))
+        except ValueError as exc:
+            raise ConfigError("BOOK_HUNTER_PROVIDER_TIMEOUT_SECONDS must be a number") from exc
         return cls(
+            book_hunter_enabled=_flag(env.get("BOOK_HUNTER_ENABLED"), False),
+            book_hunter_allow_noncommercial=_flag(env.get("BOOK_HUNTER_ALLOW_NONCOMMERCIAL"), False),
+            book_hunter_max_results_per_provider=_int("BOOK_HUNTER_MAX_RESULTS_PER_PROVIDER", 20),
+            book_hunter_max_file_bytes=_int("BOOK_HUNTER_MAX_FILE_BYTES", 200_000_000),
+            book_hunter_provider_timeout_seconds=bh_timeout,
+            contact_email=(env.get("TRIKAL_CONTACT_EMAIL") or "").strip() or None,
+            google_books_api_key=(env.get("GOOGLE_BOOKS_API_KEY") or "").strip() or None,
             rate_limit_per_minute=rate_limit,
             enable_url_ingestion=_flag(env.get("ENABLE_URL_INGESTION"), False),
             enable_worker=_flag(env.get("ENABLE_WORKER"), app_env != "test"),

@@ -19,11 +19,18 @@ from __future__ import annotations
 
 import math
 import sqlite3
+import threading
+from collections import OrderedDict
 
 from core import db
 from core.errors import invalid
 
 from . import embedding, knowledge
+
+try:  # optional: makes vector search over a large library fast; the plain-Python path gives the same scores
+    import numpy as _np
+except ImportError:  # pragma: no cover - exercised only where numpy is not installed
+    _np = None
 
 STRATEGIES = ("keyword", "vector", "hybrid")
 RRF_K = 60
@@ -49,7 +56,82 @@ def index_version(conn: sqlite3.Connection, source_version_id: str,
         idx, val = embedding.pack(embedder.embed(body))
         conn.execute("INSERT OR REPLACE INTO embeddings(chunk_id,model,dimension,indices,weights,created_at) "
                      "VALUES(?,?,?,?,?,?)", (chunk_id, embedder.name, embedder.dimension, idx, val, ts))
+    if rows:
+        _changed()
     return len(rows)
+
+
+# ---- in-memory vector index (numpy) ---------------------------------------------------------------
+# Reading and unpacking every stored vector for each question took seconds once the library held
+# tens of thousands of passages. The n-gram ids of all searchable passages are instead kept in one
+# array per (database, owner, model) and rebuilt only when the stored vectors change.
+
+_GENERATION = 0
+_MATRICES: "OrderedDict[tuple, dict]" = OrderedDict()
+_MATRIX_LOCK = threading.Lock()
+_MATRIX_KEEP = 4
+
+
+def _changed() -> None:
+    global _GENERATION
+    _GENERATION += 1
+
+
+def _matrix(conn: sqlite3.Connection, owner_id: str, embedder: embedding.Embedder) -> dict:
+    path = conn.execute("PRAGMA database_list").fetchone()[2]
+    count, top = conn.execute("SELECT COUNT(*), COALESCE(MAX(chunk_id),0) FROM embeddings WHERE model=?",
+                              (embedder.name,)).fetchone()
+    versions = conn.execute("SELECT COUNT(*) FROM source_versions").fetchone()[0]
+    signature, key = (_GENERATION, count, top, versions), (path, owner_id, embedder.name)
+    with _MATRIX_LOCK:
+        hit = _MATRICES.get(key) if path else None  # an in-memory database has no path to key on
+        if hit and hit["signature"] == signature:
+            _MATRICES.move_to_end(key)
+            return hit
+        rows = conn.execute(f"""
+            SELECT c.id, e.indices FROM embeddings e JOIN chunks c ON c.id=e.chunk_id
+            JOIN source_versions v ON v.id=c.source_version_id JOIN sources s ON s.id=v.source_id
+            WHERE e.model=? AND s.owner_id=? AND {_LATEST}""", (embedder.name, owner_id)).fetchall()
+        total = len(rows)
+        rows = [r for r in rows if r[1]]
+        ids = _np.fromiter((r[0] for r in rows), dtype=_np.int64, count=len(rows))
+        lengths = _np.fromiter((len(r[1]) // 2 for r in rows), dtype=_np.int64, count=len(rows))
+        features = _np.frombuffer(b"".join(r[1] for r in rows), dtype=_np.uint16)
+        offsets = _np.zeros(len(rows) + 1, dtype=_np.int64)
+        _np.cumsum(lengths, out=offsets[1:])
+        built = {"signature": signature, "total": total, "ids": ids, "features": features, "offsets": offsets,
+                 "df": _np.bincount(features, minlength=65536)}
+        _MATRICES[key] = built
+        while len(_MATRICES) > _MATRIX_KEEP:
+            _MATRICES.popitem(last=False)
+        return built
+
+
+def _vector_hits_fast(conn: sqlite3.Connection, owner_id: str, query: embedding.SparseVector,
+                      embedder: embedding.Embedder) -> list[dict]:
+    """Same scoring as the plain-Python path below, computed over the cached arrays."""
+    m = _matrix(conn, owner_id, embedder)
+    n, ids = m["total"], m["ids"]
+    if not n or not len(ids):
+        return []
+    weight = {}
+    for i, w in query.items():
+        d = max(int(m["df"][i]), 1)
+        weight[i] = (w * math.log(1.0 + (n - d + 0.5) / (d + 0.5))) ** 2
+    total = sum(weight.values())
+    if not total:
+        return []
+    table = _np.zeros(65536, dtype=_np.float64)
+    for i, w in weight.items():
+        table[i] = w
+    scores, off, features = _np.empty(len(ids), dtype=_np.float64), m["offsets"], m["features"]
+    for a in range(0, len(ids), 4096):  # in blocks, so the temporary array stays small
+        b = min(a + 4096, len(ids))
+        scores[a:b] = _np.add.reduceat(table[features[off[a]:off[b]]], off[a:b] - off[a])
+    scores /= total
+    keep = _np.nonzero(scores >= MIN_SIMILARITY)[0]
+    ranked = sorted(((round(float(scores[k]), 9), int(ids[k])) for k in keep), reverse=True)[:CANDIDATES]
+    return [{"chunk_id": cid, "similarity": round(sim, 4)} for sim, cid in ranked]
 
 
 def index_status(conn: sqlite3.Connection, embedder: embedding.Embedder = embedding.DEFAULT) -> dict:
@@ -67,6 +149,7 @@ def index_status(conn: sqlite3.Connection, embedder: embedding.Embedder = embedd
 def rebuild(conn: sqlite3.Connection, embedder: embedding.Embedder = embedding.DEFAULT) -> dict:
     """Drop and recreate every vector from the canonical chunk text; fill any gaps."""
     conn.execute("DELETE FROM embeddings")
+    _changed()
     versions = [r[0] for r in conn.execute("SELECT DISTINCT source_version_id FROM chunks")]
     created = sum(index_version(conn, v, embedder) for v in versions)
     return {"vectors_created": created, **index_status(conn, embedder)}
@@ -84,6 +167,13 @@ def _vector_hits(conn: sqlite3.Connection, owner_id: str, q: str, embedder: embe
     query = embedder.embed(q)
     if not query:
         return []
+    if _np is not None and embedder.dimension <= 65536:
+        return _vector_hits_fast(conn, owner_id, query, embedder)
+    return _vector_hits_plain(conn, owner_id, query, embedder)
+
+
+def _vector_hits_plain(conn: sqlite3.Connection, owner_id: str, query: embedding.SparseVector,
+                       embedder: embedding.Embedder) -> list[dict]:
     rows = conn.execute(f"""
         SELECT c.id, e.indices, e.weights FROM embeddings e JOIN chunks c ON c.id=e.chunk_id
         JOIN source_versions v ON v.id=c.source_version_id JOIN sources s ON s.id=v.source_id
@@ -110,7 +200,8 @@ def _vector_hits(conn: sqlite3.Connection, owner_id: str, q: str, embedder: embe
     # Containment: the share of the question's (weighted) n-grams that occur in the passage.
     # Unlike cosine it does not shrink just because the passage is long or the question is short.
     scored = [(sum(w for i, w in weight.items() if i in vec) / total, cid) for cid, vec in docs]
-    scored = sorted((s for s in scored if s[0] >= MIN_SIMILARITY), reverse=True)[:CANDIDATES]
+    # Rounded before ranking so that equal scores order the same way in both code paths.
+    scored = sorted(((round(sim, 9), cid) for sim, cid in scored if sim >= MIN_SIMILARITY), reverse=True)[:CANDIDATES]
     return [{"chunk_id": cid, "similarity": round(sim, 4)} for sim, cid in scored]
 
 

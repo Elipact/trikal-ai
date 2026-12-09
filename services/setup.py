@@ -276,7 +276,10 @@ def status(conn: sqlite3.Connection, owner_id: str, settings: Settings) -> dict:
     return {"items": items, "remaining": sum(i["state"] == "todo" and not i["optional"] for i in items),
             "licence_choices": LICENCE_CHOICES, "licence": licence, "ai_key": keystore.CURRENT.describe("anthropic"),
             "providers": prov, "policy": policy, "spent_this_month": spent,
+            "google_books_key": keystore.CURRENT.describe("google_books"),
             "switches": {"enable_media": eff.enable_media, "enable_url_ingestion": eff.enable_url_ingestion,
+                         "book_hunter_enabled": eff.book_hunter_enabled,
+                         "book_hunter_allow_noncommercial": eff.book_hunter_allow_noncommercial,
                          "max_upload_mb": eff.max_upload_bytes // 1_000_000, "backup": tasks["backup"]["enabled"],
                          "outcome_reminders": tasks["outcome_reminders"]["enabled"], "ffmpeg": media.available()},
             "supported_upload_formats": knowledge.SUPPORTED}
