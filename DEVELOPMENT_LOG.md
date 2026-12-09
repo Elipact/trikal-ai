@@ -2,6 +2,22 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-09 — Session 27b: deployed
+
+- GitHub: public repository https://github.com/Elipact/trikal-ai (AGPL-3.0), pushed from this folder.
+- Railway: project and service `trikal-ai`, volume `trikal-ai-volume` at `/data`, domain
+  https://trikal-ai-production.up.railway.app. `TRIKAL_API_TOKEN` and `TRIKAL_SECRET_KEY` were generated as
+  64-character random values and piped into Railway variables; they were never displayed.
+- Railway's Config-as-Code (`railway.json`) is retired since 2026-12-01, so the file was removed and Railway
+  builds the root Dockerfile directly. The image runs as root because the volume is root-owned.
+- Checked on the live URL: `/api/v1/ready` all true with the worker running; the API answers 401 without
+  the token or with a wrong one; with the token: version 0.24.0, production, Tesseract and ffmpeg found,
+  saving keys on the server available.
+- On the owner's earlier decisions, the server's AI policy was set to 20 USD a month for books and chart
+  explanations, backups and reminders were switched on, and the licence decision was recorded as AGPL.
+- Not yet on the server: any AI key (the owner adds them in Setup), any source, any data from this
+  computer (the server started with an empty database).
+
 ## 2026-12-09 — Session 27: three AI providers, library and whole-book processing, OCR, deployment
 
 ### Owner decisions (2026-12-09)

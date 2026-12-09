@@ -2,6 +2,8 @@
 
 Licence: **AGPL-3.0** (see `LICENSE`). Source: https://github.com/Elipact/trikal-ai
 
+Live: https://trikal-ai-production.up.railway.app (the page asks for the access token, which is in the Railway service's variables as `TRIKAL_API_TOKEN`).
+
 A private, single-user foundation for the TRIKAL AI INFINITY specification
 (`MASTER_SPEC.md`). It calculates Vedic charts, keeps consent-based persona
 records, indexes documents you upload, and keeps an honest registry of manual

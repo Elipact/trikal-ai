@@ -44,7 +44,7 @@
     "16": "partial — feedback records, evaluation-gated proposals, rollback; nothing actually learns",
     "17": "partial — four chart layouts, accessibility structure, display-language switch done; wording review, server-text translation, screen-reader test, browser tests, PDF missing",
     "18": "partial — backup/restore, readiness, throttling, rate limit, safe logging, audit, SBOM, fresh-install check, local load test done; CI and container never run; accounts, encryption, TLS, review missing",
-    "19": "in progress — public AGPL repository and Railway deployment approved by the owner",
+    "19": "deployed 2026-12-09 on Railway (https://trikal-ai-production.up.railway.app); public AGPL repo Elipact/trikal-ai",
     "20": "partial — in-process scheduler, outcome reminders, scheduled backups; no OS service, no other schedules"
   },
   "features": {
@@ -231,5 +231,14 @@
       "date": "2026-12-09",
       "decision": "Downloads approved: OCR, speech-to-text, better search model"
     }
-  ]
+  ],
+  "deployment": {
+    "repository": "https://github.com/Elipact/trikal-ai",
+    "host": "Railway",
+    "project": "trikal-ai",
+    "service": "trikal-ai",
+    "volume": "/data",
+    "url": "https://trikal-ai-production.up.railway.app",
+    "secrets": "TRIKAL_API_TOKEN, TRIKAL_SECRET_KEY in Railway variables (never printed)"
+  }
 }
