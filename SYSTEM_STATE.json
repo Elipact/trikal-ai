@@ -18,7 +18,7 @@
   "last_test_run": {
     "command": ".venv/Scripts/python -m pytest -q",
     "date": "2026-12-10",
-    "passed": 852,
+    "passed": 853,
     "failed": 0,
     "skipped": 0,
     "warnings": "1 (Starlette test client deprecation notice about httpx)",
@@ -261,5 +261,5 @@
     "book_hunter_enabled": true,
     "search_time": "0.36-0.48 s per request including about 0.45 s network round trip"
   },
-  "retrieval_speed": "numpy in-memory vector index; 0.15 s per vector search on 16,669 passages (was 5.5-7 s)"
+  "retrieval_speed": "numpy in-memory inverted index, built at start-up; 0.003-0.010 s per vector search on 16,669 passages locally (plain path 5.5-8.5 s)"
 }

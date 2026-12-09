@@ -789,6 +789,28 @@ def test_index_is_warmed_for_the_first_search(client):
     assert retrieval.warm(path) is True
     built = [m for (p, _o, _m), m in retrieval._MATRICES.items() if p == str(path)]
     assert len(built) == 1 and built[0]["total"] == 1 and len(built[0]["ids"]) == 1
+    assert int(built[0]["df"].sum()) == len(built[0]["postings"]) == int(built[0]["starts"][-1])
     before = built[0]
     client.get("/api/v1/knowledge/search", params={"q": "rohini", "strategy": "vector"})
     assert [m for (p, _o, _m), m in retrieval._MATRICES.items() if p == str(path)][0] is before  # reused, not rebuilt
+
+
+def test_inverted_index_equals_the_passage_lists():
+    from services import retrieval
+    np = retrieval._np
+    if np is None:
+        pytest.skip("numpy is not installed")
+    rng = np.random.default_rng(7)
+    docs = [np.unique(rng.integers(0, 65536, size=int(rng.integers(1, 400)))).astype(np.uint16) for _ in range(9000)]
+    features = np.concatenate(docs)
+    offsets = np.zeros(len(docs) + 1, dtype=np.int64)
+    np.cumsum([len(d) for d in docs], out=offsets[1:])
+    df, starts, postings = retrieval._postings(features, offsets, len(docs))
+    assert int(df.sum()) == len(features) == len(postings) and postings.dtype == np.uint16
+    for f in (int(docs[0][0]), int(docs[4500][-1]), int(docs[8999][0]), 12345):
+        expect = [i for i, d in enumerate(docs) if f in set(d.tolist())]
+        assert postings[starts[f]:starts[f + 1]].tolist() == expect
+    # More than 65,535 passages need wider positions.
+    many = (np.arange(70000) % 65536).astype(np.uint16)
+    df2, starts2, post2 = retrieval._postings(many, np.arange(70001, dtype=np.int64), 70000)
+    assert post2.dtype == np.uint32 and post2[starts2[5]:starts2[6]].tolist() == [5, 65541]

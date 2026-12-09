@@ -45,6 +45,12 @@ Dated record of what was actually done. Newest first.
 ### After the deploy
 - The first search after every restart waited 5–8 s while the in-memory index was built. The index is now
   built by a background thread at start-up (`retrieval.warm`). `pytest -q` → 852 passed.
+- Measured on the server, the vector part still took 1–3.5 s per question (keyword: 0.27 s including the
+  network). The first numpy version scanned every stored n-gram id (about 56 million) for each question,
+  which was fast on the development computer and slow on Railway's shared CPU. It is replaced by an inverted
+  index (n-gram id -> passages), so a question reads only its own n-grams' lists. On 16,669 real passages:
+  0.003–0.010 s per vector search, same hits, same order, zero score difference from the plain path.
+  `pytest -q` → 853 passed.
 
 ### Needs the owner
 - A Google Books API key in the server's Setup tab, and AI keys there before "Ask your books" can answer.

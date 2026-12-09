@@ -53,7 +53,7 @@ not the finished platform: see `ROADMAP.md` for what is and is not built and
 
 ## Verification
 
-`.venv\Scripts\python -m pytest -q` → **852 passed** (2026-12-10, Python 3.14.6, Windows 11).
+`.venv\Scripts\python -m pytest -q` → **853 passed** (2026-12-10, Python 3.14.6, Windows 11).
 
 Checked against references that do not come from Swiss Ephemeris:
 

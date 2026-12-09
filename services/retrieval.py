@@ -63,8 +63,9 @@ def index_version(conn: sqlite3.Connection, source_version_id: str,
 
 # ---- in-memory vector index (numpy) ---------------------------------------------------------------
 # Reading and unpacking every stored vector for each question took seconds once the library held
-# tens of thousands of passages. The n-gram ids of all searchable passages are instead kept in one
-# array per (database, owner, model) and rebuilt only when the stored vectors change.
+# tens of thousands of passages. Instead an inverted index is kept in memory per (database, owner,
+# model): for each n-gram id, the passages that contain it. A question then touches only the lists of
+# its own n-grams. The index is rebuilt only when the stored vectors change.
 
 _GENERATION = 0
 _MATRICES: "OrderedDict[tuple, dict]" = OrderedDict()
@@ -97,14 +98,38 @@ def _matrix(conn: sqlite3.Connection, owner_id: str, embedder: embedding.Embedde
         ids = _np.fromiter((r[0] for r in rows), dtype=_np.int64, count=len(rows))
         lengths = _np.fromiter((len(r[1]) // 2 for r in rows), dtype=_np.int64, count=len(rows))
         features = _np.frombuffer(b"".join(r[1] for r in rows), dtype=_np.uint16)
-        offsets = _np.zeros(len(rows) + 1, dtype=_np.int64)
+        del rows
+        offsets = _np.zeros(len(ids) + 1, dtype=_np.int64)
         _np.cumsum(lengths, out=offsets[1:])
-        built = {"signature": signature, "total": total, "ids": ids, "features": features, "offsets": offsets,
-                 "df": _np.bincount(features, minlength=65536)}
+        df, starts, postings = _postings(features, offsets, len(ids))
+        built = {"signature": signature, "total": total, "ids": ids, "df": df, "starts": starts, "postings": postings}
         _MATRICES[key] = built
         while len(_MATRICES) > _MATRIX_KEEP:
             _MATRICES.popitem(last=False)
         return built
+
+
+def _postings(features, offsets, n_docs: int):
+    """Turn passage -> n-gram ids into n-gram id -> passage positions (a counting sort, done in blocks
+    of passages so the temporary arrays stay small). Returns (document frequency, list starts, lists)."""
+    df = _np.bincount(features, minlength=65536)
+    starts = _np.zeros(65537, dtype=_np.int64)
+    _np.cumsum(df, out=starts[1:])
+    postings = _np.empty(len(features), dtype=_np.uint16 if n_docs <= 65535 else _np.uint32)
+    cursor = starts[:-1].copy()
+    for a in range(0, n_docs, 4096):
+        b = min(a + 4096, n_docs)
+        block = features[offsets[a]:offsets[b]]
+        docs = _np.repeat(_np.arange(a, b, dtype=_np.int64), _np.diff(offsets[a:b + 1]))
+        order = _np.argsort(block, kind="stable")
+        sorted_features = block[order]
+        counts = _np.bincount(block, minlength=65536)
+        first = _np.zeros(65536, dtype=_np.int64)
+        _np.cumsum(counts[:-1], out=first[1:])
+        place = cursor[sorted_features] + (_np.arange(len(block), dtype=_np.int64) - first[sorted_features])
+        postings[place] = docs[order]
+        cursor += counts
+    return df, starts, postings
 
 
 def warm(path) -> bool:
@@ -124,7 +149,7 @@ def warm(path) -> bool:
 
 def _vector_hits_fast(conn: sqlite3.Connection, owner_id: str, query: embedding.SparseVector,
                       embedder: embedding.Embedder) -> list[dict]:
-    """Same scoring as the plain-Python path below, computed over the cached arrays."""
+    """Same scoring as the plain-Python path below, computed from the inverted index."""
     m = _matrix(conn, owner_id, embedder)
     n, ids = m["total"], m["ids"]
     if not n or not len(ids):
@@ -136,13 +161,11 @@ def _vector_hits_fast(conn: sqlite3.Connection, owner_id: str, query: embedding.
     total = sum(weight.values())
     if not total:
         return []
-    table = _np.zeros(65536, dtype=_np.float64)
-    for i, w in weight.items():
-        table[i] = w
-    scores, off, features = _np.empty(len(ids), dtype=_np.float64), m["offsets"], m["features"]
-    for a in range(0, len(ids), 4096):  # in blocks, so the temporary array stays small
-        b = min(a + 4096, len(ids))
-        scores[a:b] = _np.add.reduceat(table[features[off[a]:off[b]]], off[a:b] - off[a])
+    scores, starts, postings = _np.zeros(len(ids), dtype=_np.float64), m["starts"], m["postings"]
+    for i, w in weight.items():  # a passage appears at most once in each list, so += is exact
+        lo, hi = starts[i], starts[i + 1]
+        if hi > lo:
+            scores[postings[lo:hi]] += w
     scores /= total
     keep = _np.nonzero(scores >= MIN_SIMILARITY)[0]
     ranked = sorted(((round(float(scores[k]), 9), int(ids[k])) for k in keep), reverse=True)[:CANDIDATES]
