@@ -2,6 +2,28 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-09 — Session 29: real provider runs, ask-your-books, subject-aware processing
+
+### Real AI runs (owner's keys, saved by the owner in the local app; invented test passage)
+- DeepSeek (`deepseek-flash`): four of four claims correct, quotes verbatim, cost 0.0023 USD; balance check OK.
+- OpenRouter with `anthropic/claude-sonnet-5.5` (chosen by me as a strong, moderately priced model; the owner
+  can change it), privacy "no data collection": four of four, cost 0.0104 USD.
+- The keys were not copied to the server: putting a key anywhere is the owner's step.
+
+### Implemented
+- `services/library_qa.py`, `POST /api/v1/ask`, `GET /api/v1/ask/history`, purpose `library_qa`, a card at the
+  top of Knowledge Studio and a Setup checkbox.
+- Book subjects (`metadata.subject`, 13 values) with subject-specific extraction instructions; rules are drafted
+  only for Jyotish and Lal Kitab books.
+- Setup's OCR line now uses the same detection as the OCR code (it said "not installed" on Windows).
+
+### Not possible / not done
+- Fine-tuning or "training" the providers' models: not offered by these APIs to this app. The app instead grounds
+  the models in the owner's books (search plus citations) and gives subject-specific instructions.
+
+### Verification
+`pytest -q` → 776 passed (7 new in `test_library_qa.py`).
+
 ## 2026-12-09 — Session 28: public domain, full screen-by-screen check
 
 ### Domain

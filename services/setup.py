@@ -12,7 +12,7 @@ import sqlite3
 from core import db
 from core.config import Settings
 from core.errors import conflict, invalid, not_found
-from services import ai_gateway, keystore, knowledge, media, runtime, scheduler
+from services import ai_gateway, keystore, knowledge, media, ocr, runtime, scheduler
 
 LICENCE_CHOICES = {
     "undecided": "Not decided yet",
@@ -265,8 +265,8 @@ def status(conn: sqlite3.Connection, owner_id: str, settings: Settings) -> dict:
              optional=True),
         item("url", "Add sources from web pages", eff.enable_url_ingestion,
              "On." if eff.enable_url_ingestion else "Off.", optional=True),
-        item("ocr", "Scanned PDFs (OCR)", bool(shutil.which("tesseract")),
-             "Tesseract found." if shutil.which("tesseract") else
+        item("ocr", "Scanned PDFs (OCR)", ocr.available(),
+             ("Ready, languages: " + ", ".join(ocr.languages()) + ".") if ocr.available() else
              "Not installed. Needs your approval to download an OCR engine; ask Claude Code.",
              who="you approve, Claude Code installs", optional=True),
         item("outcomes", "Real outcomes (over time)", outcomes > 0,

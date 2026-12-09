@@ -75,7 +75,7 @@
 <a class="skip" href="#content">Seedhe mukhya hisse par jayein</a>
 <header>
   <h1>TRIKAL AI</h1>
-  <div class="sub">Local research foundation v0.25 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.26 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a></div>
   <div class="sub" data-no-i18n style="margin-top:6px"><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></div>
 </header>
@@ -166,6 +166,18 @@
 </div></section>
 
 <section class="tab" id="tab-knowledge" role="tabpanel" aria-labelledby="tabbtn-knowledge" tabindex="0">
+<div class="card" id="askCard" style="margin:16px 24px"><h2>Kitaabon se poochhein</h2>
+  <div class="sub" style="margin-bottom:8px">Sawaal aapki library ki kitaabon se hi answer hota hai: pehle mel khaate passages dhoondhe jaate hain, phir chuna gaya AI sirf unhi se jawab likhta hai, har baat ke saath [n] hawala. App har hawala aur uddharan ko passage se milata hai. Kharch AI budget mein gina jata hai.</div>
+  <label for="askQ">Sawaal</label>
+  <textarea id="askQ" rows="3" maxlength="1000" placeholder="Jaise: Gajakesari yoga kab banta hai? / What does the book say about Shani in the 7th house?"></textarea>
+  <div class="row" style="max-width:560px">
+    <div><label for="askLang">Jawab ki bhasha</label><select id="askLang"><option value="hinglish">Hinglish</option><option value="hi">हिंदी</option><option value="en">English</option></select></div>
+    <div><label for="askSrc">Kin sources mein</label><select id="askSrc"><option value="">Saari library</option></select></div>
+  </div>
+  <button type="button" id="askGo" style="max-width:200px">Poochhein</button>
+  <div id="askOut" style="margin-top:10px"></div>
+  <details style="margin-top:8px"><summary>Pichhle sawaal</summary><div id="askHist" class="sub"></div></details>
+</div>
 <div class="card" id="libCard" style="margin:16px 24px"><h2>Pustakalay — kitaabein aur notes jodein</h2>
   <div class="sub" style="margin-bottom:8px">Ek saath kai files chunein ya yahan kheench kar chhodein. Har file server ke database mein save hoti hai, uska text nikal kar khojne layak banaya jata hai, aur phir aap use AI se process karke claims aur niyam (candidate) nikal sakte hain. Formats: TXT, MD, DOCX, text wali PDF, HTML, CSV, JSON, SRT/VTT; scan wali PDF ke liye OCR chahiye.</div>
   <div id="libDrop" tabindex="0" style="border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;margin-bottom:10px">
@@ -174,6 +186,7 @@
     <input id="libFiles" type="file" multiple>
   </div>
   <div class="row">
+    <div><label for="libSubject">Vishay</label><select id="libSubject"><option value="jyotish">Jyotish</option><option value="lal_kitab">Lal Kitab</option><option value="panchang">Panchang / khagol / muhurta</option><option value="numerology">Ank shastra</option><option value="palmistry">Hast-rekha / Samudrika</option><option value="face_reading">Mukh-lakshan</option><option value="vastu">Vastu</option><option value="psychology">Manovigyan</option><option value="scripture">Ved / Upanishad / Purana</option><option value="ayurveda">Ayurveda</option><option value="gemology">Ratna vigyan</option><option value="yoga">Yoga</option><option value="other">Anya</option></select></div>
     <div><label for="libClass">Kis tarah ka source</label><select id="libClass"><option value="classical text">classical text</option><option value="commentary">commentary</option><option value="research paper">research paper</option><option value="expert lecture">expert lecture</option><option value="user note">user note</option><option value="unreviewed">unreviewed</option></select></div>
     <div><label for="libTradition">Parampara (jaise Parashari, Jaimini, KP)</label><input id="libTradition" maxlength="100"></div>
     <div><label for="libAuthor">Lekhak</label><input id="libAuthor" maxlength="200"></div>
@@ -590,6 +603,7 @@
     <label><input type="checkbox" id="spAllow"> Automatic bhejna chalu</label>
     <label><input type="checkbox" id="spClaims"> Kitaabon se claim aur niyam nikalna</label>
     <label><input type="checkbox" id="spChart"> Kundali ganit ki vyakhya</label>
+    <label><input type="checkbox" id="spAsk"> Kitaabon se sawaal-jawab</label>
     <div class="row" style="max-width:420px"><div><label for="spBudget">Maasik seema (USD)</label><input id="spBudget" type="number" min="0" max="1000000" step="any"></div></div>
     <div id="spSpent" class="sub"></div>
     <button type="button" id="spSave" style="max-width:200px">Niti save karein</button>
@@ -1824,6 +1838,7 @@ async function loadSetup() {
   const pol = s.policy;
   $("spAllow").checked = pol.allow_automated; $("spClaims").checked = pol.allowed_purposes.includes("claim_extraction");
   $("spChart").checked = pol.allowed_purposes.includes("chart_explanation"); $("spBudget").value = pol.monthly_budget;
+  $("spAsk").checked = pol.allowed_purposes.includes("library_qa");
   $("spSpent").textContent = "Is mahine kharch: " + s.spent_this_month + " " + pol.currency;
   const w = s.switches;
   $("swBackup").checked = w.backup; $("swRemind").checked = w.outcome_reminders; $("swMedia").checked = w.enable_media; $("swMedia").disabled = !w.ffmpeg;
@@ -1835,7 +1850,7 @@ async function loadSetup() {
   }
 }
 $("spSave").addEventListener("click", () => {
-  const purposes = []; if ($("spClaims").checked) purposes.push("claim_extraction", "book_extraction"); if ($("spChart").checked) purposes.push("chart_explanation");
+  const purposes = []; if ($("spClaims").checked) purposes.push("claim_extraction", "book_extraction"); if ($("spChart").checked) purposes.push("chart_explanation"); if ($("spAsk").checked) purposes.push("library_qa");
   setupCall("PUT", "/api/v1/ai/policy", {allow_automated:$("spAllow").checked, allowed_purposes:purposes, monthly_budget:Number($("spBudget").value || 0), currency:"USD"}, "spOut");
 });
 $("swSave").addEventListener("click", () => setupCall("PUT", "/api/v1/setup/switches", {backup:$("swBackup").checked, outcome_reminders:$("swRemind").checked,
@@ -1857,11 +1872,41 @@ $("setupLicenceSave").addEventListener("click", async () => {
   setupCall("PUT", "/api/v1/setup/licence", {choice:c.value}, "setupLicenceOut", "Darj hua.");
 });
 
+// ---- Ask the library
+async function loadAskHistory() {
+  const h = await api("/api/v1/ask/history"), box = $("askHist"); box.replaceChildren();
+  if (!h.length) { box.textContent = "Abhi koi sawaal nahi poochha."; return; }
+  box.append(table(["Kab (UTC)", "Sawaal", "Provider", "Kharch"], h.map(x => [x.created_at.slice(0, 16).replace("T", " "), x.question, x.provider, x.cost])));
+}
+$("askGo").addEventListener("click", async () => {
+  const q = $("askQ").value.trim(), box = $("askOut");
+  if (q.length < 3) { box.replaceChildren(el("div", {class:"err", textContent:"Sawaal likhein"})); return; }
+  box.replaceChildren(el("div", {class:"sub", textContent:"Kitaabon mein dhoondh rahe hain aur jawab ban raha hai… (ek minute tak)"}));
+  try {
+    const body = {question:q, language:$("askLang").value}; if ($("askSrc").value) body.source_ids = [$("askSrc").value];
+    const r = await api("/api/v1/ask", post(body));
+    box.replaceChildren(el("div", {class:"sub", textContent:"Khoj-shabd: " + r.search_queries.join(" · ") + " · kharch " + r.cost + " USD"}));
+    if (!r.answer) { box.append(el("div", {class:"warn", textContent:r.message})); }
+    else {
+      const c = r.checks;
+      box.append(el("div", {class:"warn", textContent:r.label}),
+        el("div", {style:"white-space:pre-wrap;margin:8px 0;line-height:1.5", "data-no-i18n":"", textContent:r.answer}),
+        el("div", {class:c.invalid_citations.length || c.quotes_not_found.length || !c.has_citations ? "err" : "sub",
+          textContent:"Jaanch: " + c.cited.length + " passages ka hawala · " + c.quotes_verified.length + " uddharan kitaab mein mile" +
+            (c.quotes_not_found.length ? " · " + c.quotes_not_found.length + " uddharan kitaab mein NAHI mile: " + c.quotes_not_found.join(" | ") : "") +
+            (c.invalid_citations.length ? " · galat hawale: " + c.invalid_citations.join(", ") : "") + (c.has_citations ? "" : " · jawab mein koi hawala nahi")}));
+    }
+    if (r.passages.length) box.append(el("h2", {textContent:"Passages", style:"margin-top:10px"}),
+      ...r.passages.map(p => el("details", {}, [el("summary", {textContent:"[" + p.n + "] " + p.title + " — " + p.locator}), el("div", {class:"sub", style:"white-space:pre-wrap", "data-no-i18n":"", textContent:p.preview})])));
+    loadAskHistory().catch(() => {});
+  } catch (ex) { box.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+});
+
 // ---- Library (Knowledge Studio)
 const LIB_TERMINAL = ["succeeded", "failed", "cancelled"];
 async function libUploadFiles(files) {
   const q = $("libQueue");
-  const meta = {author:$("libAuthor").value.trim(), tradition:$("libTradition").value.trim(), language:$("libLang").value.trim(), edition:$("libEdition").value.trim()};
+  const meta = {subject:$("libSubject").value, author:$("libAuthor").value.trim(), tradition:$("libTradition").value.trim(), language:$("libLang").value.trim(), edition:$("libEdition").value.trim()};
   for (const f of files) {
     const line = el("div", {class:"sub", textContent:f.name + " — bhej rahe hain…"}); q.append(line);
     try {
@@ -1899,6 +1944,9 @@ $("libDrop").addEventListener("drop", e => {
 let libPoll = null;
 async function loadLibrary() {
   const [srcs, batches] = await Promise.all([api("/api/v1/sources"), api("/api/v1/ai/batches")]);
+  const keep = $("askSrc").value; $("askSrc").replaceChildren(el("option", {value:"", textContent:"Saari library"}), ...srcs.map(s => el("option", {value:s.id, textContent:s.title})));
+  $("askSrc").value = [...$("askSrc").options].some(o => o.value === keep) ? keep : "";
+  loadAskHistory().catch(() => {});
   const box = $("libList"); box.replaceChildren();
   if (!srcs.length) { box.textContent = "Abhi koi source nahi hai."; return; }
   const latest = {}; for (const b of batches) if (!latest[b.source_id]) latest[b.source_id] = b;
@@ -1917,12 +1965,12 @@ async function loadLibrary() {
     if (b && ["queued", "running"].includes(b.status)) acts.append(btn("Rokein", "ghost", () => api("/api/v1/ai/batches/" + b.id + "/stop", {method:"POST"}).then(loadLibrary)));
     if (b && b.answered) acts.append(btn("Review", "ghost", () => libReview(b)));
     acts.append(btn("Vivaran", "ghost", async () => {
-      const fields = [["author", "Lekhak"], ["tradition", "Parampara"], ["language", "Bhasha"], ["edition", "Sanskaran"], ["year", "Varsh"]];
+      const fields = [["subject", "Vishay (jyotish, lal_kitab, panchang, numerology, palmistry, face_reading, vastu, psychology, scripture, ayurveda, gemology, yoga, other)"], ["author", "Lekhak"], ["tradition", "Parampara"], ["language", "Bhasha"], ["edition", "Sanskaran"], ["year", "Varsh"]];
       const out = {}; for (const [k, label] of fields) { const v = prompt(label + ":", m[k] || ""); if (v === null) return; out[k] = v; }
       try { await api("/api/v1/sources/" + src.id + "/metadata", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(out)}); loadLibrary(); }
       catch (ex) { alert("Error: " + ex.message); }
     }));
-    return [src.title, [m.author, m.tradition, m.language].filter(Boolean).join(" · ") || "—", cov.chunks ?? "—", state, acts];
+    return [src.title, [m.subject, m.author, m.tradition, m.language].filter(Boolean).join(" · ") || "—", cov.chunks ?? "—", state, acts];
   })));
   clearTimeout(libPoll);
   if (batches.some(b => ["queued", "running", "stopping"].includes(b.status)) && document.getElementById("tab-knowledge").classList.contains("on")) libPoll = setTimeout(() => loadLibrary().catch(() => {}), 4000);

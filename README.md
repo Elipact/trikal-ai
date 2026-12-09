@@ -1,4 +1,4 @@
-# TRIKAL AI — research foundation v0.25.0
+# TRIKAL AI — research foundation v0.26.0
 
 Licence: **AGPL-3.0** (see `LICENSE`). Source: https://github.com/Elipact/trikal-ai
 
@@ -26,6 +26,7 @@ not the finished platform: see `ROADMAP.md` for what is and is not built and
 | Reports | One report per persona (or per set of birth details) in three depths, following the specification's 30-section outline: calculated charts and tables, Dasha and transits, rule checks with citations, recorded timeline, registered forecasts and their scores, missing-data list. Stored unchanged with a SHA-256; viewable as JSON or as a printable page with headings in Hinglish, Hindi or English. **Thirteen sections have no module behind them and say so; nothing is written to fill them** |
 | What-if calculators | Savings toward a goal (return, inflation, fee, tax and yearly step-up as stated assumptions; year-by-year table; the monthly amount needed to reach the goal; side-by-side scenarios; a table showing which assumption moves the result most) and a work-milestone date calculator. Arithmetic only: no probabilities, nothing taken from a chart, not financial advice. Saved savings calculations appear in the persona's report and export |
 | Feedback and controlled change | Typed feedback records (wrong source, wrong extraction, wrong calculation, search miss, disputed reading, outcome evidence, usability); proposals for change that cite feedback, need a recorded evaluation before they can be approved, and are kept when rejected. Approving a proposal changes nothing by itself. Rule versions can be rolled back. Nothing is trained or tuned automatically |
+| Ask your books | A question is turned into search terms by the chosen AI, the library is searched, and the AI answers from the numbered passages only, with [n] citations; the app flags citations that point nowhere and quotations not found in the books |
 | Three AI providers | Anthropic Claude, DeepSeek or OpenRouter — choose one in Setup, add its key, check it for free, pick the model (DeepSeek: Flash or V4 Pro; OpenRouter: any fixed-price model, with a privacy filter that by default allows only providers that do not keep or train on your text) |
 | Library and book processing | Knowledge Studio takes many files at once (drag and drop) with author, tradition, language and edition; scanned PDFs and photos are read by OCR (Hindi, Sanskrit, English). "Process with AI" sends every passage of a book to the chosen provider within the monthly budget and proposes claims and rules (in the app's rule language, each with a word-for-word quote); duplicates from overlapping passages are merged; nothing becomes a claim or rule until you accept it, and accepted rules are candidates until reviewed |
 | Setup tab | One checklist of what is ready and what is missing, checked live; the Claude API key can be entered there (kept in memory, or saved encrypted for your Windows user), checked for free, and used for a first test on an invented passage; the licence decision is recorded there |
@@ -51,7 +52,7 @@ not the finished platform: see `ROADMAP.md` for what is and is not built and
 
 ## Verification
 
-`.venv\Scripts\python -m pytest -q` → **769 passed** (2026-12-09, Python 3.14.6, Windows 11).
+`.venv\Scripts\python -m pytest -q` → **776 passed** (2026-12-09, Python 3.14.6, Windows 11).
 
 Checked against references that do not come from Swiss Ephemeris:
 

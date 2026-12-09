@@ -35,6 +35,7 @@ PURPOSES = {
     "claim_extraction": "Propose candidate claims that one passage of a source states, each with a verbatim quote",
     "book_extraction": "Process one passage of a book: propose candidate claims and candidate rules (in the "
                        "app's rule language), each with a verbatim quote",
+    "library_qa": "Answer a question from numbered passages of the owner's library, citing each passage",
     "chart_explanation": "Explain in plain language what a chart's calculated facts mean as terms (no predictions, "
                          "no traditional meanings); no name, birth date, time or place is included",
 }
@@ -135,7 +136,45 @@ def _rule_language() -> list[str]:
     return lines
 
 
-def _book_prompt(passage: str, title: str, locator: str, school: str | None) -> str:
+SUBJECTS = {
+    "jyotish": ("Vedic astrology (Jyotish)", True, "Typical entities: Graha, Rashi, Bhava, Nakshatra, Yoga, Dosha, Dasha, Karaka."),
+    "lal_kitab": ("Lal Kitab", True, "Lal Kitab counts houses from a fixed Mesha first house; say so in a claim when the "
+                                     "passage depends on it. Remedies (upay) are claims with ASSOCIATED_WITH, never rules."),
+    "panchang": ("Panchang, astronomy and muhurta", False, "Typical entities: Formula, Value, Concept (tithi, karana, "
+                                                           "yoga, nakshatra), Text. Calculation definitions use claim type "
+                                                           "calculation-definition."),
+    "numerology": ("Numerology", False, "Typical entities: Value (a number), Concept (a letter, a name number), Text."),
+    "palmistry": ("Palmistry and Samudrika", False, "Typical entities: Concept (a line, mount or mark), Value, Text."),
+    "face_reading": ("Face reading", False, "Typical entities: Concept (a facial feature), Text."),
+    "vastu": ("Vastu", False, "Typical entities: Concept (a direction, room, element), Value (a measure), Text."),
+    "psychology": ("Psychology", False, "Typical entities: Concept (a construct, trait or theory), Study, Evidence. "
+                                        "Use empirical-finding only for results the passage reports from research."),
+    "scripture": ("Vedas, Upanishads, Itihasa and Purana", False, "Typical entities: Concept, Text, Passage."),
+    "ayurveda": ("Ayurveda", False, "Typical entities: Concept (a dosha, dhatu, substance), Text."),
+    "gemology": ("Gemology", False, "Typical entities: Concept (a gem or property), Value (a measured property), Study."),
+    "yoga": ("Yoga", False, "Typical entities: Concept (a practice or state), Text."),
+    "other": ("Other", False, ""),
+}
+
+
+def _book_prompt(passage: str, title: str, locator: str, school: str | None, subject: str = "jyotish") -> str:
+    label, rules_ok, hint = SUBJECTS.get(subject, SUBJECTS["jyotish"])
+    if not rules_ok:
+        return "\n".join([
+            f"You are helping to index a book on {label}. Read the PASSAGE. Report only what the passage itself states.",
+            "Answer with ONE JSON object and nothing else: {\"claims\": [...], \"rules\": []}. The rules list must be empty "
+            "for this kind of book.",
+            "CLAIMS: relations the passage states between two things. Each item:",
+            '  {"subject": {"type": T, "name": N}, "predicate": R, "predicate_label": L or null,',
+            '   "object": {"type": T, "name": N}, "claim_type": C, "quote": Q}',
+            "  T is one of: " + ", ".join(ontology.KNOWLEDGE_ENTITY_TYPES),
+            "  R is one of: " + ", ".join(ontology.RELATIONS) + " (ASSOCIATED_WITH needs predicate_label: the passage's own wording)",
+            "  C is one of: " + ", ".join(ontology.CLAIM_TYPES),
+            "  " + hint,
+            "Q must be copied word for word from the passage. Do not add knowledge from anywhere else. Do not predict.",
+            f"SOURCE: {title} — {locator}" + (f" — tradition: {school}" if school else ""),
+            "PASSAGE:", "<<<", passage, ">>>",
+        ])
     return "\n".join([
         "You are helping to index a text on Jyotish. Read the PASSAGE. Report only what the passage itself states.",
         "Answer with ONE JSON object and nothing else: {\"claims\": [...], \"rules\": [...]}. Either list may be empty.",
@@ -155,6 +194,7 @@ def _book_prompt(passage: str, title: str, locator: str, school: str | None) -> 
         "",
         "For every claim and every rule, Q must be copied word for word from the passage.",
         "Do not add knowledge from anywhere else. Do not interpret or predict.",
+        "  " + hint,
         f"SOURCE: {title} — {locator}" + (f" — tradition stated by the owner: {school}" if school else ""),
         "PASSAGE:",
         "<<<", passage, ">>>",
@@ -254,8 +294,9 @@ def prepare(conn: sqlite3.Connection, owner_id: str, purpose: str, source_id: st
     src = db.one(conn, "SELECT title, metadata FROM sources WHERE id=?", (source_id,))
     passage, n = redact(chunk["body"])
     if purpose == "book_extraction":
-        school = (json.loads(src["metadata"] or "{}").get("tradition") or "").strip() or None
-        prompt = _book_prompt(passage, src["title"], chunk["locator"], school)
+        meta = json.loads(src["metadata"] or "{}")
+        school = (meta.get("tradition") or "").strip() or None
+        prompt = _book_prompt(passage, src["title"], chunk["locator"], school, meta.get("subject") or "jyotish")
     else:
         prompt = _prompt(passage, src["title"], chunk["locator"])
     rid = db.new_id()
@@ -301,6 +342,23 @@ def _chart_prompt(facts: str, language: str) -> str:
         "CALCULATED FACTS:",
         "<<<", facts, ">>>",
     ])
+
+
+def prepare_text(conn: sqlite3.Connection, owner_id: str, purpose: str, provider: str, locator: str,
+                 sent: str, prompt: str) -> dict:
+    """A request whose text is built by a service (library questions). Same storage and rules as the rest."""
+    if purpose not in PURPOSES or purpose in ("claim_extraction", "book_extraction"):
+        raise invalid("Unknown purpose for a text request", "purpose")
+    if provider != "manual" and provider not in PROVIDERS:
+        raise conflict("That AI provider is not configured; use provider 'manual'", "no_provider_configured")
+    rid = db.new_id()
+    conn.execute("""INSERT INTO ai_requests(id,owner_id,purpose,provider,status,source_id,chunk_id,locator,passage_sent,
+                    prompt,prompt_sha256,redactions,created_at) VALUES(?,?,?,?,'prepared',NULL,NULL,?,?,?,?,0,?)""",
+                 (rid, owner_id, purpose, provider, locator[:200], sent, prompt,
+                  hashlib.sha256(prompt.encode()).hexdigest(), db.now()))
+    db.audit(conn, owner_id, "ai.request.prepare", "ai_request", rid, {"purpose": purpose, "provider": provider,
+                                                                       "chars": len(prompt)})
+    return get(conn, owner_id, rid)
 
 
 def prepare_chart(conn: sqlite3.Connection, owner_id: str, kundali: dict, language: str = "hinglish",

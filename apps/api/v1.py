@@ -17,7 +17,7 @@ from services import (chart_svg, charts, evaluation, forecasting, graph, ingesti
                       ontology, persona, reporting, research, retrieval, rules, simulation, twin)
 from services import ai_gateway
 from services import media
-from services import ai_batches, keystore, runtime, setup
+from services import ai_batches, keystore, library_qa, runtime, setup
 from services import scheduler
 
 from . import schemas as S
@@ -264,6 +264,18 @@ def setup_ai_test(request: Request) -> dict:
 @router.put("/setup/licence")
 def setup_licence(body: S.LicenceIn, request: Request) -> dict:
     return tx(request, lambda c, o: setup.set_licence(c, o, body.choice))
+
+
+@router.post("/ask")
+def ask_library(body: S.AskIn, request: Request) -> dict:
+    """Answer from the owner's own books, citing passages. Both AI calls pass the policy and budget."""
+    return tx(request, lambda c, o: library_qa.ask(c, o, body.question, body.language,
+                                                   body.provider or setup.active_provider(c, o), body.source_ids, body.expand))
+
+
+@router.get("/ask/history")
+def ask_history(request: Request) -> list[dict]:
+    return tx(request, library_qa.history)
 
 
 @router.put("/sources/{sid}/metadata")

@@ -60,7 +60,16 @@ class AiKeyIn(Strict):
     remember: bool = False
 
 
+class AskIn(Strict):
+    question: str = Field(min_length=3, max_length=1000)
+    language: str = "hinglish"
+    provider: str | None = None
+    source_ids: list[str] | None = Field(default=None, max_length=50)
+    expand: bool = True
+
+
 class SourceMetadataIn(Strict):
+    subject: str | None = None
     author: str | None = None
     translator: str | None = None
     edition: str | None = None

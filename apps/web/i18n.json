@@ -528,9 +528,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.25 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.25 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.25 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.26 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.26 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.26 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -1973,7 +1973,7 @@ null,
 "जाँच दर्ज करें"
 ],
 "Jaanch: ": [
-"Evaluation: ",
+"Checks: ",
 "जाँच: "
 ],
 "Jaise pesha, shehar, shiksha ka star — kab se kab tak.": [
@@ -4271,6 +4271,142 @@ null,
 "ghatna hui": [
 "happened",
 "घटना हुई"
+],
+"Kitaabon se poochhein": [
+"Ask your books",
+"किताबों से पूछें"
+],
+"Sawaal aapki library ki kitaabon se hi answer hota hai: pehle mel khaate passages dhoondhe jaate hain, phir chuna gaya AI sirf unhi se jawab likhta hai, har baat ke saath [n] hawala. App har hawala aur uddharan ko passage se milata hai. Kharch AI budget mein gina jata hai.": [
+"Questions are answered only from the books in your library: matching passages are found first, then the chosen AI writes an answer from them alone, with an [n] citation for each statement. The app checks every citation and quotation against the passage. The cost counts against the AI budget.",
+"सवाल का जवाब आपकी लाइब्रेरी की किताबों से ही दिया जाता है: पहले मेल खाते passages ढूँढे जाते हैं, फिर चुना गया AI सिर्फ़ उन्हीं से जवाब लिखता है, हर बात के साथ [n] हवाला। App हर हवाला और उद्धरण passage से मिलाता है। ख़र्च AI बजट में गिना जाता है।"
+],
+"Jaise: Gajakesari yoga kab banta hai? / What does the book say about Shani in the 7th house?": [
+"E.g.: When is Gajakesari yoga formed? / What does the book say about Shani in the 7th house?",
+"जैसे: गजकेसरी योग कब बनता है? / किताब में 7वें भाव के शनि के बारे में क्या लिखा है?"
+],
+"Jawab ki bhasha": [
+"Answer language",
+"जवाब की भाषा"
+],
+"Kin sources mein": [
+"In which sources",
+"किन स्रोतों में"
+],
+"Saari library": [
+"Whole library",
+"सारी लाइब्रेरी"
+],
+"Poochhein": [
+"Ask",
+"पूछें"
+],
+"Pichhle sawaal": [
+"Earlier questions",
+"पिछले सवाल"
+],
+"Vishay": [
+"Subject",
+"विषय"
+],
+"Panchang / khagol / muhurta": [
+"Panchang / astronomy / muhurta",
+"पंचांग / खगोल / मुहूर्त"
+],
+"Ank shastra": [
+"Numerology",
+"अंक शास्त्र"
+],
+"Hast-rekha / Samudrika": [
+"Palmistry / Samudrika",
+"हस्त-रेखा / सामुद्रिक"
+],
+"Mukh-lakshan": [
+"Face reading",
+"मुख-लक्षण"
+],
+"Manovigyan": [
+"Psychology",
+"मनोविज्ञान"
+],
+"Ved / Upanishad / Purana": [
+"Vedas / Upanishads / Puranas",
+"वेद / उपनिषद / पुराण"
+],
+"Ratna vigyan": [
+"Gemology",
+"रत्न विज्ञान"
+],
+"Anya": [
+"Other",
+"अन्य"
+],
+"Jyotish": [
+null,
+"ज्योतिष"
+],
+"Lal Kitab": [
+null,
+"लाल किताब"
+],
+"Vastu": [
+null,
+"वास्तु"
+],
+"Ayurveda": [
+null,
+"आयुर्वेद"
+],
+"Abhi koi sawaal nahi poochha.": [
+"No questions asked yet.",
+"अभी कोई सवाल नहीं पूछा।"
+],
+"Sawaal likhein": [
+"Write a question",
+"सवाल लिखें"
+],
+"Kitaabon mein dhoondh rahe hain aur jawab ban raha hai… (ek minute tak)": [
+"Searching the books and writing the answer… (up to a minute)",
+"किताबों में ढूँढ रहे हैं और जवाब बन रहा है… (एक मिनट तक)"
+],
+"Khoj-shabd: ": [
+"Search terms: ",
+"खोज-शब्द: "
+],
+" passages ka hawala · ": [
+" passages cited · ",
+" passages का हवाला · "
+],
+" uddharan kitaab mein mile": [
+" quotations found in the books",
+" उद्धरण किताब में मिले"
+],
+" uddharan kitaab mein NAHI mile: ": [
+" quotations NOT found in the books: ",
+" उद्धरण किताब में नहीं मिले: "
+],
+" · galat hawale: ": [
+" · invalid citations: ",
+" · ग़लत हवाले: "
+],
+" · jawab mein koi hawala nahi": [
+" · the answer has no citations",
+" · जवाब में कोई हवाला नहीं"
+],
+"Kitaabon se sawaal-jawab": [
+"Questions and answers from the books",
+"किताबों से सवाल-जवाब"
+],
+"Vishay (jyotish, lal_kitab, panchang, numerology, palmistry, face_reading, vastu, psychology, scripture, ayurveda, gemology, yoga, other)": [
+"Subject (jyotish, lal_kitab, panchang, numerology, palmistry, face_reading, vastu, psychology, scripture, ayurveda, gemology, yoga, other)",
+"विषय (jyotish, lal_kitab, panchang, numerology, palmistry, face_reading, vastu, psychology, scripture, ayurveda, gemology, yoga, other)"
+],
+"Kharch": [
+"Cost",
+"ख़र्च"
+],
+"Provider": [
+null,
+"Provider"
 ]
 }
 }

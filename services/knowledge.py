@@ -313,7 +313,7 @@ def search(conn: sqlite3.Connection, owner_id: str, q: str, limit: int = 12) -> 
                    (query, owner_id, max(1, min(limit, 50))))
 
 
-METADATA_FIELDS = {"author": 200, "translator": 200, "edition": 200, "year": 20, "language": 60, "tradition": 100,
+METADATA_FIELDS = {"subject": 40, "author": 200, "translator": 200, "edition": 200, "year": 20, "language": 60, "tradition": 100,
                    "notes": 2000}
 
 
@@ -327,6 +327,10 @@ def set_metadata(conn: sqlite3.Connection, owner_id: str, source_id: str, meta: 
             raise invalid(f"unknown field {k!r}; allowed: {sorted(METADATA_FIELDS)}", k)
         if v is None or str(v).strip() == "":
             continue
+        if k == "subject":
+            from services.ai_gateway import SUBJECTS
+            if v not in SUBJECTS:
+                raise invalid(f"subject must be one of {sorted(SUBJECTS)}", k)
         if len(str(v)) > METADATA_FIELDS[k]:
             raise invalid(f"{k} is longer than {METADATA_FIELDS[k]} characters", k)
         clean[k] = str(v).strip()
