@@ -23,8 +23,9 @@ COPY services services
 COPY scripts scripts
 COPY LICENSE* NOTICE* ./
 
-RUN mkdir -p /data && useradd --create-home --uid 10001 trikal && chown -R trikal /data /app
-USER trikal
+# Railway mounts its volume at /data owned by root, so the app runs as the container's root user.
+# The container has no other services; the app itself never runs shell commands from user input.
+RUN mkdir -p /data
 EXPOSE 8000
 
 # APP_ENV=production refuses to start without TRIKAL_API_TOKEN. --proxy-headers so that rate limits

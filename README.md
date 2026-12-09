@@ -189,7 +189,7 @@ fine; distributing or hosting this needs one or the other. Details in `LICENSES.
 
 ## Deploying (Railway)
 
-The repository has a `Dockerfile` and `railway.json`. On Railway the service needs:
+The repository has a `Dockerfile`, which Railway finds and builds by itself. On Railway the service needs:
 
 - a **volume mounted at `/data`** (database, uploaded originals, backups, saved keys);
 - `TRIKAL_API_TOKEN` — a long random value (32+ characters). The web page asks for it once per browser session;
