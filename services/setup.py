@@ -280,6 +280,7 @@ def status(conn: sqlite3.Connection, owner_id: str, settings: Settings) -> dict:
             "switches": {"enable_media": eff.enable_media, "enable_url_ingestion": eff.enable_url_ingestion,
                          "book_hunter_enabled": eff.book_hunter_enabled,
                          "book_hunter_allow_noncommercial": eff.book_hunter_allow_noncommercial,
+                         "book_hunter_allow_no_derivatives": eff.book_hunter_allow_no_derivatives,
                          "max_upload_mb": eff.max_upload_bytes // 1_000_000, "backup": tasks["backup"]["enabled"],
                          "outcome_reminders": tasks["outcome_reminders"]["enabled"], "ffmpeg": media.available()},
             "supported_upload_formats": knowledge.SUPPORTED}

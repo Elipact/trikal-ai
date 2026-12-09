@@ -528,9 +528,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.27 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.27 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.27 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.28 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.28 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.28 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -4520,10 +4520,6 @@ null,
 "Searching catalogues: ",
 "कैटलॉग खोजे जा रहे हैं: "
 ],
-"DOAB / OAPEN": [
-null,
-"DOAB / OAPEN"
-],
 "Deep Search": [
 null,
 "गहरी खोज (Deep Search)"
@@ -4903,6 +4899,82 @@ null,
 "Chuni hui download karein: ": [
 "Download selected: ",
 "चुनी हुई डाउनलोड करें: "
+],
+"CC no-derivatives (ND) licence wali kitaabein bhi lena — sirf apne adhyayan ke liye; badla hua roop kisi ko na dein": [
+"Also take books under a CC no-derivatives (ND) licence — for your own study only; do not give anyone a changed version",
+"CC no-derivatives (ND) लाइसेंस वाली किताबें भी लेना — सिर्फ़ अपने अध्ययन के लिए; बदला हुआ रूप किसी को न दें"
+],
+"DOAB ki suchi (is computer par rakhi jaati hai)": [
+"DOAB list (kept on this computer)",
+"DOAB की सूची (इस कंप्यूटर पर रखी जाती है)"
+],
+"DOAB (khuli licence wali academic kitaabon ki directory) program ko search nahi karne deta, par apni poori suchi khuli (CC0) file mein deta hai. Woh file yahan laakar isi computer par search hoti hai. Kitaab ki file sites sirf browser mein insaan ko deti hain: nateeje mein file kholein, save karein, phir usi row mein jod dein.": [
+"DOAB (the directory of openly licensed academic books) does not let programs search it, but it publishes its whole list as an open (CC0) file. That file is brought here and searched on this computer. The sites give a book's file only to a person in a browser: open the file from the result, save it, then add it in the same row.",
+"DOAB (खुली लाइसेंस वाली अकादमिक किताबों की डायरेक्टरी) प्रोग्राम को खोज नहीं करने देता, पर अपनी पूरी सूची खुली (CC0) फ़ाइल में देता है। वह फ़ाइल यहाँ लाकर इसी कंप्यूटर पर खोजी जाती है। किताब की फ़ाइल साइटें सिर्फ़ ब्राउज़र में इंसान को देती हैं: नतीजे में फ़ाइल खोलें, सेव करें, फिर उसी पंक्ति में जोड़ दें।"
+],
+"DOAB suchi laayein ya update karein": [
+"Get or update the DOAB list",
+"DOAB सूची लाएँ या अपडेट करें"
+],
+"File khud laani hai": [
+"File must be added by you",
+"फ़ाइल ख़ुद लानी है"
+],
+"DOAB": [
+"DOAB",
+"DOAB"
+],
+"DOAB suchi: ": [
+"DOAB list: ",
+"DOAB सूची: "
+],
+" kitaabein, li gayi ": [
+" books, fetched ",
+" किताबें, ली गई "
+],
+"DOAB suchi abhi nahi li gayi; iske bina DOAB mein search nahi hogi.": [
+"The DOAB list has not been fetched yet; without it DOAB is not searched.",
+"DOAB सूची अभी नहीं ली गई; इसके बिना DOAB में खोज नहीं होगी।"
+],
+"suchi ban rahi hai: ": [
+"building the list: ",
+"सूची बन रही है: "
+],
+" panktiyan padhi": [
+" rows read",
+" पंक्तियाँ पढ़ीं"
+],
+"file aa rahi hai: ": [
+"fetching the file: ",
+"फ़ाइल आ रही है: "
+],
+" · pichhli koshish nahi hui — ": [
+" · the last attempt failed — ",
+" · पिछली कोशिश नहीं हुई — "
+],
+"DOAB ki suchi (lagbhag 80 MB, sirf kitaabon ka vivaran) download hokar yahan search ke liye taiyar hogi. Aage badhein?": [
+"The DOAB list (about 80 MB, book details only) will be downloaded and prepared for searching here. Continue?",
+"DOAB की सूची (लगभग 80 MB, सिर्फ़ किताबों का विवरण) डाउनलोड होकर यहाँ खोज के लिए तैयार होगी। आगे बढ़ें?"
+],
+"Licence theek — file khud laayein": [
+"Licence accepted — add the file yourself",
+"लाइसेंस ठीक — फ़ाइल ख़ुद लाएँ"
+],
+"File kholein aur save karein": [
+"Open the file and save it",
+"फ़ाइल खोलें और सेव करें"
+],
+"Save ki hui file jodein": [
+"Add the saved file",
+"सेव की हुई फ़ाइल जोड़ें"
+],
+" ki file khud laani hai · ": [
+" need the file from you · ",
+" की फ़ाइल ख़ुद लानी है · "
+],
+"library se hata di gayi thi": [
+"was removed from the library",
+"लाइब्रेरी से हटा दी गई थी"
 ]
 }
 }

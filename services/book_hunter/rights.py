@@ -21,11 +21,12 @@ STATES = (ELIGIBLE, REVIEW, NOT_AVAILABLE, RESTRICTED)
 # domain by age; the owner still has to consider the law where they live).
 IA_PUBLIC_DOMAIN_YEAR = 1929
 
-# Hosts a provider's files may be downloaded from (every redirect hop is checked too).
+# Hosts a provider's files may be downloaded from (every redirect hop is checked too). DOAB is not
+# here: OAPEN and publisher sites put files behind a "not a bot" check, which is never worked around;
+# the owner saves such a file in a browser and attaches it.
 DOWNLOAD_HOSTS: dict[str, frozenset[str]] = {
     "internet_archive": frozenset({"archive.org"}),
     "google_books": frozenset({"books.google.com", "books.googleusercontent.com"}),
-    "doab": frozenset({"directory.doabooks.org", "library.oapen.org"}),
 }
 
 _RESTRICTIVE = ("all rights reserved", "in copyright", "in-copyright", "copyrighted", "not public domain",
@@ -67,20 +68,20 @@ def _text(*values: object) -> str:
     return re.sub(r"\s+", " ", raw).strip()
 
 
-def _cc(code: str, version: str | None, allow_nc: bool, how: str) -> Decision:
+def _cc(code: str, version: str | None, allow_nc: bool, allow_nd: bool, how: str) -> Decision:
     code = code.lower().strip("-")
     name = "CC " + code.upper() + (f" {version}" if version else "")
     url = f"https://creativecommons.org/licenses/{code}/{version}/" if version else None
-    if "nd" in code.split("-"):
-        return Decision(REVIEW, name, url, "A no-derivatives licence: check its conditions yourself before adding "
-                                          "the book (indexing makes a derived copy)")
+    if "nd" in code.split("-") and not allow_nd:
+        return Decision(REVIEW, name, url, "A no-derivatives licence; switch on 'allow CC no-derivatives books' in "
+                                          "Setup if you keep the copy for your own study and share no changed version")
     if "nc" in code.split("-") and not allow_nc:
         return Decision(REVIEW, name, url, "A non-commercial licence; switch on 'allow CC non-commercial books' "
                                           "in Setup if your use is non-commercial")
     return Decision(ELIGIBLE, name, url, f"Explicit Creative Commons licence ({how})")
 
 
-def evaluate(*values: object, allow_nc: bool = False) -> Decision:
+def evaluate(*values: object, allow_nc: bool = False, allow_nd: bool = False) -> Decision:
     """Decide from rights text/URLs the catalogue supplied. Never guesses."""
     text = _text(*values)
     low = text.casefold()
@@ -98,12 +99,12 @@ def evaluate(*values: object, allow_nc: bool = False) -> Decision:
                         "Explicit public-domain or CC0 statement in the catalogue record")
     m = _CC_URL.search(text)
     if m:
-        return _cc(m.group(1), m.group(2), allow_nc, "licence URL")
+        return _cc(m.group(1), m.group(2), allow_nc, allow_nd, "licence URL")
     m = _CC_TEXT.search(text)
     if m:
         code = "by" + re.sub(r"[\s_]+", "-", (m.group(1) or "").lower()).replace("--", "-")
         code = "-".join(p for p in code.split("-") if p)
-        return _cc(code, m.group(2), allow_nc, "licence name")
+        return _cc(code, m.group(2), allow_nc, allow_nd, "licence name")
     if _OGL.search(text):
         return Decision(ELIGIBLE, "Open Government Licence", None, "Explicit Open Government Licence statement")
     if any(m in low for m in _ACCESS_ONLY):

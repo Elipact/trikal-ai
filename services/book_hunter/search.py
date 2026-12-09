@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import asyncio
 import json
+import pathlib
 import random
 import re
+import sqlite3
 import threading
 import time
 import unicodedata
@@ -16,6 +18,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from . import catalogue
 from . import providers as P
 from . import rights
 
@@ -166,7 +169,7 @@ def deduplicate(books: list[P.Book]) -> tuple[list[P.Book], int]:
             index.setdefault(k, hit)
     out: list[P.Book] = []
     for g in groups:
-        g.sort(key=lambda x: _ORDER.get(x.eligibility, 9))
+        g.sort(key=lambda x: (_ORDER.get(x.eligibility, 9), not x.manual_file))
         lead = g[0]
         if len(g) > 1:
             also = [{"provider": x.provider, "external_id": x.external_id, "landing_url": x.landing_url,
@@ -192,7 +195,8 @@ def keep(b: P.Book, req: dict) -> bool:
 async def run(req: dict, *, contact: str | None, timeout: float, allow_nc: bool, max_file_bytes: int,
               google_key: str | None, per_provider: int, on_step: Callable[[str, dict], None],
               cancelled: Callable[[], bool], transport: httpx.AsyncBaseTransport | None = None,
-              sleep: Callable[[float], Any] = asyncio.sleep) -> tuple[list[P.Book], list[dict], int]:
+              sleep: Callable[[float], Any] = asyncio.sleep, allow_nd: bool = False,
+              catalogue_path: pathlib.Path | None = None) -> tuple[list[P.Book], list[dict], int]:
     """Returns (results, provider statuses, merged count). ``on_step(provider, status)`` is called
     after every provider query so progress reflects work actually done."""
     chosen = [p for p in P.PROVIDERS if p in (req.get("providers") or P.PROVIDERS)]
@@ -211,12 +215,13 @@ async def run(req: dict, *, contact: str | None, timeout: float, allow_nc: bool,
             for q in qs:
                 if cancelled():
                     raise Cancelled()
-                key = json.dumps([p, q.model_dump(exclude_none=True), allow_nc, sorted(formats),
+                key = json.dumps([p, q.model_dump(exclude_none=True), allow_nc, allow_nd, sorted(formats),
                                   bool(google_key) if p == "google_books" else None], sort_keys=True)
                 cached = _cache_get(key)
                 try:
                     if cached is None:
-                        cached = await P.SEARCHERS[p](q, f.get, api_key=google_key, allow_nc=allow_nc, formats=formats)
+                        cached = await P.SEARCHERS[p](q, f.get, api_key=google_key, allow_nc=allow_nc, allow_nd=allow_nd,
+                                                      formats=formats, catalogue_path=catalogue_path)
                         _cache_put(key, cached)
                     found.extend(cached)
                 except Cancelled:
@@ -225,7 +230,9 @@ async def run(req: dict, *, contact: str | None, timeout: float, allow_nc: bool,
                     code = exc.response.status_code
                     errors.append(f"HTTP {code}" + (" (the provider refused this server's address or needs an API key)"
                                                     if code in (401, 403) else ""))
-                except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+                except catalogue.Missing:
+                    errors.append("the DOAB list has not been downloaded yet (Book Hunter, 'DOAB list', Update)")
+                except (httpx.HTTPError, ValueError, TypeError, KeyError, sqlite3.Error) as exc:
                     errors.append(type(exc).__name__)
                 st["queries"] += 1
                 on_step(p, st)
@@ -271,7 +278,7 @@ async def run(req: dict, *, contact: str | None, timeout: float, allow_nc: bool,
                 raise Cancelled()
             try:
                 books[i] = await P.resolve_internet_archive(books[i], f.get, allow_nc=allow_nc, formats=formats,
-                                                            max_bytes=max_file_bytes)
+                                                            max_bytes=max_file_bytes, allow_nd=allow_nd)
             except Cancelled:
                 raise
             except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:

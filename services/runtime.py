@@ -16,6 +16,7 @@ SWITCHES = {
     "enable_url_ingestion": "rt_enable_url_ingestion",
     "book_hunter_enabled": "rt_book_hunter_enabled",
     "book_hunter_allow_noncommercial": "rt_book_hunter_allow_nc",
+    "book_hunter_allow_no_derivatives": "rt_book_hunter_allow_nd",
 }
 UPLOAD_KEY = "rt_max_upload_mb"
 UPLOAD_MB_RANGE = (1, 200)

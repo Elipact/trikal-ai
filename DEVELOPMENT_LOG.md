@@ -2,6 +2,38 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-10 — Session 31: DOAB from its public list, files supplied by the owner
+
+### What was found
+- DOAB's REST search refuses programs (403 on the development computer and on the server), its website search is
+  closed to robots, and it has no newer public API. It publishes its list as a CC0 file (`DOAB.csv`, 80 MB,
+  39,539 rows: 36,072 books and 3,467 chapters). robots.txt on that host sets no restriction.
+- OAPEN (where 42% of the files live) and DOAB's own pages answer an honest client with a "Making sure you're
+  not a bot!" page (403), and then rate-limited the development computer's address after three probes. No
+  further requests were made to those hosts. The check is not worked around.
+
+### Implemented (v0.28.0, schema 19)
+- `services/book_hunter/catalogue.py`: download of the list on request (streamed to disk through
+  `safe_fetch.fetch_file(sink=...)`), a separate SQLite/FTS5 index built and swapped in atomically, searched
+  locally; routes under `/api/v1/book-hunter/catalogues`. The old REST adapter was removed.
+- Results whose licence is accepted but whose file a program cannot fetch are marked `manual_file`. The owner
+  opens the file link in a browser, saves the file and attaches it (`POST .../results/{id}/attach`); the same
+  file checks, rights note and ingestion path apply. Attached files are finished by the ingestion worker and
+  closed by `jobs.reconcile`.
+- A Setup switch for CC no-derivatives licences beside the non-commercial one (both off). CC BY-NC-ND, DOAB's
+  most common licence, needs both.
+- A book deleted from the library shows as "removed" in Book Hunter and can be added again (before, it stayed
+  "added" and blocked a second attempt).
+
+### Checked in the browser (local app)
+- List download and build from the real file: 36,072 books; progress shown as megabytes, then rows.
+- Search "annual astrology sanskrit": one result, "The Jewel of Annual Astrology" (CC BY 4.0), with the file
+  link and the attach button. A small test PDF was attached through the page, read, indexed and offered in
+  "Ask your books"; it was then deleted from the library and the row offered attaching again.
+
+### Verification
+`pytest -q` → 860 passed.
+
 ## 2026-12-10 — Session 30: Book Hunter, EPUB, faster retrieval
 
 ### Baseline

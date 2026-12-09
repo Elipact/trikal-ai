@@ -38,7 +38,7 @@ from .schemas import BirthInput
 WEB_DIR = pathlib.Path(__file__).resolve().parents[1] / "web"
 ACCESS_LOG = logging.getLogger("trikal.access")
 OPEN_PATHS = ("/api/v1/health", "/api/v1/ready")
-VERSION = "0.27.0"
+VERSION = "0.28.0"
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
 

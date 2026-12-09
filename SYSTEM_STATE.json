@@ -1,9 +1,9 @@
 {
   "project": "TRIKAL AI",
   "spec": "MASTER_SPEC.md v4.0",
-  "app_version": "0.27.0",
+  "app_version": "0.28.0",
   "updated": "2026-12-10",
-  "schema_migration_version": 18,
+  "schema_migration_version": 19,
   "current_phase": "Phases 00–05, 09 and 13 complete; 06, 07, 08, 10, 11, 12, 14, 15, 16, 17, 18, 20 partial; 19 blocked. Every remaining item needs an owner input, deferred to the end at the owner's request",
   "environment": {
     "os": "Windows 11 Pro",
@@ -18,7 +18,7 @@
   "last_test_run": {
     "command": ".venv/Scripts/python -m pytest -q",
     "date": "2026-12-10",
-    "passed": 853,
+    "passed": 860,
     "failed": 0,
     "skipped": 0,
     "warnings": "1 (Starlette test client deprecation notice about httpx)",
@@ -149,10 +149,11 @@
         "internet_archive": "search + rights-checked download, verified live",
         "open_library": "search only, verified live",
         "google_books": "search + public-domain download; answers 429 without an API key (locally and on the server)",
-        "doab": "adapter built but unusable: DOAB's REST search answers 403 to the development computer and to the server"
+        "doab": "searched from DOAB's public CC0 list kept locally (36,072 books); files are never fetched by the app (bot check on OAPEN and publisher sites) and are attached by the owner"
       },
       "docs": "docs/BOOK_HUNTER.md",
-      "tests": "tests/test_book_hunter.py"
+      "tests": "tests/test_book_hunter.py",
+      "switches": "book_hunter_enabled, allow_noncommercial, allow_no_derivatives (all in Setup; licence switches default off)"
     }
   },
   "blockers": [
@@ -190,7 +191,8 @@
   ],
   "next_tasks": [
     "Owner: add a Google Books API key and AI provider keys in the server's Setup tab",
-    "If the owner wants DOAB: local search over DOAB's CC0 metadata files",
+    "Owner: decide whether to switch on the CC non-commercial and no-derivatives licence switches",
+    "Scheduled update of the DOAB list; bulk title list; Gutenberg and Standard Ebooks adapters",
     "OWNER (Setup tab): Claude key -> Check key -> Run test",
     "OWNER (Setup tab): licence decision",
     "OWNER (Knowledge Studio): upload source text -> Claude Code drafts candidate rules with citations -> owner reviews",

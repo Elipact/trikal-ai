@@ -1,4 +1,4 @@
-# TRIKAL AI — Architecture (as built, v0.27.0)
+# TRIKAL AI — Architecture (as built, v0.28.0)
 
 This describes what exists in the repository today. Target components that
 are not built are listed at the end and tracked in `ROADMAP.md`.
@@ -59,7 +59,7 @@ astrology_engine/  astronomy_engine/   core/db.py → SQLite (migrations/NNNN_*.
 | `services/graph.py` | Entities and aliases, reified claims with provenance and two time axes, review, conflicts, traversal, export | `services/knowledge_graph/` |
 | `services/forecasting.py` | Manual forecast registry, immutable revisions, outcome rules | `services/forecasting/` |
 | `services/evaluation.py` | Brier scoring over every forecast chain | `services/evaluation/` |
-| `services/book_hunter/` | Book Hunter. `providers.py`: one adapter per catalogue (Internet Archive, Open Library, Google Books, DOAB), metadata only. `rights.py`: the download-rights gate and the per-provider host allow-list. `search.py`: bounded query variants, per-host spacing, retries, cache, de-duplication. `files.py`: PDF/EPUB/TXT checks. `jobs.py`: persisted searches, results and downloads, one worker thread, restart recovery. Calls no AI code. Details in `docs/BOOK_HUNTER.md` | — |
+| `services/book_hunter/` | Book Hunter. `providers.py`: one adapter per catalogue (Internet Archive, Open Library, Google Books: live metadata calls; DOAB: local). `catalogue.py`: downloads DOAB's public CC0 list on request and keeps it as a separate SQLite search index (`catalogues/doab.sqlite3`, outside backups). `rights.py`: the download-rights gate and the per-provider host allow-list. `search.py`: bounded query variants, per-host spacing, retries, cache, de-duplication. `files.py`: PDF/EPUB/TXT checks. `jobs.py`: persisted searches, results and downloads, files supplied by the owner (`attach_file`), one worker thread, restart recovery. Calls no AI code. Details in `docs/BOOK_HUNTER.md` | — |
 | `services/safe_fetch.py` | SSRF-safe fetching. `fetch` for web pages; `fetch_file` for book files: https only, provider host allow-list, every redirect re-checked, streamed with progress and cancel | — |
 | `services/retrieval.py` | Keyword, vector and hybrid search. With numpy installed an inverted index (n-gram id -> passages that contain it) is held in memory per database and owner, built at start-up and rebuilt when stored vectors change; a question reads only the lists of its own n-grams. Scoring is identical to the plain-Python path | — |
 | `services/library_qa.py` | Ask your books: the question, its topic words and AI search terms are searched; the AI answers from numbered passages; citations and quotations are checked against the passages | — |
@@ -116,6 +116,10 @@ Download request -> `book_hunt_downloads` row -> rights and address re-checked -
 -> file checks -> `services.ingestion.create_upload_job` + `run_job` (object store, isolated parser, OCR,
 chunks, keyword and vector index) -> the new source id is saved on the download row. From there the
 book is an ordinary library source for `/api/v1/knowledge/search` and `/api/v1/ask`.
+
+DOAB differs in two places: its results come from the local list (no request leaves the machine), and
+its files are never fetched (the sites refuse programs). The owner saves a file in a browser and
+attaches it to the result; from the file checks onward the path is the same.
 
 ## Not built (target topology items)
 

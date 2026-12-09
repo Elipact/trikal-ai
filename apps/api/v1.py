@@ -18,6 +18,7 @@ from services import (chart_svg, charts, evaluation, forecasting, graph, ingesti
 from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
+from services.book_hunter import catalogue as book_catalogue
 from services.book_hunter import jobs as book_jobs
 from services.book_hunter import providers as book_providers
 from services.book_hunter import rights as book_rights
@@ -281,7 +282,9 @@ def _bh(request: Request, fn: Callable):
 @router.get("/book-hunter/status")
 def book_hunter_status(request: Request) -> dict:
     eff = _eff(request)
+    doab = book_catalogue.info(eff)
     return {"enabled": eff.book_hunter_enabled, "allow_noncommercial": eff.book_hunter_allow_noncommercial,
+            "allow_no_derivatives": eff.book_hunter_allow_no_derivatives,
             "max_file_mb": min(eff.book_hunter_max_file_bytes, eff.max_upload_bytes) // 1_000_000,
             "results_per_provider": eff.book_hunter_max_results_per_provider,
             "providers": [{"name": p, "label": book_providers.LABELS[p], "search": True,
@@ -292,11 +295,39 @@ def book_hunter_status(request: Request) -> dict:
                                                      "is often used up"),
                                     "internet_archive": f"Downloads need explicit rights and a publication year up to "
                                                         f"{book_rights.IA_PUBLIC_DOMAIN_YEAR}",
-                                    "doab": "Downloads need an explicit licence on the record"}[p]}
+                                    "doab": ((f"Searched from DOAB's public list kept here ({doab['books']} books, "
+                                              f"fetched {(doab['fetched_at'] or '')[:10]}). ") if doab["available"] else
+                                             "DOAB's list has not been downloaded yet. ") +
+                                            "Files are added by you: the sites refuse programs"}[p]}
                           for p in book_providers.PROVIDERS],
             "other_catalogues": book_providers.OTHER_CATALOGUES,
             "rules": "Only results marked eligible are downloaded. Free, preview, borrow or 'open access' wording is "
                      "not a licence. Files are kept privately in your library for your own research."}
+
+
+@router.get("/book-hunter/catalogues")
+def book_catalogues(request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: {"doab": book_catalogue.status(c, o, eff)})
+
+
+@router.post("/book-hunter/catalogues/doab/refresh", status_code=202)
+def book_catalogue_refresh(request: Request) -> dict:
+    """Download DOAB's public (CC0) book list and rebuild the local search index. Runs in the background."""
+    return _bh(request, lambda c, o, eff: book_catalogue.request_refresh(c, o))
+
+
+@router.post("/book-hunter/catalogues/doab/refresh/cancel")
+def book_catalogue_cancel(request: Request) -> dict:
+    return _bh(request, lambda c, o, eff: book_catalogue.cancel_refresh(c, o))
+
+
+@router.post("/book-hunter/results/{rid}/attach", status_code=202)
+def book_result_attach(rid: str, request: Request, file: UploadFile = File(...)) -> dict:
+    """Add a file you saved yourself for a result whose licence is accepted (sites that refuse programs)."""
+    eff = _eff(request)
+    book_jobs.require_enabled(eff)
+    data = _read_upload(request, file)
+    return tx(request, lambda c, o: book_jobs.attach_file(c, eff, o, rid, file.filename or "", data))
 
 
 @router.post("/book-hunter/searches", status_code=202)

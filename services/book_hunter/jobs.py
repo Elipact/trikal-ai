@@ -14,6 +14,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import pathlib
 import shutil
 import sqlite3
 import threading
@@ -27,7 +28,7 @@ from core.config import Settings
 from core.errors import ApiError, conflict, invalid, not_found
 from services import ingestion, keystore, knowledge, runtime, safe_fetch
 
-from . import files, rights
+from . import catalogue, files, rights
 from . import providers as P
 from . import search as S
 
@@ -79,7 +80,10 @@ def _search_public(conn: sqlite3.Connection, row: dict) -> dict:
     return {"id": row["id"], "status": row["status"], "stage": row["stage"], "progress_percent": pct,
             "steps_total": total, "steps_done": done, "query": json.loads(row["query_json"]),
             "provider_status": json.loads(row["provider_status_json"]), "result_count": row["result_count"],
-            "merged_count": row["merged_count"], "counts": {s: counts.get(s, 0) for s in rights.STATES},
+            "merged_count": row["merged_count"],
+            "counts": {s: counts.get(s, 0) for s in rights.STATES} | {"manual": conn.execute(
+                "SELECT COUNT(*) FROM book_hunt_results WHERE search_id=? AND owner_id=? AND manual_file=1",
+                (row["id"], row["owner_id"])).fetchone()[0]},
             "cancel_requested": bool(row["cancel_requested"]), "error_code": row["error_code"],
             "error_message": row["error_message"], "created_at": row["created_at"], "updated_at": row["updated_at"],
             "finished_at": row["finished_at"]}
@@ -143,10 +147,15 @@ def delete_search(conn: sqlite3.Connection, owner_id: str, sid: str) -> dict:
 
 # ---- results ------------------------------------------------------------------------------------
 
+def _gone(d: dict) -> bool:
+    """The book was added, and its source has since been deleted from the library: it may be added again."""
+    return d["status"] == "succeeded" and not d["source_id"]
+
+
 def _downloads_by_key(conn: sqlite3.Connection, owner_id: str) -> dict[tuple[str, str], dict]:
     return {(d["provider"], d["external_id"]): d for d in db.rows(
-        conn, "SELECT id, provider, external_id, status, stage, source_id, error_message FROM book_hunt_downloads "
-              "WHERE owner_id=?", (owner_id,))}
+        conn, "SELECT id, provider, external_id, status, stage, source_id, error_message, retryable, attempts, manual "
+              "FROM book_hunt_downloads WHERE owner_id=?", (owner_id,))}
 
 
 def _result_public(r: dict, dl: dict | None) -> dict:
@@ -158,9 +167,13 @@ def _result_public(r: dict, dl: dict | None) -> dict:
             "file_format": r["file_format"], "file_size": r["file_size"], "license_name": r["license_name"],
             "license_url": r["license_url"], "rights_evidence": r["rights_evidence"], "availability": r["availability"],
             "download_eligibility": r["download_eligibility"], "eligibility_reason": r["eligibility_reason"],
-            "also_found": json.loads(r["also_found_json"]),
-            "download": ({"id": dl["id"], "status": dl["status"], "stage": dl["stage"], "source_id": dl["source_id"],
-                          "error_message": dl["error_message"]} if dl else None)}
+            "also_found": json.loads(r["also_found_json"]), "manual_file": bool(r["manual_file"]),
+            "file_url": (json.loads(r["raw_json"]).get("file_url") if r["manual_file"] else None),
+            "download": ({"id": dl["id"], "status": "removed" if _gone(dl) else dl["status"],
+                          "stage": "removed" if _gone(dl) else dl["stage"], "source_id": dl["source_id"],
+                          "error_message": dl["error_message"], "manual": bool(dl["manual"]),
+                          "can_retry": dl["status"] == "failed" and bool(dl["retryable"])
+                          and dl["attempts"] < MAX_DOWNLOAD_ATTEMPTS} if dl else None)}
 
 
 SORTS = ("relevance", "title", "author", "year_asc", "year_desc", "source", "downloadable", "recent")
@@ -173,8 +186,8 @@ def results(conn: sqlite3.Connection, owner_id: str, sid: str, *, text: str = ""
     _search_row(conn, owner_id, sid)
     if sort not in SORTS:
         raise invalid(f"sort must be one of {SORTS}", "sort")
-    if eligibility and eligibility not in rights.STATES:
-        raise invalid(f"eligibility must be one of {rights.STATES}", "eligibility")
+    if eligibility and eligibility not in rights.STATES + ("manual",):
+        raise invalid(f"eligibility must be one of {rights.STATES + ('manual',)}", "eligibility")
     if downloaded not in ("", "yes", "no"):
         raise invalid("downloaded must be yes or no", "downloaded")
     page, page_size = max(1, page), max(1, min(page_size, PAGE_MAX))
@@ -185,7 +198,10 @@ def results(conn: sqlite3.Connection, owner_id: str, sid: str, *, text: str = ""
     out = []
     for r in rows:
         dl = dls.get((r["provider"], r["external_id"]))
-        if eligibility and r["download_eligibility"] != eligibility:
+        if eligibility == "manual":
+            if not r["manual_file"]:
+                continue
+        elif eligibility and (r["download_eligibility"] != eligibility or (eligibility == "not_available" and r["manual_file"])):
             continue
         if provider and r["provider"] != provider:
             continue
@@ -197,7 +213,7 @@ def results(conn: sqlite3.Connection, owner_id: str, sid: str, *, text: str = ""
             continue
         if year_to and (r["year_num"] is None or r["year_num"] > year_to):
             continue
-        is_done = bool(dl and dl["status"] == "succeeded")
+        is_done = bool(dl and dl["status"] == "succeeded" and dl["source_id"])
         if (downloaded == "yes" and not is_done) or (downloaded == "no" and is_done):
             continue
         if needle:
@@ -213,8 +229,9 @@ def results(conn: sqlite3.Connection, owner_id: str, sid: str, *, text: str = ""
         "year_asc": lambda x: (x[0]["year_num"] is None, x[0]["year_num"] or 0),
         "year_desc": lambda x: (x[0]["year_num"] is None, -(x[0]["year_num"] or 0)),
         "source": lambda x: (x[0]["provider"], x[0]["rank"]),
-        "downloadable": lambda x: (["eligible", "review_required", "not_available", "restricted"].index(
-            x[0]["download_eligibility"]), x[0]["rank"]),
+        "downloadable": lambda x: (1 if x[0]["manual_file"] else ["eligible", "", "review_required", "not_available",
+                                                                    "restricted"].index(x[0]["download_eligibility"]),
+                                   x[0]["rank"]),
         "recent": lambda x: (not (x[1] and x[1]["status"] == "succeeded"), x[0]["rank"]),
     }
     out.sort(key=key[sort])
@@ -239,7 +256,7 @@ def _dl_public(conn: sqlite3.Connection, d: dict) -> dict:
     pct = 100 if d["status"] == "succeeded" else (
         round(100 * d["bytes_received"] / total) if total and d["stage"] == "fetching" else None)
     return {"id": d["id"], "search_id": d["search_id"], "result_id": d["result_id"], "title": title[0] if title else None,
-            "provider": d["provider"], "status": d["status"], "stage": d["stage"], "progress_percent": pct,
+            "provider": d["provider"], "external_id": d["external_id"], "manual": bool(d["manual"]), "status": d["status"], "stage": d["stage"], "progress_percent": pct,
             "bytes_received": d["bytes_received"], "bytes_total": total, "file_format": d["file_format"],
             "sha256": d["sha256"], "attempts": d["attempts"],
             "can_retry": d["status"] == "failed" and bool(d["retryable"]) and d["attempts"] < MAX_DOWNLOAD_ATTEMPTS,
@@ -255,10 +272,11 @@ def _queue(conn: sqlite3.Connection, owner_id: str, r: dict) -> tuple[dict, bool
                       (owner_id, r["provider"], r["external_id"]))
     ts = db.now()
     if existing:
-        if existing["status"] == "cancelled":
-            conn.execute("UPDATE book_hunt_downloads SET status='queued', stage='queued', cancel_requested=0, "
+        if existing["status"] == "cancelled" or _gone(existing):
+            conn.execute("UPDATE book_hunt_downloads SET status='queued', stage='queued', cancel_requested=0, manual=0, "
                          "error_code=NULL, error_message=NULL, bytes_received=0, finished_at=NULL, updated_at=?, "
-                         "result_id=?, search_id=? WHERE id=?", (ts, r["id"], r["search_id"], existing["id"]))
+                         "result_id=?, search_id=?, source_id=NULL, ingestion_job_id=NULL WHERE id=?",
+                         (ts, r["id"], r["search_id"], existing["id"]))  # attempts keep counting: each run gets a new job
             return _dl_row(conn, owner_id, existing["id"]), True
         return existing, False
     if conn.execute("SELECT COUNT(*) FROM book_hunt_downloads WHERE owner_id=? AND status IN ('queued','running')",
@@ -384,7 +402,8 @@ def run_search(settings: Settings, sid: str, transport=None) -> dict | None:
         try:
             books, status, merged = asyncio.run(S.run(
                 req, contact=eff.contact_email, timeout=eff.book_hunter_provider_timeout_seconds,
-                allow_nc=eff.book_hunter_allow_noncommercial,
+                allow_nc=eff.book_hunter_allow_noncommercial, allow_nd=eff.book_hunter_allow_no_derivatives,
+                catalogue_path=catalogue.db_file(settings),
                 max_file_bytes=min(eff.book_hunter_max_file_bytes, eff.max_upload_bytes),
                 google_key=google_key(eff), per_provider=req["results_per_provider"],
                 on_step=on_step, cancelled=cancelled, transport=transport or HOOKS["transport"]))
@@ -408,15 +427,15 @@ def run_search(settings: Settings, sid: str, transport=None) -> dict | None:
                 "INSERT OR IGNORE INTO book_hunt_results(id,search_id,owner_id,rank,provider,external_id,title,authors_json,"
                 "publisher,year,year_num,language,subjects_json,isbns_json,description,landing_url,download_url,"
                 "file_format,file_size,license_name,license_url,rights_evidence,availability,download_eligibility,"
-                "eligibility_reason,also_found_json,raw_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
-                "?,?,?,?,?,?,?,?)",
+                "eligibility_reason,also_found_json,raw_json,created_at,manual_file) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
+                "?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (db.new_id(), sid, owner, rank, b.provider, b.external_id, b.title, json.dumps(b.authors[:30]),
                  b.publisher, b.year, rights.year_of(b.year), b.language, json.dumps(b.subjects[:30]),
                  json.dumps(b.isbns[:20]), b.description, b.landing_url,
                  b.download_url if b.eligibility == rights.ELIGIBLE else None, b.file_format, b.file_size,
                  b.license_name, b.license_url, b.rights_evidence, b.availability, b.eligibility, b.reason,
                  json.dumps(b.also_found[:20]), json.dumps(b.raw)[:RAW_MAX] if len(json.dumps(b.raw)) <= RAW_MAX else "{}",
-                 ts))
+                 ts, int(b.manual_file)))
         oks = [s for s in status if s["status"] in ("ok", "partial")]
         errs = [s for s in status if s["status"] in ("error", "partial")]
         final = "failed" if not oks else "partial" if errs else "succeeded"
@@ -454,17 +473,14 @@ def _recheck(r: dict, eff: Settings, transport) -> tuple[str, str]:
                     timeout=eff.book_hunter_provider_timeout_seconds, follow_redirects=True, max_redirects=3,
                     headers={"User-Agent": S.user_agent(eff.contact_email)}, transport=transport) as c:
                 return await P.resolve_internet_archive(book, S.Fetcher(c).get, allow_nc=eff.book_hunter_allow_noncommercial,
-                                                        formats=formats, max_bytes=eff.book_hunter_max_file_bytes)
+                                                        formats=formats, max_bytes=eff.book_hunter_max_file_bytes,
+                                                        allow_nd=eff.book_hunter_allow_no_derivatives)
         fresh = asyncio.run(go())
         if fresh.eligibility != rights.ELIGIBLE or not fresh.download_url:
             raise files.Rejected("rights_changed", "On re-checking, the item is no longer eligible: " + fresh.reason)
         return fresh.download_url, fresh.file_format or r["file_format"]
-    if r["provider"] == "doab":
-        d = rights.evaluate(r["rights_evidence"], allow_nc=eff.book_hunter_allow_noncommercial)
-        if not d.eligible:
-            raise files.Rejected("rights_changed", d.reason)
-    elif r["provider"] != "google_books":
-        raise files.Rejected("provider_not_downloadable", "This catalogue does not provide downloads")
+    if r["provider"] != "google_books":
+        raise files.Rejected("provider_not_downloadable", "This catalogue's files are not fetched by the app")
     url = rights.safe_download_url(r["download_url"], r["provider"])
     if not url:
         raise files.Rejected("url_not_allowed", "The file address is not https on this provider's own hosts")
@@ -487,13 +503,115 @@ def library_title(r: dict) -> str:
     return (title + year)[:300]
 
 
-def _rights_note(r: dict, sha: str, ts: str) -> str:
+def _rights_note(r: dict, sha: str, ts: str, supplied: bool = False) -> str:
     lic = r["license_name"] or "?"
     if r["license_url"]:
         lic += f" <{r['license_url']}>"
-    return (f"Book Hunter, {P.LABELS.get(r['provider'], r['provider'])} {r['external_id'][:80]}; licence: {lic[:120]}; "
+    return (f"Book Hunter{' (file supplied by the owner)' if supplied else ''}, {P.LABELS.get(r['provider'], r['provider'])} {r['external_id'][:80]}; licence: {lic[:120]}; "
             f"page: {r['landing_url'][:160]}; fetched {ts[:19]}Z; sha256 {sha}; "
             f"basis: {r['eligibility_reason']}; evidence: {(r['rights_evidence'] or '-')[:300]}")
+
+
+def _record_source(conn: sqlite3.Connection, owner: str, r: dict, did: str, job: dict, note: str) -> str:
+    """After ingestion succeeded: save the book's details on the new source and return its id."""
+    sid = job["source_id"]
+    if not job["duplicate"]:
+        meta = {"author": ", ".join(json.loads(r["authors_json"])[:3])[:200] or None,
+                "year": (str(r["year_num"]) if r["year_num"] else None), "language": (r["language"] or None),
+                "edition": (r["publisher"] or None), "subject": "other",
+                "notes": (note + " | full title: " + r["title"])[:2000]}
+        knowledge.set_metadata(conn, owner, sid, {k: v for k, v in meta.items() if v})
+    db.audit(conn, owner, "book_hunter.download.done", "book_hunt_download", did,
+             {"source_id": sid, "duplicate": bool(job["duplicate"])})
+    return sid
+
+
+def attach_file(conn: sqlite3.Connection, eff: Settings, owner_id: str, result_id: str, filename: str,
+                data: bytes) -> dict:
+    """Add a file the owner saved themselves (in a browser) for a result whose licence is accepted.
+    The file gets the same checks, rights note and library path as a fetched one."""
+    r = db.one(conn, "SELECT * FROM book_hunt_results WHERE id=? AND owner_id=?", (result_id, owner_id))
+    if not r:
+        raise not_found("Result")
+    if not (r["manual_file"] or r["download_eligibility"] == rights.ELIGIBLE):
+        raise conflict("A file can be added here only when the licence is accepted. For other books use the "
+                       "library upload below and state your own right to keep the file.", "licence_not_accepted")
+    if r["provider"] == "doab":  # the switches may have changed since the search
+        d = rights.evaluate(r["rights_evidence"], allow_nc=eff.book_hunter_allow_noncommercial,
+                            allow_nd=eff.book_hunter_allow_no_derivatives)
+        if not d.eligible:
+            raise conflict(d.reason, "rights_changed")
+    suffix = pathlib.PurePath(filename.replace("\\", "/")).suffix.lower()
+    fmt = {".pdf": "pdf", ".epub": "epub", ".txt": "txt"}.get(suffix)
+    if not fmt:
+        raise invalid("Choose a PDF, EPUB or TXT file", "file", "unsupported_format")
+    try:
+        files.validate(data, fmt, "", min(eff.book_hunter_max_file_bytes, eff.max_upload_bytes))
+    except files.Rejected as exc:
+        raise invalid(exc.message, "file", exc.code) from exc
+    existing = db.one(conn, "SELECT * FROM book_hunt_downloads WHERE owner_id=? AND provider=? AND external_id=?",
+                      (owner_id, r["provider"], r["external_id"]))
+    if existing and existing["status"] == "succeeded" and not _gone(existing):
+        raise conflict("This book is already in the library", "already_added")
+    if existing and existing["status"] in ("queued", "running"):
+        raise conflict("This book is already being added", "already_running")
+    ts, sha = db.now(), hashlib.sha256(data).hexdigest()
+    did = existing["id"] if existing else db.new_id()
+    note = _rights_note(r, sha, ts, supplied=True)
+    job = ingestion.create_upload_job(conn, eff, owner_id, f"book-{did[:8]}{files.SUFFIX[fmt]}", data, library_title(r),
+                                      "unreviewed", retain_original=True, rights_note=note,
+                                      idempotency_key=f"book-hunter-attach:{did}:{sha[:16]}:{ts}")
+    cols = {"search_id": r["search_id"], "result_id": r["id"], "file_format": fmt, "status": "running", "stage": "indexing",
+            "bytes_total": len(data), "bytes_received": len(data), "sha256": sha, "manual": 1, "cancel_requested": 0,
+            "retryable": None, "ingestion_job_id": job["id"], "source_id": None, "rights_note": note, "error_code": None,
+            "error_message": None, "updated_at": ts, "finished_at": None}
+    if existing:
+        conn.execute(f"UPDATE book_hunt_downloads SET {', '.join(k + '=?' for k in cols)}, attempts=attempts+1 WHERE id=?",
+                     (*cols.values(), did))
+    else:
+        cols |= {"id": did, "owner_id": owner_id, "provider": r["provider"], "external_id": r["external_id"],
+                 "attempts": 1, "created_at": ts}
+        conn.execute(f"INSERT INTO book_hunt_downloads({','.join(cols)}) VALUES({','.join('?' * len(cols))})",
+                     tuple(cols.values()))
+    db.audit(conn, owner_id, "book_hunter.file.attach", "book_hunt_download", did,
+             {"provider": r["provider"], "external_id": r["external_id"], "bytes": len(data)})
+    return _dl_public(conn, _dl_row(conn, owner_id, did))
+
+
+def reconcile(settings: Settings) -> int:
+    """Attached files are read by the normal ingestion worker; this closes their download records
+    when that job has finished (and passes on a cancel request)."""
+    conn = db.connect(settings.db_path)
+    try:
+        rows = db.rows(conn, "SELECT * FROM book_hunt_downloads WHERE manual=1 AND status='running'")
+        closed = 0
+        for d in rows:
+            job = db.one(conn, "SELECT * FROM ingestion_jobs WHERE id=?", (d["ingestion_job_id"] or "",))
+            ts, cols = db.now(), None
+            if not job:
+                cols = {"status": "failed", "stage": "failed", "error_code": "job_gone", "retryable": 0,
+                        "error_message": "The reading job no longer exists; add the file again"}
+            elif job["status"] == "succeeded":
+                r = db.one(conn, "SELECT * FROM book_hunt_results WHERE id=?", (d["result_id"],))
+                sid = _record_source(conn, d["owner_id"], r, d["id"], job, d["rights_note"] or "") if r else job["source_id"]
+                cols = {"status": "succeeded", "stage": "done", "source_id": sid}
+            elif job["status"] == "cancelled":
+                cols = {"status": "cancelled", "stage": "cancelled"}
+            elif job["status"] == "failed":
+                cols = {"status": "failed", "stage": "failed", "error_code": job["error_code"] or "ingestion_failed",
+                        "retryable": 0, "error_message": "Adding to the library failed: " + (job["error_message"] or "")}
+            elif d["cancel_requested"] and not job["cancel_requested"]:
+                ingestion.cancel(conn, runtime.effective(conn, settings, d["owner_id"]), d["owner_id"], job["id"])
+                conn.commit()
+            if cols:
+                cols |= {"finished_at": ts, "updated_at": ts}
+                conn.execute(f"UPDATE book_hunt_downloads SET {', '.join(k + '=?' for k in cols)} WHERE id=?",
+                             (*cols.values(), d["id"]))
+                conn.commit()
+                closed += 1
+        return closed
+    finally:
+        conn.close()
 
 
 def run_download(settings: Settings, did: str, *, fetcher: FileFetcher | None = None, transport=None) -> dict | None:
@@ -581,16 +699,7 @@ def run_download(settings: Settings, did: str, *, fetcher: FileFetcher | None = 
                 return finish("failed", error_code=job.get("error_code") or "ingestion_failed",
                               error_message="Adding to the library failed: " + (job.get("error_message") or job["status"]),
                               retryable=int(bool(job.get("retryable"))))
-            sid = job["source_id"]
-            if not job["duplicate"]:
-                meta = {"author": ", ".join(json.loads(r["authors_json"])[:3])[:200] or None,
-                        "year": (str(r["year_num"]) if r["year_num"] else None), "language": (r["language"] or None),
-                        "edition": (r["publisher"] or None), "subject": "other",
-                        "notes": (note + " | full title: " + r["title"])[:2000]}
-                knowledge.set_metadata(conn, owner, sid, {k: v for k, v in meta.items() if v})
-            db.audit(conn, owner, "book_hunter.download.done", "book_hunt_download", did,
-                     {"source_id": sid, "duplicate": bool(job["duplicate"])})
-            return finish("succeeded", stage="done", source_id=sid)
+            return finish("succeeded", stage="done", source_id=_record_source(conn, owner, r, did, job, note))
         except _Cancel:
             conn.rollback()
             return finish("cancelled")
@@ -623,12 +732,13 @@ def recover(settings: Settings) -> int:
                          "error_message='The server restarted during this search; search again', finished_at=?, "
                          "updated_at=? WHERE status='running'", (ts, ts)).rowcount
         n += conn.execute("UPDATE book_hunt_downloads SET status='queued', stage='queued', updated_at=? "
-                          "WHERE status='running' AND attempts < ? AND cancel_requested=0",
+                          "WHERE status='running' AND manual=0 AND attempts < ? AND cancel_requested=0",
                           (ts, MAX_DOWNLOAD_ATTEMPTS)).rowcount
         n += conn.execute("UPDATE book_hunt_downloads SET status=CASE WHEN cancel_requested=1 THEN 'cancelled' "
                           "ELSE 'failed' END, stage=CASE WHEN cancel_requested=1 THEN 'cancelled' ELSE 'failed' END, "
                           "error_code='interrupted', error_message='The server restarted during this download', "
-                          "retryable=0, finished_at=?, updated_at=? WHERE status='running'", (ts, ts)).rowcount
+                          "retryable=0, finished_at=?, updated_at=? WHERE status='running' AND manual=0",
+                          (ts, ts)).rowcount
         conn.commit()
         return n
     finally:
@@ -643,11 +753,12 @@ def run_pending(settings: Settings, *, transport=None, fetcher: FileFetcher | No
         dids = [r[0] for r in conn.execute("SELECT id FROM book_hunt_downloads WHERE status='queued' ORDER BY created_at")]
     finally:
         conn.close()
+    done = reconcile(settings) + catalogue.start_pending(settings)
     for sid in sids:
         run_search(settings, sid, transport)
     for did in dids[:1] if sids else dids:  # a new search goes ahead of a long download queue
         run_download(settings, did, fetcher=fetcher, transport=transport)
-    return len(sids) + len(dids)
+    return len(sids) + len(dids) + done
 
 
 class Worker(threading.Thread):
@@ -660,6 +771,7 @@ class Worker(threading.Thread):
 
     def run(self) -> None:
         recover(self.settings)
+        catalogue.recover(self.settings)
         while not self.stop_event.is_set():
             try:
                 ran = run_pending(self.settings)

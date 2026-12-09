@@ -44,6 +44,8 @@ class Settings:
     parser_timeout_seconds: float = 60.0
     book_hunter_enabled: bool = False
     book_hunter_allow_noncommercial: bool = False
+    book_hunter_allow_no_derivatives: bool = False
+    book_hunter_catalogue_max_bytes: int = 400_000_000
     book_hunter_max_results_per_provider: int = 20
     book_hunter_max_file_bytes: int = 200_000_000
     book_hunter_provider_timeout_seconds: float = 20.0
@@ -67,6 +69,8 @@ class Settings:
             raise ConfigError("BOOK_HUNTER_MAX_RESULTS_PER_PROVIDER must be between 1 and 40")
         if not 1_000_000 <= self.book_hunter_max_file_bytes <= 500_000_000:
             raise ConfigError("BOOK_HUNTER_MAX_FILE_BYTES must be between 1000000 and 500000000")
+        if not 10_000_000 <= self.book_hunter_catalogue_max_bytes <= 2_000_000_000:
+            raise ConfigError("BOOK_HUNTER_CATALOGUE_MAX_BYTES must be between 10000000 and 2000000000")
         if not 2 <= self.book_hunter_provider_timeout_seconds <= 60:
             raise ConfigError("BOOK_HUNTER_PROVIDER_TIMEOUT_SECONDS must be between 2 and 60")
         if self.contact_email is not None and ("@" not in self.contact_email or any(c in self.contact_email for c in " <>()\r\n")):
@@ -109,6 +113,8 @@ class Settings:
         return cls(
             book_hunter_enabled=_flag(env.get("BOOK_HUNTER_ENABLED"), False),
             book_hunter_allow_noncommercial=_flag(env.get("BOOK_HUNTER_ALLOW_NONCOMMERCIAL"), False),
+            book_hunter_allow_no_derivatives=_flag(env.get("BOOK_HUNTER_ALLOW_NO_DERIVATIVES"), False),
+            book_hunter_catalogue_max_bytes=_int("BOOK_HUNTER_CATALOGUE_MAX_BYTES", 400_000_000),
             book_hunter_max_results_per_provider=_int("BOOK_HUNTER_MAX_RESULTS_PER_PROVIDER", 20),
             book_hunter_max_file_bytes=_int("BOOK_HUNTER_MAX_FILE_BYTES", 200_000_000),
             book_hunter_provider_timeout_seconds=bh_timeout,

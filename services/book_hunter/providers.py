@@ -4,9 +4,8 @@ They read metadata only: no login, no borrowing, no HTML scraping, no lending fi
 file may be downloaded is decided by ``rights.evaluate`` from what the record itself states.
 
 Response shapes were checked against live responses on 2026-12-10 (Internet Archive search and
-metadata, Open Library search) or, where the API refused this machine, against the provider's
-documented format (Google Books needs an API key; DOAB's REST API returned 403 to this machine,
-its field names were confirmed from its OAI-PMH record).
+metadata, Open Library search) or against the provider's documented format (Google Books needs an
+API key). DOAB is not called at all: its public list is searched locally (see catalogue.py).
 """
 from __future__ import annotations
 
@@ -23,11 +22,10 @@ IA_SEARCH = "https://archive.org/advancedsearch.php"
 IA_METADATA = "https://archive.org/metadata/{id}"
 OL_SEARCH = "https://openlibrary.org/search.json"
 GB_SEARCH = "https://www.googleapis.com/books/v1/volumes"
-DOAB_SEARCH = "https://directory.doabooks.org/rest/search"
 
 PROVIDERS = ("internet_archive", "open_library", "google_books", "doab")
 LABELS = {"internet_archive": "Internet Archive", "open_library": "Open Library",
-          "google_books": "Google Books", "doab": "DOAB / OAPEN"}
+          "google_books": "Google Books", "doab": "DOAB"}
 
 # Two-letter codes the UI offers -> MARC three-letter codes used by IA and Open Library.
 LANG3 = {"en": "eng", "hi": "hin", "sa": "san", "ur": "urd", "bn": "ben", "ta": "tam", "te": "tel", "mr": "mar",
@@ -72,6 +70,7 @@ class Book(BaseModel):
     eligibility: str = rights.REVIEW
     reason: str = "Rights not checked"
     also_found: list[dict] = Field(default_factory=list)
+    manual_file: bool = False  # licence accepted, but only a person in a browser can fetch the file
     raw: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -218,7 +217,7 @@ def ia_pick_file(files: list[dict], formats: set[str], max_bytes: int) -> tuple[
 
 
 async def resolve_internet_archive(book: Book, get: Get, *, allow_nc: bool, formats: set[str],
-                                   max_bytes: int) -> Book:
+                                   max_bytes: int, allow_nd: bool = False) -> Book:
     """Read one item's own metadata and file list and decide eligibility. No file bytes are fetched."""
     r = await get(IA_METADATA.format(id=quote(book.external_id, safe="")))
     r.raise_for_status()
@@ -233,7 +232,7 @@ async def resolve_internet_archive(book: Book, get: Get, *, allow_nc: bool, form
         return book.model_copy(update={**update, "eligibility": rights.RESTRICTED, "availability": "lending library",
                                        "reason": "Borrow-only (lending library) item; it is never downloaded"})
     decision = rights.evaluate(md.get("rights"), md.get("licenseurl"), md.get("possible-copyright-status"),
-                               allow_nc=allow_nc)
+                               allow_nc=allow_nc, allow_nd=allow_nd)
     year = rights.year_of(md.get("date") or md.get("year"))
     picked = ia_pick_file(payload.get("files") or [], formats, max_bytes)
     update.update(license_name=decision.licence_name, license_url=decision.licence_url,
@@ -370,97 +369,38 @@ async def search_google_books(q: Query, get: Get, *, api_key: str | None = None,
     return out
 
 
-# ---- DOAB (Directory of Open Access Books; files are hosted by OAPEN) ---------------------------
+# ---- DOAB (Directory of Open Access Books), searched from its public list kept on this machine ----
 
-def doab_records(payload: Any) -> list[dict]:
-    if isinstance(payload, list):
-        return [x for x in payload if isinstance(x, dict)]
-    if isinstance(payload, dict):
-        for path in (("items",), ("results",), ("_embedded", "searchResult", "_embedded", "objects")):
-            cur: Any = payload
-            for k in path:
-                cur = cur.get(k) if isinstance(cur, dict) else None
-            if isinstance(cur, list):
-                return [x.get("_embedded", {}).get("indexableObject", x) if isinstance(x, dict) else x
-                        for x in cur if isinstance(x, dict)]
-    return []
-
-
-def doab_metadata(item: dict) -> dict[str, list[str]]:
-    raw = item.get("metadata") or []
-    out: dict[str, list[str]] = {}
-    if isinstance(raw, dict):  # DSpace 7 style {"dc.title": [{"value": ...}]}
-        for k, vals in raw.items():
-            for v in vals if isinstance(vals, list) else [vals]:
-                s = _first(v.get("value") if isinstance(v, dict) else v)
-                if s:
-                    out.setdefault(str(k).casefold(), []).append(s)
-    elif isinstance(raw, list):  # DSpace 6 style [{"key": "dc.title", "value": ...}]
-        for e in raw:
-            if isinstance(e, dict):
-                k, s = str(e.get("key") or "").casefold(), _first(e.get("value"))
-                if k and s:
-                    out.setdefault(k, []).append(s)
-    return out
-
-
-async def search_doab(q: Query, get: Get, *, allow_nc: bool = False, formats: set[str] | None = None,
+async def search_doab(q: Query, get: Get, *, catalogue_path=None, allow_nc: bool = False, allow_nd: bool = False,
                       **_: Any) -> list[Book]:
-    terms = [_words(x) for x in (q.text, q.title, q.author, q.subject, q.publisher) if x]
-    if q.isbn:
-        terms.append(re.sub(r"[^0-9Xx]", "", q.isbn))
-    terms = [t for t in terms if t]
-    if not terms:
-        return []
-    r = await get(DOAB_SEARCH, params={"query": " ".join(terms), "expand": "metadata,bitstreams",
-                                       "limit": q.limit}, headers={"Accept": "application/json"})
-    r.raise_for_status()
+    """No request leaves the machine: DOAB refuses programs on its search API and website, so its
+    CC0 list is downloaded on the owner's request (catalogue.py) and searched here. A book whose
+    licence is accepted is marked ``manual_file``: its file sits behind a "not a bot" check on OAPEN
+    or the publisher's site, so the owner saves it in a browser and attaches it."""
+    from . import catalogue
+    if catalogue_path is None:
+        raise catalogue.Missing()
     out: list[Book] = []
-    for item in doab_records(r.json())[: q.limit]:
-        md = doab_metadata(item)
-        uid = _clip(item.get("uuid") or item.get("id"), 300)
-        title = _clip(item.get("name") or (md.get("dc.title") or [None])[0], 600)
-        if not uid or not title:
-            continue
-        rights_vals = [v for k, vs in md.items() if "rights" in k or "licen" in k for v in vs]
-        decision = rights.evaluate(rights_vals, allow_nc=allow_nc)
-        link, fmt = None, None
-        candidates = [(v, v.rsplit(".", 1)[-1].lower()) for v in md.get("oapen.identifier.downloadurl", [])]
-        for b in item.get("bitstreams") or []:
-            if isinstance(b, dict) and str(b.get("bundleName") or "ORIGINAL").upper() == "ORIGINAL":
-                name, rl = str(b.get("name") or ""), _first(b.get("retrieveLink"))
-                if rl:
-                    full = rl if rl.startswith("https://") else "https://directory.doabooks.org/rest" + rl \
-                        if rl.startswith("/") else rl
-                    candidates.append((full, name.rsplit(".", 1)[-1].lower()))
-        for url, ext in candidates:
-            safe = rights.safe_download_url(url, "doab")
-            if safe and ext in ("pdf", "epub") and (not formats or ext in formats):
-                link, fmt = safe, ext
-                break
-        handle = _clip(item.get("handle"), 200)
-        if decision.state == rights.ELIGIBLE and link:
-            state, reason = rights.ELIGIBLE, decision.reason
-        elif decision.state == rights.ELIGIBLE:
-            state, reason = rights.NOT_AVAILABLE, "Licensed, but no direct PDF or EPUB file is listed"
+    for r in catalogue.search(catalogue_path, q, q.limit, LANG3.get(q.language) if q.language else None):
+        decision = rights.evaluate(r["licence"], allow_nc=allow_nc, allow_nd=allow_nd)
+        urls = [u.strip() for u in (r["file_urls"] or "").split("||") if u.strip().lower().startswith("https://")]
+        file_url = next((u for u in urls if u.lower().split("?")[0].endswith((".pdf", ".epub"))), urls[0] if urls else None)
+        landing = r["landing_url"] if (r["landing_url"] or "").startswith("https://") else "https://directory.doabooks.org/"
+        if decision.eligible:
+            state, manual = rights.NOT_AVAILABLE, True
+            reason = (f"Licence accepted ({decision.licence_name}). The site gives this file to people in a browser, "
+                      "not to programs: open it, save it, then add the saved file here")
         else:
-            state, reason = decision.state, decision.reason
+            state, manual, reason = decision.state, False, decision.reason
         out.append(Book(
-            provider="doab", external_id=uid, title=title,
-            authors=(md.get("dc.contributor.author") or md.get("dc.contributor.editor") or [])[:30],
-            publisher=_clip((md.get("publisher.name") or md.get("oapen.imprint") or md.get("dc.publisher") or [None])[0], 300),
-            year=_clip((md.get("dc.date.issued") or [None])[0], 40),
-            language=_clip((md.get("dc.language") or md.get("dc.language.iso") or [None])[0], 40),
-            subjects=(md.get("dc.subject.other") or [])[:20],
-            isbns=[i for i in (isbn_ok(x) for x in md.get("oapen.relation.isbn", []) + md.get("dc.identifier.isbn", []))
-                   if i],
-            description=_plain((md.get("dc.description.abstract") or [None])[0]),
-            landing_url=(f"https://directory.doabooks.org/handle/{quote(handle, safe='/')}" if handle
-                         else "https://directory.doabooks.org/"),
-            download_url=link if state == rights.ELIGIBLE else None, file_format=fmt if state == rights.ELIGIBLE else None,
-            license_name=decision.licence_name, license_url=decision.licence_url,
-            rights_evidence=" | ".join(rights_vals)[:1000] or None, availability="open access directory",
-            eligibility=state, reason=reason, raw={"handle": handle}))
+            provider="doab", external_id=r["id"], title=r["title"][:600], authors=_list((r["authors"] or "").split(";")),
+            publisher=_clip(r["publisher"], 300), year=_clip(r["year"], 40), language=_clip(r["language"], 40),
+            subjects=_list((r["subjects"] or "").split(";"), 20),
+            isbns=[i for i in dict.fromkeys(isbn_ok(x) for x in (r["isbns"] or "").split(";")) if i][:20],
+            description=_plain(r["abstract"]), landing_url=landing, license_name=decision.licence_name,
+            license_url=decision.licence_url, rights_evidence=_clip(r["licence"], 1000),
+            availability="open access (DOAB list)", eligibility=state, reason=reason, manual_file=manual,
+            raw={"doi": r["doi"], "file_url": file_url if manual else None}))
     return out
 
 

@@ -143,6 +143,7 @@ class SwitchesIn(Strict):
     enable_url_ingestion: bool | None = None
     book_hunter_enabled: bool | None = None
     book_hunter_allow_noncommercial: bool | None = None
+    book_hunter_allow_no_derivatives: bool | None = None
     max_upload_mb: int | None = None
     backup: bool | None = None
     outcome_reminders: bool | None = None

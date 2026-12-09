@@ -234,12 +234,15 @@ def host_allowed(host: str, allowed: set[str] | frozenset[str]) -> bool:
 def fetch_file(url: str, max_bytes: int, allowed_hosts: set[str] | frozenset[str], *, timeout: float = 30.0,
                on_progress: Callable[[int, int | None], None] | None = None,
                resolver: Resolver = system_resolver, connector: StreamConnector = system_stream_connector,
-               robots_connector: Connector = system_connector, chunk: int = 1 << 20) -> FetchResult:
+               robots_connector: Connector = system_connector, chunk: int = 1 << 20,
+               sink: Callable[[bytes], None] | None = None) -> FetchResult:
     """Download one file from an allow-listed host over https, in pieces.
 
     Every hop (the first URL and each redirect) must be https on port 443, inside ``allowed_hosts``,
     and resolve only to public addresses. robots.txt of the first host is respected. ``on_progress``
-    gets (bytes so far, total or None) after each piece and may raise to cancel the download."""
+    gets (bytes so far, total or None) after each piece and may raise to cancel the download.
+    With ``sink`` each piece is handed over as it arrives (for large files written to disk) and the
+    returned ``data`` is empty."""
     target = parse_url(url)
     if target.scheme != "https":
         raise FetchError("scheme_not_allowed", "File downloads use https only")
@@ -285,7 +288,10 @@ def fetch_file(url: str, max_bytes: int, allowed_hosts: set[str] | frozenset[str
             got += len(piece)
             if got > max_bytes:
                 raise FetchError("too_large", f"The file is larger than {max_bytes} bytes")
-            parts.append(piece)
+            if sink:
+                sink(piece)
+            else:
+                parts.append(piece)
             if on_progress:
                 on_progress(got, total)
         if total is not None and got != total:
