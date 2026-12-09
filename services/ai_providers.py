@@ -65,9 +65,11 @@ class ClaudeProvider:
         self.config = dict(config or {})
 
     def has_credentials(self) -> bool:
-        """A key from Setup or ANTHROPIC_API_KEY. An `ant auth login` profile is also used by the SDK
-        but cannot be seen from here, so without a key this answers True and lets the SDK decide."""
-        return True
+        """A key from the Setup tab or ANTHROPIC_API_KEY (or a client given directly, in tests)."""
+        if self._fixed:
+            return True
+        from services import keystore
+        return bool(keystore.CURRENT.get("anthropic"))
 
     def __init__(self, client=None) -> None:
         self._client = client            # created on first use, so importing this module never needs credentials

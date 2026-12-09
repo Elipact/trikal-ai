@@ -1,7 +1,7 @@
 {
   "project": "TRIKAL AI",
   "spec": "MASTER_SPEC.md v4.0",
-  "app_version": "0.24.0",
+  "app_version": "0.25.0",
   "updated": "2026-12-08",
   "schema_migration_version": 17,
   "current_phase": "Phases 00–05, 09 and 13 complete; 06, 07, 08, 10, 11, 12, 14, 15, 16, 17, 18, 20 partial; 19 blocked. Every remaining item needs an owner input, deferred to the end at the owner's request",
@@ -44,7 +44,7 @@
     "16": "partial — feedback records, evaluation-gated proposals, rollback; nothing actually learns",
     "17": "partial — four chart layouts, accessibility structure, display-language switch done; wording review, server-text translation, screen-reader test, browser tests, PDF missing",
     "18": "partial — backup/restore, readiness, throttling, rate limit, safe logging, audit, SBOM, fresh-install check, local load test done; CI and container never run; accounts, encryption, TLS, review missing",
-    "19": "deployed 2026-12-09 on Railway (https://trikal-ai-production.up.railway.app); public AGPL repo Elipact/trikal-ai",
+    "19": "deployed 2026-12-09 on Railway (https://trikal-ai.up.railway.app); public AGPL repo Elipact/trikal-ai",
     "20": "partial — in-process scheduler, outcome reminders, scheduled backups; no OS service, no other schedules"
   },
   "features": {
@@ -238,7 +238,7 @@
     "project": "trikal-ai",
     "service": "trikal-ai",
     "volume": "/data",
-    "url": "https://trikal-ai-production.up.railway.app",
+    "url": "https://trikal-ai.up.railway.app",
     "secrets": "TRIKAL_API_TOKEN, TRIKAL_SECRET_KEY in Railway variables (never printed)"
   }
 }

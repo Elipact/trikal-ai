@@ -528,9 +528,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.24 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.24 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.24 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.25 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.25 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.25 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -629,7 +629,7 @@ null,
 "निष्कर्ष"
 ],
 "Niyam": [
-"Rule",
+"Rules",
 "नियम"
 ],
 "Niyam chalayein": [
@@ -941,7 +941,7 @@ null,
 "मानक"
 ],
 "Sthiti": [
-"Case",
+"Status",
 "स्थिति"
 ],
 "Subject": [
@@ -2343,10 +2343,6 @@ null,
 "Na Sade Sati, na Dhaiya. ": [
 "Neither Sade Sati nor Dhaiya. ",
 "न साढ़े साती, न ढैया। "
-],
-"nahi (purana)": [
-"no (old)",
-"नहीं (पुराना)"
 ],
 "nahi diya: ": [
 "not given: ",
@@ -4215,6 +4211,66 @@ null,
 "Passages": [
 null,
 "Passages"
+],
+"Haan": [
+"Yes",
+"हाँ"
+],
+"Nahi": [
+"No",
+"नहीं"
+],
+"Nahi (purana)": [
+"No (old)",
+"नहीं (पुराना)"
+],
+"Nahi hua": [
+"Did not happen",
+"नहीं हुआ"
+],
+"Vakri": [
+"Retrograde",
+"वक्री"
+],
+"Margi": [
+"Direct",
+"मार्गी"
+],
+"Bachat": [
+"Savings",
+"बचत"
+],
+"Milestone": [
+null,
+"Milestone"
+],
+"Apni": [
+"Own",
+"अपनी"
+],
+"Theek": [
+"OK",
+"ठीक"
+],
+"Pratishat-sthan": [
+"Percentile",
+"प्रतिशत-स्थान"
+],
+"shart poori": [
+"conditions met",
+"शर्त पूरी"
+],
+"shart poori nahi": [
+"conditions not met",
+"शर्त पूरी नहीं"
+],
+"abhi khula": [
+"open",
+"अभी खुला"
+],
+"ghatna hui": [
+"happened",
+"घटना हुई"
 ]
 }
 }

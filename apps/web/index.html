@@ -52,7 +52,7 @@
   nav button[aria-selected="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
   section.tab { display:none; } section.tab.on { display:block; }
   .grid2 { display:grid; gap:16px; padding:16px 24px 40px; grid-template-columns: 340px 1fr; align-items:start; }
-  .grid2 > * { min-width:0; } .stack { display:grid; gap:16px; } .stack > * { min-width:0; }
+  .grid2 > * { min-width:0; } .stack { display:grid; gap:16px; } .stack > * { min-width:0; } .card { overflow-wrap:break-word; }
   @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
   textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font:inherit; resize:vertical; }
   input[type=checkbox] { width:auto; margin-right:6px; }
@@ -75,7 +75,7 @@
 <a class="skip" href="#content">Seedhe mukhya hisse par jayein</a>
 <header>
   <h1>TRIKAL AI</h1>
-  <div class="sub">Local research foundation v0.24 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.25 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a></div>
   <div class="sub" data-no-i18n style="margin-top:6px"><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></div>
 </header>
@@ -914,7 +914,7 @@ async function personaOverview(pid) {
   const [c, t] = await Promise.all([api("/api/v1/personas/" + pid + "/completeness"), api("/api/v1/personas/" + pid + "/timeline")]);
   const box = $("pOverview"); if (!box) return; box.replaceChildren();
   box.append(el("h2", {textContent:"Kya maujood hai, kya nahi", style:"margin-top:14px"}),
-    table(["Cheez", "Hai?", "Na hone ka asar", "Vivaran"], c.items.map(i => [i.item, i.present ? "haan" : "NAHI", i.present ? "" : i.effect_if_missing, i.detail || ""])),
+    table(["Cheez", "Hai?", "Na hone ka asar", "Vivaran"], c.items.map(i => [i.item, i.present ? "Haan" : "Nahi", i.present ? "" : i.effect_if_missing, i.detail || ""])),
     el("div", {class:"sub", textContent:"Yeh sirf kamiyon ki soochi hai, koi ank ya bharosa-score nahi."}));
   box.append(el("h2", {textContent:"Samay-rekha", style:"margin-top:14px"}));
   if (!t.events.length) box.append(el("div", {class:"sub", textContent:"Koi ghatna darj nahi. Khaali avadhi ka matlab sirf 'darj nahi' hai; kuch anuman nahi lagaya jata."}));
@@ -922,13 +922,13 @@ async function personaOverview(pid) {
     e.age === null ? "—" : e.age, e.title, DOMAIN_HI[e.domain], e.category])));
   if (t.age_bands.length) box.append(el("div", {class:"sub", style:"margin-top:6px", textContent:"Umra-varg: " + t.age_bands.map(b => b.ages + " (" + b.events.length + ")").join(" · ") + ". Yeh sirf darj ghatnaon ka samooh hai — na bhavishya ke padaav, na aayu ka anuman."}));
   if (t.predictions.length) box.append(el("h2", {textContent:"Darj forecasts (yeh ghatnayein nahi hain)", style:"margin-top:14px"}),
-    table(["Register (UTC)", "Sawaal", "Category", "Nateeja"], t.predictions.map(f => [day(f.created_at), f.question, f.category, f.superseded ? "revision se badla" : f.occurred === null ? "abhi tay nahi" : (f.occurred ? "hua" : "nahi hua") + " (" + f.verification_class + ")"])));
+    table(["Register (UTC)", "Sawaal", "Category", "Nateeja"], t.predictions.map(f => [day(f.created_at), f.question, f.category, f.superseded ? "revision se badla" : f.occurred === null ? "abhi tay nahi" : (f.occurred ? "Hua" : "Nahi hua") + " (" + f.verification_class + ")"])));
 }
 async function showPersona(id) {
   if (!VOCAB) VOCAB = await api("/api/v1/twin/vocabulary");
   const p = await api("/api/v1/personas/" + id), box = $("pDetail");
   box.hidden = false; box.replaceChildren(el("h2", {}, [p.alias + " ", el("span", {class:"tag", textContent:p.fact_category})]));
-  box.append(el("div", {class:"sub", textContent:"Profile: " + (p.profile_of === "other" ? "kisi aur ki — sahmati: " + p.authorization_note : "apni") + " · Consents: " + p.consents.map(c => c.purpose + (c.revoked_at ? " (revoked)" : "")).join(", ")}));
+  box.append(el("div", {class:"sub", textContent:"Profile: " + (p.profile_of === "other" ? "kisi aur ki — sahmati: " + p.authorization_note : "Apni") + " · Consents: " + p.consents.map(c => c.purpose + (c.revoked_at ? " (revoked)" : "")).join(", ")}));
   if (p.is_minor) box.append(el("div", {class:"warn", style:"margin-top:8px", textContent:"Janm tithi ke hisaab se yeh vyakti 18 varsh se kam ka hai. Is profile ke liye koi forecast register nahi hoga."}));
   box.append(el("div", {id:"pOverview"}));
   const D = () => sel(DOMAIN_HI), E = () => sel(EV_HI);
@@ -1016,7 +1016,7 @@ async function showSource(id) {
   box.hidden = false; box.replaceChildren(el("h2", {textContent:s.title + " — versions"}));
   if (s.origin_url) box.append(el("div", {class:"sub", textContent:"Mool URL: " + s.origin_url}));
   box.append(table(["Version", "File", "Bytes", "Chunks", "Search mein", "Original rakhi", "Bana (UTC)"], s.versions.map(v =>
-    ["v" + v.version_no, v.filename, v.byte_length, v.chunks, v.searchable ? "haan" : "nahi (purana)", v.raw_object_retained ? "haan" : "nahi", day(v.created_at)])));
+    ["v" + v.version_no, v.filename, v.byte_length, v.chunks, v.searchable ? "Haan" : "Nahi (purana)", v.raw_object_retained ? "Haan" : "Nahi", day(v.created_at)])));
   if (s.versions[0].raw_object_retained) box.append(btn("Original download karein", "ghost", async () => {
     const headers = {}, tok = sessionStorage.getItem("trikalToken"); if (tok) headers.Authorization = "Bearer " + tok;
     const r = await fetch("/api/v1/sources/" + id + "/original", {headers}); if (!r.ok) return;
@@ -1182,10 +1182,11 @@ async function loadGraph() {
 }
 async function review(id, decision) {
   $("gErr").textContent = "";
-  try { await api("/api/v1/graph/claims/" + id + "/review", post({decision})); await loadGraph(); }
+  try { await api("/api/v1/graph/claims/" + id + "/review", post({decision})); await loadGraph(); if (window.gLastNb) await showNeighbors(...window.gLastNb).catch(() => {}); }
   catch (ex) { $("gErr").textContent = "Error: " + ex.message; $("gErr").scrollIntoView({block:"nearest"}); }
 }
 async function showNeighbors(entityId, name) {
+  window.gLastNb = [entityId, name];
   const n = await api("/api/v1/graph/entities/" + entityId + "/neighbors?depth=2"), view = $("gView"); view.replaceChildren();
   $("gViewNote").textContent = '"' + name + '" se 2 kadam tak: ' + n.entities.length + " entities, " + n.claims.length + " claims" + (n.truncated ? " (seema ke kaaran kata hua)" : "") + ". Rejected aur superseded claims shaamil nahi.";
   const pos = new Map(), others = n.entities.filter(e => e.id !== entityId);
@@ -1215,7 +1216,7 @@ $("gForm").addEventListener("submit", async e => {
 });
 
 // ---- Rules
-const OUT_HI = {present:"maujood", cancelled:"apvaad se nirast", absent:"nahi", indeterminate:"tay nahi ho sakta"};
+const OUT_HI = {present:"shart poori", cancelled:"apvaad se nirast", absent:"shart poori nahi", indeterminate:"tay nahi ho sakta"};
 const VAL_HI = {"true":"sach", "false":"jhooth", "unknown":"agyaat"};
 function traceNode(t) {
   const li = el("li");
@@ -1295,14 +1296,14 @@ $("rWalk").addEventListener("click", async () => {
     if (!$("form").reportValidity()) throw new Error("Pehle Kundali tab mein janm vivaran poora bharein");
     const u = await api("/api/v1/charts/uncertainty", post({birth:birthBody(), step_minutes:Number($("rStep").value), time_unknown:$("rUnknown").checked}));
     out.replaceChildren(el("div", {class:"sub", style:"margin:8px 0", textContent:u.mode + " · " + u.range.from_utc + " se " + u.range.to_utc + " (" + u.range.minutes + " min, " + u.range.samples + " jaanch)"}),
-      table(["Cheez", "Sthir?", "Maan", "Kab badalta hai (UTC)"], Object.entries(u.features).map(([k, f]) => [FEAT_HI[k] || k, f.stable ? "haan" : "NAHI", f.values.join(", "), f.segments.slice(1).map(sg => sg.from_utc.slice(11, 19) + " → " + sg.value).join("; ")])));
-    if (u.rules && u.rules.length) out.append(el("h2", {textContent:"Reviewed niyam is daayre mein", style:"margin-top:12px"}), table(["Niyam", "Sthir?", "Nateeje"], u.rules.map(r => [r.rule_key, r.stable ? "haan" : "NAHI — tay na maanein", r.outcomes_in_range.map(o => OUT_HI[o]).join(", ")])));
+      table(["Cheez", "Sthir?", "Maan", "Kab badalta hai (UTC)"], Object.entries(u.features).map(([k, f]) => [FEAT_HI[k] || k, f.stable ? "Haan" : "Nahi", f.values.join(", "), f.segments.slice(1).map(sg => sg.from_utc.slice(11, 19) + " → " + sg.value).join("; ")])));
+    if (u.rules && u.rules.length) out.append(el("h2", {textContent:"Reviewed niyam is daayre mein", style:"margin-top:12px"}), table(["Niyam", "Sthir?", "Nateeje"], u.rules.map(r => [r.rule_key, r.stable ? "Haan" : "NAHI — tay na maanein", r.outcomes_in_range.map(o => OUT_HI[o]).join(", ")])));
     out.append(el("div", {class:"sub", style:"margin-top:8px", textContent:"Yeh nahi batata ki daayre mein asli samay kaun sa hai; darj samay badla nahi jata. Jaanch ke antar se chhota badlav chhoot sakta hai."}));
   } catch (ex) { out.replaceChildren(); $("rWalkErr").textContent = "Error: " + ex.message; }
 });
 
 // ---- Forecasts
-const STATUS_HI = {active:"chalu", unresolved:"deadline nikli, outcome baaki", occurred:"hua", "did-not-occur":"nahi hua", superseded:"revision se badla",
+const STATUS_HI = {active:"abhi khula", unresolved:"deadline nikli, outcome baaki", occurred:"ghatna hui", "did-not-occur":"nahi hua", superseded:"revision se badla",
   invalid:"amaanya (sawaal galat)", unverifiable:"pata nahi chal sakta", cancelled:"wapas liya"};
 const VER_HI = {"user-reported":"sirf khud bataya", "confirmed-by-review":"review se pushti", disputed:"vivadit"};
 const num = v => v === null || v === undefined ? "—" : String(Math.round(v * 10000) / 10000);
@@ -1381,7 +1382,7 @@ async function loadSimulations() {
   if (!list.length) { box.textContent = "Abhi koi hisaab save nahi hai."; return; }
   const t = el("table");
   t.append(el("tr", {}, ["Save hua (UTC)", "Prakar", "Naam", ""].map(h => el("th", {textContent:h}))));
-  for (const r of list) t.append(el("tr", {}, [el("td", {textContent:day(r.created_at)}), el("td", {textContent:r.kind === "savings" ? "bachat" : "milestone"}), el("td", {textContent:r.label || "—"}),
+  for (const r of list) t.append(el("tr", {}, [el("td", {textContent:day(r.created_at)}), el("td", {textContent:r.kind === "savings" ? "Bachat" : "Milestone"}), el("td", {textContent:r.label || "—"}),
     el("td", {}, [btn("Dekhein", "ghost", async () => { const x = await api("/api/v1/simulations/" + r.id); x.kind === "savings" ? showSavings(x.result) : showMilestone(x.result); }),
       btn("Delete", "danger", async () => { if (!confirm("Yeh save kiya hisaab hatega. Pakka?")) return; await api("/api/v1/simulations/" + r.id, {method:"DELETE"}); await loadSimulations(); })])]));
   box.append(el("div", {class:"scroll"}, t));
@@ -1389,7 +1390,7 @@ async function loadSimulations() {
 function showSavingsRange(r) {
   const cur = r.inputs.currency, q = r.final_after_tax_in_todays_money, box = $("wiOut");
   box.append(el("h2", {textContent:"Daayre ke saath " + r.runs + " baar dohraane par", style:"margin-top:14px"}),
-    table(["Sthiti", "Tax ke baad — aaj ke paison mein"], [["Sabse kam", money(q.lowest, cur)], ["5% dohraav isse neeche (p5)", money(q.p5, cur)], ["Chauthai (p25)", money(q.p25, cur)],
+    table(["Pratishat-sthan", "Tax ke baad — aaj ke paison mein"], [["Sabse kam", money(q.lowest, cur)], ["5% dohraav isse neeche (p5)", money(q.p5, cur)], ["Chauthai (p25)", money(q.p25, cur)],
       ["Beech ka (p50)", money(q.p50, cur)], ["Teen-chauthai (p75)", money(q.p75, cur)], ["95% isse neeche (p95)", money(q.p95, cur)], ["Sabse zyada", money(q.highest, cur)],
       ["Ek hi dar par (upar wala hisaab)", money(r.single_value_result_in_todays_money, cur)]]));
   if (r.share_of_runs_reaching_goal !== null) box.append(el("div", {class:"warn", style:"margin-top:8px", textContent:"In dohraavon mein lakshya tak pahunchne wale: " + (r.share_of_runs_reaching_goal * 100).toFixed(1) + "%. Yeh aapke daayre par nirbhar ginti hai, lakshya milne ki sambhavna nahi."}));
@@ -1689,7 +1690,7 @@ function showAi(r) {
   if (!r.proposals.items.length) { box.append(el("div", {class:"sub", textContent:"Jawab mein koi prastaav nahi hai."})); return; }
   box.append(el("div", {class:"warn", textContent:r.label}), table(["Subject", "Sambandh", "Object", "Uddharan", "Jaanch", ""], r.proposals.items.map(x =>
     [x.subject ? x.subject.type + ": " + x.subject.name : "—", (x.predicate || "—") + (x.predicate_label ? " (" + x.predicate_label + ")" : ""), x.object ? x.object.type + ": " + x.object.name : "—",
-     x.quote || "—", x.acceptable ? "theek" : x.problems.join("; "),
+     x.quote || "—", x.acceptable ? "Theek" : x.problems.join("; "),
      x.accepted_claim_id ? el("span", {textContent:"candidate bana"}) : x.acceptable ? btn("Candidate claim banayein", "", () =>
        api("/api/v1/ai/requests/" + r.id + "/proposals/" + x.index + "/accept", {method:"POST"}).then(() => api("/api/v1/ai/requests/" + r.id)).then(showAi).catch(ex => { $("aiErr").textContent = "Error: " + ex.message; })) : el("span", {textContent:"—"})])));
 }
@@ -1736,7 +1737,7 @@ async function loadScheduler() {
     const acts = el("div", {}, [btn(t.enabled ? "Band karein" : "Chalu karein", "", () => save(!t.enabled))]);
     if (t.enabled) acts.append(" ", btn("Antar badlein", "", () => save(true)));
     if (t.configured) acts.append(" ", btn("Abhi chalayein", "", () => api("/api/v1/scheduler/tasks/" + t.kind + "/run", {method:"POST"}).then(() => Promise.all([loadScheduler(), loadReminders()])).catch(ex => alert("Error: " + ex.message))));
-    return [t.what_it_does, t.enabled ? "haan" : "nahi", hours, t.next_run_at ? t.next_run_at.slice(0, 16).replace("T", " ") : "—",
+    return [t.what_it_does, t.enabled ? "Haan" : "Nahi", hours, t.next_run_at ? t.next_run_at.slice(0, 16).replace("T", " ") : "—",
       t.last_run ? t.last_run.finished_at.slice(0, 16).replace("T", " ") + " · " + t.last_run.status + " · " + t.last_run.detail : "—", acts];
   })));
 }
@@ -1846,7 +1847,7 @@ $("setupTest").addEventListener("click", async () => {
     const r = await api("/api/v1/setup/ai-test", {method:"POST"});
     box.replaceChildren(el("div", {class:r.status === "answered" ? "sub" : "err", textContent:"Provider: " + r.provider + " · Sthiti: " + r.status + " · kharch " + r.cost + " USD" + (r.failure ? " · " + r.failure : "")}));
     if (r.status === "answered") box.append(table(["Subject", "Sambandh", "Object", "Uddharan", "Jaanch"], r.proposals.items.map(x =>
-      [x.subject ? x.subject.name : "—", x.predicate || "—", x.object ? x.object.name : "—", x.quote || "—", x.acceptable ? "theek" : x.problems.join("; ")])),
+      [x.subject ? x.subject.name : "—", x.predicate || "—", x.object ? x.object.name : "—", x.quote || "—", x.acceptable ? "Theek" : x.problems.join("; ")])),
       el("div", {class:"sub", textContent:"Yeh AI ka bina jaancha output hai. Kuch bhi apne aap claim nahi bana; Knowledge Studio → AI sahayata mein dekh sakte hain."}));
     await loadSetup();
   } catch (ex) { box.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
@@ -1943,7 +1944,7 @@ async function libReview(b) {
   } catch (ex) { box.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
 }
 async function libAcceptAll(b, kinds) {
-  if (!confirm("Sabhi khule " + (kinds[0] === "rule" ? "niyam" : "claims") + " candidate ke roop mein ban jaayenge. Aage?")) return;
+  if (!confirm("Sabhi khule " + (kinds[0] === "rule" ? "Niyam" : "Claims") + " candidate ke roop mein ban jaayenge. Aage?")) return;
   try { const r = await api("/api/v1/ai/batches/" + b.id + "/accept-all", post({kinds}));
     alert("Bane: " + r.claims_created + " claims, " + r.rules_created + " niyam." + (r.problems.length ? " Kuch nahi bane: " + r.problems.length : "") + " Claims ko Graph tab mein aur niyam ko Rules tab mein jaanchein."); libReview(b); }
   catch (ex) { alert("Error: " + ex.message); }
@@ -2035,7 +2036,7 @@ function renderTransits(box, t) {
   if (!rd.available) box.append(el("div", {class:"sub", textContent:"Uplabdh nahi: " + rd.reason}));
   else box.append(
     table(["Star", "Swami", "Kab se", "Kab tak", "Din", "Janm samay ki anishchitata mein tikta hai?"], rd.levels.map(l =>
-      [l.level, l.lord, l.start, l.end, l.duration_days, l.resolvable === null ? "—" : l.resolvable ? "haan" : "NAHI — tay na maanein"])),
+      [l.level, l.lord, l.start, l.end, l.duration_days, l.resolvable === null ? "—" : l.resolvable ? "Haan" : "NAHI — tay na maanein"])),
     el("div", {class:"warn", style:"margin-top:8px", textContent:"Janm samay mein 1 minute ki galti se saari dasha tithiyan lagbhag " + rd.shift_days_per_minute_of_birth_time_error + " din khisakti hain. Jo star isse chhota hai use pakka na maanein."}));
   box.append(el("h2", {textContent:"Shani ki rashi-avadhi (" + t.horizon.years + " varsh)", style:"margin-top:14px"}),
     table(["Rashi", "Kab se", "Kab tak", "Chandra se", "Paramparik naam"], t.saturn_periods.map(p =>
@@ -2043,7 +2044,7 @@ function renderTransits(box, t) {
        p.saturn_house_from_moon, p.sade_sati ? "Sade Sati — " + p.sade_sati_phase.split(" (")[0] : p.dhaiya ? "Dhaiya — " + p.dhaiya_type.split(" (")[0] : ""])));
   const ing = [].concat(t.ingresses.Shani, t.ingresses.Guru, t.ingresses.Rahu).sort((a, b) => a.utc < b.utc ? -1 : 1);
   box.append(el("h2", {textContent:"Rashi-pravesh (Shani, Guru, Rahu)", style:"margin-top:14px"}),
-    table(["Tithi (UTC)", "Graha", "Kahan se", "Kahan", "Gati"], ing.map(e => [e.utc.slice(0, 16), e.graha, e.from_rashi, e.to_rashi, e.motion === "retrograde" ? "vakri" : "margi"])),
+    table(["Tithi (UTC)", "Graha", "Kahan se", "Kahan", "Gati"], ing.map(e => [e.utc.slice(0, 16), e.graha, e.from_rashi, e.to_rashi, e.motion === "retrograde" ? "Vakri" : "Margi"])),
     el("div", {class:"sub", style:"margin-top:8px", textContent:"Ketu hamesha Rahu ke saamne wali rashi mein usi samay pravesh karta hai. Abhi nahi: " + t.not_calculated.join("; ") + "."}));
 }
 

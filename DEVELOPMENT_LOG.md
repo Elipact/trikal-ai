@@ -2,6 +2,38 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-09 — Session 28: public domain, full screen-by-screen check
+
+### Domain
+The Railway service domain is now https://trikal-ai.up.railway.app (renamed in the dashboard). The
+running app refused it ("Invalid host header") because the allowed hosts still held the old name;
+`ALLOWED_HOSTS=trikal-ai.up.railway.app` was set on the service and the app redeployed.
+
+### Checked by hand in the browser (fictional data, local server), every tab
+Kundali (4 chart styles, Varga choice, transits, transit calendar, Varshaphal, number sums, hora,
+saving a chart to a persona); Personas (create, events, facts, goals, versions, export); Knowledge
+Studio (library upload with details, search, manual AI flow to an accepted claim, versions); Graph
+(add, review, neighbourhood); Rules (create, review, evaluate, birth-time range); Forecast Registry
+(register, outcome, withdraw, review, CSV); What-if (savings, ranges, milestone, save); Feedback
+(feedback, proposal); Research (draft); Reports (generate, open, CSV, summary); System (status, run
+both tasks); Setup (test without a key, switches). English, Hindi and a 375-pixel phone screen.
+All the test records were deleted afterwards.
+
+### Fixed
+- Claude counted as "has a key" even without one, so a book batch made three failing calls before
+  stopping; it now stops at once with "no API key".
+- Words the translator skipped (haan/nahi, apni, theek, vakri/margi, hua, rule outcomes, forecast
+  states) now translate; "Sthiti" showed as "Case" in English.
+- The graph neighbourhood table kept an old status after a review.
+- Long unbroken text (the upload format list) pushed the System tab wider than a phone screen.
+
+### Verification
+`pytest -q` → 769 passed.
+
+### Not checked live
+AI answers from Claude, DeepSeek or OpenRouter: no key is on the server yet. Registering an experiment
+was left to the automated tests because a registered experiment cannot be deleted.
+
 ## 2026-12-09 — Session 27b: deployed
 
 - GitHub: public repository https://github.com/Elipact/trikal-ai (AGPL-3.0), pushed from this folder.
