@@ -256,12 +256,13 @@
     "volume": "/data",
     "url": "https://trikal-ai.up.railway.app",
     "secrets": "TRIKAL_API_TOKEN, TRIKAL_SECRET_KEY in Railway variables (never printed)",
-    "live_version": "0.27.0",
-    "live_commit": "d2e9fd6",
+    "live_version": "0.28.0",
+    "live_commit": "5386ce6",
     "checked": "2026-12-10",
     "library": "24 sources, 37,238 passages",
     "book_hunter_enabled": true,
-    "search_time": "0.36-0.48 s per request including about 0.45 s network round trip"
+    "search_time": "0.30-0.35 s per request from the owner's computer",
+    "doab_list": "36,072 books, fetched on the server 2026-12-09T20:56Z"
   },
   "retrieval_speed": "numpy in-memory inverted index, built at start-up; 0.003-0.010 s per vector search on 16,669 passages locally (plain path 5.5-8.5 s)"
 }

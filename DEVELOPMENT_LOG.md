@@ -34,6 +34,15 @@ Dated record of what was actually done. Newest first.
 ### Verification
 `pytest -q` → 860 passed.
 
+### Deployed (owner said "Haan, push karo")
+- Commit 5386ce6 pushed; Railway built and started v0.28.0, schema 19, all 24 sources present, Book Hunter on,
+  both licence switches off.
+- The DOAB list was fetched on the server on request: 80 MB in, 36,072 books indexed (76 MB), 12 s in all.
+- DOAB searches there: "annual astrology sanskrit" 1 result, "psychology of personality" 20 results (12 with
+  an accepted licence, 8 needing review), each about 2 s including the worker's polling.
+- Library search on the server: 0.30–0.35 s per request from the owner's computer.
+- Not tried on the server: attaching a real OAPEN file (it has to be saved by a person in a browser).
+
 ## 2026-12-10 — Session 30: Book Hunter, EPUB, faster retrieval
 
 ### Baseline
