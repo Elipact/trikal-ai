@@ -40,7 +40,7 @@ ACCESS_LOG = logging.getLogger("trikal.access")
 OPEN_PATHS = ("/api/v1/health", "/api/v1/ready")
 VERSION = "0.31.0"
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
-       "img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+       "img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
 
 # Approximate city-centre coordinates, for convenience only.
 CITIES = [

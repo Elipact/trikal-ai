@@ -2,6 +2,21 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-11 — Session 35: accuracy check and end-to-end walkthrough
+
+- `scripts/accuracy_check.py` (report: `docs/research/accuracy_check.md`): 21 checks against references
+  that do not come from the engine (NASA JPL Horizons, USNO equinox and solstice times, NASA new and full moon
+  times, the Lahiri definition, a Meeus ascendant, published city coordinates, hand-worked numerology, Guna Milan,
+  Rahu Kalam, Vastu and Big Five examples). 21 of 21 pass; worst planet error 0.67 arcsecond, worst Panchang end
+  time about 3 seconds, equinoxes and moon phases within a minute.
+- `scripts/e2e_walkthrough.py` (report: `docs/research/e2e_walkthrough.md`): an invented person and partner
+  through all features over the real API on a throwaway database, with a fake AI provider. 45 of 45 steps pass.
+- Both run as `tests/test_end_to_end.py`.
+- Bug found and fixed: the page's security policy blocked the local photo preview in Palm & Face
+  (`img-src` lacked `blob:`), so the preview never showed. Unit tests could not see it; the browser check did.
+- What cannot be measured with invented data: whether a traditional reading or forecast comes true. That needs
+  real outcomes recorded in advance in the Forecast Registry.
+
 ## 2026-12-10 — Session 34: Meri Report
 
 ### Implemented (v0.31.0)
