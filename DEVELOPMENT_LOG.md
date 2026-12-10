@@ -2,6 +2,26 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-10 — Session 34: Meri Report
+
+### Implemented (v0.31.0)
+- `services/report.py`, `POST /api/v1/report`, the "Meri Report" tab and home tile: nine optional input boxes; the
+  report contains only the parts its inputs allow (numbers, Western sun sign, Kundali, now, next ten years, gems,
+  Lal Kitab houses, past events in their dasha periods, Big Five, goals with an if-then plan, Vastu, Guna Milan) and
+  always "how to read this report" (Barnum effect, confirmation bias, self-fulfilling prophecy).
+- Every line carries its kind: calculation, tradition, self-report or research.
+- A translation fragment (" tak") was rewriting English words ("take"); removed.
+
+### Asked for but not done, and why
+- Reading palms, faces or house photos automatically: no method with evidence behind it, and photos of people are
+  biometric data. The house is entered as rooms on a grid; palm and face zones link to the library.
+- Medical details to make predictions "stronger": there is no evidence that they would, and health data is highly
+  sensitive. Not collected.
+- Fibonacci, "theory of everything": no honest way to apply them to a person's future; not used.
+
+### Verification
+`pytest -q` → 888 passed. Report checked in the browser with a date only and with eight of nine boxes filled.
+
 ## 2026-12-10 — Session 33: place search and the simple interface
 
 ### Problem reported by the owner

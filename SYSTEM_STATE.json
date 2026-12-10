@@ -1,7 +1,7 @@
 {
   "project": "TRIKAL AI",
   "spec": "MASTER_SPEC.md v4.0",
-  "app_version": "0.30.0",
+  "app_version": "0.31.0",
   "updated": "2026-12-10",
   "schema_migration_version": 21,
   "current_phase": "Phases 00–05, 09 and 13 complete; 06, 07, 08, 10, 11, 12, 14, 15, 16, 17, 18, 20 partial; 19 blocked. Every remaining item needs an owner input, deferred to the end at the owner's request",
@@ -18,7 +18,7 @@
   "last_test_run": {
     "command": ".venv/Scripts/python -m pytest -q",
     "date": "2026-12-10",
-    "passed": 885,
+    "passed": 888,
     "failed": 0,
     "skipped": 0,
     "warnings": "1 (Starlette test client deprecation notice about httpx)",
@@ -167,6 +167,10 @@
     "simple_interface": {
       "state": "implemented",
       "places": "37,729 (GeoNames, CC BY 4.0)"
+    },
+    "meri_report": {
+      "state": "implemented",
+      "tests": "tests/test_vidya.py"
     }
   },
   "blockers": [
