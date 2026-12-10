@@ -249,3 +249,35 @@ def test_topic_passages_filter_by_subject_and_title(client):
     assert [h["source_id"] for h in hora] == [b]
     assert client.get("/api/v1/knowledge/topic", params={"q": "x"}).status_code == 422
     assert client.get("/api/v1/knowledge/topic", params={"q": "fate", "subject": "magic"}).status_code == 422
+
+
+# ---- Places and the simple interface ----------------------------------------------------------------
+
+def test_place_search(client):
+    from services import places
+    assert places.count() > 30000
+    r = client.get("/api/v1/places", params={"q": "darbh"}).json()
+    top = r["results"][0]
+    assert top["name"] == "Darbhanga" and top["state"] == "Bihar" and top["timezone"] == "Asia/Kolkata"
+    assert abs(top["latitude"] - 26.15) < 0.1 and "GeoNames" in r["attribution"]
+    assert client.get("/api/v1/places", params={"q": "\u092a\u091f\u0928\u093e"}).json()["results"][0]["name"] == "Patna"  # Devanagari
+    assert client.get("/api/v1/places", params={"q": "new york"}).json()["results"][0]["timezone"] == "America/New_York"
+    assert client.get("/api/v1/places", params={"q": "UJJAIN"}).json()["results"][0]["name"] == "Ujjain"
+    assert client.get("/api/v1/places", params={"q": "x"}).json()["results"] == []
+    assert client.get("/api/v1/places", params={"q": "zzqxzz"}).json()["results"] == []
+    assert len(client.get("/api/v1/places", params={"q": "pur", "limit": 99}).json()["results"]) == 20
+    assert all(p["country"] == "IN" for p in client.get("/api/v1/places", params={"q": "sal", "country": "in"}).json()["results"])
+    assert client.get("/api/v1/places", params={"q": "y" * 81}).status_code == 422
+
+
+def test_simple_interface_markup():
+    import pathlib
+    html = (pathlib.Path(__file__).resolve().parents[1] / "apps" / "web" / "index.html").read_text(encoding="utf-8")
+    assert 'id="tab-home"' in html and html.count('class="tile"') == 10 and 'id="expertMode"' in html
+    assert 'id="place"' in html and 'id="placeList"' in html and "/api/v1/places" in html and "/api/cities" not in html
+    form = html[html.index('id="form"'):html.index('id="out"')]
+    assert form.index('id="place"') < form.index("<details") < form.index('id="lat"')  # coordinates are under "more options"
+    assert 'id="lat" type="number" step="any" min="-66" max="66">' in form            # no hidden required field
+    for key in ("personas", "graph", "rules", "system", "setup"):
+        assert f'class="x-expert" id="tabbtn-{key}"' in html
+    assert "function simpleSummary" in html and "GeoNames" in html

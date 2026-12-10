@@ -19,7 +19,7 @@ from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
 from services import book_list
-from services import lal_kitab, psychology, ratna, samudrika, vastu
+from services import lal_kitab, places, psychology, ratna, samudrika, vastu
 from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
 from services.book_hunter import jobs as book_jobs
@@ -980,6 +980,15 @@ def vastu_evaluate(body: S.VastuIn) -> dict:
 @router.post("/lal-kitab")
 def lal_kitab_chart(body: S.BirthInput) -> dict:
     return lal_kitab.chart(charts.calculate(body.model_dump()))
+
+
+@router.get("/places")
+def places_search(q: str, limit: int = 8, country: str = "") -> dict:
+    """Find a birth place by name (English or Hindi): gives latitude, longitude and time zone."""
+    if len(q) > 80 or len(country) > 2:
+        raise invalid("q is too long", "q")
+    return {"results": places.search(q, limit, country.upper()), "total_places": places.count(),
+            "attribution": places.ATTRIBUTION}
 
 
 @router.get("/samudrika/zones")

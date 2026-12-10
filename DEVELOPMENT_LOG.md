@@ -2,6 +2,28 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-10 — Session 33: place search and the simple interface
+
+### Problem reported by the owner
+The Kundali form listed only 15 cities, and the page was too hard for a new or unschooled user.
+
+### Implemented (v0.30.0)
+- `core/places.tsv` from GeoNames (CC BY 4.0): world cities over 15,000 people plus every Indian place over 1,000;
+  37,729 places, 7,245 in India, 860 with a Devanagari name. `services/places.py`, `GET /api/v1/places`.
+  Credited on the page and in `LICENSES.md`.
+- Type-ahead place search in the Kundali, Milan and Lal Kitab forms; it fills latitude, longitude and time zone.
+- Home tab: ten tiles and "today" (tithi, weekday, nakshatra, sunrise/sunset, Rahu Kalam, Abhijit, current
+  Choghadiya) for a place remembered in the browser's local storage.
+- Kundali form as three steps; coordinates, ayanamsha and the rest under "more options". Hidden required fields
+  (which made the browser refuse to submit silently) are gone; errors are plain sentences.
+- "At a glance" summary (Lagna, Moon sign, nakshatra, current Mahadasha, Mangal Dosha) above the charts; the full
+  calculation is under one disclosure, open in Expert mode.
+- Simple / Expert switch: ten research tabs are hidden until Expert mode is ticked.
+- Larger type and touch targets, sticky scrolling tab bar, two-column fact tiles on phones.
+
+### Verification
+`pytest -q` → 885 passed. Checked in the browser at desktop and 375 px, in Hinglish and Hindi; no console errors.
+
 ## 2026-12-10 — Session 32: Vidya modules, book list, leaner search index
 
 ### Implemented (v0.29.0, schema 21)

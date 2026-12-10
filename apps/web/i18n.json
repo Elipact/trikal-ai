@@ -364,14 +364,6 @@ null,
 "Birth date",
 "जन्म तिथि"
 ],
-"Janm vivaran": [
-"Birth details",
-"जन्म विवरण"
-],
-"Janm vivaran bharkar \"Kundali banayein\" dabayein.": [
-"Fill in the birth details and press \"Build Kundali\".",
-"जन्म विवरण भरकर \"कुंडली बनाएँ\" दबाएँ।"
-],
 "Jo galat ya adhoora laga use yahan likhein. Feedback se system apne aap nahi badalta — yeh sirf record hai jis par aap baad mein faisla lete hain.": [
 "Write here what seemed wrong or incomplete. Feedback does not change the system by itself — it is only a record you decide on later.",
 "जो ग़लत या अधूरा लगा उसे यहाँ लिखें। फ़ीडबैक से सिस्टम अपने आप नहीं बदलता — यह सिर्फ़ रिकॉर्ड है जिस पर आप बाद में फ़ैसला लेते हैं।"
@@ -464,10 +456,6 @@ null,
 null,
 "कुंडली"
 ],
-"Kundali banayein": [
-"Build Kundali",
-"कुंडली बनाएँ"
-],
 "Kundali par jaanch": [
 "Check against a Kundali",
 "कुंडली पर जाँच"
@@ -528,9 +516,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.29 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.29 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.29 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.30 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.30 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.30 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -888,10 +876,6 @@ null,
 "Language of headings",
 "शीर्षकों की भाषा"
 ],
-"Shehar (list se chunein, ya neeche lat/long khud bharein)": [
-"City (choose from the list, or enter lat/long below)",
-"शहर (सूची से चुनें, या नीचे lat/long ख़ुद भरें)"
-],
 "Shuruaat ki tithi": [
 "Start date",
 "शुरुआत की तिथि"
@@ -1051,10 +1035,6 @@ null,
 "Yeh sirf ganit hai: \"agar yeh ank sach rahein to itna banega\". Koi probability ya bhavishyavani nahi, aur kundali ka koi istemal nahi. Yeh vittiya salah nahi hai.": [
 "This is arithmetic only: \"if these numbers hold, this is the result\". No probability or prediction, and no use of the chart. This is not financial advice.",
 "यह सिर्फ़ गणित है: \"अगर ये अंक सच रहें तो इतना बनेगा\"। कोई probability या भविष्यवाणी नहीं, और कुंडली का कोई इस्तेमाल नहीं। यह वित्तीय सलाह नहीं है।"
-],
-"— custom —": [
-null,
-"— अपना —"
 ],
 "— koi nahi (candidate hi rahega) —": [
 "— none (stays candidate) —",
@@ -3448,10 +3428,6 @@ null,
 "%. This is a count that depends on your ranges, not the chance of reaching the target.",
 "%। यह आपके दायरे पर निर्भर गिनती है, लक्ष्य मिलने की संभावना नहीं।"
 ],
-"Ank-ganana (naam aur janm tithi ke ank)": [
-"Number sums (name and birth-date numbers)",
-"अंक-गणना (नाम और जन्म तिथि के अंक)"
-],
 "Sirf jod: akshar ki taalika se naam ka ank aur tithi ke ankon ka jod. Iska koi maanak nahi hai aur kisi ank ka koi arth yahan nahi diya jata. Naam save ya log nahi hota.": [
 "Sums only: the name number from a letter table and the sum of the date's digits. There is no standard for this and no meaning is given to any number here. The name is not saved or logged.",
 "सिर्फ़ जोड़: अक्षर की तालिका से नाम का अंक और तिथि के अंकों का जोड़। इसका कोई मानक नहीं है और किसी अंक का कोई अर्थ यहाँ नहीं दिया जाता। नाम सहेजा या लॉग नहीं होता।"
@@ -5388,10 +5364,6 @@ null,
 "Streak: ",
 "लगातार: "
 ],
-"Lagbhag": [
-"Approximate",
-"लगभग"
-],
 "Lagbhag (±30 min)": [
 "Approximate (±30 min)",
 "लगभग (±30 मिनट)"
@@ -5519,10 +5491,6 @@ null,
 "Score dekhein aur save karein": [
 "See and save the scores",
 "स्कोर देखें और सेव करें"
-],
-"Shehar": [
-"City",
-"शहर"
 ],
 "Suryoday / Madhyahna / Suryast": [
 "Sunrise / solar noon / sunset",
@@ -5755,6 +5723,354 @@ null,
 "Photo chunein": [
 "Choose a photo",
 "फ़ोटो चुनें"
+],
+" tak": [
+" until",
+" तक"
+],
+"Aaj ka Panchang": [
+"Today's Panchang",
+"आज का पंचांग"
+],
+"Aaj ka Panchang aa raha hai…": [
+"Getting today's Panchang…",
+"आज का पंचांग आ रहा है…"
+],
+"Aaj ka din": [
+"Today",
+"आज का दिन"
+],
+"Aap kya dekhna chahte hain? Kisi bhi dibbe par dabaiye.": [
+"What would you like to see? Tap any box.",
+"आप क्या देखना चाहते हैं? किसी भी डिब्बे पर दबाइए।"
+],
+"Aapka shehar ya gaon (naam likhna shuru karein)": [
+"Your city or village (start typing the name)",
+"आपका शहर या गाँव (नाम लिखना शुरू करें)"
+],
+"Abhi ka Choghadiya": [
+"Choghadiya right now",
+"अभी का चौघड़िया"
+],
+"Abhi ki Mahadasha": [
+"Current Mahadasha",
+"अभी की महादशा"
+],
+"Ank Jyotish": [
+"Numerology",
+"अंक ज्योतिष"
+],
+"Apni kitaabon se poochhein": [
+"Ask your own books",
+"अपनी किताबों से पूछें"
+],
+"Aur vikalp (zaroori nahi)": [
+"More options (not needed)",
+"और विकल्प (ज़रूरी नहीं)"
+],
+"Bas teen cheezein bataiye.": [
+"Just tell us three things.",
+"बस तीन चीज़ें बताइए।"
+],
+"Chandra jis taare mein hai": [
+"The star group the Moon is in",
+"चंद्र जिस तारे में है"
+],
+"Chandra ki kala": [
+"Phase of the Moon",
+"चंद्र की कला"
+],
+"Do logon ka Guna Milan": [
+"Match two people",
+"दो लोगों का गुण मिलान"
+],
+"Expert mode (saare tools)": [
+"Expert mode (all tools)",
+"Expert mode (सारे टूल)"
+],
+"Ghar ya dukaan ki disha": [
+"Directions for a home or shop",
+"घर या दुकान की दिशा"
+],
+"Haan, pakka pata hai": [
+"Yes, I know it exactly",
+"हाँ, पक्का पता है"
+],
+"Hafte ka din": [
+"Day of the week",
+"हफ़्ते का दिन"
+],
+"Hai": [
+"Present",
+"है"
+],
+"Hatheli aur chehre ke hisse": [
+"Parts of the palm and face",
+"हथेली और चेहरे के हिस्से"
+],
+"Is app ke baare mein": [
+"About this app",
+"इस ऐप के बारे में"
+],
+"Jaise: Patna, Delhi, Darbhanga…": [
+"E.g.: Patna, Delhi, Darbhanga…",
+"जैसे: पटना, दिल्ली, दरभंगा…"
+],
+"Jaise: Patna, Delhi…": [
+"E.g.: Patna, Delhi…",
+"जैसे: पटना, दिल्ली…"
+],
+"Jaise: Patna, Ujjain, Mumbai…": [
+"E.g.: Patna, Ujjain, Mumbai…",
+"जैसे: पटना, उज्जैन, मुंबई…"
+],
+"Janm ka samay": [
+"Time of birth",
+"जन्म का समय"
+],
+"Janm ka samay bhariye, ya 'Nahi pata' chuniye": [
+"Enter the birth time, or choose 'I don't know'",
+"जन्म का समय भरिए, या 'नहीं पता' चुनिए"
+],
+"Janm ke samay Chandra ki rashi": [
+"The Moon's sign at birth",
+"जन्म के समय चंद्र की राशि"
+],
+"Janm ke samay poorv mein ugti rashi": [
+"The sign rising in the east at birth",
+"जन्म के समय पूर्व में उगती राशि"
+],
+"Janm ki jagah (naam likhiye)": [
+"Place of birth (type the name)",
+"जन्म की जगह (नाम लिखिए)"
+],
+"Janm ki jagah (shehar ya gaon ka naam likhiye)": [
+"Place of birth (type the city or village name)",
+"जन्म की जगह (शहर या गाँव का नाम लिखिए)"
+],
+"Janm ki jagah chuniye: naam likhkar list mein se dabaiye": [
+"Choose the place of birth: type the name and tap it in the list",
+"जन्म की जगह चुनिए: नाम लिखकर सूची में से दबाइए"
+],
+"Janm ki tithi (din, mahina, saal)": [
+"Date of birth (day, month, year)",
+"जन्म की तिथि (दिन, महीना, साल)"
+],
+"Janm ki tithi bhariye": [
+"Enter the date of birth",
+"जन्म की तिथि भरिए"
+],
+"Janm ki tithi, samay aur jagah se": [
+"From the date, time and place of birth",
+"जन्म की तिथि, समय और जगह से"
+],
+"Janm nakshatra aur charan": [
+"Birth star and quarter",
+"जन्म नक्षत्र और चरण"
+],
+"Kitaabein": [
+"Books",
+"किताबें"
+],
+"Kundali ban rahi hai…": [
+"Making the Kundali…",
+"कुंडली बन रही है…"
+],
+"Kundali, Panchang, Milan aur bahut kuch — saral bhasha mein": [
+"Kundali, Panchang, matching and more — in simple words",
+"कुंडली, पंचांग, मिलान और बहुत कुछ — सरल भाषा में"
+],
+"Kya samay pakka pata hai?": [
+"Do you know the time exactly?",
+"क्या समय पक्का पता है?"
+],
+"Lagbhag pata hai": [
+"Roughly",
+"लगभग पता है"
+],
+"Lagna se, uttar Bharat ki ginti": [
+"From the Lagna, North Indian count",
+"लग्न से, उत्तर भारत की गिनती"
+],
+"Lal Kitab ka chart": [
+"The Lal Kitab chart",
+"लाल किताब का चार्ट"
+],
+"Mangal Dosha": [
+null,
+"मंगल दोष"
+],
+"Naam aur janm tithi ke ank": [
+"Numbers of a name and birth date",
+"नाम और जन्म तिथि के अंक"
+],
+"Nahi hai": [
+"Not present",
+"नहीं है"
+],
+"Nahi pata": [
+"I don't know",
+"नहीं पता"
+],
+"Namaste 🙏": [
+null,
+"नमस्ते 🙏"
+],
+"Parampara mein naya kaam taalte hain": [
+"Traditionally avoided for new work",
+"परंपरा में नया काम टालते हैं"
+],
+"Parampara mein shubh samay": [
+"Traditionally a good time",
+"परंपरा में शुभ समय"
+],
+"Rashi (Chandra)": [
+"Moon sign (Rashi)",
+"राशि (चंद्र)"
+],
+"Ratna aur muft upay": [
+"Gems and free remedies",
+"रत्न और मुफ़्त उपाय"
+],
+"Samay pakka na hone se Lagna tay nahi": [
+"Lagna cannot be fixed without an exact time",
+"समय पक्का न होने से लग्न तय नहीं"
+],
+"Shehar chunte hi aaj ka Panchang yahan dikhega.": [
+"Choose a place and today's Panchang appears here.",
+"शहर चुनते ही आज का पंचांग यहाँ दिखेगा।"
+],
+"Suryoday / Suryast": [
+"Sunrise / sunset",
+"सूर्योदय / सूर्यास्त"
+],
+"Swabhav aur achhi aadatein": [
+"Temperament and good habits",
+"स्वभाव और अच्छी आदतें"
+],
+"Tithi, Rahu Kalam, Choghadiya": [
+null,
+"तिथि, राहु काल, चौघड़िया"
+],
+"Tithi, samay aur jagah bharkar \"Kundali banayein\" dabaiye.": [
+"Enter the date, time and place, then press \"Make Kundali\".",
+"तिथि, समय और जगह भरकर \"कुंडली बनाएँ\" दबाइए।"
+],
+"Vaar": [
+"Weekday",
+"वार"
+],
+"Yeh ganit ke tathya hain. Inka matlab kya nikalta hai, yeh parampara aur aapke pandit par nirbhar hai; yeh bhavishyavani nahi hai.": [
+"These are calculated facts. What they mean depends on the tradition and your astrologer; this is not a prediction.",
+"ये गणित के तथ्य हैं। इनका मतलब क्या निकलता है, यह परंपरा और आपके पंडित पर निर्भर है; यह भविष्यवाणी नहीं है।"
+],
+"Yeh naam nahi mila. Paas ke bade shehar ka naam likhiye.": [
+"Name not found. Type the nearest bigger town.",
+"यह नाम नहीं मिला। पास के बड़े शहर का नाम लिखिए।"
+],
+"Yeh parampara ka samay-vibhajan hai, bhavishyavani nahi.": [
+"This is the tradition's division of time, not a prediction.",
+"यह परंपरा का समय-विभाजन है, भविष्यवाणी नहीं।"
+],
+"pakka nahi": [
+"not certain",
+"पक्का नहीं"
+],
+"✨ Aapki Kundali, ek nazar mein": [
+"✨ Your Kundali at a glance",
+"✨ आपकी कुंडली, एक नज़र में"
+],
+"✨ Kundali banayein": [
+"✨ Make Kundali",
+"✨ कुंडली बनाएँ"
+],
+"🏠 Home": [
+null,
+"🏠 होम"
+],
+"📅 Aaj ka din": [
+"📅 Today",
+"📅 आज का दिन"
+],
+"🔎 Poora ganit dekhein (visheshagya ke liye)": [
+"🔎 See the full calculation (for experts)",
+"🔎 पूरा गणित देखें (विशेषज्ञ के लिए)"
+],
+"🔢 Ank-ganana (naam aur janm tithi ke ank)": [
+"🔢 Numerology (numbers of a name and birth date)",
+"🔢 अंक-गणना (नाम और जन्म तिथि के अंक)"
+],
+"🪐 Kundali banayein": [
+"🪐 Make a Kundali",
+"🪐 कुंडली बनाएँ"
+],
+"At a glance": [
+null,
+"At a glance"
+],
+"Escape": [
+null,
+"Escape"
+],
+"List": [
+null,
+"List"
+],
+"Place": [
+null,
+"Place"
+],
+"PlacePicked": [
+null,
+"PlacePicked"
+],
+"·": [
+null,
+"·"
+],
+"✋": [
+null,
+"✋"
+],
+"🏡": [
+null,
+"🏡"
+],
+"💎": [
+null,
+"💎"
+],
+"💞": [
+null,
+"💞"
+],
+"📅": [
+null,
+"📅"
+],
+"📕": [
+null,
+"📕"
+],
+"📚": [
+null,
+"📚"
+],
+"🔢": [
+null,
+"🔢"
+],
+"🧠": [
+null,
+"🧠"
+],
+"🪐": [
+null,
+"🪐"
+],
+"Place data: GeoNames (CC BY 4.0)": [
+null,
+"Place data: GeoNames (CC BY 4.0)"
 ]
 }
 }

@@ -69,56 +69,108 @@
   .stats { display:flex; flex-wrap:wrap; gap:10px; } .stat { border:1px solid var(--line); border-radius:8px; padding:8px 12px; min-width:100px; font-size:.8rem; color:var(--muted); }
   .stat strong { display:block; font-size:1.3rem; color:var(--accent); }
   ul.plain { margin:6px 0 0; padding-left:18px; font-size:.88rem; }
+
+  /* ---- simple, friendly look ---- */
+  body { font-size:17px; }
+  header { padding:22px 24px 14px; background:linear-gradient(135deg, var(--accent), #7a2f6b); color:#fff; border-radius:0 0 22px 22px; }
+  header h1 { font-size:1.9rem; } header .sub, header label, header a, header summary { color:#fff; opacity:.95; }
+  header select { background:rgba(255,255,255,.18); color:#fff; border-color:rgba(255,255,255,.5); } header select option { color:#222; }
+  .headrow { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:10px; font-size:.9rem; }
+  .card { border-radius:16px; box-shadow:0 2px 10px rgba(0,0,0,.06); padding:18px; }
+  h2 { font-size:1.15rem; }
+  input, select, textarea { min-height:46px; font-size:1rem; border-radius:10px; padding:10px 12px; }
+  input[type=checkbox], input[type=radio] { min-height:0; width:20px; height:20px; vertical-align:middle; }
+  input[type=range] { padding:0; }
+  button { border-radius:12px; padding:13px; font-size:1.02rem; min-height:48px; }
+  button.small { min-height:36px; border-radius:9px; padding:6px 12px; font-size:.88rem; }
+  label { font-size:.92rem; }
+  nav { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 16px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; }
+  nav button { white-space:nowrap; border-radius:99px; padding:9px 16px; min-height:42px; flex:0 0 auto; }
+  body:not(.expert) .x-expert { display:none !important; }
+  .hero { padding:18px 24px 0; } .hero h2 { font-size:1.5rem; margin-bottom:4px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px; padding:16px 24px 28px; }
+  .tile { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:18px; padding:18px 12px; margin:0; min-height:150px;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; font-weight:600;
+          box-shadow:0 2px 10px rgba(0,0,0,.06); transition:transform .12s, box-shadow .12s; }
+  .tile:hover, .tile:focus-visible { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,.12); border-color:var(--accent); }
+  .tile .ico { font-size:2.6rem; line-height:1; } .tile .t { font-size:1.08rem; } .tile .d { font-size:.82rem; font-weight:400; color:var(--muted); }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:10px; }
+  .fact { border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center; }
+  .fact .ico { font-size:1.8rem; } .fact .k { color:var(--muted); font-size:.82rem; } .fact .v { font-size:1.25rem; font-weight:700; color:var(--accent); }
+  .fact .h { font-size:.8rem; color:var(--muted); margin-top:4px; }
+  .place { position:relative; } .place ul { list-style:none; margin:4px 0 0; padding:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); }
+  .place ul:empty { display:none; } .place li button { width:100%; margin:0; text-align:left; background:transparent; color:var(--ink); border-radius:0; font-weight:500; border-bottom:1px solid var(--line); min-height:46px; padding:10px 12px; }
+  .place li:last-child button { border-bottom:0; } .place li button:hover, .place li button:focus-visible { background:var(--warn-bg); }
+  .picked { margin-top:6px; font-size:.9rem; color:var(--good); font-weight:600; }
+  .steps { counter-reset:step; } .steps > .step { margin-top:14px; } .steps > .step > label:first-child { font-size:1.02rem; color:var(--ink); font-weight:600; }
+  .steps > .step > label:first-child::before { counter-increment:step; content:counter(step); display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink); align-items:center; justify-content:center; margin-right:8px; font-size:.85rem; }
+  .today { margin:16px 24px 0; }
+  @media (max-width: 560px) { .facts { grid-template-columns:repeat(2, 1fr); gap:8px; } .fact { padding:10px 6px; } .fact .v { font-size:1.05rem; } .tiles { grid-template-columns:repeat(2, 1fr); gap:10px; padding:12px 14px 24px; } .tile { min-height:128px; } .hero { padding:14px 14px 0; } .today { margin:12px 14px 0; } main, .grid2 { padding:12px 14px 32px; } header { padding:18px 16px 12px; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Seedhe mukhya hisse par jayein</a>
 <header>
   <h1>TRIKAL AI</h1>
-  <div class="sub">Local research foundation v0.29 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
-  <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a></div>
-  <div class="sub" data-no-i18n style="margin-top:6px"><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></div>
+  <div class="sub" style="font-size:1rem">Kundali, Panchang, Milan aur bahut kuch — saral bhasha mein</div>
+  <div class="headrow">
+    <span data-no-i18n><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block;min-height:38px;padding:6px 10px"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></span>
+    <label for="expertMode" style="display:inline;margin:0"><input type="checkbox" id="expertMode"> Expert mode (saare tools)</label>
+  </div>
+  <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
+  <div class="sub">Local research foundation v0.30 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
-  <button role="tab" id="tabbtn-kundali" data-tab="kundali" aria-controls="tab-kundali" aria-selected="true" tabindex="0">Kundali</button>
-  <button role="tab" id="tabbtn-personas" data-tab="personas" aria-controls="tab-personas" aria-selected="false" tabindex="-1">Personas</button>
+  <button role="tab" id="tabbtn-home" data-tab="home" aria-controls="tab-home" aria-selected="true" tabindex="0">🏠 Home</button>
+  <button role="tab" id="tabbtn-kundali" data-tab="kundali" aria-controls="tab-kundali" aria-selected="false" tabindex="-1">Kundali</button>
+  <button role="tab" class="x-expert" id="tabbtn-personas" data-tab="personas" aria-controls="tab-personas" aria-selected="false" tabindex="-1">Personas</button>
   <button role="tab" id="tabbtn-knowledge" data-tab="knowledge" aria-controls="tab-knowledge" aria-selected="false" tabindex="-1">Knowledge Studio</button>
-  <button role="tab" id="tabbtn-graph" data-tab="graph" aria-controls="tab-graph" aria-selected="false" tabindex="-1">Graph</button>
-  <button role="tab" id="tabbtn-rules" data-tab="rules" aria-controls="tab-rules" aria-selected="false" tabindex="-1">Rules</button>
-  <button role="tab" id="tabbtn-forecasts" data-tab="forecasts" aria-controls="tab-forecasts" aria-selected="false" tabindex="-1">Forecast Registry</button>
-  <button role="tab" id="tabbtn-whatif" data-tab="whatif" aria-controls="tab-whatif" aria-selected="false" tabindex="-1">What-if</button>
-  <button role="tab" id="tabbtn-learning" data-tab="learning" aria-controls="tab-learning" aria-selected="false" tabindex="-1">Feedback</button>
-  <button role="tab" id="tabbtn-research" data-tab="research" aria-controls="tab-research" aria-selected="false" tabindex="-1">Research</button>
-  <button role="tab" id="tabbtn-reports" data-tab="reports" aria-controls="tab-reports" aria-selected="false" tabindex="-1">Reports</button>
-  <button role="tab" id="tabbtn-system" data-tab="system" aria-controls="tab-system" aria-selected="false" tabindex="-1">System</button>
+  <button role="tab" class="x-expert" id="tabbtn-graph" data-tab="graph" aria-controls="tab-graph" aria-selected="false" tabindex="-1">Graph</button>
+  <button role="tab" class="x-expert" id="tabbtn-rules" data-tab="rules" aria-controls="tab-rules" aria-selected="false" tabindex="-1">Rules</button>
+  <button role="tab" class="x-expert" id="tabbtn-forecasts" data-tab="forecasts" aria-controls="tab-forecasts" aria-selected="false" tabindex="-1">Forecast Registry</button>
+  <button role="tab" class="x-expert" id="tabbtn-whatif" data-tab="whatif" aria-controls="tab-whatif" aria-selected="false" tabindex="-1">What-if</button>
+  <button role="tab" class="x-expert" id="tabbtn-learning" data-tab="learning" aria-controls="tab-learning" aria-selected="false" tabindex="-1">Feedback</button>
+  <button role="tab" class="x-expert" id="tabbtn-research" data-tab="research" aria-controls="tab-research" aria-selected="false" tabindex="-1">Research</button>
+  <button role="tab" class="x-expert" id="tabbtn-reports" data-tab="reports" aria-controls="tab-reports" aria-selected="false" tabindex="-1">Reports</button>
+  <button role="tab" class="x-expert" id="tabbtn-system" data-tab="system" aria-controls="tab-system" aria-selected="false" tabindex="-1">System</button>
   <button role="tab" id="tabbtn-milan" data-tab="milan" aria-controls="tab-milan" aria-selected="false" tabindex="-1">Milan</button>
   <button role="tab" id="tabbtn-vastu" data-tab="vastu" aria-controls="tab-vastu" aria-selected="false" tabindex="-1">Vastu</button>
   <button role="tab" id="tabbtn-lalkitab" data-tab="lalkitab" aria-controls="tab-lalkitab" aria-selected="false" tabindex="-1">Lal Kitab</button>
   <button role="tab" id="tabbtn-samudrika" data-tab="samudrika" aria-controls="tab-samudrika" aria-selected="false" tabindex="-1">Hast & Mukh</button>
   <button role="tab" id="tabbtn-mann" data-tab="mann" aria-controls="tab-mann" aria-selected="false" tabindex="-1">Mann & Aadat</button>
   <button role="tab" id="tabbtn-ratna" data-tab="ratna" aria-controls="tab-ratna" aria-selected="false" tabindex="-1">Ratna</button>
-  <button role="tab" id="tabbtn-setup" data-tab="setup" aria-controls="tab-setup" aria-selected="false" tabindex="-1">Setup</button>
+  <button role="tab" class="x-expert" id="tabbtn-setup" data-tab="setup" aria-controls="tab-setup" aria-selected="false" tabindex="-1">Setup</button>
 </nav>
-<section class="tab on" id="tab-kundali" role="tabpanel" aria-labelledby="tabbtn-kundali" tabindex="0">
+<section class="tab on" id="tab-home" role="tabpanel" aria-labelledby="tabbtn-home" tabindex="0">
+  <div class="hero"><h2>Namaste 🙏</h2><div class="sub" style="font-size:1rem">Aap kya dekhna chahte hain? Kisi bhi dibbe par dabaiye.</div></div>
+  <div class="card today" id="todayCard"><h2>📅 Aaj ka din</h2>
+    <div class="place"><label for="todayPlace">Aapka shehar ya gaon (naam likhna shuru karein)</label>
+      <input id="todayPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi, Darbhanga…"><ul id="todayPlaceList"></ul></div>
+    <div id="todayOut" class="sub" style="margin-top:8px" role="status" aria-live="polite">Shehar chunte hi aaj ka Panchang yahan dikhega.</div></div>
+  <div class="tiles"><button type="button" class="tile" data-go="kundali"><span class="ico" aria-hidden="true">🪐</span><span class="t">Kundali</span><span class="d">Janm ki tithi, samay aur jagah se</span></button><button type="button" class="tile" data-go="milan"><span class="ico" aria-hidden="true">💞</span><span class="t">Milan</span><span class="d">Do logon ka Guna Milan</span></button><button type="button" class="tile" data-go="panchang"><span class="ico" aria-hidden="true">📅</span><span class="t">Aaj ka Panchang</span><span class="d">Tithi, Rahu Kalam, Choghadiya</span></button><button type="button" class="tile" data-go="numero"><span class="ico" aria-hidden="true">🔢</span><span class="t">Ank Jyotish</span><span class="d">Naam aur janm tithi ke ank</span></button><button type="button" class="tile" data-go="vastu"><span class="ico" aria-hidden="true">🏡</span><span class="t">Vastu</span><span class="d">Ghar ya dukaan ki disha</span></button><button type="button" class="tile" data-go="lalkitab"><span class="ico" aria-hidden="true">📕</span><span class="t">Lal Kitab</span><span class="d">Lal Kitab ka chart</span></button><button type="button" class="tile" data-go="samudrika"><span class="ico" aria-hidden="true">✋</span><span class="t">Hast & Mukh</span><span class="d">Hatheli aur chehre ke hisse</span></button><button type="button" class="tile" data-go="mann"><span class="ico" aria-hidden="true">🧠</span><span class="t">Mann & Aadat</span><span class="d">Swabhav aur achhi aadatein</span></button><button type="button" class="tile" data-go="ratna"><span class="ico" aria-hidden="true">💎</span><span class="t">Ratna</span><span class="d">Ratna aur muft upay</span></button><button type="button" class="tile" data-go="knowledge"><span class="ico" aria-hidden="true">📚</span><span class="t">Kitaabein</span><span class="d">Apni kitaabon se poochhein</span></button></div>
+</section>
+<section class="tab" id="tab-kundali" role="tabpanel" aria-labelledby="tabbtn-kundali" tabindex="0">
 <main id="content">
-  <form class="card" id="form">
-    <h2>Janm vivaran</h2>
-    <div class="row">
-      <div><label for="d">Janm tithi</label><input id="d" type="date" required></div>
-      <div><label for="t">Janm samay</label><input id="t" type="time" step="1" required></div>
-    </div>
-    <label for="acc">Janm samay kitna pakka?</label>
-    <select id="acc"><option value="exact">Ekdum sahi</option><option value="approximate">Lagbhag</option><option value="unknown">Pata nahi</option></select>
+  <form class="card steps" id="form" novalidate>
+    <h2>🪐 Kundali banayein</h2>
+    <div class="sub">Bas teen cheezein bataiye.</div>
+    <div class="step"><label for="d">Janm ki tithi (din, mahina, saal)</label><input id="d" type="date" required></div>
+    <div class="step"><label for="t">Janm ka samay</label><input id="t" type="time" step="60">
+      <label for="acc" style="margin-top:8px">Kya samay pakka pata hai?</label>
+      <select id="acc"><option value="exact">Haan, pakka pata hai</option><option value="approximate">Lagbhag pata hai</option><option value="unknown">Nahi pata</option></select></div>
+    <div class="step place"><label for="place">Janm ki jagah (shehar ya gaon ka naam likhiye)</label>
+      <input id="place" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Ujjain, Mumbai…"><ul id="placeList"></ul>
+      <div id="placePicked" class="picked" role="status" aria-live="polite"></div></div>
+    <details style="margin-top:14px"><summary>Aur vikalp (zaroori nahi)</summary>
     <label for="unc">Samay kitna pakka hai? (± minute)</label>
     <input id="unc" type="number" min="0" max="720" value="0">
-    <label for="city">Shehar (list se chunein, ya neeche lat/long khud bharein)</label>
-    <select id="city"><option value="">— custom —</option></select>
     <div class="row">
-      <div><label for="lat">Latitude (N +)</label><input id="lat" type="number" step="any" min="-66" max="66" required></div>
-      <div><label for="lon">Longitude (E +)</label><input id="lon" type="number" step="any" min="-180" max="180" required></div>
+      <div><label for="lat">Latitude (N +)</label><input id="lat" type="number" step="any" min="-66" max="66"></div>
+      <div><label for="lon">Longitude (E +)</label><input id="lon" type="number" step="any" min="-180" max="180"></div>
     </div>
     <label for="tz">Time zone (IANA)</label>
-    <input id="tz" value="Asia/Kolkata" required>
+    <input id="tz" value="Asia/Kolkata">
     <div class="row">
       <div><label for="ay">Ayanamsha</label>
         <select id="ay"><option value="lahiri">Lahiri</option><option value="raman">Raman</option><option value="kp">KP</option></select></div>
@@ -131,12 +183,13 @@
     <select id="chartStyle"><option value="north">Uttar Bharatiya (bhava sthir)</option><option value="south">Dakshin Bharatiya (rashi sthir)</option><option value="east">Purvi Bharatiya (rashi sthir)</option><option value="circular">Gol chakra</option></select>
     <label for="savePersona">Chart save karein (optional)</label>
     <select id="savePersona"><option value="">Save na karein</option><option value="-">Save karein, persona ke bina</option></select>
-    <button type="submit">Kundali banayein</button>
+    </details>
+    <button type="submit">✨ Kundali banayein</button>
     <div class="err" id="err" role="alert"></div>
   </form>
-  <div id="out"><div class="card sub">Janm vivaran bharkar "Kundali banayein" dabayein.</div></div>
+  <div id="out"><div class="card sub" style="text-align:center;padding:40px 18px"><div style="font-size:3rem" aria-hidden="true">🪐</div>Tithi, samay aur jagah bharkar "Kundali banayein" dabaiye.</div></div>
 </main>
-<div class="card" style="margin-top:16px"><h2>Ank-ganana (naam aur janm tithi ke ank)</h2>
+<div class="card" id="numCard" style="margin:0 24px 32px"><h2>🔢 Ank-ganana (naam aur janm tithi ke ank)</h2>
   <div class="sub" style="margin-bottom:8px">Sirf jod: akshar ki taalika se naam ka ank aur tithi ke ankon ka jod. Iska koi maanak nahi hai aur kisi ank ka koi arth yahan nahi diya jata. Naam save ya log nahi hota.</div>
   <form id="numForm"><div class="row">
     <div><label for="numName">Naam (Roman akshar A–Z)</label><input id="numName" type="text" maxlength="200" autocomplete="off"></div>
@@ -680,7 +733,7 @@
   <div class="stack"><form id="mbForm" class="card" novalidate><h2>Kanya (bride)</h2>
       <div class="row"><div><label for="mbD">Janm tithi</label><input id="mbD" type="date" required></div>
       <div><label for="mbT">Janm samay</label><input id="mbT" type="time" step="1" required></div></div>
-      <label for="mbCity">Shehar</label><select id="mbCity" class="cityCopy"><option value="">— custom —</option></select>
+      <div class="place"><label for="mbPlace">Janm ki jagah (naam likhiye)</label><input id="mbPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi…"><ul id="mbPlaceList"></ul><div id="mbPlacePicked" class="picked" role="status"></div></div>
       <div class="row"><div><label for="mbLat">Latitude (N +)</label><input id="mbLat" type="number" step="any" min="-66" max="66" required></div>
       <div><label for="mbLon">Longitude (E +)</label><input id="mbLon" type="number" step="any" min="-180" max="180" required></div></div>
       <label for="mbTz">Time zone (IANA)</label><input id="mbTz" value="Asia/Kolkata" maxlength="64">
@@ -688,7 +741,7 @@
     </form><form id="mgForm" class="card" novalidate><h2>Var (groom)</h2>
       <div class="row"><div><label for="mgD">Janm tithi</label><input id="mgD" type="date" required></div>
       <div><label for="mgT">Janm samay</label><input id="mgT" type="time" step="1" required></div></div>
-      <label for="mgCity">Shehar</label><select id="mgCity" class="cityCopy"><option value="">— custom —</option></select>
+      <div class="place"><label for="mgPlace">Janm ki jagah (naam likhiye)</label><input id="mgPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi…"><ul id="mgPlaceList"></ul><div id="mgPlacePicked" class="picked" role="status"></div></div>
       <div class="row"><div><label for="mgLat">Latitude (N +)</label><input id="mgLat" type="number" step="any" min="-66" max="66" required></div>
       <div><label for="mgLon">Longitude (E +)</label><input id="mgLon" type="number" step="any" min="-180" max="180" required></div></div>
       <label for="mgTz">Time zone (IANA)</label><input id="mgTz" value="Asia/Kolkata" maxlength="64">
@@ -714,7 +767,7 @@
   <div class="stack"><form id="lkForm" class="card" novalidate><h2>Lal Kitab kundali</h2>
       <div class="row"><div><label for="lkD">Janm tithi</label><input id="lkD" type="date" required></div>
       <div><label for="lkT">Janm samay</label><input id="lkT" type="time" step="1" required></div></div>
-      <label for="lkCity">Shehar</label><select id="lkCity" class="cityCopy"><option value="">— custom —</option></select>
+      <div class="place"><label for="lkPlace">Janm ki jagah (naam likhiye)</label><input id="lkPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi…"><ul id="lkPlaceList"></ul><div id="lkPlacePicked" class="picked" role="status"></div></div>
       <div class="row"><div><label for="lkLat">Latitude (N +)</label><input id="lkLat" type="number" step="any" min="-66" max="66" required></div>
       <div><label for="lkLon">Longitude (E +)</label><input id="lkLon" type="number" step="any" min="-180" max="180" required></div></div>
       <label for="lkTz">Time zone (IANA)</label><input id="lkTz" value="Asia/Kolkata" maxlength="64">
@@ -1051,6 +1104,9 @@ function fill(select, items, keep) {
   for (const [value, text] of items) select.append(el("option", {value, textContent:text}));
 }
 function birthBody() {
+  if (!$("d").value) throw new Error("Janm ki tithi bhariye");
+  if ($("lat").value === "" || $("lon").value === "") throw new Error("Janm ki jagah chuniye: naam likhkar list mein se dabaiye");
+  if (!$("t").value) { if ($("acc").value === "unknown") $("t").value = "12:00"; else throw new Error("Janm ka samay bhariye, ya 'Nahi pata' chuniye"); }
   let t = $("t").value; if (t.length === 5) t += ":00";
   const b = {birth_date:$("d").value, birth_time:t, timezone:$("tz").value.trim(),
     latitude:Number($("lat").value), longitude:Number($("lon").value), ayanamsha:$("ay").value,
@@ -2079,14 +2135,6 @@ $("setupLicenceSave").addEventListener("click", async () => {
 });
 
 // ---- Vidya tabs: Milan, Vastu, Lal Kitab, Samudrika, Mann, Ratna
-function vdCities() {
-  for (const sel of document.querySelectorAll(".cityCopy")) {
-    if (sel.options.length > 1) continue;
-    for (const o of [...$("city").options].slice(1)) sel.append(el("option", {value:o.value, textContent:o.textContent}));
-    const pre = sel.id.slice(0, -4);
-    sel.addEventListener("change", () => { if (!sel.value) return; const [a, b] = sel.value.split(","); $(pre + "Lat").value = a; $(pre + "Lon").value = b; });
-  }
-}
 function vdBirth(pre) {
   let t = $(pre + "T").value; if (t.length === 5) t += ":00";
   if (!$(pre + "D").value || !t || $(pre + "Lat").value === "" || $(pre + "Lon").value === "") throw new Error("Janm tithi, samay aur jagah bharein");
@@ -2661,7 +2709,7 @@ async function libAcceptAll(b, kinds) {
   catch (ex) { alert("Error: " + ex.message); }
 }
 
-const LOADERS = {milan:async () => vdCities(), lalkitab:async () => vdCities(), vastu:vsLoad, samudrika:smLoad, mann:mnLoad, ratna:rtLoad, setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), blLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
+const LOADERS = {vastu:vsLoad, samudrika:smLoad, mann:mnLoad, ratna:rtLoad, setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), blLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
 const tabButtons = [...document.querySelectorAll("nav button[role=tab]")];
 function selectTab(b, focus) {
   for (const x of tabButtons) { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; }
@@ -2673,9 +2721,10 @@ for (const b of tabButtons) {
   b.addEventListener("click", () => selectTab(b, false));
   b.addEventListener("keydown", e => {
     const i = tabButtons.indexOf(b), n = tabButtons.length;
-    const to = {ArrowRight:(i + 1) % n, ArrowLeft:(i - 1 + n) % n, Home:0, End:n - 1}[e.key];
+    const shown = tabButtons.filter(x => x.offsetParent !== null), j = shown.indexOf(b), m = shown.length;  // hidden expert tabs are skipped
+    const to = {ArrowRight:(j + 1) % m, ArrowLeft:(j - 1 + m) % m, Home:0, End:m - 1}[e.key];
     if (to === undefined) return;
-    e.preventDefault(); selectTab(tabButtons[to], true);
+    e.preventDefault(); selectTab(shown[to], true);
   });
 }
 loadPersonas().catch(() => {});
@@ -2790,8 +2839,8 @@ function panchangCard(p) {
           c.lord, span(c), c.quality === "good" ? "shubh" : c.quality === "avoid" ? "tyagein" : "madhyam"]))]),
       el("div", {class:"sub", "data-no-i18n":"", textContent:tw.notes.boundary}));
   }
-  const charts = $("out").querySelector(".charts");
-  charts ? charts.before(card) : $("out").append(card);
+  const full = document.getElementById("fullDetails"), charts = $("out").querySelector(".charts");
+  full ? full.append(card) : charts ? charts.before(card) : $("out").append(card);
 }
 
 $("chartStyle").value = localStorage.getItem("trikalChartStyle") || "north";
@@ -2800,28 +2849,99 @@ $("chartStyle").addEventListener("change", e => {
   for (const c of document.querySelectorAll(".chartcard")) if (c.redraw) c.redraw();
 });
 
-fetch("/api/cities").then(r => r.json()).then(list => {
-  for (const c of list) $("city").append(el("option", {value:c.lat + "," + c.lon, textContent:c.name}));
+// ---- Place search (type a name, pick from the list): fills latitude, longitude and time zone
+function placeBox(inputId, onPick) {
+  const input = $(inputId), list = $(inputId + "List"); let timer = null, seq = 0;
+  input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list"); input.setAttribute("aria-controls", inputId + "List");
+  const close = () => list.replaceChildren();
+  input.addEventListener("input", () => {
+    clearTimeout(timer); const q = input.value.trim(); if (q.length < 2) { close(); return; }
+    timer = setTimeout(async () => {
+      const mine = ++seq; let r; try { r = await api("/api/v1/places?" + new URLSearchParams({q, limit:8})); } catch (ex) { return; }
+      if (mine !== seq) return;
+      list.replaceChildren(...(r.results.length ? r.results.map(pl => { const b = el("button", {type:"button"}, [el("span", {"data-no-i18n":"", textContent:"📍 " + pl.label + (pl.hindi ? " · " + pl.hindi : "")})]);
+        b.addEventListener("click", () => { input.value = pl.label; close(); onPick(pl); }); return el("li", {}, [b]); })
+        : [el("li", {}, [el("button", {type:"button", disabled:true, textContent:"Yeh naam nahi mila. Paas ke bade shehar ka naam likhiye."})])]));
+    }, 220);
+  });
+  input.addEventListener("keydown", e => { if (e.key === "Escape") close(); if (e.key === "Enter" && list.querySelector("button:not([disabled])")) { e.preventDefault(); list.querySelector("button:not([disabled])").click(); } });
+}
+function placeInto(pre, sep) {
+  return pl => { $(pre + (sep ? "Lat" : "lat")).value = pl.latitude; $(pre + (sep ? "Lon" : "lon")).value = pl.longitude; $(pre + (sep ? "Tz" : "tz")).value = pl.timezone;
+    $(pre + (sep ? "PlacePicked" : "placePicked")).textContent = "✔ " + pl.label; };
+}
+placeBox("place", placeInto("", false));
+for (const pre of ["mb", "mg", "lk"]) placeBox(pre + "Place", placeInto(pre, true));
+
+// ---- Simple / Expert mode, home tiles, today's panchang
+function setExpert(on) { document.body.classList.toggle("expert", on); $("expertMode").checked = on; try { localStorage.setItem("trikalExpert", on ? "1" : "0"); } catch (_) {} }
+$("expertMode").addEventListener("change", () => { setExpert($("expertMode").checked); if (!$("expertMode").checked && $("tabbtn-home")) { const cur = tabButtons.find(b => b.getAttribute("aria-selected") === "true"); if (cur && cur.classList.contains("x-expert")) selectTab($("tabbtn-home"), false); } });
+try { setExpert(localStorage.getItem("trikalExpert") === "1"); } catch (_) {}
+for (const tile of document.querySelectorAll(".tile")) tile.addEventListener("click", () => {
+  const go = tile.dataset.go;
+  if (go === "panchang") { $("todayCard").scrollIntoView({behavior:"smooth"}); $("todayPlace").focus(); return; }
+  if (go === "numero") { selectTab($("tabbtn-kundali"), false); $("numCard").scrollIntoView({behavior:"smooth"}); $("numName").focus(); return; }
+  selectTab($("tabbtn-" + go), false); window.scrollTo({top:0, behavior:"smooth"});
 });
-$("city").addEventListener("change", e => {
-  if (!e.target.value) return;
-  const [la, lo] = e.target.value.split(",");
-  $("lat").value = la; $("lon").value = lo;
-});
+async function todayPanchang(pl) {
+  const box = $("todayOut"); box.textContent = "Aaj ka Panchang aa raha hai…";
+  try {
+    const now = new Date().toLocaleString("sv-SE", {timeZone:pl.timezone}), hm = x => x ? x.local.slice(11, 16) : "—";
+    const p = await api("/api/v1/panchang", post({date:now.slice(0, 10), time:now.slice(11, 19), timezone:pl.timezone, latitude:pl.latitude, longitude:pl.longitude}));
+    const tw = p.time_windows, cur = tw ? tw.choghadiya.find(c => c.contains_requested_time) : null;
+    const fact = (ico, k, v, h, colour) => el("div", {class:"fact"}, [el("div", {class:"ico", "aria-hidden":"true", textContent:ico}), el("div", {class:"k", textContent:k}),
+      el("div", {class:"v", style:colour ? "color:" + colour : "", "data-no-i18n":"", textContent:v}), el("div", {class:"h", textContent:h})]);
+    const facts = el("div", {class:"facts"}, [
+      fact("🌙", "Tithi", p.tithi.paksha + " " + p.tithi.name, "Chandra ki kala"),
+      fact("📆", "Vaar", p.vara ? p.vara.name : "—", "Hafte ka din"),
+      fact("⭐", "Nakshatra", p.nakshatra.name, "Chandra jis taare mein hai"),
+      fact("🌅", "Suryoday / Suryast", hm(p.sunrise) + " / " + hm(p.sunset), "Aaj ka din")]);
+    if (tw) facts.append(fact("⛔", "Rahu Kalam", hm(tw.rahu_kalam.start) + "–" + hm(tw.rahu_kalam.end), "Parampara mein naya kaam taalte hain", "var(--err)"),
+      fact("✅", "Abhijit Muhurta", hm(tw.abhijit_muhurta.start) + "–" + hm(tw.abhijit_muhurta.end), "Parampara mein shubh samay", "var(--good)"));
+    if (cur) facts.append(fact(cur.quality === "good" ? "🟢" : cur.quality === "avoid" ? "🔴" : "🟡", "Abhi ka Choghadiya", cur.name, hm(cur.start) + "–" + hm(cur.end), cur.quality === "good" ? "var(--good)" : cur.quality === "avoid" ? "var(--err)" : ""));
+    box.replaceChildren(el("div", {class:"picked", "data-no-i18n":"", textContent:"📍 " + pl.label + " · " + now.slice(0, 16)}), facts,
+      el("div", {class:"sub", style:"margin-top:8px", textContent:"Yeh parampara ka samay-vibhajan hai, bhavishyavani nahi."}));
+  } catch (ex) { box.textContent = "Error: " + ex.message; }
+}
+placeBox("todayPlace", pl => { try { localStorage.setItem("trikalPlace", JSON.stringify({label:pl.label, latitude:pl.latitude, longitude:pl.longitude, timezone:pl.timezone})); } catch (_) {} todayPanchang(pl); });
+try { const saved = JSON.parse(localStorage.getItem("trikalPlace") || "null"); if (saved && saved.timezone) { $("todayPlace").value = saved.label; todayPanchang(saved); } } catch (_) {}
+
+// ---- "At a glance" summary on top of a calculated Kundali, in plain words
+function simpleSummary(k) {
+  const out = $("out"), moon = k.grahas.find(g => g.name === "Chandra"), tc = k.birth_time_confidence, md = k.mangal_dosha;
+  const nowUtc = new Date().toISOString().slice(0, 16).replace("T", " "), dasha = k.vimshottari_dasha.mahadashas.find(m => m.start.slice(0, 16) <= nowUtc && nowUtc < m.end.slice(0, 16));
+  const fact = (ico, kx, v, h) => el("div", {class:"fact"}, [el("div", {class:"ico", "aria-hidden":"true", textContent:ico}), el("div", {class:"k", textContent:kx}),
+    el("div", {class:"v", "data-no-i18n":"", textContent:v}), el("div", {class:"h", textContent:h})]);
+  const lagnaOk = !tc || tc.lagna === "reliable";
+  const facts = el("div", {class:"facts"}, [
+    lagnaOk ? fact("🌄", "Lagna", k.lagna.rashi, "Janm ke samay poorv mein ugti rashi") : fact("❔", "Lagna", "pakka nahi", "Samay pakka na hone se Lagna tay nahi"),
+    fact("🌙", "Rashi (Chandra)", moon.rashi, "Janm ke samay Chandra ki rashi"),
+    fact("⭐", "Nakshatra", moon.nakshatra.name + " · " + moon.nakshatra.pada, "Janm nakshatra aur charan"),
+    fact("⏳", "Abhi ki Mahadasha", dasha ? dasha.lord : "—", dasha ? dasha.end.slice(0, 10) + " tak" : ""),
+    fact(md.present.north.lagna ? "🔴" : "🟢", "Mangal Dosha", lagnaOk ? (md.present.north.lagna ? "Hai" : "Nahi hai") : "pakka nahi", "Lagna se, uttar Bharat ki ginti")]);
+  const charts = out.querySelector(".charts");
+  const more = el("details", {id:"fullDetails"}, [el("summary", {style:"font-weight:600;padding:8px 0", textContent:"🔎 Poora ganit dekhein (visheshagya ke liye)"})]);
+  more.open = document.body.classList.contains("expert");
+  for (const child of [...out.children]) if (child !== charts) more.append(child);
+  out.prepend(el("div", {class:"card"}, [el("h2", {textContent:"✨ Aapki Kundali, ek nazar mein"}), facts,
+    el("div", {class:"sub", style:"margin-top:10px", textContent:"Yeh ganit ke tathya hain. Inka matlab kya nikalta hai, yeh parampara aur aapke pandit par nirbhar hai; yeh bhavishyavani nahi hai."})]));
+  out.append(more);
+}
 $("form").addEventListener("submit", async e => {
   e.preventDefault(); $("err").textContent = "";
-  const body = birthBody(), save = $("savePersona").value;
-  if (save) { body.save = true; if (save !== "-") body.persona_id = save; }
   try {
+    const body = birthBody(), save = $("savePersona").value;
+    if (save) { body.save = true; if (save !== "-") body.persona_id = save; }
+    $("out").replaceChildren(el("div", {class:"card sub", style:"text-align:center;padding:40px 18px", textContent:"Kundali ban rahi hai…"}));
     const k = await api("/api/v1/charts/calculate", post(body));
-    render(k);
+    render(k); simpleSummary(k);
     try {
       const pb = {date:body.birth_date, time:body.birth_time, timezone:body.timezone, latitude:body.latitude, longitude:body.longitude, ayanamsha:body.ayanamsha};
       if (body.fold !== undefined) pb.fold = body.fold;
       panchangCard(await api("/api/v1/panchang", post(pb)));
     } catch (ex) { $("out").append(el("div", {class:"card err", textContent:"Panchang error: " + ex.message})); }
     if (k.saved) $("out").prepend(el("div", {class:"card sub", textContent:"Chart run " + short(k.saved.chart_run_id) + " save hua · calculation hash " + k.saved.calculation_hash.slice(0, 16) + "…"}));
-  } catch (ex) { $("err").textContent = "Error: " + ex.message; }
+  } catch (ex) { $("err").textContent = ex.message; $("err").scrollIntoView({block:"nearest"}); }
 });
 </script>
 </body>
