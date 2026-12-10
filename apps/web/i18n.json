@@ -5724,10 +5724,6 @@ null,
 "Choose a photo",
 "फ़ोटो चुनें"
 ],
-" tak": [
-" until",
-" तक"
-],
 "Aaj ka Panchang": [
 "Today's Panchang",
 "आज का पंचांग"
@@ -6071,6 +6067,278 @@ null,
 "Place data: GeoNames (CC BY 4.0)": [
 null,
 "Place data: GeoNames (CC BY 4.0)"
+],
+"Samapti: ": [
+"Ends: ",
+"समाप्ति: "
+],
+" / 9 dibbe bhare": [
+" / 9 boxes filled",
+" / 9 डिब्बे भरे"
+],
+" hisse bhare.": [
+" parts filled.",
+" हिस्से भरे।"
+],
+"Aapne bataya": [
+"You said",
+"आपने बताया"
+],
+"Ank ki taalika": [
+"Letter table",
+"अंक की तालिका"
+],
+"Baayein taraf jo chahein bhariye aur \"Meri Report banayein\" dabaiye. Sirf naam ya sirf janm tithi se bhi report banti hai.": [
+"Fill in whatever you like on the left and press \"Make my report\". Even a name alone or a birth date alone gives a report.",
+"बाईं तरफ़ जो चाहें भरिए और \"मेरी रिपोर्ट बनाएँ\" दबाइए। सिर्फ़ नाम या सिर्फ़ जन्म तिथि से भी रिपोर्ट बनती है।"
+],
+"Beeti zindagi ki khaas ghatnayein": [
+"Important past events",
+"बीती ज़िंदगी की ख़ास घटनाएँ"
+],
+"Ganit": [
+"Calculation",
+"गणित"
+],
+"Ghar ka naksha ya photo saamne rakhiye aur kamre 3 × 3 khanon mein rakhiye (upar = naksha ka upar).": [
+"Keep the plan or a photo of the home in front of you and place the rooms in the 3 × 3 cells (top = top of the plan).",
+"घर का नक्शा या फ़ोटो सामने रखिए और कमरे 3 × 3 ख़ानों में रखिए (ऊपर = नक्शे का ऊपर)।"
+],
+"Ghatna jodein": [
+"Add event",
+"घटना जोड़ें"
+],
+"Guna Milan ke liye apni janm tithi aur jagah bhi bhariye": [
+"For matching, also fill in your own birth date and place",
+"गुण मिलान के लिए अपनी जन्म तिथि और जगह भी भरिए"
+],
+"Har baat par chuniye ki woh aap par kitni sach hai.": [
+"For each line, choose how true it is of you.",
+"हर बात पर चुनिए कि वह आप पर कितनी सच है।"
+],
+"Jagah (naam likhiye)": [
+"Place (type the name)",
+"जगह (नाम लिखिए)"
+],
+"Jaise: apni dukaan kholna": [
+"E.g.: open my own shop",
+"जैसे: अपनी दुकान खोलना"
+],
+"Jaise: naukri lagi, shaadi hui": [
+"E.g.: got a job, got married",
+"जैसे: नौकरी लगी, शादी हुई"
+],
+"Janm ki jagah": [
+"Place of birth",
+"जन्म की जगह"
+],
+"Janm ki tithi": [
+"Date of birth",
+"जन्म की तिथि"
+],
+"Jeevansathi (Guna Milan)": [
+"Partner (matching)",
+"जीवनसाथी (गुण मिलान)"
+],
+"Jitna aap batana chahein, utna bhariye. Har dibba vaikalpik hai. Jitna zyada bharenge, report utni badi hogi.": [
+"Fill in only what you want to share. Every box is optional. The more you fill in, the fuller the report.",
+"जितना आप बताना चाहें, उतना भरिए। हर डिब्बा वैकल्पिक है। जितना ज़्यादा भरेंगे, रिपोर्ट उतनी बड़ी होगी।"
+],
+"Kab tak (vaikalpik)": [
+"By when (optional)",
+"कब तक (वैकल्पिक)"
+],
+"Kitna pakka?": [
+"How exact?",
+"कितना पक्का?"
+],
+"Kuch bhi save nahi hota. Photo se apne-aap hatheli ya chehra padhna yahan nahi hota (iska koi bharosemand tareeka nahi hai, aur photo nijee hoti hai).": [
+"Nothing is saved. Palms and faces are not read automatically from photos here (there is no reliable way to do it, and photos are private).",
+"कुछ भी सेव नहीं होता। फ़ोटो से अपने-आप हथेली या चेहरा पढ़ना यहाँ नहीं होता (इसका कोई भरोसेमंद तरीक़ा नहीं है, और फ़ोटो निजी होती है)।"
+],
+"Kya hua": [
+"What happened",
+"क्या हुआ"
+],
+"Lagbhag": [
+"Roughly",
+"लगभग"
+],
+"Lakshya jodein": [
+"Add goal",
+"लक्ष्य जोड़ें"
+],
+"Main hoon": [
+"I am the",
+"मैं हूँ"
+],
+"Mera ghar (Vastu)": [
+"My home (Vastu)",
+"मेरा घर (वास्तु)"
+],
+"Mera swabhav (10 aasaan sawaal)": [
+"My nature (10 easy questions)",
+"मेरा स्वभाव (10 आसान सवाल)"
+],
+"Mere sapne aur lakshya": [
+"My dreams and goals",
+"मेरे सपने और लक्ष्य"
+],
+"Meri Report": [
+"My Report",
+"मेरी रिपोर्ट"
+],
+"Naksha ka upar kis disha (0° = North)": [
+"Which way the top of the plan faces (0° = north)",
+"नक्शे का ऊपर किस दिशा (0° = उत्तर)"
+],
+"Pakka pata hai": [
+"I know it exactly",
+"पक्का पता है"
+],
+"Poora naam (English akshar mein, jaise: Asha Verma)": [
+"Full name (in English letters, e.g. Asha Verma)",
+"पूरा नाम (अंग्रेज़ी अक्षरों में, जैसे: Asha Verma)"
+],
+"Report aur badhegi agar aap jodein: ": [
+"The report grows if you add: ",
+"रिपोर्ट और बढ़ेगी अगर आप जोड़ें: "
+],
+"Report ban rahi hai…": [
+"Making the report…",
+"रिपोर्ट बन रही है…"
+],
+"Sab kuch ek jagah, jitna chahein utna bharein": [
+"Everything in one place; fill in as much as you like",
+"सब कुछ एक जगह, जितना चाहें उतना भरें"
+],
+"Sapna / lakshya": [
+"Dream / goal",
+"सपना / लक्ष्य"
+],
+"Shodh": [
+"Research",
+"शोध"
+],
+"Swabhav ke sabhi 10 sawaalon ka jawab dijiye, ya sab khaali chhodiye": [
+"Answer all 10 personality questions, or leave them all blank",
+"स्वभाव के सभी 10 सवालों का जवाब दीजिए, या सब ख़ाली छोड़िए"
+],
+"Tithi (din, mahina, saal)": [
+"Date (day, month, year)",
+"तिथि (दिन, महीना, साल)"
+],
+"Unka janm samay": [
+"Their birth time",
+"उनका जन्म समय"
+],
+"Unki janm tithi": [
+"Their birth date",
+"उनकी जन्म तिथि"
+],
+"beeti ghatnayein": [
+"past events",
+"बीती घटनाएँ"
+],
+"ghar ke kamre": [
+"home rooms",
+"घर के कमरे"
+],
+"janm ki jagah": [
+"place of birth",
+"जन्म की जगह"
+],
+"janm samay": [
+"birth time",
+"जन्म समय"
+],
+"janm tithi": [
+"birth date",
+"जन्म तिथि"
+],
+"swabhav ke sawaal": [
+"personality questions",
+"स्वभाव के सवाल"
+],
+"vaikalpik": [
+"optional",
+"वैकल्पिक"
+],
+"✨ Meri Report banayein": [
+"✨ Make my report",
+"✨ मेरी रिपोर्ट बनाएँ"
+],
+"⭐ Aapki report": [
+"⭐ Your report",
+"⭐ आपकी रिपोर्ट"
+],
+"⭐ Meri Report": [
+"⭐ My Report",
+"⭐ मेरी रिपोर्ट"
+],
+"🖨️ Print / PDF": [
+null,
+"🖨️ प्रिंट / PDF"
+],
+"😄 Bilkul haan": [
+"😄 Very true",
+"😄 बिल्कुल हाँ"
+],
+"😐 Pata nahi": [
+"😐 Not sure",
+"😐 पता नहीं"
+],
+"😞 Bilkul nahi": [
+"😞 Not at all",
+"😞 बिल्कुल नहीं"
+],
+"🙁 Thoda nahi": [
+"🙁 Not really",
+"🙁 थोड़ा नहीं"
+],
+"🙂 Thoda haan": [
+"🙂 Somewhat",
+"🙂 थोड़ा हाँ"
+],
+"' + x.cell + '": [
+null,
+"' + x.cell + '"
+],
+"Chaldean": [
+null,
+"Chaldean"
+],
+"Pythagorean": [
+null,
+"Pythagorean"
+],
+"⏰": [
+null,
+"⏰"
+],
+"⭐": [
+null,
+"⭐"
+],
+"🎂": [
+null,
+"🎂"
+],
+"🎯": [
+null,
+"🎯"
+],
+"👤": [
+null,
+"👤"
+],
+"📍": [
+null,
+"📍"
+],
+"📜": [
+null,
+"📜"
 ]
 }
 }

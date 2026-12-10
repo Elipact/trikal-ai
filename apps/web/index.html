@@ -105,6 +105,19 @@
   .steps { counter-reset:step; } .steps > .step { margin-top:14px; } .steps > .step > label:first-child { font-size:1.02rem; color:var(--ink); font-weight:600; }
   .steps > .step > label:first-child::before { counter-increment:step; content:counter(step); display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink); align-items:center; justify-content:center; margin-right:8px; font-size:.85rem; }
   .today { margin:16px 24px 0; }
+  .wiz { display:grid; gap:14px; } .wiz > details { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:6px 16px; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+  .wiz > details > summary { list-style:none; cursor:pointer; padding:12px 0; font-size:1.08rem; font-weight:600; display:flex; align-items:center; gap:10px; }
+  .wiz > details > summary::-webkit-details-marker { display:none; }
+  .wiz > details > summary .ico { font-size:1.7rem; } .wiz > details > summary .opt { margin-left:auto; font-size:.78rem; font-weight:500; color:var(--muted); }
+  .wiz > details[open] > summary { border-bottom:1px solid var(--line); margin-bottom:8px; }
+  .wiz .done::after { content:"✔"; color:var(--good); margin-left:6px; }
+  .rpt .row2 { display:grid; grid-template-columns:minmax(120px, 34%) 1fr; gap:4px 12px; padding:8px 0; border-top:1px solid var(--line); }
+  .rpt .row2:first-of-type { border-top:0; } .rpt .lbl { color:var(--muted); font-size:.9rem; } .rpt .val { font-weight:700; font-size:1.05rem; }
+  .rpt .hint { font-size:.82rem; color:var(--muted); grid-column:2; } .kind { font-size:.68rem; font-weight:700; padding:1px 7px; border-radius:99px; margin-left:6px; vertical-align:middle; }
+  .k-CALCULATED { background:#dfe9ff; color:#1b3d8f; } .k-TRADITION { background:#fde7cf; color:#7a3b00; } .k-SELF-REPORT { background:#e3f4e4; color:#1d5b26; } .k-EVIDENCE { background:#efe2fb; color:#5a2286; }
+  .faces { display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 10px; } .faces label { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); border-radius:99px; padding:4px 10px; margin:0; cursor:pointer; font-size:.85rem; color:var(--ink); }
+  .faces input { width:16px; height:16px; }
+  @media print { header, nav, .wiz, #rpGo, .noprint { display:none !important; } section.tab { display:none !important; } #tab-report { display:block !important; } .card { box-shadow:none; break-inside:avoid; } }
   @media (max-width: 560px) { .facts { grid-template-columns:repeat(2, 1fr); gap:8px; } .fact { padding:10px 6px; } .fact .v { font-size:1.05rem; } .tiles { grid-template-columns:repeat(2, 1fr); gap:10px; padding:12px 14px 24px; } .tile { min-height:128px; } .hero { padding:14px 14px 0; } .today { margin:12px 14px 0; } main, .grid2 { padding:12px 14px 32px; } header { padding:18px 16px 12px; } }
 </style>
 </head>
@@ -123,6 +136,7 @@
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
   <button role="tab" id="tabbtn-home" data-tab="home" aria-controls="tab-home" aria-selected="true" tabindex="0">🏠 Home</button>
+  <button role="tab" id="tabbtn-report" data-tab="report" aria-controls="tab-report" aria-selected="false" tabindex="-1">⭐ Meri Report</button>
   <button role="tab" id="tabbtn-kundali" data-tab="kundali" aria-controls="tab-kundali" aria-selected="false" tabindex="-1">Kundali</button>
   <button role="tab" class="x-expert" id="tabbtn-personas" data-tab="personas" aria-controls="tab-personas" aria-selected="false" tabindex="-1">Personas</button>
   <button role="tab" id="tabbtn-knowledge" data-tab="knowledge" aria-controls="tab-knowledge" aria-selected="false" tabindex="-1">Knowledge Studio</button>
@@ -148,8 +162,46 @@
     <div class="place"><label for="todayPlace">Aapka shehar ya gaon (naam likhna shuru karein)</label>
       <input id="todayPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi, Darbhanga…"><ul id="todayPlaceList"></ul></div>
     <div id="todayOut" class="sub" style="margin-top:8px" role="status" aria-live="polite">Shehar chunte hi aaj ka Panchang yahan dikhega.</div></div>
-  <div class="tiles"><button type="button" class="tile" data-go="kundali"><span class="ico" aria-hidden="true">🪐</span><span class="t">Kundali</span><span class="d">Janm ki tithi, samay aur jagah se</span></button><button type="button" class="tile" data-go="milan"><span class="ico" aria-hidden="true">💞</span><span class="t">Milan</span><span class="d">Do logon ka Guna Milan</span></button><button type="button" class="tile" data-go="panchang"><span class="ico" aria-hidden="true">📅</span><span class="t">Aaj ka Panchang</span><span class="d">Tithi, Rahu Kalam, Choghadiya</span></button><button type="button" class="tile" data-go="numero"><span class="ico" aria-hidden="true">🔢</span><span class="t">Ank Jyotish</span><span class="d">Naam aur janm tithi ke ank</span></button><button type="button" class="tile" data-go="vastu"><span class="ico" aria-hidden="true">🏡</span><span class="t">Vastu</span><span class="d">Ghar ya dukaan ki disha</span></button><button type="button" class="tile" data-go="lalkitab"><span class="ico" aria-hidden="true">📕</span><span class="t">Lal Kitab</span><span class="d">Lal Kitab ka chart</span></button><button type="button" class="tile" data-go="samudrika"><span class="ico" aria-hidden="true">✋</span><span class="t">Hast & Mukh</span><span class="d">Hatheli aur chehre ke hisse</span></button><button type="button" class="tile" data-go="mann"><span class="ico" aria-hidden="true">🧠</span><span class="t">Mann & Aadat</span><span class="d">Swabhav aur achhi aadatein</span></button><button type="button" class="tile" data-go="ratna"><span class="ico" aria-hidden="true">💎</span><span class="t">Ratna</span><span class="d">Ratna aur muft upay</span></button><button type="button" class="tile" data-go="knowledge"><span class="ico" aria-hidden="true">📚</span><span class="t">Kitaabein</span><span class="d">Apni kitaabon se poochhein</span></button></div>
+  <div class="tiles"><button type="button" class="tile" data-go="report" style="border:2px solid var(--accent)"><span class="ico" aria-hidden="true">⭐</span><span class="t">Meri Report</span><span class="d">Sab kuch ek jagah, jitna chahein utna bharein</span></button><button type="button" class="tile" data-go="kundali"><span class="ico" aria-hidden="true">🪐</span><span class="t">Kundali</span><span class="d">Janm ki tithi, samay aur jagah se</span></button><button type="button" class="tile" data-go="milan"><span class="ico" aria-hidden="true">💞</span><span class="t">Milan</span><span class="d">Do logon ka Guna Milan</span></button><button type="button" class="tile" data-go="panchang"><span class="ico" aria-hidden="true">📅</span><span class="t">Aaj ka Panchang</span><span class="d">Tithi, Rahu Kalam, Choghadiya</span></button><button type="button" class="tile" data-go="numero"><span class="ico" aria-hidden="true">🔢</span><span class="t">Ank Jyotish</span><span class="d">Naam aur janm tithi ke ank</span></button><button type="button" class="tile" data-go="vastu"><span class="ico" aria-hidden="true">🏡</span><span class="t">Vastu</span><span class="d">Ghar ya dukaan ki disha</span></button><button type="button" class="tile" data-go="lalkitab"><span class="ico" aria-hidden="true">📕</span><span class="t">Lal Kitab</span><span class="d">Lal Kitab ka chart</span></button><button type="button" class="tile" data-go="samudrika"><span class="ico" aria-hidden="true">✋</span><span class="t">Hast & Mukh</span><span class="d">Hatheli aur chehre ke hisse</span></button><button type="button" class="tile" data-go="mann"><span class="ico" aria-hidden="true">🧠</span><span class="t">Mann & Aadat</span><span class="d">Swabhav aur achhi aadatein</span></button><button type="button" class="tile" data-go="ratna"><span class="ico" aria-hidden="true">💎</span><span class="t">Ratna</span><span class="d">Ratna aur muft upay</span></button><button type="button" class="tile" data-go="knowledge"><span class="ico" aria-hidden="true">📚</span><span class="t">Kitaabein</span><span class="d">Apni kitaabon se poochhein</span></button></div>
 </section>
+<section class="tab" id="tab-report" role="tabpanel" aria-labelledby="tabbtn-report" tabindex="0"><div class="grid2">
+  <div class="stack">
+    <div class="card"><h2>⭐ Meri Report</h2><div class="sub" style="font-size:.98rem">Jitna aap batana chahein, utna bhariye. Har dibba vaikalpik hai. Jitna zyada bharenge, report utni badi hogi.</div>
+      <div style="margin-top:10px"><meter id="rpMeter" min="0" max="9" value="0" style="width:100%;height:14px"></meter><div id="rpCount" class="sub" role="status" aria-live="polite"></div></div></div>
+    <div class="wiz">
+      <details open><summary><span class="ico" aria-hidden="true">👤</span><span id="rpS1">Naam</span><span class="opt">vaikalpik</span></summary>
+        <label for="rpName">Poora naam (English akshar mein, jaise: Asha Verma)</label><input id="rpName" maxlength="200" autocomplete="off">
+        <label for="rpSystem">Ank ki taalika</label><select id="rpSystem"><option value="pythagorean">Pythagorean</option><option value="chaldean">Chaldean</option></select></details>
+      <details open><summary><span class="ico" aria-hidden="true">🎂</span><span id="rpS2">Janm ki tithi</span><span class="opt">vaikalpik</span></summary>
+        <label for="rpDate">Tithi (din, mahina, saal)</label><input id="rpDate" type="date"></details>
+      <details><summary><span class="ico" aria-hidden="true">⏰</span><span id="rpS3">Janm ka samay</span><span class="opt">vaikalpik</span></summary>
+        <label for="rpTime">Samay</label><input id="rpTime" type="time">
+        <label for="rpAcc">Kitna pakka?</label><select id="rpAcc"><option value="exact">Pakka pata hai</option><option value="approximate">Lagbhag</option><option value="unknown">Nahi pata</option></select></details>
+      <details><summary><span class="ico" aria-hidden="true">📍</span><span id="rpS4">Janm ki jagah</span><span class="opt">vaikalpik</span></summary><div class="place"><label for="rpPlace">Jagah (naam likhiye)</label><input id="rpPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi…"><ul id="rpPlaceList"></ul><div id="rpPlacePicked" class="picked" role="status"></div><input id="rpLat" type="hidden"><input id="rpLon" type="hidden"><input id="rpTz" type="hidden" value="Asia/Kolkata"></div></details>
+      <details><summary><span class="ico" aria-hidden="true">🧠</span><span id="rpS5">Mera swabhav (10 aasaan sawaal)</span><span class="opt">vaikalpik</span></summary>
+        <div class="sub">Har baat par chuniye ki woh aap par kitni sach hai.</div><div id="rpBig5"></div></details>
+      <details><summary><span class="ico" aria-hidden="true">🏡</span><span id="rpS6">Mera ghar (Vastu)</span><span class="opt">vaikalpik</span></summary>
+        <div class="sub">Ghar ka naksha ya photo saamne rakhiye aur kamre 3 × 3 khanon mein rakhiye (upar = naksha ka upar).</div>
+        <div class="row"><div><label for="rpLayout">Prakaar</label><select id="rpLayout"><option value="residential">Ghar</option><option value="workspace">Office</option><option value="commercial">Dukaan</option></select></div>
+        <div><label for="rpBearing">Naksha ka upar kis disha (0° = North)</label><input id="rpBearing" type="number" min="0" max="359" value="0"></div></div>
+        <div class="row"><div><label for="rpRoom">Kamra</label><select id="rpRoom"></select></div><div><label for="rpCell">Khana</label><select id="rpCell"></select></div></div>
+        <button type="button" class="small" id="rpRoomAdd" style="margin-top:8px">Kamra jodein</button><div id="rpRooms" class="sub"></div></details>
+      <details><summary><span class="ico" aria-hidden="true">📜</span><span id="rpS7">Beeti zindagi ki khaas ghatnayein</span><span class="opt">vaikalpik</span></summary>
+        <div class="row"><div><label for="rpEvDate">Kab</label><input id="rpEvDate" type="date"></div><div><label for="rpEvText">Kya hua</label><input id="rpEvText" maxlength="200" placeholder="Jaise: naukri lagi, shaadi hui"></div></div>
+        <button type="button" class="small" id="rpEvAdd" style="margin-top:8px">Ghatna jodein</button><div id="rpEvents" class="sub"></div></details>
+      <details><summary><span class="ico" aria-hidden="true">🎯</span><span id="rpS8">Mere sapne aur lakshya</span><span class="opt">vaikalpik</span></summary>
+        <div class="row"><div><label for="rpGoalText">Sapna / lakshya</label><input id="rpGoalText" maxlength="200" placeholder="Jaise: apni dukaan kholna"></div><div><label for="rpGoalDate">Kab tak (vaikalpik)</label><input id="rpGoalDate" type="date"></div></div>
+        <button type="button" class="small" id="rpGoalAdd" style="margin-top:8px">Lakshya jodein</button><div id="rpGoals" class="sub"></div></details>
+      <details><summary><span class="ico" aria-hidden="true">💞</span><span id="rpS9">Jeevansathi (Guna Milan)</span><span class="opt">vaikalpik</span></summary>
+        <label for="rpRole">Main hoon</label><select id="rpRole"><option value="bride">Kanya (bride)</option><option value="groom">Var (groom)</option></select>
+        <div class="row"><div><label for="rpPD">Unki janm tithi</label><input id="rpPD" type="date"></div><div><label for="rpPT">Unka janm samay</label><input id="rpPT" type="time"></div></div>
+        <div class="place"><label for="rppPlace">Jagah (naam likhiye)</label><input id="rppPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi…"><ul id="rppPlaceList"></ul><div id="rppPlacePicked" class="picked" role="status"></div><input id="rppLat" type="hidden"><input id="rppLon" type="hidden"><input id="rppTz" type="hidden" value="Asia/Kolkata"></div></details>
+    </div>
+    <button type="button" id="rpGo">✨ Meri Report banayein</button><div id="rpErr" class="err" role="alert"></div>
+    <div class="sub">Kuch bhi save nahi hota. Photo se apne-aap hatheli ya chehra padhna yahan nahi hota (iska koi bharosemand tareeka nahi hai, aur photo nijee hoti hai).</div>
+  </div>
+  <div class="stack rpt" id="rpOut"><div class="card sub" style="text-align:center;padding:40px 18px"><div style="font-size:3rem" aria-hidden="true">⭐</div>Baayein taraf jo chahein bhariye aur "Meri Report banayein" dabaiye. Sirf naam ya sirf janm tithi se bhi report banti hai.</div></div>
+</div></section>
 <section class="tab" id="tab-kundali" role="tabpanel" aria-labelledby="tabbtn-kundali" tabindex="0">
 <main id="content">
   <form class="card steps" id="form" novalidate>
@@ -2346,6 +2398,78 @@ async function rtLoad() {
 }
 $("rtZero").addEventListener("change", rtLoad);
 
+// ---- Meri Report: one combined report from whatever is given
+const RP = {rooms:[], events:[], goals:[], items:null, rooms_cat:null};
+const RP_KIND = {CALCULATED:"Ganit", TRADITION:"Parampara", "SELF-REPORT":"Aapne bataya", EVIDENCE:"Shodh"};
+async function rpLoad() {
+  if (!RP.items) {
+    RP.items = await api("/api/v1/psychology/big-five/items");
+    const faces = [["1", "😞 Bilkul nahi"], ["2", "🙁 Thoda nahi"], ["3", "😐 Pata nahi"], ["4", "🙂 Thoda haan"], ["5", "😄 Bilkul haan"]];
+    $("rpBig5").replaceChildren(...RP.items.items.map((it, n) => el("fieldset", {style:"border:0;padding:0;margin:8px 0"}, [
+      el("legend", {style:"font-weight:600", "data-no-i18n":"", textContent:(n + 1) + ". I… " + it.text}),
+      el("div", {class:"faces"}, faces.map(([v, t]) => el("label", {}, [el("input", {type:"radio", name:"rp_" + it.id, value:v}), t])))])));
+    for (const r of document.querySelectorAll("#rpBig5 input")) r.addEventListener("change", rpCount);
+  }
+  if (!RP.rooms_cat) { RP.rooms_cat = await api("/api/v1/vastu/catalogue"); rpRoomsFill(); }
+  rpCount();
+}
+function rpRoomsFill() {
+  $("rpRoom").replaceChildren(...RP.rooms_cat.layouts[$("rpLayout").value].map(r => el("option", {value:r, textContent:r.replaceAll("_", " ")})));
+  if (!$("rpCell").options.length) for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) $("rpCell").append(el("option", {value:r + "," + c, textContent:["Upar", "Beech", "Neeche"][r] + "-" + ["baayen", "beech", "daayen"][c]}));
+}
+function rpList(box, arr, show) {
+  box.replaceChildren(...arr.map((x, i) => el("div", {}, [el("span", {"data-no-i18n":"", textContent:show(x) + " "}), btn("×", "danger", () => { arr.splice(i, 1); rpList(box, arr, show); rpCount(); })])));
+}
+function rpAnswers() {
+  const a = {}; if (!RP.items) return a;
+  for (const it of RP.items.items) { const c = document.querySelector('input[name="rp_' + it.id + '"]:checked'); if (c) a[it.id] = Number(c.value); }
+  return a;
+}
+function rpCount() {
+  const a = rpAnswers(), done = [!!$("rpName").value.trim(), !!$("rpDate").value, !!$("rpTime").value && $("rpAcc").value !== "unknown",
+    $("rpLat").value !== "", RP.items && Object.keys(a).length === RP.items.items.length, RP.rooms.length > 0, RP.events.length > 0, RP.goals.length > 0, !!$("rpPD").value && $("rppLat").value !== ""];
+  done.forEach((d, i) => $("rpS" + (i + 1)).classList.toggle("done", !!d));
+  const n = done.filter(Boolean).length; $("rpMeter").value = n;
+  $("rpCount").textContent = n + " / 9 dibbe bhare";
+}
+for (const id of ["rpName", "rpDate", "rpTime", "rpAcc", "rpPD"]) $(id).addEventListener("input", rpCount);
+$("rpLayout").addEventListener("change", () => { RP.rooms = []; rpRoomsFill(); rpList($("rpRooms"), RP.rooms, x => x.room); rpCount(); });
+$("rpRoomAdd").addEventListener("click", () => { RP.rooms.push({room:$("rpRoom").value, cell:$("rpCell").value}); rpList($("rpRooms"), RP.rooms, x => x.room.replaceAll("_", " ") + " (" + $("rpCell").querySelector('option[value="' + x.cell + '"]').textContent + ")"); rpCount(); });
+$("rpEvAdd").addEventListener("click", () => { const t = $("rpEvText").value.trim(); if (!t) return; RP.events.push({on:$("rpEvDate").value || null, text:t}); $("rpEvText").value = ""; rpList($("rpEvents"), RP.events, x => (x.on || "?") + ": " + x.text); rpCount(); });
+$("rpGoalAdd").addEventListener("click", () => { const t = $("rpGoalText").value.trim(); if (!t) return; RP.goals.push({text:t, target_date:$("rpGoalDate").value || null}); $("rpGoalText").value = ""; rpList($("rpGoals"), RP.goals, x => x.text + (x.target_date ? " (" + x.target_date + ")" : "")); rpCount(); });
+placeBox("rpPlace", pl => { placeInto("rp", true)(pl); rpCount(); });
+placeBox("rppPlace", pl => { placeInto("rpp", true)(pl); rpCount(); });
+$("rpGo").addEventListener("click", async () => {
+  $("rpErr").textContent = "";
+  const body = {numerology_system:$("rpSystem").value, past_events:RP.events, goals:RP.goals, my_role:$("rpRole").value};
+  if ($("rpName").value.trim()) body.name = $("rpName").value.trim();
+  if ($("rpDate").value) body.birth_date = $("rpDate").value;
+  if ($("rpTime").value) { body.birth_time = $("rpTime").value + ":00"; body.birth_time_accuracy = $("rpAcc").value; } else if ($("rpDate").value) body.birth_time_accuracy = "unknown";
+  if ($("rpLat").value !== "") { body.latitude = Number($("rpLat").value); body.longitude = Number($("rpLon").value); body.timezone = $("rpTz").value; }
+  const a = rpAnswers(); if (RP.items && Object.keys(a).length === RP.items.items.length) body.big_five = a;
+  else if (Object.keys(a).length) { $("rpErr").textContent = "Swabhav ke sabhi 10 sawaalon ka jawab dijiye, ya sab khaali chhodiye"; return; }
+  if (RP.rooms.length) body.home = {layout:$("rpLayout").value, bearing:Number($("rpBearing").value || 0), rooms:RP.rooms};
+  if ($("rpPD").value && $("rppLat").value !== "") body.partner = {birth_date:$("rpPD").value, birth_time:($("rpPT").value || "12:00") + ":00", timezone:$("rppTz").value,
+    latitude:Number($("rppLat").value), longitude:Number($("rppLon").value), birth_time_accuracy:$("rpPT").value ? "exact" : "unknown"};
+  if (body.partner && body.latitude === undefined) { $("rpErr").textContent = "Guna Milan ke liye apni janm tithi aur jagah bhi bhariye"; return; }
+  $("rpOut").replaceChildren(el("div", {class:"card sub", style:"text-align:center;padding:40px", textContent:"Report ban rahi hai…"}));
+  try { rpRender(await api("/api/v1/report", post(body))); $("rpOut").scrollIntoView({behavior:"smooth"}); }
+  catch (ex) { $("rpOut").replaceChildren(); $("rpErr").textContent = ex.message; }
+});
+const RP_ADD = {name:"naam", birth_date:"janm tithi", birth_time:"janm samay", birth_place:"janm ki jagah", personality:"swabhav ke sawaal", home:"ghar ke kamre", past_events:"beeti ghatnayein", goals:"lakshya", partner:"jeevansathi"};
+function rpRender(r) {
+  const head = el("div", {class:"card"}, [el("h2", {textContent:"⭐ Aapki report"}), el("meter", {min:0, max:r.parts_total, value:r.parts_given, style:"width:100%;height:14px"}),
+    el("div", {class:"sub", textContent:r.parts_given + " / " + r.parts_total + " hisse bhare."}),
+    ...(r.add_next.length ? [el("div", {class:"sub", textContent:"Report aur badhegi agar aap jodein: " + r.add_next.map(k => RP_ADD[k] || k).join(", ")})] : []),
+    el("div", {style:"margin-top:8px"}, Object.entries(RP_KIND).map(([k, t]) => el("span", {class:"kind k-" + k, textContent:t}))),
+    el("div", {class:"noprint", style:"margin-top:8px"}, [btn("🖨️ Print / PDF", "ghost", () => window.print())])]);
+  const cards = r.sections.map(sct => el("div", {class:"card"}, [el("h2", {}, [el("span", {"aria-hidden":"true", textContent:sct.icon + " "}), el("span", {"data-no-i18n":"", textContent:sct.title})]),
+    ...sct.facts.map(f => el("div", {class:"row2"}, [el("div", {class:"lbl"}, [el("span", {"data-no-i18n":"", textContent:f.label}), el("span", {class:"kind k-" + f.kind, textContent:RP_KIND[f.kind] || f.kind})]),
+      el("div", {class:"val", "data-no-i18n":"", textContent:String(f.value)}), ...(f.hint ? [el("div", {class:"hint", "data-no-i18n":"", textContent:f.hint})] : [])])),
+    ...(sct.note ? [el("div", {class:"sub", style:"margin-top:8px", "data-no-i18n":"", textContent:sct.note})] : [])]));
+  $("rpOut").replaceChildren(head, ...cards);
+}
+
 // ---- The owner's book list
 const BL = {data:null, sources:[], open:new Set()};
 const BL_STATE = {in_library:"Library mein hai", stand_in:"Purana sanskaran library mein", available:"Jodi ja sakti hai", to_buy:"Khareedni hai", unclear:"Kanooni sthiti saaf nahi", not_found:"Nahi mili"};
@@ -2709,7 +2833,7 @@ async function libAcceptAll(b, kinds) {
   catch (ex) { alert("Error: " + ex.message); }
 }
 
-const LOADERS = {vastu:vsLoad, samudrika:smLoad, mann:mnLoad, ratna:rtLoad, setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), blLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
+const LOADERS = {report:rpLoad, vastu:vsLoad, samudrika:smLoad, mann:mnLoad, ratna:rtLoad, setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), blLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
 const tabButtons = [...document.querySelectorAll("nav button[role=tab]")];
 function selectTab(b, focus) {
   for (const x of tabButtons) { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; }
@@ -2917,7 +3041,7 @@ function simpleSummary(k) {
     lagnaOk ? fact("🌄", "Lagna", k.lagna.rashi, "Janm ke samay poorv mein ugti rashi") : fact("❔", "Lagna", "pakka nahi", "Samay pakka na hone se Lagna tay nahi"),
     fact("🌙", "Rashi (Chandra)", moon.rashi, "Janm ke samay Chandra ki rashi"),
     fact("⭐", "Nakshatra", moon.nakshatra.name + " · " + moon.nakshatra.pada, "Janm nakshatra aur charan"),
-    fact("⏳", "Abhi ki Mahadasha", dasha ? dasha.lord : "—", dasha ? dasha.end.slice(0, 10) + " tak" : ""),
+    fact("⏳", "Abhi ki Mahadasha", dasha ? dasha.lord : "—", dasha ? "Samapti: " + dasha.end.slice(0, 10) : ""),
     fact(md.present.north.lagna ? "🔴" : "🟢", "Mangal Dosha", lagnaOk ? (md.present.north.lagna ? "Hai" : "Nahi hai") : "pakka nahi", "Lagna se, uttar Bharat ki ginti")]);
   const charts = out.querySelector(".charts");
   const more = el("details", {id:"fullDetails"}, [el("summary", {style:"font-weight:600;padding:8px 0", textContent:"🔎 Poora ganit dekhein (visheshagya ke liye)"})]);

@@ -139,6 +139,42 @@ class HabitLogIn(Strict):
     reflection: str = Field(default="", max_length=1000)
 
 
+class ReportEventIn(Strict):
+    on: date | None = None
+    text: str = Field(min_length=1, max_length=200)
+
+
+class ReportGoalIn(Strict):
+    text: str = Field(min_length=1, max_length=200)
+    target_date: date | None = None
+
+
+class MeriReportIn(Strict):
+    """Everything is optional: the report uses whatever is given."""
+    name: str | None = Field(default=None, max_length=200)
+    birth_date: date | None = None
+    birth_time: time | None = None
+    birth_time_accuracy: Literal["exact", "approximate", "unknown"] | None = None
+    latitude: float | None = Field(default=None, ge=-66, le=66)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+    timezone: str | None = Field(default=None, max_length=64)
+    numerology_system: Literal["pythagorean", "chaldean"] = "pythagorean"
+    big_five: dict[str, int] | None = None
+    home: VastuIn | None = None
+    past_events: list[ReportEventIn] = Field(default_factory=list, max_length=20)
+    goals: list[ReportGoalIn] = Field(default_factory=list, max_length=10)
+    partner: BirthInput | None = None
+    my_role: Literal["bride", "groom"] = "bride"
+
+    @model_validator(mode="after")
+    def _check(self) -> "MeriReportIn":
+        if (self.latitude is None) != (self.longitude is None):
+            raise ValueError("Give both latitude and longitude, or neither")
+        if self.birth_date and not 1800 <= self.birth_date.year <= 2200:
+            raise ValueError("Birth year must be between 1800 and 2200")
+        return self
+
+
 class BookListImportIn(Strict):
     """A whole book list. Each item: category, title, status, note, buy_from, sources (title beginnings)."""
     items: list[dict] = Field(max_length=2000)

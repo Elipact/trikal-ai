@@ -273,7 +273,7 @@ def test_place_search(client):
 def test_simple_interface_markup():
     import pathlib
     html = (pathlib.Path(__file__).resolve().parents[1] / "apps" / "web" / "index.html").read_text(encoding="utf-8")
-    assert 'id="tab-home"' in html and html.count('class="tile"') == 10 and 'id="expertMode"' in html
+    assert 'id="tab-home"' in html and html.count('class="tile"') == 11 and 'id="expertMode"' in html
     assert 'id="place"' in html and 'id="placeList"' in html and "/api/v1/places" in html and "/api/cities" not in html
     form = html[html.index('id="form"'):html.index('id="out"')]
     assert form.index('id="place"') < form.index("<details") < form.index('id="lat"')  # coordinates are under "more options"
@@ -281,3 +281,50 @@ def test_simple_interface_markup():
     for key in ("personas", "graph", "rules", "system", "setup"):
         assert f'class="x-expert" id="tabbtn-{key}"' in html
     assert "function simpleSummary" in html and "GeoNames" in html
+
+
+# ---- Meri Report ---------------------------------------------------------------------------------------
+
+def test_report_uses_only_what_is_given(client):
+    r = client.post("/api/v1/report", json={}).json()
+    assert [s["id"] for s in r["sections"]] == ["read_wisely"] and r["parts_given"] == 0 and r["stored"] is False
+    r = client.post("/api/v1/report", json={"birth_date": "1990-05-15"}).json()
+    assert [s["id"] for s in r["sections"]] == ["numbers", "sun_sign", "read_wisely"] and r["given"]["birth_date"]
+    nums = {f["label"]: f["value"] for f in r["sections"][0]["facts"]}
+    assert nums["Life Path (Bhagyank)"] == 3 and nums["Moolank"] == 6
+    assert r["sections"][1]["facts"][0]["value"] == "Taurus"
+    r = client.post("/api/v1/report", json={"name": "Asha Verma"}).json()
+    assert r["sections"][0]["id"] == "numbers" and any(f["label"].startswith("Soul Urge") for f in r["sections"][0]["facts"])
+
+
+def test_full_report_combines_every_part(client):
+    body = {**{k: BIRTH[k] for k in ("birth_date", "birth_time", "timezone", "latitude", "longitude")}, "name": "Asha Verma",
+            "big_five": ANSWERS, "home": {"layout": "residential", "bearing": 0, "rooms": [{"room": "kitchen", "cell": "2,2"}]},
+            "past_events": [{"on": "2015-06-01", "text": "First job"}, {"text": "Undated event"}],
+            "goals": [{"text": "Open a shop", "target_date": "2031-01-01"}],
+            "partner": {**BIRTH, "birth_date": "1988-11-02", "birth_time": "06:15:00"}, "my_role": "groom"}
+    r = client.post("/api/v1/report", json=body)
+    assert r.status_code == 200, r.text
+    r = r.json()
+    ids = [s["id"] for s in r["sections"]]
+    for sid in ("numbers", "sun_sign", "kundali", "now", "future", "ratna", "lal_kitab", "past", "personality", "goals", "home",
+                "partner", "read_wisely"):
+        assert sid in ids, sid
+    assert r["parts_given"] == 9 and r["add_next"] == []
+    sec = {s["id"]: s for s in r["sections"]}
+    assert sec["kundali"]["facts"][0]["value"] == "Karka"
+    assert all(f["kind"] in ("CALCULATED", "TRADITION", "SELF-REPORT", "EVIDENCE") for s in r["sections"] for f in s["facts"])
+    assert sec["past"]["facts"][0]["hint"].startswith("Period then:") and "birth details" not in sec["past"]["facts"][0]["hint"]
+    assert sec["goals"]["facts"][0]["hint"].startswith("Period at the target date")
+    assert sec["future"]["facts"] and all(f["label"] > "2026" for f in sec["future"]["facts"])
+    assert "No event is predicted" in sec["future"]["note"] and sec["partner"]["facts"][0]["label"] == "Total"
+
+
+def test_report_with_unknown_time_does_not_claim_a_lagna(client):
+    body = {k: BIRTH[k] for k in ("birth_date", "timezone", "latitude", "longitude")}
+    r = client.post("/api/v1/report", json=body).json()
+    k = next(s for s in r["sections"] if s["id"] == "kundali")
+    assert k["facts"][0]["value"] == "not certain" and not any("Mangal" in f["label"] for f in k["facts"])
+    assert client.post("/api/v1/report", json={"latitude": 20}).status_code == 422
+    assert client.post("/api/v1/report", json={"big_five": {"e1": 3}}).status_code == 422
+    assert client.post("/api/v1/report", json={"goals": [{"text": "x"}] * 11}).status_code == 422

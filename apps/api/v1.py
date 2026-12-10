@@ -19,7 +19,7 @@ from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
 from services import book_list
-from services import lal_kitab, places, psychology, ratna, samudrika, vastu
+from services import lal_kitab, places, psychology, ratna, report, samudrika, vastu
 from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
 from services.book_hunter import jobs as book_jobs
@@ -980,6 +980,15 @@ def vastu_evaluate(body: S.VastuIn) -> dict:
 @router.post("/lal-kitab")
 def lal_kitab_chart(body: S.BirthInput) -> dict:
     return lal_kitab.chart(charts.calculate(body.model_dump()))
+
+
+@router.post("/report")
+def meri_report(body: S.MeriReportIn) -> dict:
+    """One combined report from whatever the person gives. Nothing is stored; no AI is used."""
+    data = body.model_dump()
+    if data.get("home") is not None:
+        data["home"]["rooms"] = [dict(r) for r in data["home"]["rooms"]]
+    return report.build(data)
 
 
 @router.get("/places")
