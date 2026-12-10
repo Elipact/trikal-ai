@@ -12,7 +12,7 @@ from astronomy_engine import ephemeris, time_conversion
 from . import dasha
 from .vargas import VARGAS, varga_sign
 from . import aspects
-from .constants import (EXALTATION, NAKSHATRAS, OWN_SIGNS, RASHIS, RASHIS_EN,
+from .constants import (SIGN_LORDS, EXALTATION, NAKSHATRAS, OWN_SIGNS, RASHIS, RASHIS_EN,
                         VIMSHOTTARI)
 
 
@@ -97,10 +97,85 @@ def _sensitivity(jd: float, lat: float, lon: float, ayanamsha: str,
         "navamsa_lagna_stable": stable([navamsa_rashi_index(x) for x in lagnas]),
         "moon_nakshatra_stable": stable([nakshatra_index(m) for m in moons]),
         "moon_pada_stable": stable([pada_index(m) for m in moons]),
+        "moon_rashi_stable": stable([rashi_index(m) for m in moons]),
         "lagna_range": [format_dms(lagnas[0] % 30) + " " + RASHIS[rashi_index(lagnas[0])],
                         format_dms(lagnas[2] % 30) + " " + RASHIS[rashi_index(lagnas[2])]],
         "note": "Checked at the earliest, stated and latest times only.",
     }
+
+
+MANGAL_HOUSES = {"north": (1, 4, 7, 8, 12), "south": (1, 2, 4, 7, 8, 12)}
+ACCURACY = ("exact", "approximate", "unknown")
+
+
+def sign_lord_relation(name: str, rashi: int) -> str | None:
+    """Natural (naisargika) relation of a graha to the lord of the sign it occupies."""
+    from .matching import ENEMIES, FRIENDS
+    if name not in FRIENDS:
+        return None
+    lord = SIGN_LORDS[rashi]
+    if lord == name:
+        return "own"
+    return "friendly" if lord in FRIENDS[name] else "enemy" if lord in ENEMIES[name] else "neutral"
+
+
+def equal_bhavas(lagna_lon: float, grahas: list[dict]) -> dict:
+    """Equal bhavas of 30 degrees with the Lagna degree as the middle (madhya) of the 1st bhava."""
+    rows = []
+    for h in range(12):
+        mid = (lagna_lon + 30.0 * h) % 360.0
+        start, end = (mid - 15.0) % 360.0, (mid + 15.0) % 360.0
+        rows.append({"bhava": h + 1, "start": format_dms(start % 30) + " " + RASHIS[rashi_index(start)],
+                     "madhya": format_dms(mid % 30) + " " + RASHIS[rashi_index(mid)],
+                     "end": format_dms(end % 30) + " " + RASHIS[rashi_index(end)], "grahas": []})
+    placement = {}
+    for g in grahas:
+        h = int(((g["longitude"] - lagna_lon + 15.0) % 360.0) // 30.0)
+        rows[h]["grahas"].append(g["name"])
+        placement[g["name"]] = h + 1
+    return {"system": "equal bhava (Lagna degree is the middle of the 1st bhava; each bhava spans 30 degrees)",
+            "bhavas": rows, "graha_bhava": placement,
+            "differs_from_whole_sign": [g["name"] for g in grahas if placement[g["name"]] != g["house"]]}
+
+
+def mangal_dosha(grahas: list[dict]) -> dict:
+    """Mangala's house counted from the Lagna, the Moon and Venus, under the two common house lists."""
+    by = {g["name"]: g for g in grahas}
+    mars = by["Mangala"]["rashi_index"]
+    refs = {"lagna": by["Mangala"]["house"],
+            "chandra": (mars - by["Chandra"]["rashi_index"]) % 12 + 1,
+            "shukra": (mars - by["Shukra"]["rashi_index"]) % 12 + 1}
+    result = {conv: {ref: house in houses for ref, house in refs.items()} for conv, houses in MANGAL_HOUSES.items()}
+    return {"mangala_house_from": refs, "present": result,
+            "conventions": {"north": "houses 1, 4, 7, 8, 12", "south": "houses 1, 2, 4, 7, 8, 12 (adds the 2nd)"},
+            "note": "Counted by whole signs. Texts list many cancellations (for example Mangala in its own sign or "
+                    "exaltation, or the same placement in both charts of a couple); they are not evaluated here. "
+                    "The tradition itself treats this as one factor among many; it is not a forecast.",
+            "category": "TRADITIONAL CALCULATION"}
+
+
+def time_confidence(accuracy: str, sensitivity: dict) -> dict:
+    """What can be relied on, given how well the birth time is known."""
+    if accuracy == "exact":
+        return {"accuracy": accuracy, "lagna": "reliable", "houses": "reliable", "moon_sign": "reliable",
+                "moon_nakshatra": "reliable", "dasha_dates": "reliable",
+                "note": "The birth time is treated as exact (to the minute)."}
+    lag = sensitivity.get("lagna_rashi_stable")
+    nak = sensitivity.get("moon_nakshatra_stable")
+    sign_stable = sensitivity.get("moon_rashi_stable")
+    out = {"accuracy": accuracy,
+           "lagna": "reliable" if lag else "not reliable",
+           "houses": "reliable" if lag else "not reliable (they follow the Lagna)",
+           "moon_sign": "reliable" if sign_stable else "not reliable",
+           "moon_nakshatra": "reliable" if nak else "not reliable",
+           "dasha_dates": "approximate (the Moon moves about 13 degrees a day; dasha balance shifts with it)"}
+    if accuracy == "unknown":
+        out["note"] = ("Birth time unknown: the chart is cast for the stated time and every feature that changes over the "
+                       "whole day is marked not reliable. Use the Moon-sign (Chandra) chart rather than the Lagna chart.")
+    else:
+        out["note"] = (f"Birth time approximate (plus or minus {sensitivity.get('uncertainty_minutes')} minutes): features "
+                       "that change inside that window are marked not reliable.")
+    return out
 
 
 def build_kundali(
@@ -112,7 +187,14 @@ def build_kundali(
     node_type: str = "mean",
     birth_time_uncertainty_minutes: float = 0.0,
     fold: int | None = None,
+    birth_time_accuracy: str = "exact",
 ) -> dict:
+    if birth_time_accuracy not in ACCURACY:
+        raise ValueError(f"birth_time_accuracy must be one of {ACCURACY}")
+    if birth_time_accuracy == "unknown":
+        birth_time_uncertainty_minutes = 720.0  # the whole day either side
+    elif birth_time_accuracy == "approximate" and birth_time_uncertainty_minutes <= 0:
+        birth_time_uncertainty_minutes = 30.0
     utc = time_conversion.local_to_utc(local_datetime, tz_name, fold)
     jd = time_conversion.julian_day_ut(utc)
 
@@ -129,6 +211,7 @@ def build_kundali(
         # Nodes are always retrograde in mean motion; flag only true planets.
         g["retrograde"] = p.retrograde if p.name not in ("Rahu", "Ketu") else None
         g["dignity"] = sign_dignity(p.name, rashi_index(p.longitude))
+        g["sign_lord_relation"] = sign_lord_relation(p.name, rashi_index(p.longitude))
         grahas.append(g)
 
     def houses(key: str, lagna_sign_1based: int) -> list[dict]:
@@ -158,9 +241,11 @@ def build_kundali(
                        for h in range(12)],
         }
 
+    sens = _sensitivity(jd, latitude, longitude, ayanamsha, node_type, birth_time_uncertainty_minutes)
     return {
         "category": "CALCULATED FACT",
         "input": {
+            "birth_time_accuracy": birth_time_accuracy,
             "local_datetime": local_datetime.isoformat(sep=" "),
             "timezone": tz_name,
             "fold": fold,
@@ -192,11 +277,13 @@ def build_kundali(
         "varga_school": "Parashari Shodashavarga (standard rules; other schools' variants not implemented)",
         "vimshottari_dasha": dasha.vimshottari(moon["longitude"], utc),
         "yogini_dasha": dasha.yogini(moon["longitude"], utc),
-        "birth_time_sensitivity": _sensitivity(
-            jd, latitude, longitude, ayanamsha, node_type, birth_time_uncertainty_minutes),
+        "birth_time_sensitivity": sens,
+        "birth_time_confidence": time_confidence(birth_time_accuracy, sens),
+        "equal_bhava": equal_bhavas(lagna_lon, grahas),
+        "mangal_dosha": mangal_dosha(grahas),
         "not_calculated": [
             "Varga variants of other schools", "Vimshopaka Bala", "Shadbala / Ashtakavarga",
-            "Yogas and Doshas", "Combustion", "Partial aspects and Rahu/Ketu aspects",
+            "Yogas and Doshas other than Mangal Dosha", "Combustion", "Partial aspects and Rahu/Ketu aspects",
             "Degree-level dignity (Moolatrikona, exact exaltation degree)",
             "Any interpretation or prediction",
         ],

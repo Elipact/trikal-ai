@@ -75,7 +75,7 @@
 <a class="skip" href="#content">Seedhe mukhya hisse par jayein</a>
 <header>
   <h1>TRIKAL AI</h1>
-  <div class="sub">Local research foundation v0.28 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.29 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a></div>
   <div class="sub" data-no-i18n style="margin-top:6px"><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></div>
 </header>
@@ -91,6 +91,12 @@
   <button role="tab" id="tabbtn-research" data-tab="research" aria-controls="tab-research" aria-selected="false" tabindex="-1">Research</button>
   <button role="tab" id="tabbtn-reports" data-tab="reports" aria-controls="tab-reports" aria-selected="false" tabindex="-1">Reports</button>
   <button role="tab" id="tabbtn-system" data-tab="system" aria-controls="tab-system" aria-selected="false" tabindex="-1">System</button>
+  <button role="tab" id="tabbtn-milan" data-tab="milan" aria-controls="tab-milan" aria-selected="false" tabindex="-1">Milan</button>
+  <button role="tab" id="tabbtn-vastu" data-tab="vastu" aria-controls="tab-vastu" aria-selected="false" tabindex="-1">Vastu</button>
+  <button role="tab" id="tabbtn-lalkitab" data-tab="lalkitab" aria-controls="tab-lalkitab" aria-selected="false" tabindex="-1">Lal Kitab</button>
+  <button role="tab" id="tabbtn-samudrika" data-tab="samudrika" aria-controls="tab-samudrika" aria-selected="false" tabindex="-1">Hast & Mukh</button>
+  <button role="tab" id="tabbtn-mann" data-tab="mann" aria-controls="tab-mann" aria-selected="false" tabindex="-1">Mann & Aadat</button>
+  <button role="tab" id="tabbtn-ratna" data-tab="ratna" aria-controls="tab-ratna" aria-selected="false" tabindex="-1">Ratna</button>
   <button role="tab" id="tabbtn-setup" data-tab="setup" aria-controls="tab-setup" aria-selected="false" tabindex="-1">Setup</button>
 </nav>
 <section class="tab on" id="tab-kundali" role="tabpanel" aria-labelledby="tabbtn-kundali" tabindex="0">
@@ -101,6 +107,8 @@
       <div><label for="d">Janm tithi</label><input id="d" type="date" required></div>
       <div><label for="t">Janm samay</label><input id="t" type="time" step="1" required></div>
     </div>
+    <label for="acc">Janm samay kitna pakka?</label>
+    <select id="acc"><option value="exact">Ekdum sahi</option><option value="approximate">Lagbhag</option><option value="unknown">Pata nahi</option></select>
     <label for="unc">Samay kitna pakka hai? (± minute)</label>
     <input id="unc" type="number" min="0" max="720" value="0">
     <label for="city">Shehar (list se chunein, ya neeche lat/long khud bharein)</label>
@@ -134,6 +142,7 @@
     <div><label for="numName">Naam (Roman akshar A–Z)</label><input id="numName" type="text" maxlength="200" autocomplete="off"></div>
     <div><label for="numSystem">Akshar taalika</label><select id="numSystem"><option value="pythagorean">Pythagorean (A=1 … I=9, J=1 …)</option><option value="chaldean">Chaldean (1–8)</option></select></div>
     <div><label for="numDate">Janm tithi (optional)</label><input id="numDate" type="date"></div>
+    <div><label for="numLoShu" style="margin-top:28px"><input type="checkbox" id="numLoShu" checked> Lo Shu mein Moolank aur Bhagyank bhi jodein</label></div>
   </div><button type="submit" style="max-width:220px">Ank nikalein</button></form>
   <div id="numErr" class="err" role="alert"></div><div id="numOut"></div>
 </div>
@@ -242,6 +251,23 @@
   <button type="button" id="askGo" style="max-width:200px">Poochhein</button>
   <div id="askOut" style="margin-top:10px"></div>
   <details style="margin-top:8px"><summary>Pichhle sawaal</summary><div id="askHist" class="sub"></div></details>
+</div>
+<div class="card" id="blCard" style="margin:16px 24px"><h2>Meri kitaab suchi</h2>
+  <div class="sub" style="margin-bottom:8px">Aapki chuni hui har kitaab aur uski sthiti: library mein hai, uska purana public-domain sanskaran library mein hai, khareedni hai, ya kanooni sthiti saaf nahi. Khareedi hui kitaab neeche library mein upload karke yahan us title se jod dein.</div>
+  <div id="blTotals" class="sub" role="status" aria-live="polite"></div>
+  <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));max-width:640px">
+    <div><label for="blFilter">Suchi mein dhoondhein</label><input id="blFilter" maxlength="100" placeholder="title ya varg…"></div>
+    <div><label for="blStatus">Sthiti</label><select id="blStatus"><option value="">Sab</option><option value="in_library">Library mein hai</option><option value="stand_in">Purana sanskaran library mein</option><option value="available">Jodi ja sakti hai</option><option value="to_buy">Khareedni hai</option><option value="unclear">Kanooni sthiti saaf nahi</option><option value="not_found">Nahi mili</option></select></div>
+  </div>
+  <div id="blList" style="margin-top:8px"></div>
+  <details style="margin-top:8px"><summary>Naya title jodein</summary>
+    <div class="row" style="max-width:640px">
+      <div><label for="blNewCat">Varg</label><input id="blNewCat" maxlength="80"></div>
+      <div><label for="blNewTitle">Title</label><input id="blNewTitle" maxlength="300"></div>
+    </div>
+    <button type="button" class="small" id="blNewGo" style="margin-top:8px">Suchi mein jodein</button>
+    <div id="blNewOut" class="sub" role="status"></div>
+  </details>
 </div>
 <div class="card" id="libCard" style="margin:16px 24px"><h2>Pustakalay — kitaabein aur notes jodein</h2>
   <div class="sub" style="margin-bottom:8px">Ek saath kai files chunein ya yahan kheench kar chhodein. Har file server ke database mein save hoti hai, uska text nikal kar khojne layak banaya jata hai, aur phir aap use AI se process karke claims aur niyam (candidate) nikal sakte hain. Formats: TXT, MD, DOCX, text wali PDF, HTML, CSV, JSON, SRT/VTT; scan wali PDF ke liye OCR chahiye.</div>
@@ -650,6 +676,83 @@
   </div>
 </div></section>
 
+<section class="tab" id="tab-milan" role="tabpanel" aria-labelledby="tabbtn-milan" tabindex="0"><div class="grid2">
+  <div class="stack"><form id="mbForm" class="card" novalidate><h2>Kanya (bride)</h2>
+      <div class="row"><div><label for="mbD">Janm tithi</label><input id="mbD" type="date" required></div>
+      <div><label for="mbT">Janm samay</label><input id="mbT" type="time" step="1" required></div></div>
+      <label for="mbCity">Shehar</label><select id="mbCity" class="cityCopy"><option value="">— custom —</option></select>
+      <div class="row"><div><label for="mbLat">Latitude (N +)</label><input id="mbLat" type="number" step="any" min="-66" max="66" required></div>
+      <div><label for="mbLon">Longitude (E +)</label><input id="mbLon" type="number" step="any" min="-180" max="180" required></div></div>
+      <label for="mbTz">Time zone (IANA)</label><input id="mbTz" value="Asia/Kolkata" maxlength="64">
+      <label for="mbAcc">Janm samay kitna pakka?</label><select id="mbAcc"><option value="exact">Ekdum sahi</option><option value="approximate">Lagbhag (±30 min)</option><option value="unknown">Pata nahi</option></select>
+    </form><form id="mgForm" class="card" novalidate><h2>Var (groom)</h2>
+      <div class="row"><div><label for="mgD">Janm tithi</label><input id="mgD" type="date" required></div>
+      <div><label for="mgT">Janm samay</label><input id="mgT" type="time" step="1" required></div></div>
+      <label for="mgCity">Shehar</label><select id="mgCity" class="cityCopy"><option value="">— custom —</option></select>
+      <div class="row"><div><label for="mgLat">Latitude (N +)</label><input id="mgLat" type="number" step="any" min="-66" max="66" required></div>
+      <div><label for="mgLon">Longitude (E +)</label><input id="mgLon" type="number" step="any" min="-180" max="180" required></div></div>
+      <label for="mgTz">Time zone (IANA)</label><input id="mgTz" value="Asia/Kolkata" maxlength="64">
+      <label for="mgAcc">Janm samay kitna pakka?</label><select id="mgAcc"><option value="exact">Ekdum sahi</option><option value="approximate">Lagbhag (±30 min)</option><option value="unknown">Pata nahi</option></select>
+    </form>
+    <button type="button" id="milanGo">Guna Milan karein</button><div id="milanErr" class="err" role="alert"></div></div>
+  <div class="stack" id="milanOut"><div class="card sub">Dono ki janm details bharein. Ashtakoota Guna Milan dono Chandra (Moon) se 36 ank mein ganit karta hai. Yeh parampara ka hisaab hai, rishte ka faisla nahi.</div></div>
+</div></section>
+<section class="tab" id="tab-vastu" role="tabpanel" aria-labelledby="tabbtn-vastu" tabindex="0"><div class="grid2">
+  <div class="stack"><div class="card"><h2>Vastu Mandala</h2>
+    <div class="sub">Apna naksha 3 × 3 khanon mein sochiye (upar = naksha ka upar). Compass se dekhiye naksha ka upar kis disha mein hai, aur har kamra uske khane mein rakhiye.</div>
+    <label for="vsLayout">Prakaar</label><select id="vsLayout"><option value="residential">Ghar</option><option value="workspace">Office</option><option value="commercial">Dukaan</option></select>
+    <label for="vsBearing">Naksha ka upar kis disha mein (0° = North)</label>
+    <input id="vsBearing" type="range" min="0" max="359" value="0"><div id="vsBearingOut" class="sub" aria-live="polite"></div>
+    <div class="row"><div><label for="vsRoom">Kamra</label><select id="vsRoom"></select></div>
+      <div><label for="vsCell">Khana</label><select id="vsCell"></select></div></div>
+    <button type="button" class="small" id="vsAdd" style="margin-top:8px">Kamra jodein</button>
+    <div id="vsGrid" style="margin-top:10px"></div>
+    <button type="button" id="vsGo">Jaanchein</button><div id="vsErr" class="err" role="alert"></div></div></div>
+  <div class="stack" id="vsOut"></div>
+</div></section>
+<section class="tab" id="tab-lalkitab" role="tabpanel" aria-labelledby="tabbtn-lalkitab" tabindex="0"><div class="grid2">
+  <div class="stack"><form id="lkForm" class="card" novalidate><h2>Lal Kitab kundali</h2>
+      <div class="row"><div><label for="lkD">Janm tithi</label><input id="lkD" type="date" required></div>
+      <div><label for="lkT">Janm samay</label><input id="lkT" type="time" step="1" required></div></div>
+      <label for="lkCity">Shehar</label><select id="lkCity" class="cityCopy"><option value="">— custom —</option></select>
+      <div class="row"><div><label for="lkLat">Latitude (N +)</label><input id="lkLat" type="number" step="any" min="-66" max="66" required></div>
+      <div><label for="lkLon">Longitude (E +)</label><input id="lkLon" type="number" step="any" min="-180" max="180" required></div></div>
+      <label for="lkTz">Time zone (IANA)</label><input id="lkTz" value="Asia/Kolkata" maxlength="64">
+      <label for="lkAcc">Janm samay kitna pakka?</label><select id="lkAcc"><option value="exact">Ekdum sahi</option><option value="approximate">Lagbhag (±30 min)</option><option value="unknown">Pata nahi</option></select>
+    </form><button type="button" id="lkGo">Lal Kitab chart banayein</button>
+    <div id="lkErr" class="err" role="alert"></div></div>
+  <div class="stack" id="lkOut"></div>
+</div></section>
+<section class="tab" id="tab-samudrika" role="tabpanel" aria-labelledby="tabbtn-samudrika" tabindex="0"><div class="grid2">
+  <div class="stack">
+    <div class="card"><h2>Hast Rekha (palm)</h2><div class="sub">Kisi parvat ya rekha par click karein.</div><div id="smPalm"></div></div>
+    <div class="card"><h2>Mukh (face) — Samudrika</h2><div class="sub">Kisi hisse par click karein.</div><div id="smFace"></div></div>
+    <div class="card"><h2>Apni photo (vaikalpik)</h2>
+      <div id="smConsentNote" class="warn" data-no-i18n></div>
+      <label for="smConsent" style="display:inline-block;margin-top:8px"><input type="checkbox" id="smConsent"> Main samajhta/samajhti hoon aur sirf is tab mein preview dekhna chahta/chahti hoon</label>
+      <label for="smPhoto">Photo chunein</label><input id="smPhoto" type="file" accept="image/*" disabled>
+      <div id="smPreview" style="margin-top:8px"></div></div>
+  </div>
+  <div class="stack" id="smOut"><div class="card sub">Palm ya chehre ka koi hissa chunein.</div></div>
+</div></section>
+<section class="tab" id="tab-mann" role="tabpanel" aria-labelledby="tabbtn-mann" tabindex="0"><div class="grid2">
+  <div class="stack"><div class="card"><h2>Big Five (10 sawaal)</h2><div id="mnBoundary" class="warn"></div>
+    <form id="mnForm"></form><label for="mnLabel">Naam / note (vaikalpik)</label><input id="mnLabel" maxlength="100">
+    <button type="button" id="mnGo">Score dekhein aur save karein</button><div id="mnErr" class="err" role="alert"></div></div>
+    <div class="card"><h2>If–Then aadat yojana</h2>
+      <div class="sub">Implementation intention: "Agar [sanket], to main [kaam] karunga/karungi."</div>
+      <label for="hbCue">Agar… (sanket)</label><input id="hbCue" maxlength="200" placeholder="lunch ke baad">
+      <label for="hbAction">To main… (kaam)</label><input id="hbAction" maxlength="200" placeholder="10 minute chalunga">
+      <button type="button" class="small" id="hbAdd" style="margin-top:8px">Yojana jodein</button><div id="hbErr" class="err" role="alert"></div></div></div>
+  <div class="stack"><div id="mnOut"></div><div class="card"><h2>Meri aadatein</h2><div id="hbList" class="sub"></div></div>
+    <div class="card"><h2>Pichhle Big Five nateeje</h2><div id="mnHist" class="sub"></div></div></div>
+</div></section>
+<section class="tab" id="tab-ratna" role="tabpanel" aria-labelledby="tabbtn-ratna" tabindex="0"><div class="grid2" style="grid-template-columns:1fr">
+  <div class="card"><h2>Ratna Shastra aur mineralogy</h2>
+    <label for="rtZero" style="display:inline-block"><input type="checkbox" id="rtZero" checked> Zero-cost upay pehle dikhayein</label>
+    <div id="rtOut"></div></div>
+  <div class="card"><h2>Aapki kitaabon mein ratna</h2><div id="rtBooks" class="sub"></div></div>
+</div></section>
 <section class="tab" id="tab-setup" role="tabpanel" aria-labelledby="tabbtn-setup" tabindex="0"><div class="grid2" style="grid-template-columns:1fr">
   <div class="card"><h2>Setup — kya taiyar hai, kya baaki</h2>
     <div class="sub" style="margin-bottom:8px">Har line abhi ke database aur is computer se jaanchi jaati hai. "Aapka kaam" wali cheezein sirf aap de sakte hain; baaki Claude Code karega.</div>
@@ -854,6 +957,10 @@ function render(k) {
                        : "Lagna rashi, Navamsa lagna aur Chandra nakshatra/pada teeno check-points par same hain.")}));
   }
 
+  const tc = k.birth_time_confidence;
+  if (tc && tc.accuracy !== "exact") out.append(el("div", {class:"warn"}, [el("strong", {textContent:"Janm samay ki sateekta: "}),
+    el("span", {textContent:"Lagna: " + tc.lagna + " · Bhava: " + tc.houses + " · Chandra rashi: " + tc.moon_sign + " · Nakshatra: " + tc.moon_nakshatra + ". "}),
+    el("span", {"data-no-i18n":"", textContent:tc.note})]));
   out.append(el("div", {class:"charts"}, [northChart(k.d1_houses, "D1 — Rashi (Lagna) Kundali"), northChart(k.d9_houses, "D9 — Navamsa")]));
 
   const keys = Object.keys(k.vargas), pick = el("select", {id:"vargaPick", style:"max-width:340px"});
@@ -874,10 +981,19 @@ function render(k) {
 
   const rows = [["Lagna", k.lagna.rashi, k.lagna.degree_in_rashi, k.lagna.nakshatra.name, k.lagna.nakshatra.pada, 1, k.lagna.navamsa_rashi, "", ""]]
     .concat(k.grahas.map(g => [g.name, g.rashi, g.degree_in_rashi, g.nakshatra.name, g.nakshatra.pada, g.house, g.navamsa_rashi,
-      g.retrograde === true ? "Vakri (R)" : "", g.dignity || ""]));
+      g.retrograde === true ? "Vakri (R)" : "", [g.dignity, g.sign_lord_relation && g.sign_lord_relation !== "own" ? "rashi-swami se " + g.sign_lord_relation : ""].filter(Boolean).join(" · ")]));
   out.append(el("div", {class:"card"}, [el("h2", {textContent:"Graha sthiti (sidereal)"}),
     table(["Graha", "Rashi", "Ansh", "Nakshatra", "Pada", "Bhava", "Navamsa", "Gati", "Rashi-level dignity"], rows)]));
 
+  const md = k.mangal_dosha, mdf = md.mangala_house_from, mdYes = c => Object.entries(md.present[c]).filter(x => x[1]).map(x => x[0]);
+  out.append(el("div", {class:"card"}, [el("h2", {}, ["Mangal Dosha ", el("span", {class:"tag", textContent:md.category})]),
+    table(["Kahan se gina", "Mangala ka bhava", "1,4,7,8,12 (North)", "1,2,4,7,8,12 (South)"], ["lagna", "chandra", "shukra"].map(r =>
+      [r === "lagna" ? "Lagna" : r === "chandra" ? "Chandra" : "Shukra", mdf[r], md.present.north[r] ? "Haan" : "Nahi", md.present.south[r] ? "Haan" : "Nahi"])),
+    el("div", {class:"sub", style:"margin-top:6px", "data-no-i18n":"", textContent:md.note})]));
+  const eb = k.equal_bhava;
+  out.append(el("details", {class:"card"}, [el("summary", {textContent:"Equal Bhava (Lagna ansh = 1st bhava ka madhya)"}),
+    table(["Bhava", "Shuru", "Madhya", "Ant", "Graha"], eb.bhavas.map(b => [b.bhava, b.start, b.madhya, b.end, b.grahas.join(", ")])),
+    el("div", {class:"sub", textContent:eb.differs_from_whole_sign.length ? "Whole-sign se alag bhava mein: " + eb.differs_from_whole_sign.join(", ") : "Sab graha whole-sign jaise hi bhava mein."})]));
   const gd = k.graha_drishti;
   out.append(el("div", {class:"card"}, [el("h2", {textContent:"Graha drishti (D1)"}),
     table(["Graha", "Kahan se", "Kis rashi par (ginti)", "Bhava", "Wahan baithe graha"], gd.table.flatMap(r => r.aspects.map(a =>
@@ -938,7 +1054,7 @@ function birthBody() {
   let t = $("t").value; if (t.length === 5) t += ":00";
   const b = {birth_date:$("d").value, birth_time:t, timezone:$("tz").value.trim(),
     latitude:Number($("lat").value), longitude:Number($("lon").value), ayanamsha:$("ay").value,
-    node_type:$("node").value, birth_time_uncertainty_minutes:Number($("unc").value || 0)};
+    node_type:$("node").value, birth_time_uncertainty_minutes:Number($("unc").value || 0), birth_time_accuracy:$("acc").value};
   if ($("fold").value !== "") b.fold = Number($("fold").value);
   return b;
 }
@@ -1734,7 +1850,7 @@ $("numForm").addEventListener("submit", async e => {
   e.preventDefault(); $("numErr").textContent = ""; $("numOut").replaceChildren();
   const body = {system:$("numSystem").value};
   if ($("numName").value.trim()) body.name = $("numName").value.trim();
-  if ($("numDate").value) body.birth_date = $("numDate").value;
+  if ($("numDate").value) { body.birth_date = $("numDate").value; body.lo_shu_add_moolank_bhagyank = $("numLoShu").checked; }
   try {
     const r = await api("/api/v1/numerology", post(body)), rows = [], chain = x => x.reduction_steps.join(" → ");
     if (r.name) {
@@ -1744,6 +1860,14 @@ $("numForm").addEventListener("submit", async e => {
     }
     if (r.birth) rows.push(["Moolank (din)", r.birth.date, chain(r.birth.day_number)], ["Bhagyank (poori tithi)", r.birth.date, chain(r.birth.full_date_number)]);
     $("numOut").append(table(["Kya", "Kis se", "Jod → ek ank tak"], rows), el("div", {class:"sub", style:"margin-top:8px", textContent:r.evidence_note}));
+    if (r.lo_shu) {
+      const ls = r.lo_shu, grid = el("div", {style:"display:grid;grid-template-columns:repeat(3,64px);gap:4px;margin:8px 0"});
+      for (const row of ls.grid) for (const c of row) grid.append(el("div", {style:"border:1px solid var(--line);border-radius:6px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;" + (c.count ? "" : "opacity:.45"),
+        title:c.number + " × " + c.count}, [el("strong", {textContent:c.count ? String(c.number).repeat(c.count) : "–"}), el("span", {class:"sub", textContent:"(" + c.number + ")"})]));
+      $("numOut").append(el("div", {class:"card", style:"margin-top:10px"}, [el("h2", {textContent:"Lo Shu grid"}), grid,
+        el("div", {class:"sub", textContent:"Tithi ke ank: " + ls.digits_from_date.join(" ") + (ls.added_numbers.length ? " · jode gaye (Moolank, Bhagyank): " + ls.added_numbers.join(", ") : "") + " · gayab: " + (ls.missing.join(", ") || "—")}),
+        table(["Plane", "Ank", "Haal"], ls.planes.map(pl => [pl.name, pl.numbers.join("-"), pl.complete ? "poora" : pl.empty ? "khaali" : "aadha (" + pl.present.join(",") + ")"]))]));
+    }
   } catch (ex) { $("numErr").textContent = "Error: " + ex.message; }
 });
 
@@ -1952,6 +2076,284 @@ $("setupTest").addEventListener("click", async () => {
 $("setupLicenceSave").addEventListener("click", async () => {
   const c = document.querySelector("input[name=setupLic]:checked"); if (!c) return;
   setupCall("PUT", "/api/v1/setup/licence", {choice:c.value}, "setupLicenceOut", "Darj hua.");
+});
+
+// ---- Vidya tabs: Milan, Vastu, Lal Kitab, Samudrika, Mann, Ratna
+function vdCities() {
+  for (const sel of document.querySelectorAll(".cityCopy")) {
+    if (sel.options.length > 1) continue;
+    for (const o of [...$("city").options].slice(1)) sel.append(el("option", {value:o.value, textContent:o.textContent}));
+    const pre = sel.id.slice(0, -4);
+    sel.addEventListener("change", () => { if (!sel.value) return; const [a, b] = sel.value.split(","); $(pre + "Lat").value = a; $(pre + "Lon").value = b; });
+  }
+}
+function vdBirth(pre) {
+  let t = $(pre + "T").value; if (t.length === 5) t += ":00";
+  if (!$(pre + "D").value || !t || $(pre + "Lat").value === "" || $(pre + "Lon").value === "") throw new Error("Janm tithi, samay aur jagah bharein");
+  return {birth_date:$(pre + "D").value, birth_time:t, timezone:$(pre + "Tz").value.trim() || "Asia/Kolkata", latitude:Number($(pre + "Lat").value),
+    longitude:Number($(pre + "Lon").value), ayanamsha:"lahiri", node_type:"mean", birth_time_accuracy:$(pre + "Acc").value};
+}
+async function vdBooks(box, params) {
+  box.replaceChildren(el("div", {class:"sub", textContent:"Aapki kitaabon mein dhoondh rahe hain…"}));
+  try {
+    const r = await api("/api/v1/knowledge/topic?" + new URLSearchParams(params));
+    box.replaceChildren(el("h2", {textContent:"Aapki kitaabon se"}));
+    if (!r.results.length) { box.append(el("div", {class:"sub", textContent:"Library mein is par abhi kuch nahi mila. Knowledge Studio mein kitaab jodein."})); return; }
+    for (const h of r.results) box.append(el("div", {class:"hit"}, [el("div", {class:"meta", "data-no-i18n":"", textContent:h.title + " — " + h.locator}),
+      el("div", {"data-no-i18n":"", style:"white-space:pre-wrap", textContent:h.body.slice(0, 600)})]));
+    box.append(el("div", {class:"sub", textContent:"Yeh aapki kitaabon ke uddharan hain, salah nahi."}));
+  } catch (ex) { box.replaceChildren(el("div", {class:"err", textContent:"Error: " + ex.message})); }
+}
+function vdMeter(score, max) {
+  const m = el("meter", {min:0, max, value:score, style:"width:120px"}); m.setAttribute("aria-label", score + " / " + max); return m;
+}
+
+// Milan
+$("milanGo").addEventListener("click", async () => {
+  $("milanErr").textContent = "";
+  try {
+    const r = await api("/api/v1/matching", post({bride:vdBirth("mb"), groom:vdBirth("mg")})), box = $("milanOut");
+    box.replaceChildren(el("div", {class:"card"}, [el("h2", {}, ["Ashtakoota Guna Milan: " + r.total + " / 36 ", el("span", {class:"tag", textContent:r.category})]),
+      vdMeter(r.total, 36), el("div", {class:"sub", "data-no-i18n":"", textContent:r.band}),
+      table(["Koota", "Ank", "", "Vivaran", "Kya dekhta hai"], r.kootas.map(k => [k.koota, k.score + " / " + k.max, vdMeter(k.score, k.max),
+        el("span", {"data-no-i18n":"", textContent:k.detail}), el("span", {"data-no-i18n":"", textContent:k.looks_at})])),
+      el("div", {class:"sub", textContent:r.doshas.length ? "Dosha: " + r.doshas.join(", ") + " (rad hone ke niyam yahan nahi jaanche gaye)" : "Nadi aur Bhakoot dosha nahi."})]),
+      el("div", {class:"card"}, [el("h2", {textContent:"Baat karne ke vishay"}), el("ul", {class:"plain"}, r.kootas.map(k => el("li", {}, [el("strong", {textContent:k.koota + ": "}), el("span", {"data-no-i18n":"", textContent:k.talk_about})])))]),
+      el("div", {class:"card"}, [el("h2", {textContent:"Dono ki janm details"}),
+        table(["", "Rashi", "Nakshatra", "Gana", "Nadi", "Yoni", "Mangal Dosha (Lagna se, North)"], [["Kanya", r.bride, r.mangal_dosha.bride], ["Var", r.groom, r.mangal_dosha.groom]].map(([n, m, d]) =>
+          [n, m.rashi, m.nakshatra + " " + m.pada, m.gana, m.nadi, m.yoni, d.present.north.lagna ? "Haan" : "Nahi"]))]),
+      el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary}));
+  } catch (ex) { $("milanErr").textContent = "Error: " + ex.message; }
+});
+
+// Vastu
+const VS = {rooms:[], cat:null};
+const VS_DIR = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+function vsDir(cell, bearing) {
+  const [r, c] = cell.split(",").map(Number); if (r === 1 && c === 1) return "C";
+  const a = (Math.atan2(c - 1, 1 - r) * 180 / Math.PI + bearing + 360) % 360; return VS_DIR[Math.floor(((a + 22.5) % 360) / 45)];
+}
+async function vsLoad() {
+  if (!VS.cat) VS.cat = await api("/api/v1/vastu/catalogue");
+  $("vsRoom").replaceChildren(...VS.cat.layouts[$("vsLayout").value].map(r => el("option", {value:r, textContent:r.replaceAll("_", " ")})));
+  if (!$("vsCell").options.length) for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) $("vsCell").append(el("option", {value:r + "," + c, textContent:["Upar", "Beech", "Neeche"][r] + "-" + ["baayen", "beech", "daayen"][c]}));
+  vsDraw();
+}
+function vsDraw() {
+  const b = Number($("vsBearing").value); $("vsBearingOut").textContent = b + "° — naksha ka upar " + vsDir("0,1", b) + " ki taraf";
+  const g = el("div", {style:"display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:360px"});
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const cell = r + "," + c, here = VS.rooms.filter(x => x.cell === cell);
+    g.append(el("div", {style:"border:1px solid var(--line);border-radius:6px;min-height:64px;padding:4px;font-size:.8rem" + (cell === "1,1" ? ";background:var(--warn-bg)" : "")}, [
+      el("strong", {textContent:vsDir(cell, b) === "C" ? "Brahmasthan" : vsDir(cell, b)}),
+      ...here.map(x => el("div", {}, [el("span", {textContent:x.room.replaceAll("_", " ") + " "}), btn("×", "danger", () => { VS.rooms.splice(VS.rooms.indexOf(x), 1); vsDraw(); })]))]));
+  }
+  $("vsGrid").replaceChildren(g);
+}
+$("vsLayout").addEventListener("change", () => { VS.rooms = []; vsLoad(); });
+$("vsBearing").addEventListener("input", vsDraw);
+$("vsAdd").addEventListener("click", () => { VS.rooms.push({room:$("vsRoom").value, cell:$("vsCell").value}); vsDraw(); });
+$("vsGo").addEventListener("click", async () => {
+  $("vsErr").textContent = "";
+  if (!VS.rooms.length) { $("vsErr").textContent = "Kam se kam ek kamra jodein"; return; }
+  try {
+    const r = await api("/api/v1/vastu/evaluate", post({layout:$("vsLayout").value, bearing:Number($("vsBearing").value), rooms:VS.rooms}));
+    const books = el("div", {class:"card"});
+    $("vsOut").replaceChildren(el("div", {class:"card"}, [el("h2", {}, ["Vastu score: " + r.score + " / " + r.max_score + " (" + r.percent + "%) ", el("span", {class:"tag", textContent:r.category})]),
+      vdMeter(r.score, r.max_score),
+      table(["Kamra", "Disha", "Faisla", "Bina todphod ke upay", "Vyavaharik"], r.rooms.map(x => [x.room.replaceAll("_", " "), x.direction,
+        el("span", {style:"color:" + (x.points === 2 ? "var(--good)" : x.points === 1 ? "var(--warn-ink)" : "var(--err)"), textContent:x.verdict}),
+        el("span", {"data-no-i18n":"", textContent:x.no_demolition_remedies.join(" ") || "—"}), el("span", {"data-no-i18n":"", textContent:x.practical || "—"})])),
+      el("div", {class:"sub", "data-no-i18n":"", textContent:r.brahmasthan.note})]),
+      el("div", {class:"card"}, [el("h2", {textContent:"Pancha Tattva"}), table(["Tattva", "Disha", "Wahan ke kamre"], Object.entries(r.pancha_tattva).map(([t, v]) => [t, v.zones.join(", "), v.rooms.join(", ") || "—"])),
+        el("ul", {class:"plain"}, r.daylight_airflow.map(x => el("li", {"data-no-i18n":"", textContent:x})))]),
+      el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary}), books);
+    vdBooks(books, {q:"house building directions", subject:"vastu"});
+  } catch (ex) { $("vsErr").textContent = "Error: " + ex.message; }
+});
+
+// Lal Kitab
+$("lkGo").addEventListener("click", async () => {
+  $("lkErr").textContent = "";
+  try {
+    const r = await api("/api/v1/lal-kitab", post(vdBirth("lk"))), grid = el("div", {style:"display:grid;grid-template-columns:repeat(4,1fr);gap:4px"});
+    for (const h of r.houses) grid.append(el("div", {style:"border:1px solid var(--line);border-radius:6px;padding:6px;min-height:58px;font-size:.85rem"}, [
+      el("strong", {textContent:h.house + " "}), el("span", {class:"sub", textContent:h.sign}), el("div", {textContent:h.grahas.join(" ")})]));
+    const books = el("div", {class:"card"});
+    $("lkOut").replaceChildren(el("div", {class:"card"}, [el("h2", {}, ["Lal Kitab chart (Mesha = 1st ghar) ", el("span", {class:"tag", textContent:r.category})]),
+      grid, el("div", {class:"sub", textContent:"Lagna: " + r.lagna.rashi + " (is chart mein ghar " + r.lagna.house_in_lal_kitab_chart + ")"})]),
+      el("div", {class:"card"}, [el("h2", {textContent:"Graha aur pakka ghar"}),
+        table(["Graha", "Ghar", "Pakka ghar", "Pakke ghar mein?", "Karaka (sanket)"], r.grahas.map(g => [g.graha, g.house, g.pakka_ghar.join(", "), g.in_pakka_ghar ? "Haan" : "Nahi", el("span", {"data-no-i18n":"", textContent:g.signifies})])),
+        el("div", {class:"sub", "data-no-i18n":"", textContent:r.pakka_ghar_note})]),
+      el("div", {class:"card"}, [el("h2", {textContent:"Rozana ki muft aadatein"}), el("div", {class:"warn", "data-no-i18n":"", textContent:r.habits_note}),
+        el("ul", {class:"plain"}, r.grahas.map(g => el("li", {}, [el("strong", {textContent:g.graha + ": "}), el("span", {"data-no-i18n":"", textContent:g.everyday_habits.join(" · ")})])))]),
+      el("div", {class:"warn", "data-no-i18n":"", textContent:r.not_reproduced}), books);
+    vdBooks(books, {q:r.grahas.map(g => g.graha + " " + g.house).slice(0, 3).join(" ") + " ghar upay", subject:"lal_kitab"});
+  } catch (ex) { $("lkErr").textContent = "Error: " + ex.message; }
+});
+
+// Samudrika: palm and face
+const SM = {zones:null};
+const SVGN = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs) { const e = document.createElementNS(SVGN, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
+async function smLoad() {
+  if (SM.zones) return;
+  SM.zones = await api("/api/v1/samudrika/zones");
+  $("smConsentNote").textContent = SM.zones.photo_note;
+  const palm = svgEl("svg", {viewBox:"0 0 240 320", width:"240", height:"320", role:"img", "aria-label":"Palm diagram"});
+  palm.append(svgEl("path", {d:"M50 300 Q30 220 40 160 L44 60 Q50 40 62 60 L66 120 L78 30 Q90 15 98 32 L104 110 L116 26 Q128 12 136 30 L138 112 L150 50 Q162 36 170 56 L172 140 Q200 120 214 140 Q190 190 180 300 Z", fill:"none", stroke:"currentColor", "stroke-width":"2"}));
+  for (const z of SM.zones.palm) {
+    const shape = z.kind === "line" ? svgEl("path", {d:z.path, fill:"none", stroke:"var(--accent)", "stroke-width":"5", "stroke-linecap":"round", tabindex:"0", style:"cursor:pointer"})
+      : svgEl("circle", {cx:z.x, cy:z.y, r:"13", fill:"var(--accent)", "fill-opacity":"0.25", stroke:"var(--accent)", tabindex:"0", style:"cursor:pointer"});
+    shape.append(svgEl("title", {})); shape.firstChild.textContent = z.name;
+    const pick = () => smShow(z, SM.zones.palm_boundary, {q:z.search, subject:z.subject});
+    shape.addEventListener("click", pick); shape.addEventListener("keydown", e => { if (e.key === "Enter") pick(); });
+    palm.append(shape);
+  }
+  $("smPalm").replaceChildren(palm);
+  const face = svgEl("svg", {viewBox:"0 0 240 280", width:"240", height:"280", role:"img", "aria-label":"Face diagram"});
+  face.append(svgEl("ellipse", {cx:"120", cy:"140", rx:"80", ry:"110", fill:"none", stroke:"currentColor", "stroke-width":"2"}),
+    svgEl("path", {d:"M80 112 Q95 104 110 112 M130 112 Q145 104 160 112", fill:"none", stroke:"currentColor"}),
+    svgEl("path", {d:"M120 118 L112 165 L128 165", fill:"none", stroke:"currentColor"}), svgEl("path", {d:"M100 195 Q120 205 140 195", fill:"none", stroke:"currentColor"}));
+  for (const z of SM.zones.face) {
+    const c = svgEl("circle", {cx:z.x, cy:z.y, r:"16", fill:"var(--accent)", "fill-opacity":"0.22", stroke:"var(--accent)", tabindex:"0", style:"cursor:pointer"});
+    c.append(svgEl("title", {})); c.firstChild.textContent = z.name;
+    const pick = () => smShow(z, SM.zones.face_boundary, {q:z.search, title:z.title});
+    c.addEventListener("click", pick); c.addEventListener("keydown", e => { if (e.key === "Enter") pick(); });
+    face.append(c);
+  }
+  $("smFace").replaceChildren(face);
+}
+function smShow(z, boundary, query) {
+  const books = el("div", {class:"card"});
+  $("smOut").replaceChildren(el("div", {class:"card"}, [el("h2", {"data-no-i18n":"", textContent:z.name}), el("div", {"data-no-i18n":"", textContent:z.tradition})]),
+    el("div", {class:"warn", "data-no-i18n":"", textContent:boundary}), books);
+  vdBooks(books, query);
+}
+$("smConsent").addEventListener("change", () => { $("smPhoto").disabled = !$("smConsent").checked; if (!$("smConsent").checked) { $("smPhoto").value = ""; $("smPreview").replaceChildren(); } });
+$("smPhoto").addEventListener("change", () => {
+  const f = $("smPhoto").files[0]; $("smPreview").replaceChildren(); if (!f || !$("smConsent").checked) return;
+  const url = URL.createObjectURL(f), img = el("img", {src:url, alt:"Aapki photo (sirf yahin)", style:"max-width:100%;border-radius:8px"});
+  img.addEventListener("load", () => URL.revokeObjectURL(url));
+  $("smPreview").append(img, btn("Photo hatayein", "danger", () => { $("smPhoto").value = ""; $("smPreview").replaceChildren(); }));
+});
+
+// Mann: Big Five and habits
+const MN = {items:null};
+async function mnLoad() {
+  if (!MN.items) {
+    MN.items = await api("/api/v1/psychology/big-five/items"); $("mnBoundary").textContent = MN.items.boundary;
+    $("mnForm").replaceChildren(...MN.items.items.map((it, n) => el("fieldset", {style:"border:1px solid var(--line);border-radius:6px;margin:6px 0"}, [
+      el("legend", {class:"sub", "data-no-i18n":"", textContent:(n + 1) + ". I… " + it.text}),
+      ...Object.entries(MN.items.scale).map(([v, t]) => el("label", {style:"display:inline-block;margin-right:10px", "data-no-i18n":""}, [el("input", {type:"radio", name:"mn_" + it.id, value:v}), v + " " + t]))])));
+  }
+  await Promise.all([mnHist(), hbLoad()]);
+}
+function mnBars(scores) {
+  return el("div", {}, Object.entries(scores).map(([t, v]) => el("div", {style:"margin:6px 0"}, [el("div", {}, [el("strong", {textContent:t + " "}), el("span", {class:"sub", textContent:v.mean + " / 5"})]),
+    el("meter", {min:0, max:100, value:v.percent_of_scale, style:"width:100%"}), el("div", {class:"sub", "data-no-i18n":"", textContent:v.describes + ". Idea: " + v.habit_idea})])));
+}
+$("mnGo").addEventListener("click", async () => {
+  $("mnErr").textContent = ""; const answers = {};
+  for (const it of MN.items.items) { const c = document.querySelector('input[name="mn_' + it.id + '"]:checked'); if (c) answers[it.id] = Number(c.value); }
+  if (Object.keys(answers).length < MN.items.items.length) { $("mnErr").textContent = "Sabhi 10 sawaalon ka jawab dein"; return; }
+  try { const r = await api("/api/v1/psychology/big-five", post({answers, label:$("mnLabel").value}));
+    $("mnOut").replaceChildren(el("div", {class:"card"}, [el("h2", {textContent:"Aapke Big Five score"}), mnBars(r.scores), el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary})])); mnHist();
+  } catch (ex) { $("mnErr").textContent = "Error: " + ex.message; }
+});
+async function mnHist() {
+  const h = await api("/api/v1/psychology/big-five");
+  $("mnHist").replaceChildren(...(h.length ? h.map(x => el("div", {class:"hit"}, [el("div", {class:"meta", textContent:x.created_at.slice(0, 16).replace("T", " ") + (x.label ? " · " + x.label : "")}),
+    el("div", {textContent:Object.entries(x.scores).map(([t, v]) => t[0] + " " + v.mean).join(" · ")}),
+    btn("Hatayein", "danger", async () => { await api("/api/v1/psychology/big-five/" + x.id, {method:"DELETE"}); mnHist(); })])) : [el("div", {textContent:"Abhi koi nateeja nahi."})]));
+}
+async function hbLoad() {
+  const plans = await api("/api/v1/psychology/habits"), today = new Date().toISOString().slice(0, 10);
+  $("hbList").replaceChildren(...(plans.length ? plans.map(p => {
+    const note = el("input", {maxLength:1000, placeholder:"Aaj kaisa raha? (vaikalpik)"});
+    const mark = done => api("/api/v1/psychology/habits/" + p.id + "/log", post({day:today, done, reflection:note.value})).then(hbLoad).catch(ex => alert(ex.message));
+    return el("div", {class:"hit" + (p.active ? "" : " sub")}, [el("strong", {"data-no-i18n":"", textContent:p.sentence}),
+      el("div", {class:"meta", textContent:"Lagatar: " + p.streak_days + " din · pichhle 30 din mein: " + p.done_last_30_days + " baar"}),
+      ...(p.logs.length && p.logs[0].reflection ? [el("div", {class:"meta", "data-no-i18n":"", textContent:p.logs[0].day + ": " + p.logs[0].reflection})] : []),
+      note, el("div", {style:"margin-top:4px"}, [btn("Aaj kiya", "", () => mark(true)), btn("Aaj nahi hua", "ghost", () => mark(false)),
+        btn(p.active ? "Rokein" : "Phir shuru", "ghost", () => api("/api/v1/psychology/habits/" + p.id, {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify({active:!p.active})}).then(hbLoad)),
+        btn("Hatayein", "danger", () => confirm("Yeh yojana aur uske log hatayein?") && api("/api/v1/psychology/habits/" + p.id, {method:"DELETE"}).then(hbLoad))])]);
+  }) : [el("div", {textContent:"Abhi koi yojana nahi."})]));
+}
+$("hbAdd").addEventListener("click", async () => {
+  $("hbErr").textContent = "";
+  try { await api("/api/v1/psychology/habits", post({cue:$("hbCue").value, action:$("hbAction").value})); $("hbCue").value = ""; $("hbAction").value = ""; hbLoad(); }
+  catch (ex) { $("hbErr").textContent = "Error: " + ex.message; }
+});
+
+// Ratna
+async function rtLoad() {
+  const r = await api("/api/v1/ratna?zero_cost_first=" + $("rtZero").checked), zero = $("rtZero").checked;
+  const rows = r.gems.map(g => zero ? [g.graha, el("span", {"data-no-i18n":"", textContent:g.zero_cost_practices.join(" · ")}), g.gem, g.mineral + " (" + g.formula + ")", g.mohs]
+    : [g.graha, g.gem, g.mineral + " (" + g.formula + ")", g.mohs, g.refractive_index, g.specific_gravity, el("span", {"data-no-i18n":"", textContent:g.common_treatments})]);
+  $("rtOut").replaceChildren(el("div", {class:"sub", "data-no-i18n":"", textContent:zero ? r.zero_cost_note : r.science_note}),
+    table(zero ? ["Graha", "Zero-cost upay", "Ratna", "Khanij (formula)", "Mohs"] : ["Graha", "Ratna", "Khanij (formula)", "Mohs", "Refractive index", "Specific gravity", "Aam treatment"], rows),
+    el("div", {class:"warn", "data-no-i18n":"", textContent:r.buying_note}));
+  vdBooks($("rtBooks"), {q:"precious stones gems ruby pearl", subject:"gemology"});
+}
+$("rtZero").addEventListener("change", rtLoad);
+
+// ---- The owner's book list
+const BL = {data:null, sources:[], open:new Set()};
+const BL_STATE = {in_library:"Library mein hai", stand_in:"Purana sanskaran library mein", available:"Jodi ja sakti hai", to_buy:"Khareedni hai", unclear:"Kanooni sthiti saaf nahi", not_found:"Nahi mili"};
+const BL_COLOR = {in_library:"var(--good)", stand_in:"var(--good)", available:"var(--accent)", to_buy:"var(--warn-ink)", unclear:"var(--muted)", not_found:"var(--muted)"};
+async function blLoad() {
+  const [list, srcs] = await Promise.all([api("/api/v1/book-list"), api("/api/v1/sources")]);
+  BL.data = list; BL.sources = srcs; blRender();
+}
+function blRender() {
+  const d = BL.data, box = $("blList"); if (!d) return;
+  const t = d.totals;
+  $("blTotals").textContent = d.titles ? d.titles + " titles · " + (t.in_library + t.stand_in) + " library mein (" + t.stand_in + " purane sanskaran ke roop mein) · " + t.to_buy + " khareedni hain · " + t.available + " jodi ja sakti hain · " + (t.unclear + t.not_found) + " saaf nahi ya nahi mili" : "Suchi abhi khaali hai.";
+  const needle = $("blFilter").value.trim().toLowerCase(), want = $("blStatus").value;
+  box.replaceChildren();
+  for (const cat of d.categories) {
+    const items = cat.items.filter(i => (!want || i.status === want) && (!needle || (i.title + " " + cat.name + " " + i.note).toLowerCase().includes(needle)));
+    if (!items.length) continue;
+    const have = cat.counts.in_library + cat.counts.stand_in;
+    const det = el("details", {}, [el("summary", {}, [el("strong", {"data-no-i18n":"", textContent:cat.name}), document.createTextNode(" — "), el("span", {textContent:have + " / " + cat.items.length + " library mein"})])]);
+    det.open = BL.open.has(cat.name) || !!needle || !!want;
+    det.addEventListener("toggle", () => det.open ? BL.open.add(cat.name) : BL.open.delete(cat.name));
+    for (const i of items) det.append(blRow(i));
+    box.append(det);
+  }
+  if (!box.children.length && d.titles) box.append(el("div", {class:"sub", textContent:"Is filter se koi title nahi mila."}));
+}
+function blRow(i) {
+  const tag = el("span", {class:"tag", style:"border-color:" + BL_COLOR[i.status] + ";color:" + BL_COLOR[i.status], textContent:BL_STATE[i.status]});
+  const acts = el("div", {style:"margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"});
+  if (i.sources.length) acts.append(btn("Is kitaab se poochhein", "ghost", () => bhAsk(i.sources[0].id)));
+  if (i.status !== "in_library") acts.append(btn("Book Hunter mein dhoondhein", "ghost", () => { $("bhQ").value = i.title; $("bhCard").scrollIntoView({behavior:"smooth"}); if (!$("bhForm").hidden) $("bhForm").requestSubmit(); }));
+  const st = el("select", {}, Object.entries(BL_STATE).map(([v, text]) => el("option", {value:v, textContent:text}))); st.value = i.recorded_status;
+  const note = el("textarea", {rows:2, maxLength:1000, value:i.note}), buy = el("input", {maxLength:200, value:i.buy_from});
+  const pick = el("select", {}, [el("option", {value:"", textContent:"Library ki kitaab chunein"}), ...BL.sources.filter(x => !i.sources.some(y => y.id === x.id)).map(x => el("option", {value:x.id, textContent:x.title}))]);
+  const out = el("div", {class:"sub", role:"status"});
+  const save = async body => { try { await api("/api/v1/book-list/items/" + i.id, {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)}); await blLoad(); } catch (ex) { out.textContent = "Error: " + ex.message; } };
+  const linked = el("div", {}, i.sources.map(x => el("div", {}, [el("span", {"data-no-i18n":"", textContent:x.title + " "}), btn("Jod hatayein", "danger", () => save({source_ids:i.sources.filter(y => y.id !== x.id).map(y => y.id)}))])));
+  const edit = el("details", {}, [el("summary", {textContent:"Badlein"}),
+    el("label", {textContent:"Sthiti"}), st, el("label", {textContent:"Note"}), note, el("label", {textContent:"Kahan se khareedein"}), buy,
+    el("div", {style:"margin-top:6px"}, [btn("Save karein", "", () => save({status:st.value, note:note.value, buy_from:buy.value})),
+      btn("Suchi se hatayein", "danger", async () => { if (!confirm("Yeh title suchi se hatega; library ki kitaab nahi hategi. Hatayein?")) return; try { await api("/api/v1/book-list/items/" + i.id, {method:"DELETE"}); await blLoad(); } catch (ex) { out.textContent = "Error: " + ex.message; } })]),
+    el("label", {textContent:"Library ki kitaabein jo is title ko poora karti hain"}), linked,
+    el("div", {style:"display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px"}, [pick, btn("Is title se jodein", "ghost", () => { if (pick.value) save({source_ids:[...i.sources.map(y => y.id), pick.value]}); })]), out]);
+  return el("div", {class:"hit"}, [el("div", {}, [tag, " ", el("strong", {"data-no-i18n":"", textContent:i.title})]),
+    ...(i.note ? [el("div", {class:"meta", "data-no-i18n":"", textContent:i.note})] : []),
+    ...(i.buy_from && i.status === "to_buy" ? [el("div", {class:"meta"}, [document.createTextNode("Kahan se khareedein: "), el("span", {"data-no-i18n":"", textContent:i.buy_from})])] : []),
+    acts, edit]);
+}
+let blFilterT = null;
+$("blFilter").addEventListener("input", () => { clearTimeout(blFilterT); blFilterT = setTimeout(blRender, 200); });
+$("blStatus").addEventListener("change", blRender);
+$("blNewGo").addEventListener("click", async () => {
+  const category = $("blNewCat").value.trim(), title = $("blNewTitle").value.trim();
+  if (!category || !title) { $("blNewOut").textContent = "Varg aur title dono likhein"; return; }
+  try { await api("/api/v1/book-list/items", post({category, title})); $("blNewTitle").value = ""; $("blNewOut").textContent = "Jud gaya."; BL.open.add(category); await blLoad(); }
+  catch (ex) { $("blNewOut").textContent = "Error: " + ex.message; }
 });
 
 // ---- Book Hunter
@@ -2259,7 +2661,7 @@ async function libAcceptAll(b, kinds) {
   catch (ex) { alert("Error: " + ex.message); }
 }
 
-const LOADERS = {setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
+const LOADERS = {milan:async () => vdCities(), lalkitab:async () => vdCities(), vastu:vsLoad, samudrika:smLoad, mann:mnLoad, ratna:rtLoad, setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), blLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
 const tabButtons = [...document.querySelectorAll("nav button[role=tab]")];
 function selectTab(b, focus) {
   for (const x of tabButtons) { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; }
@@ -2375,6 +2777,19 @@ function panchangCard(p) {
   if (p.hora) card.append(el("details", {style:"margin-top:8px"}, [el("summary", {textContent:"Hora (24)"}),
     table(["#", "Din/Raat", "Swami", "Shuru", "Ant"], p.hora.map(h => [h.number + (h.contains_requested_time ? " ◀" : ""), h.part === "day" ? "Din" : "Raat", h.lord, hhmm(h.start), hhmm(h.end)])),
     el("div", {class:"sub", textContent:p.hora_note})]));
+  const tw = p.time_windows;
+  if (tw) {
+    const span = w => hhmm(w.start).slice(11) + "–" + hhmm(w.end).slice(11) + (w.contains_requested_time ? " ◀" : "");
+    card.append(el("h2", {textContent:"Din ke samay-khand", style:"margin-top:12px"}),
+      table(["Khand", "Samay", "Parampara"], [["Suryoday / Madhyahna / Suryast", hhmm(p.sunrise).slice(11) + " / " + hhmm(p.solar_noon).slice(11) + " / " + hhmm(p.sunset).slice(11), ""],
+        ["Rahu Kalam", span(tw.rahu_kalam), "tyagein"], ["Yamaganda", span(tw.yamaganda), "tyagein"], ["Gulika Kalam", span(tw.gulika_kalam), "—"],
+        ["Abhijit Muhurta", span(tw.abhijit_muhurta), tw.abhijit_muhurta.wednesday ? "shubh (Budhvar ko kai panchang nahi lete)" : "shubh"]]),
+      el("details", {}, [el("summary", {textContent:"Choghadiya (din 8 + raat 8)"}),
+        table(["Din/Raat", "Choghadiya", "Swami", "Samay", "Parampara"], tw.choghadiya.map(c => [c.period === "day" ? "Din" : "Raat",
+          el("span", {style:"color:" + (c.quality === "good" ? "var(--good)" : c.quality === "avoid" ? "var(--err)" : "var(--muted)"), textContent:c.name}),
+          c.lord, span(c), c.quality === "good" ? "shubh" : c.quality === "avoid" ? "tyagein" : "madhyam"]))]),
+      el("div", {class:"sub", "data-no-i18n":"", textContent:tw.notes.boundary}));
+  }
   const charts = $("out").querySelector(".charts");
   charts ? charts.before(card) : $("out").append(card);
 }

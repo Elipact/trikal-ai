@@ -756,7 +756,7 @@ def test_migration_on_an_existing_v17_database(tmp_path, monkeypatch):
     conn.commit()
     conn.close()
     monkeypatch.setattr(db, "_available", real)
-    assert db.migrate(path) == 19
+    assert db.migrate(path) == 21
     assert (tmp_path / "old.sqlite3.bak-v17").exists()
     conn = db.connect(path)
     assert knowledge.search(conn, owner, "Shukra")[0]["title"] == "Old fictional book"
@@ -866,7 +866,7 @@ def test_index_is_warmed_for_the_first_search(client):
     assert retrieval.warm(path) is True
     built = [m for (p, _o, _m), m in retrieval._MATRICES.items() if p == str(path)]
     assert len(built) == 1 and built[0]["total"] == 1 and len(built[0]["ids"]) == 1
-    assert int(built[0]["df"].sum()) == len(built[0]["postings"]) == int(built[0]["starts"][-1])
+    assert int(built[0]["df"].sum()) == sum(len(sh["postings"]) for sh in built[0]["shards"])
     before = built[0]
     client.get("/api/v1/knowledge/search", params={"q": "rohini", "strategy": "vector"})
     assert [m for (p, _o, _m), m in retrieval._MATRICES.items() if p == str(path)][0] is before  # reused, not rebuilt
@@ -882,15 +882,35 @@ def test_inverted_index_equals_the_passage_lists():
     features = np.concatenate(docs)
     offsets = np.zeros(len(docs) + 1, dtype=np.int64)
     np.cumsum([len(d) for d in docs], out=offsets[1:])
-    df, starts, postings = retrieval._postings(features, offsets, len(docs))
-    assert int(df.sum()) == len(features) == len(postings) and postings.dtype == np.uint16
+    starts, postings = retrieval._postings(features, offsets, len(docs))
+    assert int(starts[-1]) == len(features) == len(postings) and postings.dtype == np.uint16
     for f in (int(docs[0][0]), int(docs[4500][-1]), int(docs[8999][0]), 12345):
         expect = [i for i, d in enumerate(docs) if f in set(d.tolist())]
         assert postings[starts[f]:starts[f + 1]].tolist() == expect
-    # More than 65,535 passages need wider positions.
-    many = (np.arange(70000) % 65536).astype(np.uint16)
-    df2, starts2, post2 = retrieval._postings(many, np.arange(70001, dtype=np.int64), 70000)
-    assert post2.dtype == np.uint32 and post2[starts2[5]:starts2[6]].tolist() == [5, 65541]
+    with pytest.raises(ValueError):
+        retrieval._postings(features, offsets, 70000)
+
+
+def test_a_library_larger_than_one_shard_gives_the_same_answers(client, monkeypatch):
+    from services import embedding, retrieval
+    if retrieval._np is None:
+        pytest.skip("numpy is not installed")
+    for i, topic in enumerate(("Ashwini nakshatra and its ruler Ketu", "Lahiri ayanamsha and the zodiac",
+                               "tithi karana and the lunar month", "Rohini nakshatra and the Moon",
+                               "Guru in a kendra from the Moon")):
+        client.post("/api/v1/sources", files={"file": (f"s{i}.txt", f"Invented passage about {topic}. ".encode() * 3)},
+                    data={"title": f"s{i}"})
+    monkeypatch.setattr(retrieval, "_SHARD_DOCS", 2)  # five passages -> three shards
+    retrieval._MATRICES.clear()
+    conn = db.connect(settings_of(client).db_path)
+    owner, E = db.local_owner_id(conn), embedding.DEFAULT
+    for q in ("nakshatra ruler", "ayanamsa lahiri", "moon kendra guru", "lunar month tithi", "zzqx"):
+        v = E.embed(q)
+        assert retrieval._vector_hits_fast(conn, owner, v, E) == retrieval._vector_hits_plain(conn, owner, v, E), q
+    m = retrieval._matrix(conn, owner, E)
+    assert [sh["size"] for sh in m["shards"]] == [2, 2, 1] and all(sh["postings"].dtype == retrieval._np.uint16 for sh in m["shards"])
+    conn.close()
+    retrieval._MATRICES.clear()
 
 
 # ---- DOAB list download, and files the owner supplies ---------------------------------------------

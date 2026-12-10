@@ -28,7 +28,7 @@ def calculate(birth: dict) -> dict:
         return build_kundali(
             datetime.combine(birth["birth_date"], birth["birth_time"]), birth["timezone"],
             birth["latitude"], birth["longitude"], birth["ayanamsha"], birth["node_type"],
-            birth["birth_time_uncertainty_minutes"], birth.get("fold"))
+            birth["birth_time_uncertainty_minutes"], birth.get("fold"), birth.get("birth_time_accuracy", "exact"))
     except TimeConversionError as exc:
         raise invalid(str(exc), "birth_time", exc.code) from exc
     except ValueError as exc:

@@ -119,6 +119,13 @@ def next_sun_event(jd_ut: float, latitude: float, longitude: float, rise: bool) 
     return tret[0] if res == 0 else None
 
 
+def next_sun_transit(jd_ut: float, latitude: float, longitude: float) -> float | None:
+    """Julian Day (UT) of the Sun's next upper meridian transit (local apparent noon) after ``jd_ut``."""
+    res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_MTRANSIT, (longitude, latitude, 0.0),
+                               SUN_EVENT_PRESSURE_HPA, SUN_EVENT_TEMPERATURE_C, swe.FLG_MOSEPH)
+    return tret[0] if res == 0 else None
+
+
 def next_moon_event(jd_ut: float, latitude: float, longitude: float, rise: bool) -> float | None:
     """Julian Day (UT) of the next moonrise (or moonset) after ``jd_ut``; same convention as the
     Sun's (upper limb on the horizon, standard refraction). None when there is no such event."""

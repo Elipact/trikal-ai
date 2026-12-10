@@ -21,6 +21,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 
+from . import muhurta
 from astronomy_engine import ephemeris, time_conversion
 
 from .constants import NAKSHATRAS
@@ -206,6 +207,23 @@ def build_panchang(local_datetime: datetime, tz_name: str, latitude: float, long
                           "note": "Vriddhi: the same tithi prevails at two successive sunrises. Kshaya: a tithi begins "
                                   "and ends between two sunrises, so it prevails at none."}
     month = lunar_month(jd, ayanamsha)
+    solar_noon = ephemeris.next_sun_transit(sunrise, latitude, longitude) if sunrise else None
+    time_windows = None
+    if sunrise and sunset and next_sunrise:
+        # Windows of the requested civil date: from its sunrise to the next sunrise.
+        w = muhurta.windows(sunrise, sunset, next_sunrise, local_datetime.date().weekday())
+
+        def span(a: float, b: float) -> dict:
+            return {"start": _fmt(a, offset), "end": _fmt(b, offset), "contains_requested_time": a <= jd < b}
+        time_windows = {
+            "for_date": local_datetime.date().isoformat(),
+            "rahu_kalam": span(*w["rahu_kalam"]), "yamaganda": span(*w["yamaganda"]),
+            "gulika_kalam": span(*w["gulika_kalam"]),
+            "abhijit_muhurta": {**span(*w["abhijit_muhurta"]), "wednesday": w["abhijit_on_wednesday"]},
+            "choghadiya": [{k: v for k, v in c.items() if not k.endswith("_jd")} | span(c["start_jd"], c["end_jd"])
+                           for c in w["choghadiya"]],
+            "notes": muhurta.NOTES,
+        }
 
     return {
         "category": "CALCULATED FACT",
@@ -222,6 +240,9 @@ def build_panchang(local_datetime: datetime, tz_name: str, latitude: float, long
         "yoga": {"number": y_idx + 1, "name": YOGAS[y_idx], "ends": y_end},
         "karana": {"number": k_idx + 1, "name": karana_name(k_idx), "ends": k_end},
         "sunrise": _fmt(sunrise, offset), "sunset": _fmt(sunset, offset),
+        "solar_noon": _fmt(solar_noon, offset) if solar_noon else None,
+        "day_length_hours": round((sunset - sunrise) * 24, 4) if sunrise and sunset else None,
+        "time_windows": time_windows,
         "moonrise": moon_event(True), "moonset": moon_event(False),
         "next_sunrise": _fmt(next_sunrise, offset),
         "hora": hora_rows,
@@ -240,7 +261,7 @@ def build_panchang(local_datetime: datetime, tz_name: str, latitude: float, long
                            "on the next civil date (on_requested_date is then false), and moonset can come before "
                            "moonrise.",
         "local_time_note": "Local times use the UTC offset in force at the requested instant.",
-        "not_calculated": ["Muhurta, Rahu kalam and other time-quality judgements",
+        "not_calculated": ["Event-specific muhurta selection (marriage, travel and so on)",
                            "Samvatsara names (60-year cycle; regions count it differently)", "Purnimanta month names",
                            "Any auspiciousness judgement"],
     }

@@ -21,6 +21,7 @@ class BirthInput(Strict):
     ayanamsha: Literal["lahiri", "raman", "kp"] = "lahiri"
     node_type: Literal["mean", "true"] = "mean"
     birth_time_uncertainty_minutes: float = Field(default=0, ge=0, le=720)
+    birth_time_accuracy: Literal["exact", "approximate", "unknown"] = "exact"
 
 
 class PanchangRequest(Strict):
@@ -101,6 +102,64 @@ class BookSearchIn(Strict):
         return self
 
 
+class MatchingIn(Strict):
+    bride: BirthInput
+    groom: BirthInput
+
+
+class VastuRoomIn(Strict):
+    room: str = Field(min_length=1, max_length=40)
+    cell: str = Field(pattern=r"^[0-2],[0-2]$")
+
+
+class VastuIn(Strict):
+    layout: Literal["residential", "workspace", "commercial"] = "residential"
+    bearing: float = Field(default=0, ge=0, lt=360)
+    rooms: list[VastuRoomIn] = Field(min_length=1, max_length=30)
+
+
+class BigFiveIn(Strict):
+    answers: dict[str, int]
+    label: str = Field(default="", max_length=100)
+
+
+class HabitIn(Strict):
+    cue: str = Field(min_length=1, max_length=200)
+    action: str = Field(min_length=1, max_length=200)
+    area: str = Field(default="", max_length=60)
+
+
+class HabitPatch(Strict):
+    active: bool | None = None
+
+
+class HabitLogIn(Strict):
+    day: date
+    done: bool
+    reflection: str = Field(default="", max_length=1000)
+
+
+class BookListImportIn(Strict):
+    """A whole book list. Each item: category, title, status, note, buy_from, sources (title beginnings)."""
+    items: list[dict] = Field(max_length=2000)
+    replace: bool = False
+
+
+class BookListItemIn(Strict):
+    category: str = Field(min_length=1, max_length=80)
+    title: str = Field(min_length=1, max_length=300)
+    status: str = "to_buy"
+    note: str = Field(default="", max_length=1000)
+    buy_from: str = Field(default="", max_length=200)
+
+
+class BookListItemPatch(Strict):
+    status: str | None = None
+    note: str | None = Field(default=None, max_length=1000)
+    buy_from: str | None = Field(default=None, max_length=200)
+    source_ids: list[str] | None = Field(default=None, max_length=50)
+
+
 class AskIn(Strict):
     question: str = Field(min_length=3, max_length=1000)
     language: str = "hinglish"
@@ -167,6 +226,7 @@ class NumerologyIn(Strict):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     birth_date: date | None = None
     system: str = "pythagorean"
+    lo_shu_add_moolank_bhagyank: bool = True
 
 
 class SavingsRangeIn(Strict):

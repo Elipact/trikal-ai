@@ -528,9 +528,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.28 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.28 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.28 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.29 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.29 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.29 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -4975,6 +4975,786 @@ null,
 "library se hata di gayi thi": [
 "was removed from the library",
 "लाइब्रेरी से हटा दी गई थी"
+],
+"Meri kitaab suchi": [
+"My book list",
+"मेरी किताब सूची"
+],
+"Aapki chuni hui har kitaab aur uski sthiti: library mein hai, uska purana public-domain sanskaran library mein hai, khareedni hai, ya kanooni sthiti saaf nahi. Khareedi hui kitaab neeche library mein upload karke yahan us title se jod dein.": [
+"Every book you chose and where it stands: in the library, an older public-domain edition of it in the library, to buy, or legal status unclear. Upload a bought book in the library below, then link it to its title here.",
+"आपकी चुनी हुई हर किताब और उसकी स्थिति: लाइब्रेरी में है, उसका पुराना पब्लिक-डोमेन संस्करण लाइब्रेरी में है, ख़रीदनी है, या क़ानूनी स्थिति साफ़ नहीं। ख़रीदी हुई किताब नीचे लाइब्रेरी में अपलोड करके यहाँ उस शीर्षक से जोड़ दें।"
+],
+"Suchi mein dhoondhein": [
+"Search the list",
+"सूची में ढूँढें"
+],
+"title ya varg…": [
+"title or category…",
+"शीर्षक या वर्ग…"
+],
+"Library mein hai": [
+"In the library",
+"लाइब्रेरी में है"
+],
+"Purana sanskaran library mein": [
+"Older edition in the library",
+"पुराना संस्करण लाइब्रेरी में"
+],
+"Jodi ja sakti hai": [
+"Can be added",
+"जोड़ी जा सकती है"
+],
+"Khareedni hai": [
+"To buy",
+"ख़रीदनी है"
+],
+"Kanooni sthiti saaf nahi": [
+"Legal status unclear",
+"क़ानूनी स्थिति साफ़ नहीं"
+],
+"Nahi mili": [
+"Not found",
+"नहीं मिली"
+],
+"Naya title jodein": [
+"Add a title",
+"नया शीर्षक जोड़ें"
+],
+"Varg": [
+"Category",
+"वर्ग"
+],
+"Suchi mein jodein": [
+"Add to the list",
+"सूची में जोड़ें"
+],
+" titles · ": [
+" titles · ",
+" शीर्षक · "
+],
+" library mein (": [
+" in the library (",
+" लाइब्रेरी में ("
+],
+" purane sanskaran ke roop mein) · ": [
+" as older editions) · ",
+" पुराने संस्करण के रूप में) · "
+],
+" khareedni hain · ": [
+" to buy · ",
+" ख़रीदनी हैं · "
+],
+" jodi ja sakti hain · ": [
+" can be added · ",
+" जोड़ी जा सकती हैं · "
+],
+" saaf nahi ya nahi mili": [
+" unclear or not found",
+" साफ़ नहीं या नहीं मिलीं"
+],
+"Suchi abhi khaali hai.": [
+"The list is empty.",
+"सूची अभी ख़ाली है।"
+],
+" library mein": [
+" in the library",
+" लाइब्रेरी में"
+],
+"Is filter se koi title nahi mila.": [
+"No title matches this filter.",
+"इस फ़िल्टर से कोई शीर्षक नहीं मिला।"
+],
+"Book Hunter mein dhoondhein": [
+"Search in Book Hunter",
+"Book Hunter में ढूँढें"
+],
+"Library ki kitaab chunein": [
+"Choose a library book",
+"लाइब्रेरी की किताब चुनें"
+],
+"Jod hatayein": [
+"Unlink",
+"जोड़ हटाएँ"
+],
+"Badlein": [
+"Edit",
+"बदलें"
+],
+"Note": [
+"Note",
+"नोट"
+],
+"Kahan se khareedein": [
+"Where to buy",
+"कहाँ से ख़रीदें"
+],
+"Kahan se khareedein: ": [
+"Where to buy: ",
+"कहाँ से ख़रीदें: "
+],
+"Save karein": [
+"Save",
+"सेव करें"
+],
+"Suchi se hatayein": [
+"Remove from the list",
+"सूची से हटाएँ"
+],
+"Yeh title suchi se hatega; library ki kitaab nahi hategi. Hatayein?": [
+"This title will be removed from the list; the book in the library stays. Remove?",
+"यह शीर्षक सूची से हटेगा; लाइब्रेरी की किताब नहीं हटेगी। हटाएँ?"
+],
+"Library ki kitaabein jo is title ko poora karti hain": [
+"Library books that cover this title",
+"लाइब्रेरी की किताबें जो इस शीर्षक को पूरा करती हैं"
+],
+"Is title se jodein": [
+"Link to this title",
+"इस शीर्षक से जोड़ें"
+],
+"Varg aur title dono likhein": [
+"Write both the category and the title",
+"वर्ग और शीर्षक दोनों लिखें"
+],
+"Jud gaya.": [
+"Added.",
+"जुड़ गया।"
+],
+" (is chart mein ghar ": [
+" (house in this chart ",
+" (इस चार्ट में घर "
+],
+" (rad hone ke niyam yahan nahi jaanche gaye)": [
+" (cancellation rules are not checked here)",
+" (रद्द होने के नियम यहाँ नहीं जाँचे गए)"
+],
+" baar": [
+" times",
+" बार"
+],
+" din · pichhle 30 din mein: ": [
+" days · in the last 30 days: ",
+" दिन · पिछले 30 दिनों में: "
+],
+" ki taraf": [
+" side",
+" की तरफ़"
+],
+" · Bhava: ": [
+" · Houses: ",
+" · भाव: "
+],
+" · Chandra rashi: ": [
+" · Moon sign: ",
+" · चंद्र राशि: "
+],
+" · Nakshatra: ": [
+" · Nakshatra: ",
+" · नक्षत्र: "
+],
+" · gayab: ": [
+" · missing: ",
+" · ग़ायब: "
+],
+" · jode gaye (Moolank, Bhagyank): ": [
+" · added (Moolank, Bhagyank): ",
+" · जोड़े गए (मूलांक, भाग्यांक): "
+],
+". Idea: ": [
+". Idea: ",
+"। सुझाव: "
+],
+"10 minute chalunga": [
+"walk for 10 minutes",
+"10 मिनट चलूँगा"
+],
+"Aaj kaisa raha? (vaikalpik)": [
+"How did it go today? (optional)",
+"आज कैसा रहा? (वैकल्पिक)"
+],
+"Aaj kiya": [
+"Done today",
+"आज किया"
+],
+"Aaj nahi hua": [
+"Not today",
+"आज नहीं हुआ"
+],
+"Aam treatment": [
+"Common treatments",
+"आम ट्रीटमेंट"
+],
+"Aapke Big Five score": [
+"Your Big Five scores",
+"आपके Big Five स्कोर"
+],
+"Aapki kitaabon mein dhoondh rahe hain…": [
+"Searching your books…",
+"आपकी किताबों में ढूँढ रहे हैं…"
+],
+"Aapki kitaabon mein ratna": [
+"Gems in your books",
+"आपकी किताबों में रत्न"
+],
+"Aapki kitaabon se": [
+"From your books",
+"आपकी किताबों से"
+],
+"Aapki photo (sirf yahin)": [
+"Your photo (only here)",
+"आपकी फ़ोटो (सिर्फ़ यहीं)"
+],
+"Abhi koi nateeja nahi.": [
+"No results yet.",
+"अभी कोई नतीजा नहीं।"
+],
+"Abhi koi yojana nahi.": [
+"No plans yet.",
+"अभी कोई योजना नहीं।"
+],
+"Agar… (sanket)": [
+"If… (cue)",
+"अगर… (संकेत)"
+],
+"Ank": [
+"Points",
+"अंक"
+],
+"Apna naksha 3 × 3 khanon mein sochiye (upar = naksha ka upar). Compass se dekhiye naksha ka upar kis disha mein hai, aur har kamra uske khane mein rakhiye.": [
+"Think of your plan as 3 × 3 cells (top = top of the drawing). Use a compass to see which way the top of the plan faces, and put each room in its cell.",
+"अपना नक्शा 3 × 3 ख़ानों में सोचिए (ऊपर = नक्शे का ऊपर)। कम्पास से देखिए नक्शे का ऊपर किस दिशा में है, और हर कमरा उसके ख़ाने में रखिए।"
+],
+"Apni photo (vaikalpik)": [
+"Your photo (optional)",
+"अपनी फ़ोटो (वैकल्पिक)"
+],
+"Baat karne ke vishay": [
+"Things to talk about",
+"बात करने के विषय"
+],
+"Beech": [
+"Middle",
+"बीच"
+],
+"Big Five (10 sawaal)": [
+"Big Five (10 questions)",
+"Big Five (10 सवाल)"
+],
+"Bina todphod ke upay": [
+"No-demolition remedies",
+"बिना तोड़फोड़ के उपाय"
+],
+"Choghadiya (din 8 + raat 8)": [
+"Choghadiya (8 day + 8 night)",
+"चौघड़िया (दिन 8 + रात 8)"
+],
+"Din ke samay-khand": [
+"Time windows of the day",
+"दिन के समय-खंड"
+],
+"Disha": [
+"Direction",
+"दिशा"
+],
+"Dono ki janm details": [
+"Both birth details",
+"दोनों की जन्म जानकारी"
+],
+"Dono ki janm details bharein. Ashtakoota Guna Milan dono Chandra (Moon) se 36 ank mein ganit karta hai. Yeh parampara ka hisaab hai, rishte ka faisla nahi.": [
+"Fill in both birth details. Ashtakoota Guna Milan compares the two Moons on a 36-point scale. It is a traditional calculation, not a verdict on a relationship.",
+"दोनों की जन्म जानकारी भरें। अष्टकूट गुण मिलान दोनों चंद्रमाओं से 36 अंकों में गणना करता है। यह परंपरा का हिसाब है, रिश्ते का फ़ैसला नहीं।"
+],
+"Dosha: ": [
+"Dosha: ",
+"दोष: "
+],
+"Dukaan": [
+"Shop",
+"दुकान"
+],
+"Ekdum sahi": [
+"Exact",
+"एकदम सही"
+],
+"Equal Bhava (Lagna ansh = 1st bhava ka madhya)": [
+"Equal bhava (Lagna degree = middle of the 1st bhava)",
+"समान भाव (लग्न अंश = 1st भाव का मध्य)"
+],
+"Face diagram": [
+"Face diagram",
+"चेहरे का चित्र"
+],
+"Faisla": [
+"Verdict",
+"फ़ैसला"
+],
+"Ghar": [
+"House",
+"घर"
+],
+"Graha aur pakka ghar": [
+"Grahas and their permanent houses",
+"ग्रह और पक्का घर"
+],
+"Guna Milan karein": [
+"Calculate Guna Milan",
+"गुण मिलान करें"
+],
+"Hast & Mukh": [
+"Palm & Face",
+"हस्त और मुख"
+],
+"Hast Rekha (palm)": [
+"Palm lines",
+"हस्त रेखा"
+],
+"Hatayein": [
+"Remove",
+"हटाएँ"
+],
+"If–Then aadat yojana": [
+"If–Then habit plan",
+"If–Then आदत योजना"
+],
+"Implementation intention: \"Agar [sanket], to main [kaam] karunga/karungi.\"": [
+"Implementation intention: \"If [cue], then I will [action].\"",
+"Implementation intention: \"अगर [संकेत], तो मैं [काम] करूँगा/करूँगी।\""
+],
+"Jaanchein": [
+"Check",
+"जाँचें"
+],
+"Janm samay ki sateekta: ": [
+"Birth-time accuracy: ",
+"जन्म समय की सटीकता: "
+],
+"Janm samay kitna pakka?": [
+"How exact is the birth time?",
+"जन्म समय कितना पक्का?"
+],
+"Janm tithi, samay aur jagah bharein": [
+"Fill in the birth date, time and place",
+"जन्म तिथि, समय और जगह भरें"
+],
+"Kahan se gina": [
+"Counted from",
+"कहाँ से गिना"
+],
+"Kam se kam ek kamra jodein": [
+"Add at least one room",
+"कम से कम एक कमरा जोड़ें"
+],
+"Kamra": [
+"Room",
+"कमरा"
+],
+"Kamra jodein": [
+"Add room",
+"कमरा जोड़ें"
+],
+"Kanya (bride)": [
+"Bride (kanya)",
+"कन्या"
+],
+"Karaka (sanket)": [
+"Significations",
+"कारक (संकेत)"
+],
+"Khana": [
+"Cell",
+"ख़ाना"
+],
+"Khand": [
+"Window",
+"खंड"
+],
+"Khanij (formula)": [
+"Mineral (formula)",
+"खनिज (सूत्र)"
+],
+"Kisi hisse par click karein.": [
+"Click a zone.",
+"किसी हिस्से पर क्लिक करें।"
+],
+"Kisi parvat ya rekha par click karein.": [
+"Click a mount or a line.",
+"किसी पर्वत या रेखा पर क्लिक करें।"
+],
+"Kya dekhta hai": [
+"What it looks at",
+"क्या देखता है"
+],
+"Lagatar: ": [
+"Streak: ",
+"लगातार: "
+],
+"Lagbhag": [
+"Approximate",
+"लगभग"
+],
+"Lagbhag (±30 min)": [
+"Approximate (±30 min)",
+"लगभग (±30 मिनट)"
+],
+"Lal Kitab chart (Mesha = 1st ghar) ": [
+"Lal Kitab chart (Mesha = 1st house) ",
+"लाल किताब चार्ट (मेष = 1st घर) "
+],
+"Lal Kitab chart banayein": [
+"Make the Lal Kitab chart",
+"लाल किताब चार्ट बनाएँ"
+],
+"Lal Kitab kundali": [
+"Lal Kitab chart",
+"लाल किताब कुंडली"
+],
+"Library mein is par abhi kuch nahi mila. Knowledge Studio mein kitaab jodein.": [
+"Nothing on this in your library yet. Add books in Knowledge Studio.",
+"लाइब्रेरी में इस पर अभी कुछ नहीं मिला। Knowledge Studio में किताब जोड़ें।"
+],
+"Lo Shu mein Moolank aur Bhagyank bhi jodein": [
+"Also add Moolank and Bhagyank to the Lo Shu grid",
+"लो शू में मूलांक और भाग्यांक भी जोड़ें"
+],
+"Main samajhta/samajhti hoon aur sirf is tab mein preview dekhna chahta/chahti hoon": [
+"I understand and want a preview in this tab only",
+"मैं समझता/समझती हूँ और सिर्फ़ इस टैब में प्रीव्यू देखना चाहता/चाहती हूँ"
+],
+"Mangal Dosha (Lagna se, North)": [
+"Mangal Dosha (from Lagna, North list)",
+"मंगल दोष (लग्न से, उत्तर सूची)"
+],
+"Mangala ka bhava": [
+"Mangala's house",
+"मंगल का भाव"
+],
+"Mann & Aadat": [
+"Mind & Habits",
+"मन और आदत"
+],
+"Meri aadatein": [
+"My habits",
+"मेरी आदतें"
+],
+"Mukh (face) — Samudrika": [
+"Face — Samudrika",
+"मुख — सामुद्रिक"
+],
+"Naam / note (vaikalpik)": [
+"Name / note (optional)",
+"नाम / नोट (वैकल्पिक)"
+],
+"Nadi aur Bhakoot dosha nahi.": [
+"No Nadi or Bhakoot dosha.",
+"नाड़ी और भकूट दोष नहीं।"
+],
+"Naksha ka upar kis disha mein (0° = North)": [
+"Which way the top of the plan faces (0° = north)",
+"नक्शे का ऊपर किस दिशा में (0° = उत्तर)"
+],
+"Neeche": [
+"Bottom",
+"नीचे"
+],
+"Pakka ghar": [
+"Permanent house",
+"पक्का घर"
+],
+"Pakke ghar mein?": [
+"In it?",
+"पक्के घर में?"
+],
+"Palm diagram": [
+"Palm diagram",
+"हथेली का चित्र"
+],
+"Palm ya chehre ka koi hissa chunein.": [
+"Choose a part of the palm or face.",
+"हथेली या चेहरे का कोई हिस्सा चुनें।"
+],
+"Pata nahi": [
+"Unknown",
+"पता नहीं"
+],
+"Phir shuru": [
+"Resume",
+"फिर शुरू"
+],
+"Photo hatayein": [
+"Remove photo",
+"फ़ोटो हटाएँ"
+],
+"Pichhle Big Five nateeje": [
+"Earlier Big Five results",
+"पिछले Big Five नतीजे"
+],
+"Prakaar": [
+"Type",
+"प्रकार"
+],
+"Ratna Shastra aur mineralogy": [
+"Ratna Shastra and mineralogy",
+"रत्न शास्त्र और खनिज विज्ञान"
+],
+"Ratna": [
+"Gems",
+"रत्न"
+],
+"Rozana ki muft aadatein": [
+"Free everyday habits",
+"रोज़ाना की मुफ़्त आदतें"
+],
+"Sab graha whole-sign jaise hi bhava mein.": [
+"Every graha is in the same house as in whole-sign houses.",
+"सब ग्रह whole-sign जैसे ही भाव में।"
+],
+"Sabhi 10 sawaalon ka jawab dein": [
+"Answer all 10 questions",
+"सभी 10 सवालों का जवाब दें"
+],
+"Samay": [
+"Time",
+"समय"
+],
+"Score dekhein aur save karein": [
+"See and save the scores",
+"स्कोर देखें और सेव करें"
+],
+"Shehar": [
+"City",
+"शहर"
+],
+"Suryoday / Madhyahna / Suryast": [
+"Sunrise / solar noon / sunset",
+"सूर्योदय / मध्याह्न / सूर्यास्त"
+],
+"Tattva": [
+"Element",
+"तत्व"
+],
+"Tithi ke ank: ": [
+"Date digits: ",
+"तिथि के अंक: "
+],
+"To main… (kaam)": [
+"Then I will… (action)",
+"तो मैं… (काम)"
+],
+"Upar": [
+"Top",
+"ऊपर"
+],
+"Var": [
+"Groom",
+"वर"
+],
+"Var (groom)": [
+"Groom (var)",
+"वर"
+],
+"Vastu score: ": [
+"Vastu score: ",
+"वास्तु स्कोर: "
+],
+"Vyavaharik": [
+"Practical",
+"व्यावहारिक"
+],
+"Wahan ke kamre": [
+"Rooms there",
+"वहाँ के कमरे"
+],
+"Whole-sign se alag bhava mein: ": [
+"In a different house than whole-sign: ",
+"Whole-sign से अलग भाव में: "
+],
+"Yeh aapki kitaabon ke uddharan hain, salah nahi.": [
+"These are quotations from your books, not advice.",
+"ये आपकी किताबों के उद्धरण हैं, सलाह नहीं।"
+],
+"Yeh yojana aur uske log hatayein?": [
+"Remove this plan and its log?",
+"यह योजना और उसके लॉग हटाएँ?"
+],
+"Yojana jodein": [
+"Add plan",
+"योजना जोड़ें"
+],
+"Zero-cost upay": [
+"Zero-cost remedies",
+"मुफ़्त उपाय"
+],
+"Zero-cost upay pehle dikhayein": [
+"Show zero-cost remedies first",
+"मुफ़्त उपाय पहले दिखाएँ"
+],
+"aadha (": [
+"partial (",
+"आधा ("
+],
+"lunch ke baad": [
+"after lunch",
+"लंच के बाद"
+],
+"rashi-swami se ": [
+"to the sign lord: ",
+"राशि-स्वामी से "
+],
+"shubh (Budhvar ko kai panchang nahi lete)": [
+"favourable (many panchangs skip it on Wednesdays)",
+"शुभ (बुधवार को कई पंचांग नहीं लेते)"
+],
+"° — naksha ka upar ": [
+"° — top of the plan faces ",
+"° — नक्शे का ऊपर "
+],
+"Pancha Tattva": [
+null,
+"पंच तत्व"
+],
+"Vastu Mandala": [
+null,
+"वास्तु मंडल"
+],
+"Brahmasthan": [
+null,
+"ब्रह्मस्थान"
+],
+"Milan": [
+"Matching",
+"मिलान"
+],
+"Lo Shu grid": [
+null,
+"लो शू ग्रिड"
+],
+"Mangal Dosha ": [
+null,
+"मंगल दोष "
+],
+"Ashtakoota Guna Milan: ": [
+null,
+"अष्टकूट गुण मिलान: "
+],
+"Rahu Kalam": [
+null,
+"राहु काल"
+],
+"Yamaganda": [
+null,
+"यमगंड"
+],
+"Gulika Kalam": [
+null,
+"गुलिक काल"
+],
+"Abhijit Muhurta": [
+null,
+"अभिजित मुहूर्त"
+],
+"Choghadiya": [
+null,
+"चौघड़िया"
+],
+"Koota": [
+null,
+"कूट"
+],
+"Gana": [
+null,
+"गण"
+],
+"Nadi": [
+null,
+"नाड़ी"
+],
+"Yoni": [
+null,
+"योनि"
+],
+"Madhya": [
+"Middle",
+"मध्य"
+],
+"Chandra": [
+null,
+"चंद्र"
+],
+"Shukra": [
+null,
+"शुक्र"
+],
+"Lagna: ": [
+null,
+"लग्न: "
+],
+"Plane": [
+null,
+"तल"
+],
+"Mohs": [
+null,
+"Mohs"
+],
+"Refractive index": [
+null,
+"अपवर्तनांक"
+],
+"Specific gravity": [
+null,
+"आपेक्षिक घनत्व"
+],
+"Office": [
+null,
+"ऑफ़िस"
+],
+"1,2,4,7,8,12 (South)": [
+null,
+"1,2,4,7,8,12 (दक्षिण)"
+],
+"1,4,7,8,12 (North)": [
+null,
+"1,4,7,8,12 (उत्तर)"
+],
+" ghar upay": [
+null,
+" ghar upay"
+],
+" sub": [
+null,
+" sub"
+],
+"Acc": [
+null,
+"Acc"
+],
+"Lat": [
+null,
+"Lat"
+],
+"Lon": [
+null,
+"Lon"
+],
+"Enter": [
+null,
+"Enter"
+],
+"Asia/Kolkata": [
+null,
+"Asia/Kolkata"
+],
+"house building directions": [
+null,
+"house building directions"
+],
+"precious stones gems ruby pearl": [
+null,
+"precious stones gems ruby pearl"
+],
+"Photo chunein": [
+"Choose a photo",
+"फ़ोटो चुनें"
 ]
 }
 }

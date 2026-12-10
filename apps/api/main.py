@@ -38,7 +38,7 @@ from .schemas import BirthInput
 WEB_DIR = pathlib.Path(__file__).resolve().parents[1] / "web"
 ACCESS_LOG = logging.getLogger("trikal.access")
 OPEN_PATHS = ("/api/v1/health", "/api/v1/ready")
-VERSION = "0.28.0"
+VERSION = "0.29.0"
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
 
@@ -179,7 +179,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return build_kundali(
                 datetime.combine(req.birth_date, req.birth_time),
                 req.timezone, req.latitude, req.longitude,
-                req.ayanamsha, req.node_type, req.birth_time_uncertainty_minutes, req.fold)
+                req.ayanamsha, req.node_type, req.birth_time_uncertainty_minutes, req.fold, req.birth_time_accuracy)
         except (TimeConversionError, ValueError) as exc:
             raise HTTPException(422, str(exc)) from exc
 

@@ -66,7 +66,10 @@ def index_version(conn: sqlite3.Connection, source_version_id: str,
 # tens of thousands of passages. Instead an inverted index is kept in memory per (database, owner,
 # model): for each n-gram id, the passages that contain it. A question then touches only the lists of
 # its own n-grams. The index is rebuilt only when the stored vectors change.
+# Passages are indexed in groups ("shards") of at most 65,535, so a position inside a group fits in
+# two bytes: the index then costs about 3 KB of memory per passage however large the library grows.
 
+_SHARD_DOCS = 65535
 _GENERATION = 0
 _MATRICES: "OrderedDict[tuple, dict]" = OrderedDict()
 _MATRIX_LOCK = threading.Lock()
@@ -89,20 +92,31 @@ def _matrix(conn: sqlite3.Connection, owner_id: str, embedder: embedding.Embedde
         if hit and hit["signature"] == signature:
             _MATRICES.move_to_end(key)
             return hit
-        rows = conn.execute(f"""
+        cursor = conn.execute(f"""
             SELECT c.id, e.indices FROM embeddings e JOIN chunks c ON c.id=e.chunk_id
             JOIN source_versions v ON v.id=c.source_version_id JOIN sources s ON s.id=v.source_id
-            WHERE e.model=? AND s.owner_id=? AND {_LATEST}""", (embedder.name, owner_id)).fetchall()
-        total = len(rows)
-        rows = [r for r in rows if r[1]]
-        ids = _np.fromiter((r[0] for r in rows), dtype=_np.int64, count=len(rows))
-        lengths = _np.fromiter((len(r[1]) // 2 for r in rows), dtype=_np.int64, count=len(rows))
-        features = _np.frombuffer(b"".join(r[1] for r in rows), dtype=_np.uint16)
-        del rows
-        offsets = _np.zeros(len(ids) + 1, dtype=_np.int64)
-        _np.cumsum(lengths, out=offsets[1:])
-        df, starts, postings = _postings(features, offsets, len(ids))
-        built = {"signature": signature, "total": total, "ids": ids, "df": df, "starts": starts, "postings": postings}
+            WHERE e.model=? AND s.owner_id=? AND {_LATEST}""", (embedder.name, owner_id))
+        total, base, id_parts, shards = 0, 0, [], []
+        df = _np.zeros(65536, dtype=_np.int64)
+        while True:  # one shard at a time, so only one shard's vectors are held while building
+            rows = cursor.fetchmany(_SHARD_DOCS)
+            if not rows:
+                break
+            total += len(rows)
+            rows = [r for r in rows if r[1]]
+            if not rows:
+                continue
+            features = _np.frombuffer(b"".join(r[1] for r in rows), dtype=_np.uint16)
+            offsets = _np.zeros(len(rows) + 1, dtype=_np.int64)
+            _np.cumsum(_np.fromiter((len(r[1]) // 2 for r in rows), dtype=_np.int64, count=len(rows)), out=offsets[1:])
+            id_parts.append(_np.fromiter((r[0] for r in rows), dtype=_np.int64, count=len(rows)))
+            starts, postings = _postings(features, offsets, len(rows))
+            df += _np.diff(starts)
+            shards.append({"base": base, "size": len(rows), "starts": starts, "postings": postings})
+            base += len(rows)
+            del rows, features
+        ids = _np.concatenate(id_parts) if id_parts else _np.zeros(0, dtype=_np.int64)
+        built = {"signature": signature, "total": total, "ids": ids, "df": df, "shards": shards}
         _MATRICES[key] = built
         while len(_MATRICES) > _MATRIX_KEEP:
             _MATRICES.popitem(last=False)
@@ -110,12 +124,14 @@ def _matrix(conn: sqlite3.Connection, owner_id: str, embedder: embedding.Embedde
 
 
 def _postings(features, offsets, n_docs: int):
-    """Turn passage -> n-gram ids into n-gram id -> passage positions (a counting sort, done in blocks
-    of passages so the temporary arrays stay small). Returns (document frequency, list starts, lists)."""
-    df = _np.bincount(features, minlength=65536)
+    """For one shard (at most 65,535 passages): turn passage -> n-gram ids into n-gram id -> passage
+    positions (a counting sort, done in blocks of passages so the temporary arrays stay small).
+    Returns (list starts, lists)."""
+    if n_docs > 65535:
+        raise ValueError("a shard holds at most 65,535 passages")
     starts = _np.zeros(65537, dtype=_np.int64)
-    _np.cumsum(df, out=starts[1:])
-    postings = _np.empty(len(features), dtype=_np.uint16 if n_docs <= 65535 else _np.uint32)
+    _np.cumsum(_np.bincount(features, minlength=65536), out=starts[1:])
+    postings = _np.empty(len(features), dtype=_np.uint16)
     cursor = starts[:-1].copy()
     for a in range(0, n_docs, 4096):
         b = min(a + 4096, n_docs)
@@ -129,7 +145,7 @@ def _postings(features, offsets, n_docs: int):
         place = cursor[sorted_features] + (_np.arange(len(block), dtype=_np.int64) - first[sorted_features])
         postings[place] = docs[order]
         cursor += counts
-    return df, starts, postings
+    return starts, postings
 
 
 def warm(path) -> bool:
@@ -161,11 +177,13 @@ def _vector_hits_fast(conn: sqlite3.Connection, owner_id: str, query: embedding.
     total = sum(weight.values())
     if not total:
         return []
-    scores, starts, postings = _np.zeros(len(ids), dtype=_np.float64), m["starts"], m["postings"]
-    for i, w in weight.items():  # a passage appears at most once in each list, so += is exact
-        lo, hi = starts[i], starts[i + 1]
-        if hi > lo:
-            scores[postings[lo:hi]] += w
+    scores = _np.zeros(len(ids), dtype=_np.float64)
+    for shard in m["shards"]:
+        part, starts, postings = scores[shard["base"]:shard["base"] + shard["size"]], shard["starts"], shard["postings"]
+        for i, w in weight.items():  # a passage appears at most once in each list, so += is exact
+            lo, hi = starts[i], starts[i + 1]
+            if hi > lo:
+                part[postings[lo:hi]] += w
     scores /= total
     keep = _np.nonzero(scores >= MIN_SIMILARITY)[0]
     ranked = sorted(((round(float(scores[k]), 9), int(ids[k])) for k in keep), reverse=True)[:CANDIDATES]

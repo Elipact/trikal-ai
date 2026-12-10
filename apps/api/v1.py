@@ -18,6 +18,9 @@ from services import (chart_svg, charts, evaluation, forecasting, graph, ingesti
 from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
+from services import book_list
+from services import lal_kitab, psychology, ratna, samudrika, vastu
+from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
 from services.book_hunter import jobs as book_jobs
 from services.book_hunter import providers as book_providers
@@ -397,6 +400,33 @@ def book_download_retry(did: str, request: Request) -> dict:
     return _bh(request, lambda c, o, eff: book_jobs.retry_download(c, o, did))
 
 
+# ---- the owner's book list: every wanted title and where it stands --------------------------------
+
+@router.get("/book-list")
+def book_list_get(request: Request) -> dict:
+    return tx(request, book_list.listing)
+
+
+@router.post("/book-list/import")
+def book_list_import(body: S.BookListImportIn, request: Request) -> dict:
+    return tx(request, lambda c, o: book_list.import_items(c, o, body.items, body.replace))
+
+
+@router.post("/book-list/items", status_code=201)
+def book_list_add(body: S.BookListItemIn, request: Request) -> dict:
+    return tx(request, lambda c, o: book_list.add_item(c, o, body.category, body.title, body.status, body.note, body.buy_from))
+
+
+@router.patch("/book-list/items/{item_id}")
+def book_list_update(item_id: str, body: S.BookListItemPatch, request: Request) -> dict:
+    return tx(request, lambda c, o: book_list.update_item(c, o, item_id, body.model_dump()))
+
+
+@router.delete("/book-list/items/{item_id}")
+def book_list_delete(item_id: str, request: Request) -> dict:
+    return tx(request, lambda c, o: book_list.delete_item(c, o, item_id))
+
+
 @router.post("/ask")
 def ask_library(body: S.AskIn, request: Request) -> dict:
     """Answer from the owner's own books, citing passages. Both AI calls pass the policy and budget."""
@@ -534,6 +564,7 @@ def numerology_numbers(body: S.NumerologyIn) -> dict:
             out["name"] = numerology.name_numbers(body.name, body.system)
         if body.birth_date is not None:
             out["birth"] = numerology.birth_numbers(body.birth_date)
+            out["lo_shu"] = numerology.lo_shu(body.birth_date, body.lo_shu_add_moolank_bhagyank)
     except ValueError as exc:
         raise invalid(str(exc), "name") from exc
     return out
@@ -888,6 +919,122 @@ SEARCH_METHODS = {
     "vector": "character n-gram vector similarity (tolerates spelling and word-form variants; not semantic)",
     "hybrid": "reciprocal-rank fusion of exact-word BM25 and character n-gram vectors (not semantic)",
 }
+
+
+# ---- Vidya modules: matching, Vastu, Lal Kitab, Ratna, psychology, library passages by topic ---------
+
+TOPIC_SUBJECTS = ("jyotish", "lal_kitab", "panchang", "numerology", "palmistry", "face_reading", "vastu", "psychology",
+                  "scripture", "ayurveda", "gemology", "yoga", "other")
+
+
+@router.get("/knowledge/topic")
+def knowledge_topic(q: str, request: Request, subject: str = "", title: str = "", limit: int = 6) -> dict:
+    """Passages from the owner's own books on a topic, optionally only from books of one subject or whose
+    title contains a given text. No AI: the library's own search, filtered."""
+    if not 2 <= len(q.strip()) <= 200:
+        raise invalid("q must be 2 to 200 characters", "q")
+    if subject and subject not in TOPIC_SUBJECTS:
+        raise invalid(f"subject must be one of {TOPIC_SUBJECTS}", "subject")
+    limit = max(1, min(limit, 12))
+
+    def run(c, o):
+        hits = retrieval.search(c, o, q, "hybrid", 50)
+        wanted = None
+        if subject or title:
+            wanted = {s["id"] for s in knowledge.list_sources(c, o)
+                      if (not subject or (s.get("metadata") or {}).get("subject") == subject)
+                      and (not title or title.casefold() in s["title"].casefold())}
+        out = [h for h in hits if wanted is None or h["source_id"] in wanted][:limit]
+        return [{k: h[k] for k in ("source_id", "title", "locator", "body", "chunk_id")} | {"body": h["body"][:900]} for h in out]
+    hits = tx(request, run)
+    return {"query": q, "subject": subject or None, "title_filter": title or None, "results": hits,
+            "note": "Passages from your own library, found by the library search; they are quotations, not advice. "
+                    "None found means your library has nothing similar yet; add books in Knowledge Studio."}
+
+
+@router.post("/matching")
+def guna_milan(body: S.MatchingIn) -> dict:
+    """Ashtakoota Guna Milan of two birth Moons, plus each chart's Mangal Dosha check. Nothing is stored."""
+    bride, groom = charts.calculate(body.bride.model_dump()), charts.calculate(body.groom.model_dump())
+    moon = lambda k: next(g for g in k["grahas"] if g["name"] == "Chandra")["longitude"]  # noqa: E731
+    out = matching.milan(moon(bride), moon(groom))
+    out["mangal_dosha"] = {"bride": bride["mangal_dosha"], "groom": groom["mangal_dosha"]}
+    out["birth_time_confidence"] = {"bride": bride["birth_time_confidence"], "groom": groom["birth_time_confidence"]}
+    out["stored"] = False
+    return out
+
+
+@router.get("/vastu/catalogue")
+def vastu_catalogue() -> dict:
+    return vastu.catalogue()
+
+
+@router.post("/vastu/evaluate")
+def vastu_evaluate(body: S.VastuIn) -> dict:
+    try:
+        return vastu.evaluate(body.layout, body.bearing, [r.model_dump() for r in body.rooms])
+    except ValueError as exc:
+        raise invalid(str(exc), "rooms") from exc
+
+
+@router.post("/lal-kitab")
+def lal_kitab_chart(body: S.BirthInput) -> dict:
+    return lal_kitab.chart(charts.calculate(body.model_dump()))
+
+
+@router.get("/samudrika/zones")
+def samudrika_zones() -> dict:
+    return samudrika.zones()
+
+
+@router.get("/ratna")
+def ratna_catalogue(zero_cost_first: bool = False) -> dict:
+    return ratna.catalogue(zero_cost_first)
+
+
+@router.get("/psychology/big-five/items")
+def big_five_items() -> dict:
+    return psychology.items()
+
+
+@router.post("/psychology/big-five", status_code=201)
+def big_five_save(body: S.BigFiveIn, request: Request) -> dict:
+    return tx(request, lambda c, o: psychology.save_result(c, o, body.answers, body.label))
+
+
+@router.get("/psychology/big-five")
+def big_five_results(request: Request) -> list[dict]:
+    return tx(request, psychology.results)
+
+
+@router.delete("/psychology/big-five/{rid}")
+def big_five_delete(rid: str, request: Request) -> dict:
+    return tx(request, lambda c, o: psychology.delete_result(c, o, rid))
+
+
+@router.get("/psychology/habits")
+def habits_list(request: Request) -> list[dict]:
+    return tx(request, psychology.plans)
+
+
+@router.post("/psychology/habits", status_code=201)
+def habits_add(body: S.HabitIn, request: Request) -> dict:
+    return tx(request, lambda c, o: psychology.add_plan(c, o, body.cue, body.action, body.area))
+
+
+@router.patch("/psychology/habits/{pid}")
+def habits_update(pid: str, body: S.HabitPatch, request: Request) -> dict:
+    return tx(request, lambda c, o: psychology.update_plan(c, o, pid, body.active))
+
+
+@router.delete("/psychology/habits/{pid}")
+def habits_delete(pid: str, request: Request) -> dict:
+    return tx(request, lambda c, o: psychology.delete_plan(c, o, pid))
+
+
+@router.post("/psychology/habits/{pid}/log")
+def habits_log(pid: str, body: S.HabitLogIn, request: Request) -> dict:
+    return tx(request, lambda c, o: psychology.log(c, o, pid, body.day, body.done, body.reflection))
 
 
 @router.get("/knowledge/search")

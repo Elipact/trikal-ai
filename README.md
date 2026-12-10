@@ -1,4 +1,4 @@
-# TRIKAL AI — research foundation v0.28.0
+# TRIKAL AI — research foundation v0.29.0
 
 Licence: **AGPL-3.0** (see `LICENSE`). Source: https://github.com/Elipact/trikal-ai
 
@@ -26,6 +26,7 @@ not the finished platform: see `ROADMAP.md` for what is and is not built and
 | Reports | One report per persona (or per set of birth details) in three depths, following the specification's 30-section outline: calculated charts and tables, Dasha and transits, rule checks with citations, recorded timeline, registered forecasts and their scores, missing-data list. Stored unchanged with a SHA-256; viewable as JSON or as a printable page with headings in Hinglish, Hindi or English. **Thirteen sections have no module behind them and say so; nothing is written to fill them** |
 | What-if calculators | Savings toward a goal (return, inflation, fee, tax and yearly step-up as stated assumptions; year-by-year table; the monthly amount needed to reach the goal; side-by-side scenarios; a table showing which assumption moves the result most) and a work-milestone date calculator. Arithmetic only: no probabilities, nothing taken from a chart, not financial advice. Saved savings calculations appear in the persona's report and export |
 | Feedback and controlled change | Typed feedback records (wrong source, wrong extraction, wrong calculation, search miss, disputed reading, outcome evidence, usability); proposals for change that cite feedback, need a recorded evaluation before they can be approved, and are kept when rejected. Approving a proposal changes nothing by itself. Rule versions can be rolled back. Nothing is trained or tuned automatically |
+| Vidya modules | Guna Milan (36-point Ashtakoota), Vastu Mandala with compass bearing, Lal Kitab house chart, palm and face zone explorers with a consent-gated local photo preview, Big Five (10 IPIP items) with if-then habit plans and logs, Ratna with mineralogy and zero-cost practices; Panchang Rahu Kalam, Choghadiya and Abhijit; Kundali equal bhava, Mangal Dosha and birth-time accuracy; Lo Shu grid; and a 'My book list' card. Each module shows passages from your own library where it helps. Details: [docs/VIDYA_MODULES.md](docs/VIDYA_MODULES.md) |
 | Book Hunter | In Knowledge Studio: search Internet Archive, Open Library, Google Books and DOAB at once, with filters, sorting and honest progress. Each result shows its rights state. Books whose record states public domain or an accepted open licence are downloaded (one by one, selected, or all eligible), checked, and added to the library, where "Ask your books" can cite them at once. DOAB is searched from DOAB's public list kept on this machine (36,072 books); its files sit behind a "not a bot" check, so you save the file in your browser and attach it to the result. No AI is used and nothing is spent. Off until switched on in Setup. Details: [docs/BOOK_HUNTER.md](docs/BOOK_HUNTER.md) |
 | Ask your books | A question is turned into search terms by the chosen AI, the library is searched, and the AI answers from the numbered passages only, with [n] citations; the app flags citations that point nowhere and quotations not found in the books |
 | Three AI providers | Anthropic Claude, DeepSeek or OpenRouter — choose one in Setup, add its key, check it for free, pick the model (DeepSeek: Flash or V4 Pro; OpenRouter: any fixed-price model, with a privacy filter that by default allows only providers that do not keep or train on your text) |
@@ -53,7 +54,7 @@ not the finished platform: see `ROADMAP.md` for what is and is not built and
 
 ## Verification
 
-`.venv\Scripts\python -m pytest -q` → **860 passed** (2026-12-10, Python 3.14.6, Windows 11).
+`.venv\Scripts\python -m pytest -q` → **883 passed** (2026-12-10, Python 3.14.6, Windows 11).
 
 Checked against references that do not come from Swiss Ephemeris:
 

@@ -2,6 +2,29 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-10 — Session 32: Vidya modules, book list, leaner search index
+
+### Implemented (v0.29.0, schema 21)
+- Panchang: solar noon, day length, Rahu Kalam, Yamaganda, Gulika, Abhijit Muhurta, 8 + 8 Choghadiya
+  (`astrology_engine/muhurta.py`); checked against the printed weekday rules.
+- Kundali: equal bhava, Mangal Dosha (two house lists, from Lagna, Moon, Venus), natural relation to the sign lord,
+  birth-time accuracy (exact / approximate / unknown) with a reliability statement.
+- Guna Milan (`astrology_engine/matching.py`, `POST /api/v1/matching`), Lo Shu grid and named numerology numbers.
+- Vastu (`services/vastu.py`), Lal Kitab house chart (`services/lal_kitab.py`), palm and face zones
+  (`services/samudrika.py`), Ratna (`services/ratna.py`), Big Five and habits (`services/psychology.py`,
+  migration 0021), library passages by topic (`GET /api/v1/knowledge/topic`), six new tabs.
+- The owner's book list (`services/book_list.py`, migration 0020, card in Knowledge Studio).
+- The in-memory vector index is built in shards of at most 65,535 passages (two-byte positions), one shard at a time.
+
+### Not done
+- Lal Kitab's own judgements and upay: not reproduced (in copyright); shown from the owner's copies once added.
+- Mangal Dosha and Nadi/Bhakoot cancellations; South Indian (Dashakoota) matching.
+- The legal-source research for the 70 unchecked titles of the owner's 168-title list stopped at the usage limit;
+  those titles show "not checked yet" until it is finished.
+
+### Verification
+`pytest -q` → 883 passed. All six new tabs and the Kundali additions were exercised in the browser.
+
 ## 2026-12-10 — Session 31: DOAB from its public list, files supplied by the owner
 
 ### What was found
