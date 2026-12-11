@@ -147,6 +147,23 @@ def main(write: bool) -> int:
         assert len(tw["choghadiya"]) == 16
         return f"{p['tithi']['paksha']} {p['tithi']['name']}, {p['nakshatra']['name']}, Rahu Kalam {tw['rahu_kalam']['start']['local'][11:16]}"
     step("Panchang", "Today's five limbs, sunrise, Rahu Kalam, Choghadiya", panchang)
+    # ---- KP, extras, Western (v0.32)
+    step("KP", "Star, sub and sub-sub lords of 9 grahas and 12 Placidus cusps; significators; ruling planets", lambda: (lambda k: (
+        f"Lagna sub lord {k['cusps'][0]['sub_lord']}, ruling planets {', '.join(k['ruling_planets_at_birth']['ruling_planets'][:4])}…"))(
+        ok(c.post("/api/v1/kp", json={"birth": RAVI}))))
+    step("KP", "Horary number 108", lambda: ok(c.post("/api/v1/kp/horary", json={"number": 108, "date": date.today().isoformat(), "time": "10:00:00",
+         "latitude": 25.5941, "longitude": 85.1376}))["division"]["start_dms"])
+    def extras_():
+        x = ok(c.post("/api/v1/charts/extras", json=RAVI))
+        assert x["ashtakavarga"]["sarvashtakavarga"]["total"] == 337
+        g = next(u for u in x["upagrahas"]["upagrahas"] if u["name"] == "Gulika")
+        return f"SAV 337, Gulika in {g['rashi']}, Arudha Lagna {x['arudha'][0]['rashi']}, Kaal Sarp {x['kaal_sarp']['present']}"
+    step("Ashtakavarga & more", "Ashtakavarga, upagrahas, combustion, avasthas, yogas, Arudhas", extras_)
+    step("Western", "Tropical chart with Placidus houses, aspects, element balance, Part of Fortune", lambda: (lambda w: (
+        f"Sun {w['positions'][0]['sign']}, Asc {w['houses']['cusps'][0]['sign']}, {len(w['aspects'])} aspects"))(
+        ok(c.post("/api/v1/western", json={"birth": RAVI}))))
+    step("Western", "Synastry, composite and Davison for Ravi and Priya", lambda: f"{len(ok(c.post('/api/v1/western/synastry', json={'a': RAVI, 'b': PRIYA}))['inter_aspects'])} inter-aspects")
+    step("Western", "Secondary progressions and solar arc to today", lambda: f"solar arc {ok(c.post('/api/v1/western/progressions', json={'birth': RAVI, 'target_date': date.today().isoformat()}))['solar_arc_degrees']}°")
     # ---- numerology
     step("Numerology", "Name + date: Destiny, Soul Urge, Personality, Life Path, Lo Shu", lambda: (lambda n: (
         f"Destiny {n['name']['all_letters']['single_digit']}, Life Path {n['birth']['full_date_number']['single_digit']}, "

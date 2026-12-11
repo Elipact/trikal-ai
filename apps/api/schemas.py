@@ -18,7 +18,7 @@ class BirthInput(Strict):
     latitude: float = Field(ge=-66, le=66)
     longitude: float = Field(ge=-180, le=180)
     fold: Literal[0, 1] | None = None
-    ayanamsha: Literal["lahiri", "raman", "kp"] = "lahiri"
+    ayanamsha: Literal["lahiri", "raman", "kp", "kp_new", "true_chitra", "yukteshwar", "jn_bhasin"] = "lahiri"
     node_type: Literal["mean", "true"] = "mean"
     birth_time_uncertainty_minutes: float = Field(default=0, ge=0, le=720)
     birth_time_accuracy: Literal["exact", "approximate", "unknown"] = "exact"
@@ -31,7 +31,39 @@ class PanchangRequest(Strict):
     latitude: float = Field(ge=-66, le=66)
     longitude: float = Field(ge=-180, le=180)
     fold: Literal[0, 1] | None = None
-    ayanamsha: Literal["lahiri", "raman", "kp"] = "lahiri"
+    ayanamsha: Literal["lahiri", "raman", "kp", "kp_new", "true_chitra", "yukteshwar", "jn_bhasin"] = "lahiri"
+
+
+class KPRequest(Strict):
+    birth: BirthInput
+    kp_ayanamsha: Literal["kp", "kp_new"] = "kp"
+
+
+class HoraryRequest(Strict):
+    number: int = Field(ge=1, le=249)
+    date: date
+    time: time
+    timezone: str = Field(default="Asia/Kolkata", min_length=1, max_length=64)
+    latitude: float = Field(ge=-66, le=66)
+    longitude: float = Field(ge=-180, le=180)
+    fold: Literal[0, 1] | None = None
+    kp_ayanamsha: Literal["kp", "kp_new"] = "kp"
+
+
+class WesternRequest(Strict):
+    birth: BirthInput
+    house_system: Literal["placidus", "koch", "regiomontanus", "campanus", "porphyry", "equal", "whole_sign",
+                          "alcabitius", "topocentric", "morinus", "sripati"] = "placidus"
+
+
+class SynastryRequest(Strict):
+    a: BirthInput
+    b: BirthInput
+
+
+class ProgressionRequest(Strict):
+    birth: BirthInput
+    target_date: date
 
 
 class TransitRequest(Strict):

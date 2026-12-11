@@ -5,6 +5,8 @@ Accuracy is checked against NASA JPL Horizons in tests/test_astronomy.py.
 """
 from __future__ import annotations
 
+import functools
+import threading
 from dataclasses import dataclass
 
 import swisseph as swe
@@ -26,7 +28,32 @@ AYANAMSHAS = {
     "lahiri": swe.SIDM_LAHIRI,
     "raman": swe.SIDM_RAMAN,
     "kp": swe.SIDM_KRISHNAMURTI,
+    "kp_new": swe.SIDM_KRISHNAMURTI_VP291,
+    "true_chitra": swe.SIDM_TRUE_CITRA,
+    "yukteshwar": swe.SIDM_YUKTESHWAR,
+    "jn_bhasin": swe.SIDM_JN_BHASIN,
 }
+AYANAMSHA_NOTES = {
+    "lahiri": "Chitrapaksha (Indian Calendar Reform Committee); the default",
+    "raman": "B. V. Raman",
+    "kp": "Krishnamurti (old KP)",
+    "kp_new": "Krishnamurti new (Senthilathiban, VP291)",
+    "true_chitra": "Spica (Chitra) held at exactly 180 degrees",
+    "yukteshwar": "Sri Yukteshwar",
+    "jn_bhasin": "J. N. Bhasin",
+}
+
+# Swiss Ephemeris keeps the sidereal mode in global state. Every function that sets it and then
+# calculates holds this lock, so two requests with different ayanamshas cannot mix.
+SWE_LOCK = threading.RLock()
+
+
+def locked(fn):
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with SWE_LOCK:
+            return fn(*args, **kwargs)
+    return wrapper
 
 NODE_TYPES = {"mean": swe.MEAN_NODE, "true": swe.TRUE_NODE}
 
@@ -58,11 +85,13 @@ def tropical_longitude(jd_ut: float, body: int) -> tuple[float, float, float]:
     return _norm(xx[0]), xx[1], xx[3]
 
 
+@locked
 def ayanamsha_value(jd_ut: float, ayanamsha: str = "lahiri") -> float:
     _sid_mode(ayanamsha)
     return swe.get_ayanamsa_ut(jd_ut)
 
 
+@locked
 def sidereal_positions(
     jd_ut: float, ayanamsha: str = "lahiri", node_type: str = "mean"
 ) -> list[BodyPosition]:
@@ -82,6 +111,7 @@ def sidereal_positions(
     return out
 
 
+@locked
 def sidereal_ascendant(
     jd_ut: float, latitude: float, longitude: float, ayanamsha: str = "lahiri"
 ) -> float:
@@ -95,6 +125,7 @@ def sidereal_ascendant(
     return _norm(ascmc[0])
 
 
+@locked
 def sun_moon_sidereal(jd_ut: float, ayanamsha: str = "lahiri") -> tuple[float, float]:
     """Sidereal longitudes (Sun, Moon) in degrees."""
     _sid_mode(ayanamsha)
@@ -138,6 +169,7 @@ def next_moon_event(jd_ut: float, latitude: float, longitude: float, rise: bool)
 _BODY_BY_NAME = {name: body for name, _, body in PLANETS}
 
 
+@locked
 def sidereal_longitude(jd_ut: float, name: str, ayanamsha: str = "lahiri",
                        node_type: str = "mean") -> tuple[float, float]:
     """(sidereal longitude, speed in degrees/day) of one Graha by its Sanskrit name."""

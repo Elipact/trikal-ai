@@ -131,6 +131,11 @@ def horas(sunrise: float, sunset: float, next_sunrise: float, weekday: int) -> l
     return out
 
 
+def _moon_phase(jd: float) -> dict:
+    from .extras import moon_phase
+    return moon_phase(jd)
+
+
 def _fmt(jd: float | None, zone_offset: timedelta) -> dict | None:
     if jd is None:
         return None
@@ -245,6 +250,7 @@ def build_panchang(local_datetime: datetime, tz_name: str, latitude: float, long
         "time_windows": time_windows,
         "moonrise": moon_event(True), "moonset": moon_event(False),
         "next_sunrise": _fmt(next_sunrise, offset),
+        "moon_phase": _moon_phase(jd),
         "hora": hora_rows,
         "hora_note": "Day and night are each divided into 12 equal horas from sunrise and from sunset; the first hora "
                      "of the day belongs to the weekday's lord, then Shani, Guru, Mangala, Surya, Shukra, Budha, Chandra "

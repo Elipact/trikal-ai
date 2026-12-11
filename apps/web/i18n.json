@@ -516,9 +516,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.31 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.31 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.31 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.32 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.32 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.32 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -6339,6 +6339,166 @@ null,
 "📜": [
 null,
 "📜"
+],
+" chart)": [
+" chart)",
+" चार्ट)"
+],
+"Aspect": [
+"Aspect",
+"दृष्टि-कोण"
+],
+"Asta (combust)": [
+"Combust (asta)",
+"अस्त"
+],
+"Badh raha?": [
+"Applying?",
+"बढ़ रहा?"
+],
+"Baladi avastha": [
+"Baladi state",
+"बालादि अवस्था"
+],
+"Bhaav": [
+"House",
+"भाव"
+],
+"Cusp": [
+"Cusp",
+"कस्प"
+],
+"Cusp-bhaav": [
+"Cusp house",
+"कस्प-भाव"
+],
+"Gandanta": [
+"Gandanta",
+"गंडांत"
+],
+"Ganit ho raha hai…": [
+"Calculating…",
+"गणित हो रहा है…"
+],
+"J. N. Bhasin": [
+"J. N. Bhasin",
+"जे. एन. भसीन"
+],
+"KP (new)": [
+"KP (new)",
+"केपी (नया)"
+],
+"KP (old)": [
+"KP (old)",
+"केपी (पुराना)"
+],
+"KP ayanamsha": [
+"KP ayanamsha",
+"केपी अयनांश"
+],
+"KP system, Ashtakavarga, upagraha, yoga, Arudha aur Western (tropical) chart. Sab ganit hai; arth nahi diya gaya.": [
+"KP system, Ashtakavarga, upagrahas, yogas, Arudha and the Western (tropical) chart. All calculation; no meanings are given.",
+"केपी पद्धति, अष्टकवर्ग, उपग्रह, योग, आरूढ़ और पश्चिमी (ट्रॉपिकल) चार्ट। सब गणित है; अर्थ नहीं दिया गया।"
+],
+"Kaal Sarp": [
+"Kaal Sarp",
+"काल सर्प"
+],
+"Kartari": [
+"Kartari",
+"कर्तरी"
+],
+"Kul": [
+"Total",
+"कुल"
+],
+"Lagna se ghar": [
+"House from Lagna",
+"लग्न से घर"
+],
+"Nakshatra swami": [
+"Star lord",
+"नक्षत्र स्वामी"
+],
+"Orb": [
+"Orb",
+"ऑर्ब"
+],
+"Part of Fortune: ": [
+"Part of Fortune: ",
+"पार्ट ऑफ़ फ़ॉर्च्यून: "
+],
+"Rashi swami": [
+"Sign lord",
+"राशि स्वामी"
+],
+"Ruling planets (janm ke samay): ": [
+"Ruling planets (at birth): ",
+"रूलिंग ग्रह (जन्म के समय): "
+],
+"Sankhya": [
+"Count",
+"संख्या"
+],
+"Sub": [
+"Sub",
+"सब"
+],
+"Sub-sub": [
+"Sub-sub",
+"सब-सब"
+],
+"Tareeka": [
+"Method",
+"तरीक़ा"
+],
+"True Chitra": [
+"True Chitra",
+"ट्रू चित्रा"
+],
+"Vargottama": [
+"Vargottama",
+"वर्गोत्तम"
+],
+"Western house system": [
+"Western house system",
+"पश्चिमी भाव पद्धति"
+],
+"Yukteshwar": [
+"Yukteshwar",
+"युक्तेश्वर"
+],
+"🌍 Western (tropical) chart": [
+"🌍 Western (tropical) chart",
+"🌍 पश्चिमी (ट्रॉपिकल) चार्ट"
+],
+"🌑 Upagraha": [
+"🌑 Upagrahas",
+"🌑 उपग्रह"
+],
+"🎯 KP system": [
+"🎯 KP system",
+"🎯 केपी पद्धति"
+],
+"🏛️ Arudha (pada)": [
+"🏛️ Arudha (pada)",
+"🏛️ आरूढ़ (पद)"
+],
+"🔢 Ashtakavarga (bindu)": [
+"🔢 Ashtakavarga (points)",
+"🔢 अष्टकवर्ग (बिंदु)"
+],
+"🔬 Gehra ganit": [
+"🔬 Deeper calculations",
+"🔬 गहरा गणित"
+],
+"🔬 Gehra ganit dikhayein (KP, Ashtakavarga, Upagraha, Western)": [
+"🔬 Show deeper calculations (KP, Ashtakavarga, upagrahas, Western)",
+"🔬 गहरा गणित दिखाएँ (केपी, अष्टकवर्ग, उपग्रह, पश्चिमी)"
+],
+"🧿 Yoga aur avastha": [
+"🧿 Yogas and states",
+"🧿 योग और अवस्था"
 ]
 }
 }

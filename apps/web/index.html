@@ -131,7 +131,7 @@
     <label for="expertMode" style="display:inline;margin:0"><input type="checkbox" id="expertMode"> Expert mode (saare tools)</label>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.31 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.32 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -225,7 +225,7 @@
     <input id="tz" value="Asia/Kolkata">
     <div class="row">
       <div><label for="ay">Ayanamsha</label>
-        <select id="ay"><option value="lahiri">Lahiri</option><option value="raman">Raman</option><option value="kp">KP</option></select></div>
+        <select id="ay"><option value="lahiri">Lahiri</option><option value="raman">Raman</option><option value="kp">KP (old)</option><option value="kp_new">KP (new)</option><option value="true_chitra">True Chitra</option><option value="yukteshwar">Yukteshwar</option><option value="jn_bhasin">J. N. Bhasin</option></select></div>
       <div><label for="node">Rahu/Ketu</label>
         <select id="node"><option value="mean">Mean node</option><option value="true">True node</option></select></div>
     </div>
@@ -3031,6 +3031,57 @@ placeBox("todayPlace", pl => { try { localStorage.setItem("trikalPlace", JSON.st
 try { const saved = JSON.parse(localStorage.getItem("trikalPlace") || "null"); if (saved && saved.timezone) { $("todayPlace").value = saved.label; todayPanchang(saved); } } catch (_) {}
 
 // ---- "At a glance" summary on top of a calculated Kundali, in plain words
+// ---- Deeper calculations: KP, Ashtakavarga, upagrahas, yogas, Western
+function deepCard(birth) {
+  const b = {...birth}; delete b.save; delete b.persona_id;
+  const box = el("div", {class:"stack", id:"deepBox"});
+  const go = btn("🔬 Gehra ganit dikhayein (KP, Ashtakavarga, Upagraha, Western)", "", async () => {
+    go.disabled = true; box.replaceChildren(el("div", {class:"sub", textContent:"Ganit ho raha hai…"}));
+    try {
+      const sys = $("dpHouses") ? $("dpHouses").value : "placidus";
+      const [x, kpr, w] = await Promise.all([api("/api/v1/charts/extras", post(b)), api("/api/v1/kp", post({birth:b, kp_ayanamsha:$("dpKpAy").value})),
+        api("/api/v1/western", post({birth:b, house_system:sys}))]);
+      box.replaceChildren(...deepRender(x, kpr, w));
+    } catch (ex) { box.replaceChildren(el("div", {class:"err", textContent:ex.message})); }
+    go.disabled = false;
+  });
+  const opts = el("div", {class:"row"}, [
+    el("div", {}, [el("label", {for:"dpKpAy", textContent:"KP ayanamsha"}), el("select", {id:"dpKpAy"}, [el("option", {value:"kp", textContent:"KP (old)"}), el("option", {value:"kp_new", textContent:"KP (new)"})])]),
+    el("div", {}, [el("label", {for:"dpHouses", textContent:"Western house system"}), el("select", {id:"dpHouses"},
+      ["placidus", "koch", "regiomontanus", "campanus", "porphyry", "equal", "whole_sign", "alcabitius", "topocentric", "morinus", "sripati"].map(v => el("option", {value:v, textContent:v.replace("_", " ")})))])]);
+  return el("div", {class:"card"}, [el("h2", {textContent:"🔬 Gehra ganit"}), el("div", {class:"sub", textContent:"KP system, Ashtakavarga, upagraha, yoga, Arudha aur Western (tropical) chart. Sab ganit hai; arth nahi diya gaya."}), opts, go, box]);
+}
+const dms = d => { const x = ((d % 30) + 30) % 30; return Math.floor(x) + "°" + String(Math.floor((x % 1) * 60)).padStart(2, "0") + "′"; };
+function deepSection(title, kids, open) { const d = el("details", {class:"card", style:"padding:10px 14px"}, [el("summary", {style:"font-weight:600", textContent:title}), ...kids]); d.open = !!open; return d; }
+function deepRender(x, kpr, w) {
+  const av = x.ashtakavarga, sav = av.sarvashtakavarga;
+  const avRows = Object.entries(av.bhinnashtakavarga).map(([p, r]) => [p, ...r.by_sign.map(String), String(r.total)]);
+  avRows.push(["SAV", ...sav.by_sign.map(String), String(sav.total)]);
+  const out = [];
+  out.push(deepSection("🔢 Ashtakavarga (bindu)", [table(["Graha", ...x.ashtakavarga.signs.map(s => s.slice(0, 3)), "Kul"], avRows), el("div", {class:"sub", "data-no-i18n":"", textContent:av.note})], true));
+  out.push(deepSection("🌑 Upagraha", [table(["Naam", "Rashi", "Ansh", "Tareeka"], x.upagrahas.upagrahas.map(u => [u.name, u.rashi, dms(u.longitude), u.method])),
+    el("div", {class:"sub", "data-no-i18n":"", textContent:x.upagrahas.note})]));
+  const yogaRows = [["Kaal Sarp", x.kaal_sarp.present ? "Hai" : "Nahi"], ["Vargottama", x.vargottama.join(", ") || "—"],
+    ["Gandanta", x.gandanta.map(g => g.point).join(", ") || "—"], ["Kartari", x.kartari.map(k => k.point + ": " + k.type).join("; ") || "—"],
+    ["Asta (combust)", x.combustion.filter(c => c.combust).map(c => c.graha + " (" + c.distance_from_sun + "°)").join(", ") || "—"]];
+  out.push(deepSection("🧿 Yoga aur avastha", [table(["Kya", "Nateeja"], yogaRows), table(["Graha", "Baladi avastha"], x.baladi_avastha.map(a => [a.graha, a.avastha])),
+    el("div", {class:"sub", "data-no-i18n":"", textContent:x.kaal_sarp.rule})]));
+  out.push(deepSection("🏛️ Arudha (pada)", [table(["Bhaav", "Naam", "Rashi", "Lagna se ghar"], x.arudha.map(a => [String(a.house), a.name, a.rashi, String(a.house_from_lagna)]))]));
+  out.push(deepSection("🎯 KP system", [
+    el("div", {class:"sub", "data-no-i18n":"", textContent:kpr.ayanamsha_note + " · " + kpr.house_system + (kpr.warning ? " · " + kpr.warning : "")}),
+    table(["Graha", "Ansh", "Cusp-bhaav", "Rashi swami", "Nakshatra swami", "Sub", "Sub-sub"], kpr.planets.map(p => [p.name, dms(p.longitude) + " " + p.sign, String(p.house), p.sign_lord, p.star_lord, p.sub_lord, p.sub_sub_lord])),
+    table(["Cusp", "Ansh", "Rashi swami", "Nakshatra swami", "Sub", "Sub-sub"], kpr.cusps.map(c => [String(c.house), dms(c.longitude) + " " + c.sign, c.sign_lord, c.star_lord, c.sub_lord, c.sub_sub_lord])),
+    table(["Graha", "A", "B", "C", "D"], Object.entries(kpr.significators.planet_wise).map(([p, l]) => [p, l.A.join(","), l.B.join(","), l.C.join(",") || "—", l.D.join(",") || "—"])),
+    el("div", {class:"sub", "data-no-i18n":"", textContent:"Ruling planets (janm ke samay): " + kpr.ruling_planets_at_birth.ruling_planets.join(", ")})]));
+  out.push(deepSection("🌍 Western (tropical) chart", [
+    el("div", {class:"sub", "data-no-i18n":"", textContent:w.note + (w.houses.note ? " " + w.houses.note : "") + (w.warning ? " " + w.warning : "")}),
+    table(["", "Graha", "Rashi", "Ansh", "Ghar", "R"], w.positions.map(p => [p.glyph, p.name, p.sign, p.degree, String(p.house), p.retrograde ? "R" : ""])),
+    table(["Ghar", "Rashi", "Ansh"], w.houses.cusps.map(c => [String(c.house), c.sign, c.degree])),
+    table(["A", "Aspect", "B", "Orb", "Badh raha?"], w.aspects.slice(0, 30).map(a => [a.a, a.aspect, a.b, a.orb + "°", a.applying === null ? "—" : (a.applying ? "haan" : "nahi")])),
+    table(["Tattva", "Sankhya"], Object.entries(w.balance.elements).map(([k, v]) => [k, String(v)]).concat(Object.entries(w.balance.modalities).map(([k, v]) => [k, String(v)]))),
+    el("div", {class:"sub", "data-no-i18n":"", textContent:"Part of Fortune: " + w.lots.fortune.sign + " " + w.lots.fortune.degree + " (" + w.lots.sect + " chart)"})]));
+  return out;
+}
 function simpleSummary(k) {
   const out = $("out"), moon = k.grahas.find(g => g.name === "Chandra"), tc = k.birth_time_confidence, md = k.mangal_dosha;
   const nowUtc = new Date().toISOString().slice(0, 16).replace("T", " "), dasha = k.vimshottari_dasha.mahadashas.find(m => m.start.slice(0, 16) <= nowUtc && nowUtc < m.end.slice(0, 16));
@@ -3058,7 +3109,7 @@ $("form").addEventListener("submit", async e => {
     if (save) { body.save = true; if (save !== "-") body.persona_id = save; }
     $("out").replaceChildren(el("div", {class:"card sub", style:"text-align:center;padding:40px 18px", textContent:"Kundali ban rahi hai…"}));
     const k = await api("/api/v1/charts/calculate", post(body));
-    render(k); simpleSummary(k);
+    render(k); simpleSummary(k); $("out").append(deepCard(body));
     try {
       const pb = {date:body.birth_date, time:body.birth_time, timezone:body.timezone, latitude:body.latitude, longitude:body.longitude, ayanamsha:body.ayanamsha};
       if (body.fold !== undefined) pb.fold = body.fold;

@@ -2,6 +2,26 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-11 — Session 36: lessons from five open-source projects (v0.32.0)
+
+Five repositories (kerykeion, stellium, VedAstro.Python, VedicAstro, CircularNatalHoroscopeJS) were read
+in full; see `docs/research/open_source_review.md`. No code was copied; features were re-implemented from
+their definitions and checked independently.
+
+- `astrology_engine/kp.py`, `astrology_engine/extras.py`, `astrology_engine/western.py`, `services/advanced.py`.
+- Routes: `POST /kp`, `POST /kp/horary`, `GET /kp/divisions`, `POST /charts/extras`, `POST /western`,
+  `POST /western/synastry`, `POST /western/progressions`; `moon_phase` in `POST /panchang`.
+- Kundali tab: a "Gehra ganit" card loads KP, Ashtakavarga, upagrahas, yogas, Arudhas and the Western chart.
+- Ayanamshas: KP new, True Chitra, Yukteshwar, J. N. Bhasin.
+- Bug fixed: the Swiss Ephemeris sidereal mode is global; calculations now hold a lock
+  (`ephemeris.SWE_LOCK`), so parallel requests with different ayanamshas cannot mix.
+- A duplicate Hora implementation was written and removed: the Panchang already had it.
+- Not added: Shadbala (needs per-component checks against published examples), fixed stars and Chiron
+  (need ephemeris files), remote calculation services, death/medical/earthquake predictions.
+
+### Verification
+`pytest -q` → 911 passed. Accuracy check 27/27, end-to-end walkthrough 51/51. Checked in the browser.
+
 ## 2026-12-11 — Session 35: accuracy check and end-to-end walkthrough
 
 - `scripts/accuracy_check.py` (report: `docs/research/accuracy_check.md`): 21 checks against references

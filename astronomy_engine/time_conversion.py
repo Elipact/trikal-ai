@@ -75,3 +75,4 @@ def julian_day_ut(utc_dt: datetime) -> float:
     u = utc_dt.astimezone(timezone.utc)
     hour = u.hour + u.minute / 60.0 + (u.second + u.microsecond / 1e6) / 3600.0
     return swe.julday(u.year, u.month, u.day, hour)
+

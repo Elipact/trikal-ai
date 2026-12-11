@@ -19,7 +19,7 @@ from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
 from services import book_list
-from services import lal_kitab, places, psychology, ratna, report, samudrika, vastu
+from services import advanced, lal_kitab, places, psychology, ratna, report, samudrika, vastu
 from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
 from services.book_hunter import jobs as book_jobs
@@ -573,6 +573,42 @@ def numerology_numbers(body: S.NumerologyIn) -> dict:
 @router.post("/simulations/savings/range")
 def simulate_savings_range(body: S.SavingsRangeIn) -> dict:
     return simulation.savings_range(body.inputs, body.ranges, body.runs, body.seed)
+
+
+@router.post("/kp")
+def kp_chart(req: S.KPRequest) -> dict:
+    return advanced.kp_chart(req.birth.model_dump(), req.kp_ayanamsha)
+
+
+@router.post("/kp/horary")
+def kp_horary(req: S.HoraryRequest) -> dict:
+    return advanced.kp_horary(req.model_dump())
+
+
+@router.get("/kp/divisions")
+def kp_divisions() -> dict:
+    from astrology_engine import kp
+    return {"divisions": kp.divisions(), "count": 249}
+
+
+@router.post("/charts/extras")
+def chart_extras(req: S.BirthInput) -> dict:
+    return advanced.vedic_extras(req.model_dump())
+
+
+@router.post("/western")
+def western_chart(req: S.WesternRequest) -> dict:
+    return advanced.western_chart(req.birth.model_dump(), req.house_system)
+
+
+@router.post("/western/synastry")
+def western_synastry(req: S.SynastryRequest) -> dict:
+    return advanced.synastry(req.a.model_dump(), req.b.model_dump())
+
+
+@router.post("/western/progressions")
+def western_progressions(req: S.ProgressionRequest) -> dict:
+    return advanced.progressions(req.birth.model_dump(), req.target_date)
 
 
 @router.post("/varshaphal")

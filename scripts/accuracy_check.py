@@ -165,6 +165,39 @@ def main(write: bool) -> int:
     add("Big Five", "Extraversion items 5 and reversed 1 give 5.0 / 100%", f"{sc['Extraversion']['mean']} / "
         f"{sc['Extraversion']['percent_of_scale']}%", "exact", sc["Extraversion"]["mean"] == 5.0)
 
+    # 11. KP, Ashtakavarga, upagrahas, houses, moon phase (v0.32)
+    from astrology_engine import extras, kp, western
+    from services import charts as _charts
+    d = kp.divisions()
+    got = [d[n - 1]["start_dms"] for n in (172, 202, 213)]
+    add("KP", "249 sub divisions; 172, 202, 213 start at 05°33′20″ Dhanu, 20°26′40″ Makara, 06°40′00″ Kumbha "
+        "(exact arithmetic; a widely copied table has typos here)", ", ".join(got), "exact",
+        len(d) == 249 and got == ["05°33′20″ Dhanu", "20°26′40″ Makara", "06°40′00″ Kumbha"])
+    worst = max(kp.horary_cusps(n, 2461386.0, 28.61)["check_lagna_error_arcsec"] for n in (1, 100, 172, 249))
+    add("KP", "Horary: Lagna placed at the start of the chosen division", f"worst {worst:.4f}\"", "0.01\"", worst < 0.01)
+    totals, ups = set(), 0.0
+    for y in (1901, 1950, 1990, 2024, 2099):
+        k = _charts.calculate({"birth_date": date(y, 6, 15), "birth_time": datetime.min.time().replace(hour=7), "timezone": "Asia/Kolkata",
+                               "latitude": 25.6, "longitude": 85.1, "fold": None, "ayanamsha": "lahiri", "node_type": "mean",
+                               "birth_time_uncertainty_minutes": 0, "birth_time_accuracy": "exact"})
+        totals.add(extras.ashtakavarga(k)["sarvashtakavarga"]["total"])
+        up = {u["name"]: u["longitude"] for u in extras.upagrahas(k, "lahiri")["upagrahas"]}
+        sun = next(g["longitude"] for g in k["grahas"] if g["name"] == "Surya")
+        ups = max(ups, abs((up["Upaketu"] - sun + 30 + 180) % 360 - 180))
+    add("Ashtakavarga", "Sarvashtakavarga total on 5 charts (the BPHS tables fix it at 337)", str(sorted(totals)), "337", totals == {337})
+    add("Upagraha", "Upaketu = Sun − 30° on 5 charts (follows from BPHS ch. 3)", f"worst {ups * 3600:.6f}\"", "exact", ups < 1e-9)
+    po = western.houses(2451545.0, 28.61, 77.21, "porphyry")
+    q = (po["ascendant"] - po["mc"]) % 360
+    w = abs((po["cusps"][10]["longitude"] - (po["mc"] + q / 3) + 180) % 360 - 180) * 3600
+    eq = western.houses(2451545.0, 28.61, 77.21, "equal")
+    w2 = max(abs((c["longitude"] - eq["ascendant"] - 30 * i + 180) % 360 - 180) for i, c in enumerate(eq["cusps"])) * 3600
+    add("Western", "Porphyry cusp 11 = MC + a third of the MC–Asc quadrant; Equal cusps = Asc + 30°·n", f"{w:.4f}\", {w2:.4f}\"",
+        "0.01\"", w < 0.01 and w2 < 0.01)
+    ph = [extras.moon_phase(jd_utc(*t)) for t in ((2024, 4, 8, 18, 21), (2025, 3, 14, 6, 55))]
+    add("Panchang", "Moon lit fraction at the 2024-04-08 new moon and 2025-03-14 full moon (NASA times)",
+        f"{ph[0]['illuminated_percent']}% / {ph[1]['illuminated_percent']}%", "<1% / >99%",
+        ph[0]["illuminated_percent"] < 1 and ph[1]["illuminated_percent"] > 99)
+
     ok_all = all(r[4] for r in rows)
     lines = ["| Area | What was checked | Measured | Tolerance | Result |", "|---|---|---|---|---|"]
     lines += [f"| {a} | {w} | {m} | {t} | {'pass' if ok else 'FAIL'} |" for a, w, m, t, ok in rows]
