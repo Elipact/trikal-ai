@@ -34,6 +34,16 @@ class PanchangRequest(Strict):
     ayanamsha: Literal["lahiri", "raman", "kp", "kp_new", "true_chitra", "yukteshwar", "jn_bhasin"] = "lahiri"
 
 
+class ReadingIn(Strict):
+    answers: dict[str, str] = Field(default_factory=dict, max_length=20)
+    language: Literal["en", "hi", "hinglish"] = "hinglish"
+
+
+class MindPlainIn(Strict):
+    means: dict[str, float] = Field(max_length=5)
+    language: Literal["en", "hi", "hinglish"] = "hinglish"
+
+
 class KPRequest(Strict):
     birth: BirthInput
     kp_ayanamsha: Literal["kp", "kp_new"] = "kp"

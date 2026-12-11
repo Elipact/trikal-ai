@@ -181,6 +181,15 @@ def main(write: bool) -> int:
     step("Lal Kitab", "House chart from Mesha", lambda: f"{sum(len(h['grahas']) for h in ok(c.post('/api/v1/lal-kitab', json=RAVI))['houses'])} grahas placed")
     step("Ratna", "Nine gems with mineralogy and zero-cost practices", lambda: f"{len(ok(c.get('/api/v1/ratna'))['gems'])} gems")
     step("Palm & Face", "Zones for the palm and face diagrams", lambda: (lambda z: f"{len(z['palm'])} palm, {len(z['face'])} face zones")(ok(c.get("/api/v1/samudrika/zones"))))
+    # ---- look-and-pick readings (v0.34)
+    step("Palmistry", "Answer all palm questions by looking at the hand; get the tradition's reading", lambda: (lambda r: (
+        f"{r['answered']}/{r['total']} answered; first: {r['readings'][0]['reading'][:40]}…"))(ok(c.post("/api/v1/readings/palm", json={
+        "answers": {q["id"]: q["options"][0]["id"] for q in ok(c.get("/api/v1/readings/questions/palm"))["questions"]}, "language": "hinglish"}))))
+    step("Samudrika", "Face questions in Hindi; reading", lambda: f"{ok(c.post('/api/v1/readings/face', json={'answers': {'shape': 'round', 'eyes': 'large'}, 'language': 'hi'}))['answered']} answered")
+    step("Numerology", "Meaning of numbers 1-9 (planet, day, colour)", lambda: ", ".join(ok(c.get(f"/api/v1/readings/number/{n}"))["planet"] for n in range(1, 10)))
+    step("Jyotish", "Plain meaning of Lagna, Rashi and Nakshatra", lambda: (lambda m: f"{m['lagna']['keywords']} / {m['nakshatra']['deity']}")(
+        ok(c.get("/api/v1/readings/kundali", params={"lagna": "Simha", "rashi": "Mesha", "nakshatra": "Krittika"}))))
+    step("Psychology", "Big Five in plain words", lambda: ", ".join(t["level"] for t in ok(c.post("/api/v1/readings/mind", json={"means": {"Openness": 4.5, "Neuroticism": 2.0}}))["traits"]))
     # ---- psychology
     ans = {"e1": 4, "e2": 2, "a1": 5, "a2": 1, "c1": 3, "c2": 3, "n1": 2, "n2": 4, "o1": 5, "o2": 2}
     step("Big Five", "Ten answers scored and saved", lambda: (lambda r: ", ".join(f"{k[0]} {v['mean']}" for k, v in r["scores"].items()))(

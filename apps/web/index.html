@@ -104,6 +104,17 @@
   .steps { counter-reset:step; } .steps > .step { margin-top:14px; } .steps > .step > label:first-child { font-size:1.02rem; color:var(--ink); font-weight:600; }
   .steps > .step > label:first-child::before { counter-increment:step; content:counter(step); display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink); align-items:center; justify-content:center; margin-right:8px; font-size:.85rem; }
   .today { margin:16px 24px 0; }
+  body.big { font-size:1.16rem; } body.big .sub { font-size:1rem; } body.big .tile .t { font-size:1.2rem; } body.big .fact .v { font-size:1.35rem; }
+  .qz-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-top:12px; }
+  .qz-opt { margin:0; display:flex; flex-direction:column; align-items:center; gap:6px; padding:16px 10px; border-radius:14px; background:var(--bg); color:var(--ink); border:2px solid var(--line); font-weight:600; min-height:110px; }
+  .qz-opt .e { font-size:2.4rem; line-height:1; } .qz-opt:hover, .qz-opt:focus-visible { border-color:var(--accent); }
+  .qz-q { font-size:1.2rem; font-weight:700; display:flex; gap:10px; align-items:center; } .qz-q .e { font-size:2rem; }
+  .qz-dots { display:flex; gap:5px; margin:6px 0; } .qz-dots i { width:22px; height:6px; border-radius:3px; background:var(--line); } .qz-dots i.on { background:var(--accent); }
+  .rd { display:grid; grid-template-columns:52px 1fr; gap:10px; align-items:start; padding:12px; border-radius:12px; background:var(--bg); margin:8px 0; }
+  .rd .e { font-size:2rem; text-align:center; } .rd b { display:block; }
+  .num-card { display:grid; grid-template-columns:92px 1fr; gap:14px; align-items:center; padding:12px; border-radius:14px; background:var(--bg); margin:8px 0; }
+  .swatch { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:middle; margin-left:6px; border:1px solid var(--line); }
+  svg .zone-on { stroke-width:10 !important; fill-opacity:.6 !important; }
   .navsep { align-self:center; font-size:.75rem; color:var(--muted); padding:0 6px 0 14px; border-left:1px solid var(--line); white-space:nowrap; }
   nav button.tool { font-size:.82rem; opacity:.85; }
   .ig { margin:10px 0; } .ig-title { font-size:.8rem; color:var(--muted); font-weight:600; margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em; }
@@ -146,9 +157,10 @@
   <div class="sub" style="font-size:1rem">Kundali, Panchang, Milan aur bahut kuch — saral bhasha mein</div>
   <div class="headrow">
     <span data-no-i18n><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block;min-height:38px;padding:6px 10px"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></span>
+    <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.33 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.34 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -264,7 +276,7 @@
 
 <section class="tab" id="tab-ank" role="tabpanel" aria-labelledby="tabbtn-ank" tabindex="0">
 <div class="card" id="numCard" style="margin:16px 24px 32px"><h2>🔢 Ank-ganana (naam aur janm tithi ke ank)</h2>
-  <div class="sub" style="margin-bottom:8px">Sirf jod: akshar ki taalika se naam ka ank aur tithi ke ankon ka jod. Iska koi maanak nahi hai aur kisi ank ka koi arth yahan nahi diya jata. Naam save ya log nahi hota.</div>
+  <div class="sub" style="margin-bottom:8px">Naam aur janm tithi se ank nikalte hain, aur har ank ka graha, swabhav, din aur rang parampara ke hisaab se dikhate hain. Naam save ya log nahi hota.</div>
   <form id="numForm"><div class="row">
     <div><label for="numName">Naam (Roman akshar A–Z)</label><input id="numName" type="text" maxlength="200" autocomplete="off"></div>
     <div><label for="numSystem">Akshar taalika</label><select id="numSystem"><option value="pythagorean">Pythagorean (A=1 … I=9, J=1 …)</option><option value="chaldean">Chaldean (1–8)</option></select></div>
@@ -852,6 +864,8 @@
 </div></section>
 <section class="tab" id="tab-samudrika" role="tabpanel" aria-labelledby="tabbtn-samudrika" tabindex="0"><div class="grid2">
   <div class="stack">
+    <div class="card"><h2>✋🙂 Dekho aur chuno</h2><div class="sub">Apni hatheli ya aaina dekhiye, aur jo dikhe us chitra ko dabaiye. Har sawaal chhod bhi sakte hain.</div>
+      <div class="row" style="margin-top:8px"><button type="button" id="qzPalm">✋ Hatheli padhein</button><button type="button" id="qzFace">🙂 Chehra padhein</button></div></div>
     <div class="card"><h2>Hast Rekha (palm)</h2><div class="sub">Kisi parvat ya rekha par click karein.</div><div id="smPalm"></div></div>
     <div class="card"><h2>Mukh (face) — Samudrika</h2><div class="sub">Kisi hisse par click karein.</div><div id="smFace"></div></div>
     <div class="card"><h2>Apni photo (vaikalpik)</h2>
@@ -860,7 +874,7 @@
       <label for="smPhoto">Photo chunein</label><input id="smPhoto" type="file" accept="image/*" disabled>
       <div id="smPreview" style="margin-top:8px"></div></div>
   </div>
-  <div class="stack" id="smOut"><div class="card sub">Palm ya chehre ka koi hissa chunein.</div></div>
+  <div class="stack"><div id="qzBox" style="position:sticky;top:64px"></div><div class="stack" id="smOut"><div class="card sub">Palm ya chehre ka koi hissa chunein.</div></div></div>
 </div></section>
 <section class="tab" id="tab-mann" role="tabpanel" aria-labelledby="tabbtn-mann" tabindex="0"><div class="grid2">
   <div class="stack"><div class="card"><h2>Big Five (10 sawaal)</h2><div id="mnBoundary" class="warn"></div>
@@ -1058,6 +1072,95 @@ function northChart(houses, title) {
   card.redraw = draw; card.classList.add("chartcard"); draw();
   return card;
 }
+// ---- Read aloud and bigger text
+function speak(text) {
+  if (!("speechSynthesis" in window)) { alert("Is browser mein bolkar sunane ki suvidha nahi hai."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = I18N.lang === "en" ? "en-IN" : "hi-IN"; u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+function speakBtn(getText) { return btn("🔊 Sunein", "ghost", () => speak(typeof getText === "function" ? getText() : getText)); }
+function setBig(on) { document.body.classList.toggle("big", on); $("bigText").setAttribute("aria-pressed", on ? "true" : "false"); try { localStorage.setItem("trikalBig", on ? "1" : "0"); } catch (_) {} }
+$("bigText").addEventListener("click", () => setBig(!document.body.classList.contains("big")));
+try { setBig(localStorage.getItem("trikalBig") === "1"); } catch (_) {}
+
+// ---- Look-and-pick readings for the palm and the face
+const QZ = {kind:null, qs:[], i:0, answers:{}, boundary:""};
+async function qzStart(kind) {
+  if (kind === "palm") await smLoad();
+  const r = await api("/api/v1/readings/questions/" + kind + "?lang=" + I18N.lang);
+  Object.assign(QZ, {kind, qs:r.questions, i:0, answers:{}, boundary:r.boundary}); qzRender();
+  if (innerWidth < 860) $("qzBox").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function qzZone(zone) {
+  for (const z of document.querySelectorAll("#smPalm [data-zone]")) z.classList.toggle("zone-on", !!zone && z.dataset.zone === zone);
+}
+function qzRender() {
+  const q = QZ.qs[QZ.i];
+  if (!q) { qzResult(); return; }
+  if (QZ.kind === "palm") qzZone(q.zone);
+  const next = () => { QZ.i++; qzRender(); };
+  $("qzBox").replaceChildren(el("div", {class:"card"}, [
+    el("div", {class:"qz-dots", "aria-label":(QZ.i + 1) + " / " + QZ.qs.length}, QZ.qs.map((_, j) => el("i", {class:j <= QZ.i ? "on" : ""}))),
+    el("div", {class:"qz-q"}, [el("span", {class:"e", "aria-hidden":"true", textContent:q.icon}), el("span", {"data-no-i18n":"", textContent:q.question})]),
+    el("div", {class:"qz-opts"}, q.options.map(o => { const b = el("button", {type:"button", class:"qz-opt"}, [el("span", {class:"e", "aria-hidden":"true", textContent:o.icon}), el("span", {"data-no-i18n":"", textContent:o.label})]);
+      b.addEventListener("click", () => { QZ.answers[q.id] = o.id; next(); }); return b; })),
+    el("div", {style:"display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"}, [
+      ...(QZ.i ? [btn("⬅️ Pichhla", "ghost", () => { QZ.i--; delete QZ.answers[QZ.qs[QZ.i].id]; qzRender(); })] : []),
+      btn("Pata nahi, chhodiye ➡️", "ghost", next), btn("🔊 Sawaal sunein", "ghost", () => speak(q.question + ". " + q.options.map(o => o.label).join(". ")))])]));
+}
+async function qzResult() {
+  qzZone(null);
+  if (!Object.keys(QZ.answers).length) { $("qzBox").replaceChildren(el("div", {class:"card sub", textContent:"Koi jawab nahi chuna gaya. Phir se shuru karein."})); return; }
+  try {
+    const r = await api("/api/v1/readings/" + QZ.kind, post({answers:QZ.answers, language:I18N.lang}));
+    const say = () => r.readings.map(x => x.reading).join(" ");
+    $("qzBox").replaceChildren(el("div", {class:"card"}, [el("h2", {textContent:QZ.kind === "palm" ? "✋ Aapki hatheli, parampara ke hisaab se" : "🙂 Aapka chehra, Samudrik ke hisaab se"}),
+      el("div", {class:"sub", textContent:r.answered + " / " + r.total + " sawaalon ke jawab"}),
+      ...r.readings.map(x => el("div", {class:"rd"}, [el("div", {class:"e", "aria-hidden":"true", textContent:x.chosen_icon}),
+        el("div", {}, [el("b", {"data-no-i18n":"", textContent:x.icon + " " + x.you_chose}), el("span", {"data-no-i18n":"", textContent:x.reading})])])),
+      el("div", {style:"display:flex;gap:8px;flex-wrap:wrap"}, [speakBtn(say), btn("🔁 Phir se", "ghost", () => qzStart(QZ.kind))]),
+      el("div", {class:"warn", style:"margin-top:10px", "data-no-i18n":"", textContent:r.boundary})]));
+  } catch (ex) { $("qzBox").replaceChildren(el("div", {class:"err", textContent:ex.message})); }
+}
+$("qzPalm").addEventListener("click", () => qzStart("palm"));
+$("qzFace").addEventListener("click", () => qzStart("face"));
+
+// ---- Meanings for numbers, the Kundali and the Big Five
+async function numberMeanings(items) {
+  const seen = new Set(), rows = [];
+  for (const [label, n] of items) {
+    if (!n || n > 9 || seen.has(n)) continue; seen.add(n);
+    const m = await api("/api/v1/readings/number/" + n + "?lang=" + I18N.lang);
+    rows.push(el("div", {class:"num-card"}, [el("div", {class:"ig-badge"}, [el("b", {textContent:String(n)}), el("span", {textContent:label})]),
+      el("div", {}, [el("b", {"data-no-i18n":"", textContent:m.icon + " " + m.planet}), el("div", {"data-no-i18n":"", textContent:m.keywords}),
+        el("div", {class:"sub", "data-no-i18n":"", textContent:"📅 " + m.day + " · 🎨 " + m.colour})])]));
+  }
+  if (!rows.length) return null;
+  const text = () => [...rows].map(r => r.innerText.replace(/\n/g, ". ")).join(". ");
+  return el("div", {class:"card", style:"margin-top:10px"}, [el("h2", {textContent:"🔮 Ankon ka arth (parampara ke hisaab se)"}), ...rows,
+    speakBtn(text), el("div", {class:"sub", style:"margin-top:8px", textContent:"Graha, din aur rang Bharatiya ank-jyotish ki kitabon mein aam taur par diye jaate hain. Vigyan ne inhe saabit nahi kiya hai."})]);
+}
+async function kundaliMeaning(k) {
+  const moon = k.grahas.find(g => g.name === "Chandra"), tc = k.birth_time_confidence, ok = !tc || tc.lagna === "reliable";
+  const q = new URLSearchParams({lang:I18N.lang, rashi:moon.rashi, nakshatra:moon.nakshatra.name}); if (ok) q.set("lagna", k.lagna.rashi);
+  const m = await api("/api/v1/readings/kundali?" + q.toString());
+  const rows = [];
+  if (m.lagna) rows.push(["🌄 " + m.lagna.icon, "Lagna: " + m.lagna.name, m.lagna.keywords]);
+  rows.push(["🌙 " + m.rashi.icon, "Rashi: " + m.rashi.name, m.rashi.keywords]);
+  rows.push(["⭐ " + m.nakshatra.icon, "Nakshatra: " + m.nakshatra.name, "Devta: " + m.nakshatra.deity + " · Swami: " + m.nakshatra.lord]);
+  const box = el("div", {}, rows.map(([e, t, d]) => el("div", {class:"rd"}, [el("div", {class:"e", "aria-hidden":"true", textContent:e}), el("div", {}, [el("b", {"data-no-i18n":"", textContent:t}), el("span", {"data-no-i18n":"", textContent:d})])])));
+  return el("div", {}, [el("h2", {style:"margin-top:14px", textContent:"📖 Iska matlab (parampara)"}), box, el("div", {class:"sub", "data-no-i18n":"", textContent:m.note}),
+    speakBtn(() => rows.map(r => r[1] + ". " + r[2]).join(". ")), el("div", {class:"sub", style:"margin-top:6px", "data-no-i18n":"", textContent:m.boundary})]);
+}
+async function mindPlain(scores) {
+  const means = {}; for (const [t, v] of Object.entries(scores)) means[t] = v.mean;
+  const r = await api("/api/v1/readings/mind", post({means, language:I18N.lang}));
+  return el("div", {}, [...r.traits.map(t => el("div", {class:"rd"}, [el("div", {class:"e", "aria-hidden":"true", textContent:t.icon}),
+    el("div", {}, [el("b", {"data-no-i18n":"", textContent:t.name + " · " + (t.level === "high" ? "⬆️" : t.level === "low" ? "⬇️" : "↔️")}), el("span", {"data-no-i18n":"", textContent:t.text})])])),
+    speakBtn(() => r.traits.map(t => t.name + ": " + t.text).join(". "))]);
+}
+
 // ---- Infographics (SVG and simple bars), shared by every module
 const GRAHA_COLOUR = {Surya:"#f4a300", Chandra:"#8fa9b8", Mangala:"#d1495b", Budha:"#2e9e5b", Guru:"#e6b422", Shukra:"#e58fb0", Shani:"#4b5d79", Rahu:"#6c5b7b", Ketu:"#a07850"};
 const IG_PALETTE = ["#e4572e", "#8d6e4a", "#4aa3df", "#2e8b57", "#9b5de5", "#f2c14e"];
@@ -2082,6 +2185,7 @@ $("numForm").addEventListener("submit", async e => {
     if (r.birth) badges.push({label:"Bhagyank", value:r.birth.full_date_number.single_digit}, {label:"Moolank", value:r.birth.day_number.single_digit});
     if (r.name) badges.push({label:"Naamank", value:r.name.all_letters.single_digit}, {label:"Swar", value:r.name.vowels.single_digit});
     if (badges.length) $("numOut").append(IG.badges(badges));
+    numberMeanings(badges.map(b => [b.label, b.value])).then(c => { if (c) $("numOut").append(c); }).catch(() => {});
     $("numOut").append(table(["Kya", "Kis se", "Jod → ek ank tak"], rows), el("div", {class:"sub", style:"margin-top:8px", textContent:r.evidence_note}));
     if (r.lo_shu) {
       const ls = r.lo_shu, grid = el("div", {style:"display:grid;grid-template-columns:repeat(3,64px);gap:4px;margin:8px 0"});
@@ -2420,8 +2524,8 @@ async function smLoad() {
   const palm = svgEl("svg", {viewBox:"0 0 240 320", width:"240", height:"320", role:"img", "aria-label":"Palm diagram"});
   palm.append(svgEl("path", {d:"M50 300 Q30 220 40 160 L44 60 Q50 40 62 60 L66 120 L78 30 Q90 15 98 32 L104 110 L116 26 Q128 12 136 30 L138 112 L150 50 Q162 36 170 56 L172 140 Q200 120 214 140 Q190 190 180 300 Z", fill:"none", stroke:"currentColor", "stroke-width":"2"}));
   for (const z of SM.zones.palm) {
-    const shape = z.kind === "line" ? svgEl("path", {d:z.path, fill:"none", stroke:"var(--accent)", "stroke-width":"5", "stroke-linecap":"round", tabindex:"0", style:"cursor:pointer"})
-      : svgEl("circle", {cx:z.x, cy:z.y, r:"13", fill:"var(--accent)", "fill-opacity":"0.25", stroke:"var(--accent)", tabindex:"0", style:"cursor:pointer"});
+    const shape = z.kind === "line" ? svgEl("path", {d:z.path, fill:"none", stroke:"var(--accent)", "stroke-width":"5", "stroke-linecap":"round", tabindex:"0", style:"cursor:pointer", "data-zone":z.id})
+      : svgEl("circle", {cx:z.x, cy:z.y, r:"13", fill:"var(--accent)", "fill-opacity":"0.25", stroke:"var(--accent)", tabindex:"0", style:"cursor:pointer", "data-zone":z.id});
     shape.append(svgEl("title", {})); shape.firstChild.textContent = z.name;
     const pick = () => smShow(z, SM.zones.palm_boundary, {q:z.search, subject:z.subject});
     shape.addEventListener("click", pick); shape.addEventListener("keydown", e => { if (e.key === "Enter") pick(); });
@@ -2462,7 +2566,8 @@ async function mnLoad() {
     MN.items = await api("/api/v1/psychology/big-five/items"); $("mnBoundary").textContent = MN.items.boundary;
     $("mnForm").replaceChildren(...MN.items.items.map((it, n) => el("fieldset", {style:"border:1px solid var(--line);border-radius:6px;margin:6px 0"}, [
       el("legend", {class:"sub", "data-no-i18n":"", textContent:(n + 1) + ". I… " + it.text}),
-      ...Object.entries(MN.items.scale).map(([v, t]) => el("label", {style:"display:inline-block;margin-right:10px", "data-no-i18n":""}, [el("input", {type:"radio", name:"mn_" + it.id, value:v}), v + " " + t]))])));
+      el("div", {class:"faces"}, [["1", "😞 Bilkul nahi"], ["2", "🙁 Thoda nahi"], ["3", "😐 Pata nahi"], ["4", "🙂 Thoda haan"], ["5", "😄 Bilkul haan"]].map(([v, t]) =>
+        el("label", {}, [el("input", {type:"radio", name:"mn_" + it.id, value:v}), t])))])));
   }
   await Promise.all([mnHist(), hbLoad()]);
 }
@@ -2475,7 +2580,9 @@ $("mnGo").addEventListener("click", async () => {
   for (const it of MN.items.items) { const c = document.querySelector('input[name="mn_' + it.id + '"]:checked'); if (c) answers[it.id] = Number(c.value); }
   if (Object.keys(answers).length < MN.items.items.length) { $("mnErr").textContent = "Sabhi 10 sawaalon ka jawab dein"; return; }
   try { const r = await api("/api/v1/psychology/big-five", post({answers, label:$("mnLabel").value}));
-    $("mnOut").replaceChildren(el("div", {class:"card"}, [el("h2", {textContent:"Aapke Big Five score"}), mnBars(r.scores), el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary})])); mnHist();
+    const plain = el("div");
+    $("mnOut").replaceChildren(el("div", {class:"card"}, [el("h2", {textContent:"🧠 Aapka swabhav, saral shabdon mein"}), plain, el("h2", {style:"margin-top:14px", textContent:"Aapke Big Five score"}), mnBars(r.scores), el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary})])); mnHist();
+    mindPlain(r.scores).then(x => plain.replaceChildren(x)).catch(() => {});
   } catch (ex) { $("mnErr").textContent = "Error: " + ex.message; }
 });
 async function mnHist() {
@@ -2584,6 +2691,7 @@ function rpRender(r) {
   const saar = el("div", {class:"card"}, [el("h2", {textContent:"🧭 Saar: sab kuch ek saath (A–Z)"}),
     el("div", {class:"saar"}, r.conclusion.map(c => el("div", {class:"saar-item " + c.tone}, [el("div", {class:"ico", "aria-hidden":"true", textContent:c.icon}),
       el("div", {}, [el("b", {"data-no-i18n":"", textContent:c.title}), el("span", {"data-no-i18n":"", textContent:c.text}), el("span", {class:"kind k-" + c.kind, textContent:RP_KIND[c.kind] || c.kind})])]))),
+    speakBtn(() => r.conclusion.map(c => c.title + ". " + c.text).join(" ")),
     el("div", {class:"sub", style:"margin-top:8px", textContent:"Saar sirf upar ke ganit aur parampara ko jodta hai. Yeh bhavishyavani ya pakki salah nahi hai."})]);
   const groups = {};
   for (const sct of r.sections) (groups[sct.category] = groups[sct.category] || []).push(sct);
@@ -3163,7 +3271,8 @@ async function todayPanchang(pl) {
       ...(mp ? [el("div", {style:"display:flex;gap:10px;align-items:center;flex:0 0 auto"}, [IG.moon(mp.illuminated_percent, mp.waxing, mp.phase),
         el("div", {}, [el("strong", {"data-no-i18n":"", textContent:mp.phase}), el("div", {class:"sub", textContent:mp.illuminated_percent + "% roshan"})])])] : []),
       ...(p.sunrise && p.sunset ? [IG.dayline(hr(p.sunrise), hr(p.sunset), segs, nowH, "Aaj ka din: suryoday se suryast")] : [])]);
-    box.replaceChildren(el("div", {class:"picked", "data-no-i18n":"", textContent:"📍 " + pl.label + " · " + now.slice(0, 16)}), pics, facts,
+    const say = () => [...facts.querySelectorAll(".fact")].map(f => f.querySelector(".k").textContent + ": " + f.querySelector(".v").textContent).join(". ");
+    box.replaceChildren(el("div", {class:"picked", "data-no-i18n":"", textContent:"📍 " + pl.label + " · " + now.slice(0, 16)}), pics, facts, speakBtn(say),
       el("div", {class:"sub", style:"margin-top:8px", textContent:"Yeh parampara ka samay-vibhajan hai, bhavishyavani nahi."}));
   } catch (ex) { box.textContent = "Error: " + ex.message; }
 }
@@ -3246,7 +3355,9 @@ function simpleSummary(k) {
       IG.dignity(k.grahas.filter(g => !["Rahu", "Ketu"].includes(g.name)).map(g => ({label:g.name, value:(g.dignity || "—").split(" ")[0]})), "Graha ki sthiti")]),
     el("div", {id:"savBox"})]);
   out.prepend(el("div", {class:"card"}, [el("h2", {textContent:"✨ Aapki Kundali, ek nazar mein"}), facts, pics,
-    el("div", {class:"sub", style:"margin-top:10px", textContent:"Yeh ganit ke tathya hain. Inka matlab kya nikalta hai, yeh parampara aur aapke pandit par nirbhar hai; yeh bhavishyavani nahi hai."})]));
+    el("div", {class:"sub", style:"margin-top:10px", textContent:"Yeh ganit ke tathya hain. Inka matlab kya nikalta hai, yeh parampara aur aapke pandit par nirbhar hai; yeh bhavishyavani nahi hai."}),
+    el("div", {id:"kMeaning"})]));
+  kundaliMeaning(k).then(x => { const b = $("kMeaning"); if (b) b.replaceChildren(x); }).catch(() => {});
   out.append(more);
 }
 $("form").addEventListener("submit", async e => {

@@ -504,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.33 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.33 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.33 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.34 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.34 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.34 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -3395,10 +3395,6 @@ null,
 "%. Yeh aapke daayre par nirbhar ginti hai, lakshya milne ki sambhavna nahi.": [
 "%. This is a count that depends on your ranges, not the chance of reaching the target.",
 "%। यह आपके दायरे पर निर्भर गिनती है, लक्ष्य मिलने की संभावना नहीं।"
-],
-"Sirf jod: akshar ki taalika se naam ka ank aur tithi ke ankon ka jod. Iska koi maanak nahi hai aur kisi ank ka koi arth yahan nahi diya jata. Naam save ya log nahi hota.": [
-"Sums only: the name number from a letter table and the sum of the date's digits. There is no standard for this and no meaning is given to any number here. The name is not saved or logged.",
-"सिर्फ़ जोड़: अक्षर की तालिका से नाम का अंक और तिथि के अंकों का जोड़। इसका कोई मानक नहीं है और किसी अंक का कोई अर्थ यहाँ नहीं दिया जाता। नाम सहेजा या लॉग नहीं होता।"
 ],
 "Naam (Roman akshar A–Z)": [
 "Name (Latin letters A–Z)",
@@ -6639,6 +6635,106 @@ null,
 "🪐 Kundali": [
 "🪐 Kundali",
 "🪐 कुंडली"
+],
+" sawaalon ke jawab": [
+" questions answered",
+" सवालों के जवाब"
+],
+" · Swami: ": [
+" · Lord: ",
+" · स्वामी: "
+],
+"A+ Bade akshar": [
+"A+ Bigger text",
+"A+ बड़े अक्षर"
+],
+"Apni hatheli ya aaina dekhiye, aur jo dikhe us chitra ko dabaiye. Har sawaal chhod bhi sakte hain.": [
+"Look at your palm or in a mirror and tap the picture that matches. You can skip any question.",
+"अपनी हथेली या आईना देखिए, और जो दिखे उस चित्र को दबाइए। हर सवाल छोड़ भी सकते हैं।"
+],
+"Bade akshar": [
+"Bigger text",
+"बड़े अक्षर"
+],
+"Devta: ": [
+"Deity: ",
+"देवता: "
+],
+"Graha, din aur rang Bharatiya ank-jyotish ki kitabon mein aam taur par diye jaate hain. Vigyan ne inhe saabit nahi kiya hai.": [
+"Planet, day and colour are as commonly given in Indian numerology books. Science has not proven them.",
+"ग्रह, दिन और रंग भारतीय अंक-ज्योतिष की किताबों में आम तौर पर दिए जाते हैं। विज्ञान ने इन्हें साबित नहीं किया है।"
+],
+"Is browser mein bolkar sunane ki suvidha nahi hai.": [
+"This browser cannot read aloud.",
+"इस ब्राउज़र में बोलकर सुनाने की सुविधा नहीं है।"
+],
+"Koi jawab nahi chuna gaya. Phir se shuru karein.": [
+"No answer was chosen. Please start again.",
+"कोई जवाब नहीं चुना गया। फिर से शुरू करें।"
+],
+"Naam aur janm tithi se ank nikalte hain, aur har ank ka graha, swabhav, din aur rang parampara ke hisaab se dikhate hain. Naam save ya log nahi hota.": [
+"Numbers come from the name and birth date; each number's planet, nature, day and colour are shown as the tradition gives them. The name is not saved or logged.",
+"नाम और जन्म तिथि से अंक निकलते हैं, और हर अंक का ग्रह, स्वभाव, दिन और रंग परंपरा के हिसाब से दिखाते हैं। नाम सेव या लॉग नहीं होता।"
+],
+"Nakshatra: ": [
+"Nakshatra: ",
+"नक्षत्र: "
+],
+"Pata nahi, chhodiye ➡️": [
+"Not sure, skip ➡️",
+"पता नहीं, छोड़िए ➡️"
+],
+"Rashi: ": [
+"Moon sign: ",
+"राशि: "
+],
+"✋ Aapki hatheli, parampara ke hisaab se": [
+"✋ Your palm, as the tradition reads it",
+"✋ आपकी हथेली, परंपरा के हिसाब से"
+],
+"✋ Hatheli padhein": [
+"✋ Read my palm",
+"✋ हथेली पढ़ें"
+],
+"✋🙂 Dekho aur chuno": [
+"✋🙂 Look and pick",
+"✋🙂 देखो और चुनो"
+],
+"⬅️ Pichhla": [
+"⬅️ Back",
+"⬅️ पिछला"
+],
+"📖 Iska matlab (parampara)": [
+"📖 What it means (tradition)",
+"📖 इसका मतलब (परंपरा)"
+],
+"🔁 Phir se": [
+"🔁 Again",
+"🔁 फिर से"
+],
+"🔊 Sawaal sunein": [
+"🔊 Hear the question",
+"🔊 सवाल सुनें"
+],
+"🔊 Sunein": [
+"🔊 Listen",
+"🔊 सुनें"
+],
+"🔮 Ankon ka arth (parampara ke hisaab se)": [
+"🔮 What the numbers mean (tradition)",
+"🔮 अंकों का अर्थ (परंपरा के हिसाब से)"
+],
+"🙂 Aapka chehra, Samudrik ke hisaab se": [
+"🙂 Your face, as Samudrika reads it",
+"🙂 आपका चेहरा, सामुद्रिक के हिसाब से"
+],
+"🙂 Chehra padhein": [
+"🙂 Read my face",
+"🙂 चेहरा पढ़ें"
+],
+"🧠 Aapka swabhav, saral shabdon mein": [
+"🧠 Your nature, in simple words",
+"🧠 आपका स्वभाव, सरल शब्दों में"
 ]
 }
 }

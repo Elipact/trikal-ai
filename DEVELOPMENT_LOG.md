@@ -2,6 +2,28 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-11 — Session 38: every category reads by its own tradition, for everyone (v0.34.0)
+
+Audit: Palm & Face only showed diagrams; numerology gave sums without meanings; the Kundali summary named Lagna,
+Rashi and Nakshatra without saying what the tradition associates with them; the Big Five asked for numbers.
+
+- `services/readings.py` and routes `GET /readings/questions/{palm|face}`, `POST /readings/{palm|face}`,
+  `GET /readings/number/{n}`, `GET /readings/kundali`, `POST /readings/mind`. All text in English, Hinglish and Hindi.
+- Palmistry (8 questions: hand type, heart, head, joined start, life-line curve, fate, thumb, Venus mount) and
+  Samudrika (7: face shape, forehead, eyes, brows, nose, lips, chin) as look-and-pick with big picture buttons; the
+  palm diagram highlights the line being asked about. Readings are the common associations, in our own words.
+  No lifespan, illness or death readings; the life-line reading says length does not show lifespan.
+- Numbers 1-9: planet (Indian numerology), keywords, day, colour. Rashi keywords for all 12; deity, symbol and lord
+  for all 27 nakshatras. Big Five levels in plain words.
+- Read-aloud (browser speech, hi-IN or en-IN) on Today, Kundali meaning, numbers, palm/face readings, Big Five and the
+  report summary. "A+" bigger-text switch, remembered in the browser.
+- Mann: emoji answer faces instead of numbers.
+- Fixed in review: a middle-finger emoji had been chosen for "under the middle finger" (replaced with ⬆️);
+  `/readings/mind` was shadowed by `/readings/{kind}`; the questions sat below the diagram instead of beside it.
+
+### Verification
+`pytest -q` → 924 passed; walkthrough 56/56. Checked in the browser on desktop and at 375 px with bigger text.
+
 ## 2026-12-11 — Session 37: picture-first interface, no expert mode (v0.33.0)
 
 - Expert mode removed. Navigation: main categories first (with icons), then the research tools under "🧰 Saadhan",

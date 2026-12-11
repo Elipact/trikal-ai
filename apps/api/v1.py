@@ -1,7 +1,7 @@
 """Versioned HTTP API: /api/v1. Every route here does real work against the database."""
 from __future__ import annotations
 
-from typing import Callable
+from typing import Callable, Literal
 
 from fastapi import APIRouter, File, Form, Header, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
@@ -19,7 +19,7 @@ from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
 from services import book_list
-from services import advanced, lal_kitab, places, psychology, ratna, report, samudrika, vastu
+from services import advanced, lal_kitab, places, psychology, ratna, readings, report, samudrika, vastu
 from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
 from services.book_hunter import jobs as book_jobs
@@ -573,6 +573,43 @@ def numerology_numbers(body: S.NumerologyIn) -> dict:
 @router.post("/simulations/savings/range")
 def simulate_savings_range(body: S.SavingsRangeIn) -> dict:
     return simulation.savings_range(body.inputs, body.ranges, body.runs, body.seed)
+
+
+@router.get("/readings/questions/{kind}")
+def reading_questions(kind: Literal["palm", "face"], lang: Literal["en", "hi", "hinglish"] = "hinglish") -> dict:
+    return {"kind": kind, "questions": readings.questions(kind, lang), "boundary": readings.pick(readings.BOUNDARY, lang)}
+
+
+@router.post("/readings/mind")
+def reading_mind(body: S.MindPlainIn) -> dict:
+    try:
+        return {"traits": readings.mind_plain(body.means, body.language), "boundary": psychology.BOUNDARY}
+    except ValueError as exc:
+        raise invalid(str(exc), "means") from exc
+
+
+@router.post("/readings/{kind}")
+def reading_result(kind: Literal["palm", "face"], body: S.ReadingIn) -> dict:
+    try:
+        return readings.reading(kind, body.answers, body.language)
+    except ValueError as exc:
+        raise invalid(str(exc), "answers") from exc
+
+
+@router.get("/readings/number/{n}")
+def reading_number(n: int, lang: Literal["en", "hi", "hinglish"] = "hinglish") -> dict:
+    if n not in readings.NUMBERS:
+        raise invalid("Number must be 1 to 9", "n")
+    return readings.number_meaning(n, lang)
+
+
+@router.get("/readings/kundali")
+def reading_kundali(lagna: str | None = None, rashi: str | None = None, nakshatra: str | None = None,
+                    lang: Literal["en", "hi", "hinglish"] = "hinglish") -> dict:
+    try:
+        return readings.kundali_meaning(lagna, rashi, nakshatra, lang)
+    except ValueError as exc:
+        raise invalid(str(exc)) from exc
 
 
 @router.post("/kp")
