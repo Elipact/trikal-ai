@@ -276,10 +276,6 @@ null,
 "Register forecast",
 "Forecast दर्ज करें"
 ],
-"Forecast Registry": [
-null,
-"Forecast रजिस्ट्री"
-],
 "Form bharkar \"Hisaab lagayein\" dabayein.": [
 "Fill in the form and press \"Calculate\".",
 "फ़ॉर्म भरकर \"हिसाब लगाएँ\" दबाएँ।"
@@ -295,10 +291,6 @@ null,
 "Gol chakra": [
 "Circular wheel",
 "गोल चक्र"
-],
-"Graph": [
-null,
-"ग्राफ़"
 ],
 "hai. Yeh sach ya karan-parinaam ka daava nahi hai. Har claim \"candidate\" se shuru hota hai; \"reviewed\" ka matlab sirf itna ki kisi ne source se milakar dekha.": [
 "in it. It is not an assertion of truth or of cause and effect. Every claim starts as \"candidate\"; \"reviewed\" only means someone checked it against the source.",
@@ -436,10 +428,6 @@ null,
 "How many years",
 "कितने साल"
 ],
-"Knowledge Studio": [
-null,
-"ज्ञान स्टूडियो"
-],
 "Koi vyakti saboot dekhkar nateeje ki pushti ya virodh darj karta hai. Asli nateeja badalta nahi. System yeh nahi jaanch sakta ki jaanchne wala kaun hai.": [
 "A person looks at the evidence and records a confirmation or a dispute. The original outcome does not change. The system cannot verify who the reviewer is.",
 "कोई व्यक्ति सबूत देखकर नतीजे की पुष्टि या विरोध दर्ज करता है। असली नतीजा बदलता नहीं। सिस्टम यह नहीं जाँच सकता कि जाँचने वाला कौन है।"
@@ -516,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.32 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.32 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.32 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.33 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.33 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.33 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -756,14 +744,6 @@ null,
 "A report only assembles what was calculated or what you recorded. It contains no reading, advice or prediction. Parts that do not exist are named with the reason.",
 "रिपोर्ट सिर्फ़ वही जोड़ती है जो गणना से निकला है या आपने दर्ज किया है। इसमें कोई रीडिंग, सलाह या भविष्यवाणी नहीं होती। जो हिस्सा बना ही नहीं, उसका नाम और कारण लिखा आता है।"
 ],
-"Reports": [
-null,
-"रिपोर्ट"
-],
-"Research": [
-null,
-"शोध"
-],
 "Research (sab kuch, trace samet)": [
 "Research (everything, with traces)",
 "Research (सब कुछ, trace समेत)"
@@ -779,10 +759,6 @@ null,
 "Rule catalogue khaali aati hai — koi shastriya niyam pehle se nahi bhara gaya. Niyam ek chhoti JSON bhasha mein likha jata hai; usme koi code nahi chalta. Bina source, locator aur vyakhya ke niyam \"reviewed\" nahi ho sakta.": [
 "The rule catalogue ships empty — no classical rule has been pre-loaded. A rule is written in a small JSON language; no code runs in it. Without a source, locator and interpretation a rule cannot become \"reviewed\".",
 "नियम-सूची खाली आती है — कोई शास्त्रीय नियम पहले से नहीं भरा गया। नियम एक छोटी JSON भाषा में लिखा जाता है; उसमें कोई कोड नहीं चलता। बिना स्रोत, locator और व्याख्या के नियम \"reviewed\" नहीं हो सकता।"
-],
-"Rules": [
-null,
-"नियम"
 ],
 "Saal mein chhutti ke hafte": [
 "Weeks off per year",
@@ -936,10 +912,6 @@ null,
 "Subject type",
 "Subject का प्रकार"
 ],
-"System": [
-null,
-"सिस्टम"
-],
 "System status": [
 null,
 "सिस्टम की स्थिति"
@@ -1019,10 +991,6 @@ null,
 "Wapas liya (sirf deadline se pehle)": [
 "Withdrawn (only before the deadline)",
 "वापस लिया (सिर्फ़ समय-सीमा से पहले)"
-],
-"What-if": [
-null,
-"What-if"
 ],
 "Yeh manual registry hai. Probability aapka apna EXPERIMENTAL andaza hai — kisi model ya jyotish se nikli hui nahi. Register hone ke baad forecast badla nahi ja sakta; sirf naya revision ban sakta hai.": [
 "This is a manual registry. The probability is your own EXPERIMENTAL estimate — it does not come from a model or from astrology. Once registered a forecast cannot be changed; only a new revision can be made.",
@@ -3732,10 +3700,6 @@ null,
 "Saved (",
 "सहेजा गया ("
 ],
-"Setup": [
-null,
-"सेटअप"
-],
 "Setup — kya taiyar hai, kya baaki": [
 "Setup — what is ready, what is left",
 "सेटअप — क्या तैयार है, क्या बाक़ी"
@@ -5780,10 +5744,6 @@ null,
 "Match two people",
 "दो लोगों का गुण मिलान"
 ],
-"Expert mode (saare tools)": [
-"Expert mode (all tools)",
-"Expert mode (सारे टूल)"
-],
 "Ghar ya dukaan ki disha": [
 "Directions for a home or shop",
 "घर या दुकान की दिशा"
@@ -6075,10 +6035,6 @@ null,
 " / 9 dibbe bhare": [
 " / 9 boxes filled",
 " / 9 डिब्बे भरे"
-],
-" hisse bhare.": [
-" parts filled.",
-" हिस्से भरे।"
 ],
 "Aapne bataya": [
 "You said",
@@ -6499,6 +6455,190 @@ null,
 "🧿 Yoga aur avastha": [
 "🧿 Yogas and states",
 "🧿 योग और अवस्था"
+],
+"% roshan": [
+"% lit",
+"% रोशन"
+],
+"8 koota": [
+"8 koota",
+"8 कूट"
+],
+"Aaj ka din: suryoday se suryast": [
+"Today: sunrise to sunset",
+"आज का दिन: सूर्योदय से सूर्यास्त"
+],
+"Abhi ki Hora": [
+"Current Hora",
+"अभी की होरा"
+],
+"Abhijit": [
+"Abhijit",
+"अभिजित"
+],
+"Agni": [
+"Fire",
+"अग्नि"
+],
+"Bhagyank": [
+"Life path",
+"भाग्यांक"
+],
+"Big Five": [
+"Big Five",
+"बिग फ़ाइव"
+],
+"Ghar ki taakat (Ashtakavarga bindu)": [
+"House strength (Ashtakavarga points)",
+"घर की ताक़त (अष्टकवर्ग बिंदु)"
+],
+"Graha ki sthiti": [
+"Planet dignity",
+"ग्रह की स्थिति"
+],
+"Guna": [
+"Guna",
+"गुण"
+],
+"Jal": [
+"Water",
+"जल"
+],
+"Jeevan ki Mahadashayein": [
+"Mahadashas of life",
+"जीवन की महादशाएँ"
+],
+"Ketu": [
+"Ketu",
+"केतु"
+],
+"Moolank": [
+"Day number",
+"मूलांक"
+],
+"Naamank": [
+"Name number",
+"नामांक"
+],
+"Prithvi": [
+"Earth",
+"पृथ्वी"
+],
+"Rahu": [
+"Rahu",
+"राहु"
+],
+"Saar sirf upar ke ganit aur parampara ko jodta hai. Yeh bhavishyavani ya pakki salah nahi hai.": [
+"The summary only combines the calculations and traditions above. It is not a prediction or firm advice.",
+"सार सिर्फ़ ऊपर के गणित और परंपरा को जोड़ता है। यह भविष्यवाणी या पक्की सलाह नहीं है।"
+],
+"Swar": [
+"Vowels",
+"स्वर"
+],
+"Tattva (7 graha)": [
+"Elements (7 grahas)",
+"तत्व (7 ग्रह)"
+],
+"Vastu %": [
+"Vastu %",
+"वास्तु %"
+],
+"Vayu": [
+"Air",
+"वायु"
+],
+"Vivaran dekhein (": [
+"See details (",
+"विवरण देखें ("
+],
+"rotate(-90 60 60)": [
+"rotate(-90 60 60)",
+"rotate(-90 60 60)"
+],
+"⚙️ Setup": [
+"⚙️ Setup",
+"⚙️ सेटअप"
+],
+"✋ Hast & Mukh": [
+"✋ Palm & Face",
+"✋ हस्त और मुख"
+],
+"🏡 Vastu": [
+"🏡 Vastu",
+"🏡 वास्तु"
+],
+"👤 Personas": [
+"👤 Personas",
+"👤 पर्सोना"
+],
+"💎 Ratna": [
+"💎 Gems",
+"💎 रत्न"
+],
+"💞 Milan": [
+"💞 Matching",
+"💞 मिलान"
+],
+"💬 Feedback": [
+"💬 Feedback",
+"💬 फ़ीडबैक"
+],
+"📄 Reports": [
+"📄 Reports",
+"📄 रिपोर्ट"
+],
+"📈 Forecast Registry": [
+"📈 Forecast Registry",
+"📈 फ़ोरकास्ट रजिस्टर"
+],
+"📐 Rules": [
+"📐 Rules",
+"📐 नियम"
+],
+"📕 Lal Kitab": [
+"📕 Lal Kitab",
+"📕 लाल किताब"
+],
+"📚 Kitaabein": [
+"📚 Books",
+"📚 किताबें"
+],
+"🔢 Ank": [
+"🔢 Numbers",
+"🔢 अंक"
+],
+"🔬 Research": [
+"🔬 Research",
+"🔬 रिसर्च"
+],
+"🕸️ Graph": [
+"🕸️ Graph",
+"🕸️ ग्राफ़"
+],
+"🖥️ System": [
+"🖥️ System",
+"🖥️ सिस्टम"
+],
+"🧠 Mann & Aadat": [
+"🧠 Mind & Habits",
+"🧠 मन और आदत"
+],
+"🧭 Saar: sab kuch ek saath (A–Z)": [
+"🧭 Summary: everything together (A–Z)",
+"🧭 सार: सब कुछ एक साथ (A–Z)"
+],
+"🧮 What-if": [
+"🧮 What-if",
+"🧮 व्हाट-इफ़"
+],
+"🧰 Saadhan": [
+"🧰 Tools",
+"🧰 साधन"
+],
+"🪐 Kundali": [
+"🪐 Kundali",
+"🪐 कुंडली"
 ]
 }
 }

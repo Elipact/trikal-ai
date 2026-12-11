@@ -56,7 +56,7 @@ def test_tabs_follow_the_tab_pattern():
     els = parsed()
     tabs = [e["attrs"] for e in els if e["attrs"].get("role") == "tab"]
     panels = {e["attrs"]["id"]: e["attrs"] for e in els if e["attrs"].get("role") == "tabpanel"}
-    assert len(tabs) == 20 and len(panels) == 20
+    assert len(tabs) == 21 and len(panels) == 21
     assert [t["aria-selected"] for t in tabs].count("true") == 1
     for t in tabs:
         panel = panels[t["aria-controls"]]

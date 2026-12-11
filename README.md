@@ -1,4 +1,4 @@
-# TRIKAL AI — research foundation v0.32.0
+# TRIKAL AI — research foundation v0.33.0
 
 Licence: **AGPL-3.0** (see `LICENSE`). Source: https://github.com/Elipact/trikal-ai
 
@@ -26,6 +26,7 @@ not the finished platform: see `ROADMAP.md` for what is and is not built and
 | Reports | One report per persona (or per set of birth details) in three depths, following the specification's 30-section outline: calculated charts and tables, Dasha and transits, rule checks with citations, recorded timeline, registered forecasts and their scores, missing-data list. Stored unchanged with a SHA-256; viewable as JSON or as a printable page with headings in Hinglish, Hindi or English. **Thirteen sections have no module behind them and say so; nothing is written to fill them** |
 | What-if calculators | Savings toward a goal (return, inflation, fee, tax and yearly step-up as stated assumptions; year-by-year table; the monthly amount needed to reach the goal; side-by-side scenarios; a table showing which assumption moves the result most) and a work-milestone date calculator. Arithmetic only: no probabilities, nothing taken from a chart, not financial advice. Saved savings calculations appear in the persona's report and export |
 | Feedback and controlled change | Typed feedback records (wrong source, wrong extraction, wrong calculation, search miss, disputed reading, outcome evidence, usability); proposals for change that cite feedback, need a recorded evaluation before they can be approved, and are kept when rejected. Approving a proposal changes nothing by itself. Rule versions can be rolled back. Nothing is trained or tuned automatically |
+| Picture-first interface | No separate expert mode: the main categories (Kundali, Milan, Ank, Vastu, Lal Kitab, Palm & Face, Mind, Gems, Books) come first and the research tools follow under "Saadhan". Every module answers with pictures: dasha timeline, element donut, dignity chips, Ashtakavarga columns, day line with Rahu Kalam and Abhijit, moon phase, Guna gauge and koota bars, Lo Shu grid and number badges, Vastu gauge, Big Five bars. Meri Report groups its parts by category and opens with an A–Z summary in Hinglish, Hindi or English |
 | KP, Ashtakavarga, Western | KP star/sub/sub-sub lords, Placidus cusps, significators, ruling planets and horary 1-249; Ashtakavarga (BAV, SAV); upagrahas incl. Gulika and Mandi; combustion, avasthas, Gandanta, Kaal Sarp, Kartari, Vargottama, Arudhas; moon phase; a Western (tropical) chart with 11 house systems, aspects with orbs, element balance, lots, synastry, composite, Davison and progressions. Under "Gehra ganit" in the Kundali tab. See [docs/research/open_source_review.md](docs/research/open_source_review.md) |
 | Accuracy | Measured against NASA JPL, USNO and NASA moon-phase times and other outside references: see [docs/research/accuracy_check.md](docs/research/accuracy_check.md) (27 of 27 pass) and the end-to-end walkthrough [docs/research/e2e_walkthrough.md](docs/research/e2e_walkthrough.md) (51 of 51 steps) |
 | Meri Report | One combined report from whatever a person chooses to give (name, birth date, time, place, ten personality questions, home rooms, past events, goals, partner). Every part is optional; each line is labelled as calculation, tradition, self-report or research. Includes the current and next ten years' dasha and Saturn periods with the tradition's themes, past events placed in their periods, goals with an if-then plan, and how to read it wisely. No AI, nothing stored, printable |
@@ -58,7 +59,7 @@ not the finished platform: see `ROADMAP.md` for what is and is not built and
 
 ## Verification
 
-`.venv\Scripts\python -m pytest -q` → **911 passed** (2026-12-11, Python 3.14.6, Windows 11).
+`.venv\Scripts\python -m pytest -q` → **912 passed** (2026-12-11, Python 3.14.6, Windows 11).
 
 Checked against references that do not come from Swiss Ephemeris:
 

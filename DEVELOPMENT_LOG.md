@@ -2,6 +2,23 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-11 — Session 37: picture-first interface, no expert mode (v0.33.0)
+
+- Expert mode removed. Navigation: main categories first (with icons), then the research tools under "🧰 Saadhan",
+  always visible. Numerology has its own tab.
+- A small SVG infographic library (`IG` in index.html): gauge, bars, donut, columns, timeline, day line, moon phase,
+  Lo Shu grid, number badges, dignity chips. Used in Today, Kundali, Milan, Ank, Vastu, Mann and Meri Report.
+- Meri Report: sections carry a category and pictures; the page groups them by category; an A–Z summary
+  ("Saar") on top combines the parts in plain sentences in Hinglish, Hindi or English, each labelled as
+  calculation, tradition, self-report or research, with a tone (good / neutral / needs care). The summary
+  only restates calculated facts and traditional associations; it predicts nothing.
+- New report section "Strength of the houses (Ashtakavarga)".
+- Fixed in review: equal Big Five answers produced "highest on X and lowest on X"; overlapping day-line labels;
+  labels wider than their dasha bar; tiny day-line text on phones.
+
+### Verification
+`pytest -q` → 912 passed. Checked in the browser on desktop and at 375 px: no horizontal overflow, no console errors.
+
 ## 2026-12-11 — Session 36: lessons from five open-source projects (v0.32.0)
 
 Five repositories (kerykeion, stellium, VedAstro.Python, VedicAstro, CircularNatalHoroscopeJS) were read

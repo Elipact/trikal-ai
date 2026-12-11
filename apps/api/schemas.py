@@ -197,6 +197,7 @@ class MeriReportIn(Strict):
     goals: list[ReportGoalIn] = Field(default_factory=list, max_length=10)
     partner: BirthInput | None = None
     my_role: Literal["bride", "groom"] = "bride"
+    language: Literal["en", "hi", "hinglish"] = "hinglish"
 
     @model_validator(mode="after")
     def _check(self) -> "MeriReportIn":

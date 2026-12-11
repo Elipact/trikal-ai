@@ -273,13 +273,15 @@ def test_place_search(client):
 def test_simple_interface_markup():
     import pathlib
     html = (pathlib.Path(__file__).resolve().parents[1] / "apps" / "web" / "index.html").read_text(encoding="utf-8")
-    assert 'id="tab-home"' in html and html.count('class="tile"') == 11 and 'id="expertMode"' in html
+    assert 'id="tab-home"' in html and html.count('class="tile"') == 11 and "expert" not in html.replace("expert lecture", "")
     assert 'id="place"' in html and 'id="placeList"' in html and "/api/v1/places" in html and "/api/cities" not in html
     form = html[html.index('id="form"'):html.index('id="out"')]
     assert form.index('id="place"') < form.index("<details") < form.index('id="lat"')  # coordinates are under "more options"
     assert 'id="lat" type="number" step="any" min="-66" max="66">' in form            # no hidden required field
-    for key in ("personas", "graph", "rules", "system", "setup"):
-        assert f'class="x-expert" id="tabbtn-{key}"' in html
+    for key in ("personas", "graph", "rules", "system", "setup"):  # tools sit after the main categories, always visible
+        assert f'class="tool" id="tabbtn-{key}"' in html
+    assert html.index('id="tabbtn-ratna"') < html.index('class="navsep"') < html.index('id="tabbtn-personas"')
+    assert 'id="tab-ank"' in html and "const IG = {" in html
     assert "function simpleSummary" in html and "GeoNames" in html
 
 
@@ -328,3 +330,23 @@ def test_report_with_unknown_time_does_not_claim_a_lagna(client):
     assert client.post("/api/v1/report", json={"latitude": 20}).status_code == 422
     assert client.post("/api/v1/report", json={"big_five": {"e1": 3}}).status_code == 422
     assert client.post("/api/v1/report", json={"goals": [{"text": "x"}] * 11}).status_code == 422
+
+
+def test_report_conclusion_and_pictures(client):
+    body = {**{k: BIRTH[k] for k in ("birth_date", "birth_time", "timezone", "latitude", "longitude")}, "name": "Asha Verma",
+            "big_five": {k: 3 for k in ANSWERS}, "home": {"layout": "residential", "bearing": 0, "rooms": [{"room": "kitchen", "cell": "2,2"}]},
+            "goals": [{"text": "Open a shop"}], "partner": {**BIRTH, "birth_date": "1988-11-02", "birth_time": "06:15:00"}}
+    for lang, word in (("hinglish", "Lagna"), ("en", "Lagna"), ("hi", "लग्न")):
+        r = client.post("/api/v1/report", json={**body, "language": lang}).json()
+        topics = [c["topic"] for c in r["conclusion"]]
+        assert topics[0] == "birth" and topics[-1] == "wisdom" and word in r["conclusion"][0]["text"]
+        assert {"numbers", "now", "mind", "home", "match", "goals"} <= set(topics)
+        mind = next(c for c in r["conclusion"] if c["topic"] == "mind")
+        assert mind["text"].count("Openness") < 2  # equal answers give the "balanced" sentence
+    vis = {s["id"]: [v["type"] for v in s["visuals"]] for s in r["sections"]}
+    assert vis["numbers"] == ["badges", "loshu"] and "timeline" in vis["now"] and vis["strength"] == ["columns"]
+    assert vis["home"] == ["gauge"] and vis["partner"] == ["gauge", "bars"] and "donut" in vis["kundali"]
+    assert all(s["category"] in r["categories"] for s in r["sections"])
+    strength = next(s for s in r["sections"] if s["id"] == "strength")
+    assert sum(strength["visuals"][0]["values"]) == 337
+    assert client.post("/api/v1/report", json={"language": "fr"}).status_code == 422
