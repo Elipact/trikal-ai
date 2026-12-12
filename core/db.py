@@ -106,3 +106,20 @@ def audit(conn: sqlite3.Connection, actor_id: str, action: str, target_type: str
         "VALUES(?,?,?,?,?,?,?)",
         (new_id(), actor_id, action, target_type, target_id, now(),
          json.dumps(details or {}, sort_keys=True)))
+
+
+def retry_locked(fn, stop_event, first_wait: float = 1.0, max_wait: float = 30.0) -> bool:
+    """Call ``fn()`` until it stops failing with "database is locked" (another process, such as the previous
+    container during a redeploy, may hold the file for a while). Waits double up to ``max_wait``. Returns False
+    if ``stop_event`` was set before ``fn`` succeeded. Other errors are raised."""
+    wait = first_wait
+    while not stop_event.is_set():
+        try:
+            fn()
+            return True
+        except sqlite3.OperationalError as exc:
+            if "locked" not in str(exc) and "busy" not in str(exc):
+                raise
+            stop_event.wait(wait)
+            wait = min(wait * 2, max_wait)
+    return False

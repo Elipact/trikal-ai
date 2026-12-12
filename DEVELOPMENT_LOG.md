@@ -2,6 +2,17 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 51: workers survive a locked database at start-up (v0.44.1)
+
+- Found in the live logs: after a redeploy the previous container still held the SQLite file for a while; the
+  ingestion and Book Hunter workers' start-up recovery raised "database is locked" outside their error handling and
+  the threads ended, so an uploaded book stayed "queued" with nothing to run it. `db.retry_locked` now retries the
+  recovery with doubling waits (up to 30 s) until it succeeds or the worker is stopped; other errors still raise.
+- `tests/test_worker_startup.py`: the retry helper, and a worker whose first recovery hits a lock keeps running
+  (fails without the fix).
+- Live server: Railway removed the deployment again about an hour after it started (third time). The cause is on
+  the Railway side (plan or usage limits); 39 of the 48 prepared files are on the live server, 9 are left.
+
 ## 2026-12-12 — Session 50: chat simple mode without AI (v0.44.0)
 
 - Owner report: the Ask tab showed only "The chat is off" until AI was set up. `services/assistant_offline.py`: when the

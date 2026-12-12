@@ -770,8 +770,11 @@ class Worker(threading.Thread):
         self.stop_event = threading.Event()
 
     def run(self) -> None:
-        recover(self.settings)
-        catalogue.recover(self.settings)
+        # see ingestion.Worker.run: recovery waits out a locked database instead of ending the thread
+        if not db.retry_locked(lambda: recover(self.settings), self.stop_event):
+            return
+        if not db.retry_locked(lambda: catalogue.recover(self.settings), self.stop_event):
+            return
         while not self.stop_event.is_set():
             try:
                 ran = run_pending(self.settings)

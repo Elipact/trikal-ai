@@ -431,7 +431,10 @@ class Worker(threading.Thread):
         self.stop_event = threading.Event()
 
     def run(self) -> None:
-        recover_interrupted(self.settings)
+        # At start-up another process may still hold the database (a redeploy overlaps the old container); a
+        # failed recovery used to end this thread, leaving every queued job waiting for ever.
+        if not db.retry_locked(lambda: recover_interrupted(self.settings), self.stop_event):
+            return
         while not self.stop_event.is_set():
             try:
                 ran = run_pending(self.settings)
