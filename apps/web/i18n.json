@@ -504,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.42 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.42 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.42 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.43 · har ganana app ke apne ganit se · data isi server ki local file mein rehta hai; sirf jab aap Setup mein AI chalu karein, tab aapke sawaal aur zaroori ganana Claude ko jaati hai · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.43 · every calculation uses the app's own maths · data stays in a local file on this server; only when you turn AI on in Setup are your questions and the needed calculations sent to Claude · use only fictional or authorized data",
+"Local research foundation v0.43 · हर गणना ऐप के अपने गणित से · डेटा इसी सर्वर की स्थानीय फ़ाइल में रहता है; सिर्फ़ जब आप सेटअप में AI चालू करें, तब आपके सवाल और ज़रूरी गणना Claude को जाती है · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -7435,6 +7435,114 @@ null,
 "🟡 Aadha": [
 "🟡 Partly",
 "🟡 आंशिक"
+],
+"Aapka sawaal": [
+"Your question",
+"आपका सवाल"
+],
+"Apni bhasha mein likhiye — jaise \"Meri kundali batao, 15 May 1990, subah 10:30, Patna\" ya \"Agle saal meri kaunsi dasha chalegi?\". Har ganana app ke apne ganit se hoti hai; jawab ke neeche dikhta hai ki kaunsi ganana chali.": [
+"Write in your own language — for example \"Show my kundali, 15 May 1990, 10:30 am, Patna\" or \"Which dasha will run next year?\". Every calculation uses the app's own maths; below each answer you see which calculation ran.",
+"अपनी भाषा में लिखिए — जैसे \"मेरी कुंडली बताओ, 15 मई 1990, सुबह 10:30, पटना\" या \"अगले साल मेरी कौन सी दशा चलेगी?\"। हर गणना ऐप के अपने गणित से होती है; जवाब के नीचे दिखता है कि कौन सी गणना चली।"
+],
+"Bhejo ➤": [
+"Send ➤",
+"भेजो ➤"
+],
+"Chat abhi band hai. Setup mein yeh karein: ": [
+"The chat is off for now. Do this in Setup: ",
+"चैट अभी बंद है। सेटअप में यह करें: "
+],
+"Ganana: ": [
+"Calculations: ",
+"गणना: "
+],
+"Is mahine AI kharch: ": [
+"AI spending this month: ",
+"इस महीने AI ख़र्च: "
+],
+"Kis vyakti ke baare mein? (optional)": [
+"About which person? (optional)",
+"किस व्यक्ति के बारे में? (वैकल्पिक)"
+],
+"Nahi ho paaya": [
+"Could not be done",
+"नहीं हो पाया"
+],
+"Nayi baat-cheet": [
+"New conversation",
+"नई बातचीत"
+],
+"Neeche apna sawaal likhiye. Jaise: \"Meri kundali batao — 15 May 1990, subah 10:30, Delhi\".": [
+"Write your question below. For example: \"Show my kundali — 15 May 1990, 10:30 am, Delhi\".",
+"नीचे अपना सवाल लिखिए। जैसे: \"मेरी कुंडली बताओ — 15 मई 1990, सुबह 10:30, दिल्ली\"।"
+],
+"Purani baat-cheet": [
+"Earlier conversations",
+"पुरानी बातचीत"
+],
+"Soch raha hoon, ganana ho rahi hai…": [
+"Thinking, calculating…",
+"सोच रहा हूँ, गणना हो रही है…"
+],
+"Yahan likhiye…": [
+"Write here…",
+"यहाँ लिखिए…"
+],
+"Yeh baat-cheet hamesha ke liye mit jayegi. Pakka?": [
+"This conversation will be deleted for good. Sure?",
+"यह बातचीत हमेशा के लिए मिट जाएगी। पक्का?"
+],
+"— koi nahi —": [
+"— none —",
+"— कोई नहीं —"
+],
+"✅ Confirm": [
+null,
+"✅ पक्का करें"
+],
+"✅ Ho gaya": [
+"✅ Done",
+"✅ हो गया"
+],
+"✗ Nahi": [
+"✗ No",
+"✗ नहीं"
+],
+"✗ Nahi kiya": [
+"✗ Not done",
+"✗ नहीं किया"
+],
+"➕ Nayi baat-cheet": [
+"➕ New conversation",
+"➕ नई बातचीत"
+],
+"💬 Chat assistant (Poochho)": [
+"💬 Chat assistant (Ask)",
+"💬 चैट सहायक (पूछो)"
+],
+"💬 Kuch bhi poochhiye": [
+"💬 Ask anything",
+"💬 कुछ भी पूछिए"
+],
+"💬 Poochho": [
+"💬 Ask",
+"💬 पूछो"
+],
+"🗑️ Yeh baat-cheet mitaayein": [
+"🗑️ Delete this conversation",
+"🗑️ यह बातचीत मिटाएँ"
+],
+"💬 Chat mein poochhein": [
+"💬 Ask in the chat",
+"💬 चैट में पूछें"
+],
+"Yeh ek sawaal hai — ise chat mein poochhiye. ": [
+"This is a question — ask it in the chat. ",
+"यह एक सवाल है — इसे चैट में पूछिए। "
+],
+"Sambandhit hissa: ": [
+"Related section: ",
+"संबंधित हिस्सा: "
 ]
 }
 }

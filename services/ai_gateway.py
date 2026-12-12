@@ -38,6 +38,8 @@ PURPOSES = {
     "library_qa": "Answer a question from numbered passages of the owner's library, citing each passage",
     "chart_explanation": "Explain in plain language what a chart's calculated facts mean as terms (no predictions, "
                          "no traditional meanings); no name, birth date, time or place is included",
+    "assistant_chat": "Chat assistant: your messages and the results of the app's calculations it asks for (birth "
+                      "details you type, and a persona's details only if that persona allows external_providers)",
 }
 CHART_LANGUAGES = {"hinglish": "Hinglish (Hindi in Latin letters)", "en": "English", "hi": "Hindi in Devanagari script"}
 MAX_PASSAGE_CHARS = 6000

@@ -644,3 +644,12 @@ class OutcomeIn(Strict):
     occurred: bool
     evidence: str = Field(min_length=1, max_length=4000)
     actual_date: date | None = None
+
+
+class AssistantChatIn(Strict):
+    language: Literal["hinglish", "en", "hi"] = "hinglish"
+    persona_id: str | None = None
+
+
+class AssistantMessageIn(Strict):
+    text: str = Field(min_length=1, max_length=4000)

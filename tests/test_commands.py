@@ -41,7 +41,7 @@ def test_list_route_counts_states(client):
 
 @pytest.mark.parametrize("text, command", [
     ("/kundali", "/kundali"), ("kundali", "/kundali"), ("  /PANCHANG ", "/panchang"),
-    ("meri janam kundali banao", "/kundali"), ("aaj ka din kaisa hai", "/panchang"),
+    ("meri janam kundali banao", "/kundali"), ("aaj ka din", "/panchang"),
     ("gun milan karna hai", "/milan"), ("poori report chahiye", "/full-analysis"),
     ("/help", "/help"), ("youtube playlist se seekho", "/learn-playlist"),
 ])
@@ -75,3 +75,19 @@ def test_language_parameter(client):
     hg = client.get("/api/v1/commands", params={"lang": "hinglish"}).json()
     assert next(c for c in hg["commands"] if c["command"] == "/kundali")["what"].startswith("Janm kundali")
     assert client.get("/api/v1/commands", params={"lang": "fr"}).status_code == 422
+
+
+def test_partly_typed_command_suggests_by_prefix(client):
+    r = client.get("/api/v1/commands/resolve", params={"q": "/re"}).json()
+    assert r["found"] is False and r["suggestions"] and all(s.startswith("/re") for s in r["suggestions"])
+    r = client.get("/api/v1/commands/resolve", params={"q": "/"}).json()
+    assert r["found"] is False and r["suggestions"][0] == "/start"
+    r = client.get("/api/v1/commands/resolve", params={"q": "/kund"}).json()
+    assert r["suggestions"] == ["/kundali"]
+
+
+def test_questions_go_to_the_chat_with_a_section_hint(client):
+    r = client.get("/api/v1/commands/resolve", params={"q": "meri shaadi kab hogi"}).json()
+    assert r["found"] is False and r["ask_chat"] is True and r["suggestions"] == ["/milan"]
+    r = client.get("/api/v1/commands/resolve", params={"q": "मेरी नौकरी कब लगेगी?"}).json()
+    assert r["ask_chat"] is True

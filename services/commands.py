@@ -91,8 +91,16 @@ COMMANDS: dict[str, tuple[str, str, str, str, tuple[str, ...], bool]] = {
     "/lal-kitab": ("lalkitab", A, "Lal Kitab houses and stated remedies", "", ("lal kitab",), False),
     "/ratna": ("ratna", A, "Gemstones named in the texts for each graha", "", ("ratna", "gem", "stone"), False),
     "/psychology": ("mann", A, "Big Five questionnaire (10 or 50 items)", "", ("mann", "psychology", "aadat", "swabhav"), False),
+    "/chat": ("chat", A, "Ask anything in your own language; the assistant runs the app's calculations",
+              "Needs a Claude key, the 'assistant_chat' purpose and a monthly budget in Setup.",
+              ("chat", "poochho", "puchho", "ask", "sawaal"), False),
     "/setup": ("setup", A, "Keys, AI policy, switches and backups", "", ("setup", "settings"), False),
 }
+
+
+QUESTION_WORDS = {"kab", "kya", "kyaa", "kaise", "kaisa", "kaisi", "kyun", "kyon", "kaun", "kaunsa", "kaunsi", "kitna",
+                  "kitne", "hoga", "hogi", "honge", "when", "what", "how", "why", "which", "will", "should",
+                  "कब", "क्या", "कैसे", "कैसा", "कैसी", "क्यों", "कौन", "कितना", "होगा", "होगी"}
 
 
 def _norm(text: str) -> str:
@@ -129,13 +137,21 @@ def resolve(conn: sqlite3.Connection, settings: Settings, owner_id: str, text: s
     for cand in (first, "/" + first.lstrip("/")):
         if cand in COMMANDS:
             return {"found": True, "query": text, **_dynamic(conn, settings, owner_id, cand, lang)}
+    question = "?" in t or bool(QUESTION_WORDS & set(re.findall(r"\w+", t)))
     best, best_len = None, 0
     for name, (_, _, _, _, aliases, _) in COMMANDS.items():
         for a in aliases:
             if re.search(r"(^|\W)" + re.escape(a) + r"($|\W)", t) and len(a) > best_len:
                 best, best_len = name, len(a)
+    if question:
+        # a question ("meri shaadi kab hogi?") is for the chat assistant; the matching section is only a hint
+        return {"found": False, "query": text, "ask_chat": True, "suggestions": [best] if best else []}
     if best:
         return {"found": True, "query": text, **_dynamic(conn, settings, owner_id, best, lang)}
+    if first.startswith("/"):
+        # a partly typed command: everything that starts with it ("/" alone lists the first few)
+        sugg = [n for n in COMMANDS if n.startswith(first)][:8]
+        return {"found": False, "query": text, "suggestions": sugg}
     words = set(re.findall(r"\w+", t))
     sugg = [n for n in COMMANDS if words & set(re.findall(r"\w+", n))][:5]
     return {"found": False, "query": text, "suggestions": sugg}

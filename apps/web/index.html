@@ -20,6 +20,13 @@
   main { display:grid; gap:16px; padding:16px 24px 40px; grid-template-columns: 320px 1fr; align-items:start; }
   @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .chatlog { display:flex; flex-direction:column; gap:10px; max-height:60vh; overflow-y:auto; }
+  .bubble { padding:10px 12px; border-radius:12px; max-width:88%; white-space:pre-wrap; line-height:1.5; }
+  .bubble.me { align-self:flex-end; background:var(--accent); color:var(--accent-ink); }
+  .bubble.ai { align-self:flex-start; background:var(--bg); border:1px solid var(--line); }
+  .bubble .calc { margin-top:6px; font-size:.85em; opacity:.85; }
+  .bubble .calc span { display:inline-block; margin:2px 4px 0 0; padding:2px 8px; border-radius:10px; border:1px solid var(--line); }
+  .proposal { border:1px dashed var(--accent); border-radius:10px; padding:8px 10px; }
   label { display:block; font-size:.82rem; color:var(--muted); margin:10px 0 3px; }
   input, select { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font:inherit; }
   .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -164,11 +171,12 @@
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.42 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.43 · har ganana app ke apne ganit se · data isi server ki local file mein rehta hai; sirf jab aap Setup mein AI chalu karein, tab aapke sawaal aur zaroori ganana Claude ko jaati hai · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
   <button role="tab" id="tabbtn-home" data-tab="home" aria-controls="tab-home" aria-selected="true" tabindex="0">🏠 Home</button>
+  <button role="tab" id="tabbtn-chat" data-tab="chat" aria-controls="tab-chat" aria-selected="false" tabindex="-1">💬 Poochho</button>
   <button role="tab" id="tabbtn-report" data-tab="report" aria-controls="tab-report" aria-selected="false" tabindex="-1">⭐ Meri Report</button>
   <button role="tab" id="tabbtn-kundali" data-tab="kundali" aria-controls="tab-kundali" aria-selected="false" tabindex="-1">🪐 Kundali</button>
   <button role="tab" id="tabbtn-milan" data-tab="milan" aria-controls="tab-milan" aria-selected="false" tabindex="-1">💞 Milan</button>
@@ -208,6 +216,24 @@
       <div><label for="mfRashi">Chandra rashi (vaikalpik)</label><select id="mfRashi"><option value="">—</option></select></div></div>
     <button type="button" id="mfGo" style="max-width:260px">🔍 Shubh samay dikhao</button><div id="mfErr" class="err" role="alert"></div><div id="mfOut"></div></div>
   <div class="tiles"><button type="button" class="tile" data-go="report" style="border:2px solid var(--accent)"><span class="ico" aria-hidden="true">⭐</span><span class="t">Meri Report</span><span class="d">Sab kuch ek jagah, jitna chahein utna bharein</span></button><button type="button" class="tile" data-go="kundali"><span class="ico" aria-hidden="true">🪐</span><span class="t">Kundali</span><span class="d">Janm ki tithi, samay aur jagah se</span></button><button type="button" class="tile" data-go="milan"><span class="ico" aria-hidden="true">💞</span><span class="t">Milan</span><span class="d">Do logon ka Guna Milan</span></button><button type="button" class="tile" data-go="panchang"><span class="ico" aria-hidden="true">📅</span><span class="t">Aaj ka Panchang</span><span class="d">Tithi, Rahu Kalam, Choghadiya</span></button><button type="button" class="tile" data-go="numero"><span class="ico" aria-hidden="true">🔢</span><span class="t">Ank Jyotish</span><span class="d">Naam aur janm tithi ke ank</span></button><button type="button" class="tile" data-go="vastu"><span class="ico" aria-hidden="true">🏡</span><span class="t">Vastu</span><span class="d">Ghar ya dukaan ki disha</span></button><button type="button" class="tile" data-go="lalkitab"><span class="ico" aria-hidden="true">📕</span><span class="t">Lal Kitab</span><span class="d">Lal Kitab ka chart</span></button><button type="button" class="tile" data-go="samudrika"><span class="ico" aria-hidden="true">✋</span><span class="t">Hast & Mukh</span><span class="d">Hatheli aur chehre ke hisse</span></button><button type="button" class="tile" data-go="mann"><span class="ico" aria-hidden="true">🧠</span><span class="t">Mann & Aadat</span><span class="d">Swabhav aur achhi aadatein</span></button><button type="button" class="tile" data-go="ratna"><span class="ico" aria-hidden="true">💎</span><span class="t">Ratna</span><span class="d">Ratna aur muft upay</span></button><button type="button" class="tile" data-go="knowledge"><span class="ico" aria-hidden="true">📚</span><span class="t">Kitaabein</span><span class="d">Apni kitaabon se poochhein</span></button></div>
+</section>
+<section class="tab" id="tab-chat" role="tabpanel" aria-labelledby="tabbtn-chat" tabindex="0">
+  <div class="card"><h2>💬 Kuch bhi poochhiye</h2>
+    <div class="sub">Apni bhasha mein likhiye — jaise "Meri kundali batao, 15 May 1990, subah 10:30, Patna" ya "Agle saal meri kaunsi dasha chalegi?". Har ganana app ke apne ganit se hoti hai; jawab ke neeche dikhta hai ki kaunsi ganana chali.</div>
+    <div id="chatGate" class="warn" style="margin-top:8px" hidden></div>
+    <div class="row" style="margin-top:8px">
+      <div><label for="chatPick">Purani baat-cheet</label><select id="chatPick"></select></div>
+      <div><label for="chatPersona">Kis vyakti ke baare mein? (optional)</label><select id="chatPersona"><option value="">— koi nahi —</option></select></div>
+    </div>
+    <div class="row"><button type="button" id="chatNew" class="ghost" style="max-width:220px">➕ Nayi baat-cheet</button><button type="button" id="chatDel" class="ghost" style="max-width:220px">🗑️ Yeh baat-cheet mitaayein</button></div>
+  </div>
+  <div class="card" style="margin-top:12px"><div id="chatLog" class="chatlog" aria-live="polite"></div>
+    <form id="chatForm" class="row" style="margin-top:10px;align-items:flex-end">
+      <div style="flex:4"><label for="chatText">Aapka sawaal</label><textarea id="chatText" rows="2" maxlength="4000" placeholder="Yahan likhiye…"></textarea></div>
+      <div style="flex:1"><button type="submit" id="chatSend">Bhejo ➤</button></div>
+    </form>
+    <div id="chatInfo" class="sub" style="margin-top:6px"></div>
+  </div>
 </section>
 <section class="tab" id="tab-report" role="tabpanel" aria-labelledby="tabbtn-report" tabindex="0"><div class="grid2">
   <div class="stack">
@@ -940,6 +966,7 @@
     <label><input type="checkbox" id="spClaims"> Kitaabon se claim aur niyam nikalna</label>
     <label><input type="checkbox" id="spChart"> Kundali ganit ki vyakhya</label>
     <label><input type="checkbox" id="spAsk"> Kitaabon se sawaal-jawab</label>
+    <label><input type="checkbox" id="spChatOk"> 💬 Chat assistant (Poochho)</label>
     <div class="row" style="max-width:420px"><div><label for="spBudget">Maasik seema (USD)</label><input id="spBudget" type="number" min="0" max="1000000" step="any"></div></div>
     <div id="spSpent" class="sub"></div>
     <button type="button" id="spSave" style="max-width:200px">Niti save karein</button>
@@ -1021,6 +1048,7 @@ function i18nNode(n) {
     rec.shown = t;
     if (n.nodeValue !== t) n.nodeValue = t;
   } else if (n.nodeType === 1) {
+    if (n.matches("textarea") && !n.closest("[data-no-i18n]")) { i18nAttrs(n); return; }   // its text is the user's
     if (n.matches("script,style,textarea,[data-no-i18n]") || n.closest("[data-no-i18n]")) return;
     i18nAttrs(n);
     for (const c of n.childNodes) i18nNode(c);
@@ -2541,7 +2569,7 @@ async function loadSetup() {
   const pol = s.policy;
   $("spAllow").checked = pol.allow_automated; $("spClaims").checked = pol.allowed_purposes.includes("claim_extraction");
   $("spChart").checked = pol.allowed_purposes.includes("chart_explanation"); $("spBudget").value = pol.monthly_budget;
-  $("spAsk").checked = pol.allowed_purposes.includes("library_qa");
+  $("spAsk").checked = pol.allowed_purposes.includes("library_qa"); $("spChatOk").checked = pol.allowed_purposes.includes("assistant_chat");
   $("spSpent").textContent = "Is mahine kharch: " + s.spent_this_month + " " + pol.currency;
   const w = s.switches;
   $("swBackup").checked = w.backup; $("swRemind").checked = w.outcome_reminders; $("swMedia").checked = w.enable_media; $("swMedia").disabled = !w.ffmpeg;
@@ -2555,7 +2583,7 @@ async function loadSetup() {
   }
 }
 $("spSave").addEventListener("click", () => {
-  const purposes = []; if ($("spClaims").checked) purposes.push("claim_extraction", "book_extraction"); if ($("spChart").checked) purposes.push("chart_explanation"); if ($("spAsk").checked) purposes.push("library_qa");
+  const purposes = []; if ($("spClaims").checked) purposes.push("claim_extraction", "book_extraction"); if ($("spChart").checked) purposes.push("chart_explanation"); if ($("spAsk").checked) purposes.push("library_qa"); if ($("spChatOk").checked) purposes.push("assistant_chat");
   setupCall("PUT", "/api/v1/ai/policy", {allow_automated:$("spAllow").checked, allowed_purposes:purposes, monthly_budget:Number($("spBudget").value || 0), currency:"USD"}, "spOut");
 });
 $("swSave").addEventListener("click", () => setupCall("PUT", "/api/v1/setup/switches", {backup:$("swBackup").checked, outcome_reminders:$("swRemind").checked,
@@ -3260,7 +3288,7 @@ async function libAcceptAll(b, kinds) {
   catch (ex) { alert("Error: " + ex.message); }
 }
 
-const LOADERS = {report:rpLoad, vastu:vsLoad, samudrika:smLoad, mann:mnLoad, ratna:rtLoad, setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), blLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
+const LOADERS = {chat:chatLoad, report:rpLoad, vastu:vsLoad, samudrika:smLoad, mann:mnLoad, ratna:rtLoad, setup:loadSetup, research:loadResearch, learning:loadLearning, whatif:loadSimulations, reports:loadReports, rules:loadRules, personas:loadPersonas, knowledge:() => Promise.all([bhLoad().catch(() => {}), blLoad().catch(() => {}), loadLibrary(), loadSources().then(loadAi), loadJobs(), loadUrlForm()]), graph:() => Promise.all([loadSources(), loadGraph()]), forecasts:() => Promise.all([loadPersonas(), loadForecasts()]), system:loadSystem};
 const tabButtons = [...document.querySelectorAll("nav button[role=tab]")];
 function selectTab(b, focus) {
   for (const x of tabButtons) { x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1; }
@@ -3434,7 +3462,16 @@ for (const tile of document.querySelectorAll(".tile")) tile.addEventListener("cl
 const CMD_STATE = {available:"✅ Hai", partial:"🟡 Aadha", unavailable:"⛔ Abhi nahi"};
 function cmdGo(r) {
   const out = $("cmdOut"); out.replaceChildren();
-  if (!r.found) { out.append("Yeh samajh nahi aaya. " + (r.suggestions.length ? "Shayad: " + r.suggestions.join(", ") : "Neeche 'Sabhi commands' dekhiye.")); return; }
+  if (!r.found) {
+    if (r.ask_chat) out.append("Yeh ek sawaal hai — ise chat mein poochhiye. " + (r.suggestions.length ? "Sambandhit hissa: " + r.suggestions.join(", ") : ""));
+    else out.append("Yeh samajh nahi aaya. " + (r.suggestions.length ? "Shayad: " + r.suggestions.join(", ") : "Neeche 'Sabhi commands' dekhiye."));
+    if (!r.query.trim().startsWith("/")) {
+      const ask = el("button", {type:"button", class:"ghost", style:"max-width:260px;margin-top:6px", textContent:"💬 Chat mein poochhein"});
+      ask.onclick = () => { selectTab($("tabbtn-chat"), false); $("chatText").value = r.query; $("chatText").focus(); window.scrollTo({top:0, behavior:"smooth"}); };
+      out.append(el("div", {}, [ask]));
+    }
+    return;
+  }
   out.append(el("b", {"data-no-i18n":"", textContent:r.command}), " — " + CMD_STATE[r.state] + ". ", el("span", {"data-no-i18n":"", textContent:r.what + (r.note ? " · " + r.note : "")}));
   if (r.state === "unavailable") return;
   if (r.command === "/panchang" || r.command === "/start") { $("todayCard").scrollIntoView({behavior:"smooth"}); if (r.command === "/panchang") $("todayPlace").focus(); return; }
@@ -3453,6 +3490,67 @@ $("cmdForm").addEventListener("submit", async e => {
 });
 $("uiLang").addEventListener("change", () => { if ($("cmdList").parentElement.open) cmdListLoad().catch(() => {}); $("cmdOut").replaceChildren(); });
 $("cmdList").parentElement.addEventListener("toggle", e => { if (e.target.open) cmdListLoad().catch(ex => { $("cmdList").textContent = "Error: " + ex.message; }); });
+// ---- chat assistant
+let CHAT = null;
+const CALC_ICON = {birth_chart:"🪐", chart_analysis:"🧮", dasha_timeline:"⏳", transits:"🌍", panchang:"📅", kundali_matching:"💞", numerology:"🔢", traditional_meaning:"📜", search_library:"📚", list_personas:"👤", get_persona:"👤", propose_persona_change:"✏️", find_place:"📍", open_app_section:"🧭"};
+function chatBubble(m) {
+  if (m.role === "user") return el("div", {class:"bubble me", "data-no-i18n":"", textContent:m.display_text});
+  const b = el("div", {class:"bubble ai"}, [el("div", {"data-no-i18n":"", textContent:m.display_text})]);
+  if (m.tool_log && m.tool_log.length) b.append(el("div", {class:"calc"}, ["Ganana: ", ...m.tool_log.map(t => el("span", {"data-no-i18n":"", textContent:(CALC_ICON[t.tool] || "⚙️") + " " + t.label + (t.ok ? "" : " ✗")}))]));
+  return b;
+}
+function chatProposal(a) {
+  const box = el("div", {class:"bubble ai proposal"}, [el("div", {}, ["✏️ ", el("b", {"data-no-i18n":"", textContent:a.summary})])]);
+  if (a.status === "pending") {
+    const ok = el("button", {type:"button", textContent:"✅ Confirm"}), no = el("button", {type:"button", class:"ghost", textContent:"✗ Nahi"});
+    const act = async yes => { ok.disabled = no.disabled = true; try { await api("/api/v1/assistant/proposals/" + a.id + (yes ? "/confirm" : "/reject"), {method:"POST"}); await chatOpen(CHAT); } catch (ex) { alert(ex.message); ok.disabled = no.disabled = false; } };
+    ok.onclick = () => act(true); no.onclick = () => act(false);
+    box.append(el("div", {class:"row"}, [ok, no]));
+  } else box.append(el("div", {class:"sub", textContent:a.status === "done" ? "✅ Ho gaya" : a.status === "rejected" ? "✗ Nahi kiya" : "Nahi ho paaya"}));
+  return box;
+}
+function chatRender(c) {
+  const log = $("chatLog"); log.replaceChildren();
+  if (!c || !c.messages.length) { log.append(el("div", {class:"sub", textContent:"Neeche apna sawaal likhiye. Jaise: \"Meri kundali batao — 15 May 1990, subah 10:30, Delhi\"."})); }
+  else for (const m of c.messages) log.append(chatBubble(m));
+  if (c) for (const a of c.proposals) log.append(chatProposal(a));
+  log.scrollTop = log.scrollHeight;
+}
+async function chatOpen(id) {
+  if (!id) { CHAT = null; chatRender(null); return; }
+  const c = await api("/api/v1/assistant/chats/" + id); CHAT = c.id; $("chatPick").value = c.id; $("chatPersona").value = c.persona_id || ""; chatRender(c);
+}
+async function chatLoad() {
+  const [st, chats, ps] = await Promise.all([api("/api/v1/assistant/status"), api("/api/v1/assistant/chats"), api("/api/v1/personas")]);
+  const gate = $("chatGate"); gate.hidden = st.ready; gate.replaceChildren();
+  if (!st.ready) gate.append("Chat abhi band hai. Setup mein yeh karein: ", el("span", {"data-no-i18n":"", textContent:st.missing.join(" · ")}));
+  $("chatInfo").textContent = "Is mahine AI kharch: " + st.spent_this_month.toFixed(4) + " / " + st.monthly_budget + " " + st.currency;
+  fill($("chatPick"), chats.map(c => [c.id, (c.title || "Nayi baat-cheet") + " · " + c.updated_at.slice(0, 10)]), 0);
+  fill($("chatPersona"), ps.map(p => [p.id, p.alias]), 1);
+  if (CHAT && chats.some(c => c.id === CHAT)) await chatOpen(CHAT); else await chatOpen(chats.length ? chats[0].id : null);
+}
+$("chatPick").addEventListener("change", () => chatOpen($("chatPick").value).catch(ex => alert(ex.message)));
+$("chatNew").addEventListener("click", async () => { CHAT = null; chatRender(null); $("chatText").focus(); });
+$("chatDel").addEventListener("click", async () => {
+  if (!CHAT || !confirm("Yeh baat-cheet hamesha ke liye mit jayegi. Pakka?")) return;
+  await api("/api/v1/assistant/chats/" + CHAT, {method:"DELETE"}); CHAT = null; await chatLoad();
+});
+$("chatText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("chatForm").requestSubmit(); } });
+$("chatForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = $("chatText").value.trim(); if (!t) return;
+  const btn = $("chatSend"); btn.disabled = true;
+  try {
+    if (!CHAT) { const c = await api("/api/v1/assistant/chats", post({language:$("uiLang").value, persona_id:$("chatPersona").value || null})); CHAT = c.id; }
+    $("chatLog").append(el("div", {class:"bubble me", "data-no-i18n":"", textContent:t}), el("div", {class:"bubble ai sub", id:"chatWait", textContent:"Soch raha hoon, ganana ho rahi hai…"}));
+    $("chatLog").scrollTop = $("chatLog").scrollHeight; $("chatText").value = "";
+    const c = await api("/api/v1/assistant/chats/" + CHAT + "/messages", post({text:t}));
+    chatRender(c);
+    const st = await api("/api/v1/assistant/status"); $("chatInfo").textContent = "Is mahine AI kharch: " + st.spent_this_month.toFixed(4) + " / " + st.monthly_budget + " " + st.currency;
+    const chats = await api("/api/v1/assistant/chats"); fill($("chatPick"), chats.map(c => [c.id, (c.title || "Nayi baat-cheet") + " · " + c.updated_at.slice(0, 10)]), 0); $("chatPick").value = CHAT;
+  } catch (ex) { const w = $("chatWait"); if (w) w.remove(); $("chatText").value = t; alert(ex.message); }
+  finally { btn.disabled = false; }
+});
 async function todayPanchang(pl) {
   const box = $("todayOut"); box.textContent = "Aaj ka Panchang aa raha hai…";
   try {

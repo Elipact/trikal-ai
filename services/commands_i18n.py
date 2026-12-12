@@ -70,7 +70,13 @@ TEXT: dict[str, tuple[str, str]] = {
     "Gemstones named in the texts for each graha": ("Granthon mein har graha ke liye bataye ratna", "ग्रंथों में हर ग्रह के लिए बताए रत्न"),
     "Big Five questionnaire (10 or 50 items)": ("Big Five prashnavali (10 ya 50 sawaal)", "बिग फ़ाइव प्रश्नावली (10 या 50 सवाल)"),
     "Keys, AI policy, switches and backups": ("Keys, AI niyam, switches aur backup", "कुंजियाँ, AI नियम, स्विच और बैकअप"),
+    "Ask anything in your own language; the assistant runs the app's calculations": (
+        "Apni bhasha mein kuch bhi poochhiye; assistant app ki ganana chalata hai",
+        "अपनी भाषा में कुछ भी पूछिए; सहायक ऐप की गणना चलाता है"),
     # notes
+    "Needs a Claude key, the 'assistant_chat' purpose and a monthly budget in Setup.": (
+        "Setup mein Claude key, 'assistant_chat' ki anumati aur maasik budget chahiye.",
+        "सेटअप में Claude कुंजी, 'assistant_chat' की अनुमति और मासिक बजट चाहिए।"),
     "Indexing works without AI; claim extraction needs an AI provider and your spend approval in Setup.": (
         "Index bina AI ke banta hai; claims nikalne ke liye AI provider aur Setup mein aapki kharch ki manzoori chahiye.",
         "इंडेक्स बिना AI के बनता है; दावे निकालने के लिए AI प्रदाता और सेटअप में आपकी ख़र्च की मंज़ूरी चाहिए।"),

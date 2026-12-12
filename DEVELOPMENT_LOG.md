@@ -2,6 +2,32 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 49: chat assistant over all features (v0.43.0, schema 22)
+
+- Owner request: one place to ask anything in natural language, in any language, and get answers from real
+  calculations, including changes to a persona on command.
+- `services/assistant.py`: a manual tool-use loop on the Messages API (`claude-opus-5-5`, effort medium, server-side
+  refusal fallback, top-level prompt caching). The app hosts the loop so persona data stays on this server and each
+  tool call runs on the app's own engines. Tools: find_place, birth_chart, chart_analysis, dasha_timeline, transits,
+  panchang, kundali_matching, numerology, traditional_meaning, search_library, list_personas, get_persona,
+  propose_persona_change, open_app_section. The system prompt forbids stating any number that did not come from a
+  tool, keeps CALCULATED FACT / TRADITIONAL MEANING / SUMMARY apart, and rules out death, illness and investment
+  predictions. Every answer shows which calculations ran.
+- Gates: AI policy purpose `assistant_chat` (new; Setup checkbox), a Claude key, the monthly budget (checked before
+  every model call with a worst-case estimate; actual cost written to the shared ledger), and, for a stored persona,
+  an active `external_providers` consent (the first feature that uses it). Changes are stored as proposals and run
+  only on Confirm (create persona, add event / fact / goal, new birth details); the model cannot delete anything.
+- `migrations/0022_assistant.sql`: conversations, messages (as exchanged, so a chat continues), proposals. App notes
+  (budget reached, provider unreachable) are shown but never replayed to the model.
+- Page: "💬 Poochho" tab (chat bubbles, calculation chips, Confirm / No on proposals, persona picker, past chats,
+  spending line). Home command box: questions ("meri shaadi kab hogi") now go to the chat with a section hint, and
+  a partly typed command ("/re") lists matching commands. Textarea placeholders are now translated.
+- Banner corrected: data is sent to Claude only when the owner turns AI on in Setup.
+- `tests/test_assistant.py` (9 tests, scripted client, no network): gates, tool results reaching the model,
+  history replay, consent refusal without leaking birth details, confirm/reject, bad tool input, budget and
+  provider errors, and every tool against the real engines.
+- Not done: no live model call was made (it would spend from the owner's key); streaming replies; voice input.
+
 ## 2026-12-12 — Session 48: spec §34 command routes (v0.42.0)
 
 - `services/commands.py`, `GET /commands`, `GET /commands/resolve?q=`: all 43 command routes listed in spec §34

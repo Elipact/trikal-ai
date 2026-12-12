@@ -21,6 +21,7 @@ from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
 from services import book_list
 from services import commands
+from services import assistant
 from services import advanced, i18n_tabs, lal_kitab, places, psychology, ratna, readings, report, samudrika, vastu
 from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
@@ -202,6 +203,50 @@ def get_chart(run_id: str, request: Request) -> dict:
 @router.post("/panchang")
 def panchang(req: S.PanchangRequest) -> dict:
     return charts.panchang(req.model_dump())
+
+
+# ---- chat assistant --------------------------------------------------------
+
+@router.get("/assistant/status")
+def assistant_status(request: Request) -> dict:
+    return tx(request, assistant.status)
+
+
+@router.get("/assistant/chats")
+def assistant_chats(request: Request) -> list[dict]:
+    return tx(request, assistant.list_chats)
+
+
+@router.post("/assistant/chats", status_code=201)
+def assistant_new_chat(body: S.AssistantChatIn, request: Request) -> dict:
+    return tx(request, lambda c, o: assistant.create_chat(c, o, body.language, body.persona_id))
+
+
+@router.get("/assistant/chats/{cid}")
+def assistant_chat(cid: str, request: Request) -> dict:
+    return tx(request, lambda c, o: assistant.get_chat(c, o, cid))
+
+
+@router.delete("/assistant/chats/{cid}")
+def assistant_delete_chat(cid: str, request: Request) -> dict:
+    return tx(request, lambda c, o: assistant.delete_chat(c, o, cid))
+
+
+@router.post("/assistant/chats/{cid}/messages")
+def assistant_message(cid: str, body: S.AssistantMessageIn, request: Request) -> dict:
+    """One message through the assistant: the model chooses tools, the app runs them, the model answers."""
+    return tx(request, lambda c, o: assistant.send(c, o, cid, body.text, request.app.state.settings,
+                                                   getattr(request.app.state, "assistant_client", None)))
+
+
+@router.post("/assistant/proposals/{aid}/confirm")
+def assistant_confirm(aid: str, request: Request) -> dict:
+    return tx(request, lambda c, o: assistant.decide(c, o, aid, True))
+
+
+@router.post("/assistant/proposals/{aid}/reject")
+def assistant_reject(aid: str, request: Request) -> dict:
+    return tx(request, lambda c, o: assistant.decide(c, o, aid, False))
 
 
 @router.get("/commands")
