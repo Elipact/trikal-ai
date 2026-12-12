@@ -157,7 +157,8 @@ class VastuRoomIn(Strict):
 class VastuIn(Strict):
     layout: Literal["residential", "workspace", "commercial"] = "residential"
     bearing: float = Field(default=0, ge=0, lt=360)
-    rooms: list[VastuRoomIn] = Field(min_length=1, max_length=30)
+    rooms: list[VastuRoomIn] = Field(default_factory=list, max_length=30)
+    site: dict[str, str] | None = None
 
 
 class BigFiveIn(Strict):
@@ -208,6 +209,8 @@ class MeriReportIn(Strict):
     partner: BirthInput | None = None
     my_role: Literal["bride", "groom"] = "bride"
     language: Literal["en", "hi", "hinglish"] = "hinglish"
+    palm_answers: dict[str, str] = Field(default_factory=dict, max_length=20)
+    face_answers: dict[str, str] = Field(default_factory=dict, max_length=20)
 
     @model_validator(mode="after")
     def _check(self) -> "MeriReportIn":

@@ -2,6 +2,25 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 39: completing each discipline's parameters (v0.35.0)
+
+Audit of what each discipline normally covers and the app did not:
+- Kundali: dignity was by sign only; no moolatrikona, friendship, house-by-house analysis or yogas.
+  `astrology_engine/analysis.py` adds exact exaltation degrees and strength, moolatrikona, five-fold friendship,
+  a twelve-house analysis with a stated rule-of-thumb tally, and 16 yogas each reported with its rule.
+  Lagna-based items are withheld when the birth time is not exact. `POST /charts/analysis`.
+- Numbers: personal year/month/day, maturity, birthday number, karmic debt (`numerology.further_numbers`).
+- Mind: the 50-item IPIP Big Five (public domain), keying checked against the published key, with Hinglish and Hindi
+  wording; the 10-item form is now translated too.
+- Vastu: plot shape, cut and extended corners, slope, road side; borewell, septic tank and parking rooms.
+- Palm: three more questions (finger lengths, Sun line, fullest mount).
+- Meri Report: houses, yogas, further numbers, plot checks, and the palm and face answers from the Palm & Face tab.
+- Fixed in review: an already-running Sade Sati was listed as a coming change dated today; plot answers were missing
+  from the report's Vastu section.
+
+### Verification
+`pytest -q` → 934 passed; accuracy 27/27; walkthrough 60/60. Checked in the browser.
+
 ## 2026-12-11 — Session 38: every category reads by its own tradition, for everyone (v0.34.0)
 
 Audit: Palm & Face only showed diagrams; numerology gave sums without meanings; the Kundali summary named Lagna,

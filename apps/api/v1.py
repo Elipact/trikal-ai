@@ -1,6 +1,7 @@
 """Versioned HTTP API: /api/v1. Every route here does real work against the database."""
 from __future__ import annotations
 
+from datetime import date
 from typing import Callable, Literal
 
 from fastapi import APIRouter, File, Form, Header, Request, UploadFile
@@ -556,8 +557,8 @@ def numerology_numbers(body: S.NumerologyIn) -> dict:
     if body.name is None and body.birth_date is None:
         raise invalid("Give a name, a birth date, or both", "name")
     out: dict = {"category": "CALCULATED FACT",
-                 "evidence_note": "These are sums by a stated convention. Numerology has no agreed standard and "
-                                  "no meaning is attached to any number here.",
+                 "evidence_note": "These are sums by a stated convention. Numerology has no agreed standard; the meanings "
+                                  "shown with the numbers are the tradition's, not proven.",
                  "stored": False}
     try:
         if body.name is not None:
@@ -565,6 +566,7 @@ def numerology_numbers(body: S.NumerologyIn) -> dict:
         if body.birth_date is not None:
             out["birth"] = numerology.birth_numbers(body.birth_date)
             out["lo_shu"] = numerology.lo_shu(body.birth_date, body.lo_shu_add_moolank_bhagyank)
+        out["further"] = numerology.further_numbers(body.birth_date, out.get("name"), date.today())
     except ValueError as exc:
         raise invalid(str(exc), "name") from exc
     return out
@@ -626,6 +628,11 @@ def kp_horary(req: S.HoraryRequest) -> dict:
 def kp_divisions() -> dict:
     from astrology_engine import kp
     return {"divisions": kp.divisions(), "count": 249}
+
+
+@router.post("/charts/analysis")
+def chart_analysis(req: S.BirthInput) -> dict:
+    return advanced.chart_analysis(req.model_dump())
 
 
 @router.post("/charts/extras")
@@ -1045,7 +1052,7 @@ def vastu_catalogue() -> dict:
 @router.post("/vastu/evaluate")
 def vastu_evaluate(body: S.VastuIn) -> dict:
     try:
-        return vastu.evaluate(body.layout, body.bearing, [r.model_dump() for r in body.rooms])
+        return vastu.evaluate(body.layout, body.bearing, [r.model_dump() for r in body.rooms], body.site)
     except ValueError as exc:
         raise invalid(str(exc), "rooms") from exc
 
@@ -1084,8 +1091,8 @@ def ratna_catalogue(zero_cost_first: bool = False) -> dict:
 
 
 @router.get("/psychology/big-five/items")
-def big_five_items() -> dict:
-    return psychology.items()
+def big_five_items(form: Literal["10", "50"] = "10", lang: Literal["en", "hi", "hinglish"] = "en") -> dict:
+    return psychology.items(form, lang)
 
 
 @router.post("/psychology/big-five", status_code=201)

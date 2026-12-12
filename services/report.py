@@ -20,7 +20,8 @@ from datetime import date, datetime, time, timedelta
 from astrology_engine import matching, numerology
 from astronomy_engine import ephemeris, time_conversion
 from core.errors import invalid
-from astrology_engine import extras
+from astrology_engine import analysis, extras
+from services import readings
 from services import charts, lal_kitab, psychology, ratna, vastu
 
 SIGNIFIES = {g: v["signifies"] for g, v in lal_kitab.HABITS.items()}
@@ -45,11 +46,11 @@ def _fact(label: str, value, hint: str = "", kind: str = "CALCULATED") -> dict:
     return {"label": label, "value": value, "hint": hint, "kind": kind}
 
 
-CATEGORY = {"numbers": "ank", "sun_sign": "jyotish", "kundali": "jyotish", "strength": "jyotish", "now": "jyotish",
+CATEGORY = {"houses": "jyotish", "yogas": "jyotish", "palm": "hast", "face": "samudrik", "numbers": "ank", "sun_sign": "jyotish", "kundali": "jyotish", "strength": "jyotish", "now": "jyotish",
             "future": "jyotish", "lal_kitab": "jyotish", "ratna": "ratna", "past": "jeevan", "goals": "jeevan",
             "personality": "mann", "home": "vastu", "partner": "rishta", "read_wisely": "saar"}
 CATEGORIES = {"jyotish": ("🪐", "Jyotish"), "ank": ("🔢", "Ank Jyotish"), "vastu": ("🏡", "Vastu"), "mann": ("🧠", "Mann"),
-              "rishta": ("💞", "Rishta"), "ratna": ("💎", "Ratna"), "jeevan": ("🎯", "Jeevan aur lakshya"), "saar": ("🧭", "Samajh")}
+              "rishta": ("💞", "Rishta"), "ratna": ("💎", "Ratna"), "hast": ("✋", "Hast rekha"), "samudrik": ("🙂", "Samudrik"), "jeevan": ("🎯", "Jeevan aur lakshya"), "saar": ("🧭", "Samajh")}
 HOUSE_THEMES = {1: "self and body", 2: "money and family", 3: "courage and siblings", 4: "home and mother",
                 5: "children and learning", 6: "health, work and debts", 7: "partnership", 8: "sudden change",
                 9: "fortune and dharma", 10: "career", 11: "gains and friends", 12: "expenses and rest"}
@@ -85,6 +86,12 @@ TPL = {
     "mind_even": ("Your answers are about equal on all five traits (around {mean} out of 5).",
                   "Aapke jawab paanchon gunon mein lagbhag barabar hain (5 mein se lagbhag {mean}).",
                   "आपके जवाब पाँचों गुणों में लगभग बराबर हैं (5 में से लगभग {mean})।"),
+    "houses": ("By the classical rules of thumb, these houses look supported: {good}.",
+               "Shastriya niyamon ke hisaab se yeh ghar majboot dikhte hain: {good}.",
+               "शास्त्रीय नियमों के हिसाब से ये घर मज़बूत दिखते हैं: {good}।"),
+    "yogas": ("Yogas found by their rules: {names}.", "Niyamon se mile yoga: {names}.", "नियमों से मिले योग: {names}।"),
+    "palm": ("Palm, by tradition: {items}", "Hatheli, parampara ke hisaab se: {items}", "हथेली, परंपरा के हिसाब से: {items}"),
+    "face": ("Face, by Samudrika: {items}", "Chehra, Samudrik ke hisaab se: {items}", "चेहरा, सामुद्रिक के हिसाब से: {items}"),
     "home": ("Your home scores {pct}% by Vastu rules.{extra}", "Aapka ghar Vastu niyamon par {pct}% hai.{extra}",
              "आपका घर वास्तु नियमों पर {pct}% है।{extra}"),
     "home_fix": (" Look first at: {room}.", " Pehle dekhein: {room}.", " पहले देखें: {room}।"),
@@ -100,7 +107,7 @@ TOPICS = {"birth": ("🪐", ("Birth chart", "Janm kundali", "जन्म कु
           "now": ("⏳", ("Now", "Abhi ka samay", "अभी का समय")), "next": ("🔭", ("Ahead", "Aage", "आगे")),
           "numbers": ("🔢", ("Numbers", "Ank", "अंक")), "mind": ("🧠", ("Nature", "Swabhav", "स्वभाव")),
           "home": ("🏡", ("Home", "Ghar", "घर")), "match": ("💞", ("Match", "Rishta", "रिश्ता")),
-          "goals": ("🎯", ("Goals", "Lakshya", "लक्ष्य")), "wisdom": ("🧭", ("Remember", "Yaad rakhein", "याद रखें"))}
+          "goals": ("🎯", ("Goals", "Lakshya", "लक्ष्य")), "palm": ("✋", ("Palm and face", "Hatheli aur chehra", "हथेली और चेहरा")), "wisdom": ("🧭", ("Remember", "Yaad rakhein", "याद रखें"))}
 LANG_INDEX = {"en": 0, "hinglish": 1, "hi": 2}
 SECTION_TITLES = {
     "numbers": ("Numbers (numerology)", "Ank Jyotish", "अंक ज्योतिष"),
@@ -116,11 +123,16 @@ SECTION_TITLES = {
     "goals": ("Your goals and plan", "Aapke lakshya aur yojana", "आपके लक्ष्य और योजना"),
     "home": ("Your home (Vastu)", "Aapka ghar (Vastu)", "आपका घर (वास्तु)"),
     "partner": ("Matching (Guna Milan)", "Guna Milan", "गुण मिलान"),
+    "houses": ("The twelve houses", "12 bhaav ka vishleshan", "12 भावों का विश्लेषण"),
+    "yogas": ("Yogas in the chart", "Kundali ke yoga", "कुंडली के योग"),
+    "palm": ("Your palm (palmistry)", "Aapki hatheli (hast rekha)", "आपकी हथेली (हस्त रेखा)"),
+    "face": ("Your face (Samudrika)", "Aapka chehra (Samudrik)", "आपका चेहरा (सामुद्रिक)"),
     "read_wisely": ("How to read this report", "Is report ko kaise padhein", "इस रिपोर्ट को कैसे पढ़ें"),
 }
 CATEGORY_TITLES = {"jyotish": ("Astrology", "Jyotish", "ज्योतिष"), "ank": ("Numerology", "Ank Jyotish", "अंक ज्योतिष"),
                    "vastu": ("Vastu", "Vastu", "वास्तु"), "mann": ("Mind", "Mann", "मन"), "rishta": ("Relationship", "Rishta", "रिश्ता"),
-                   "ratna": ("Gems", "Ratna", "रत्न"), "jeevan": ("Life and goals", "Jeevan aur lakshya", "जीवन और लक्ष्य"),
+                   "ratna": ("Gems", "Ratna", "रत्न"), "hast": ("Palmistry", "Hast rekha", "हस्त रेखा"),
+                   "samudrik": ("Face reading", "Samudrik", "सामुद्रिक"), "jeevan": ("Life and goals", "Jeevan aur lakshya", "जीवन और लक्ष्य"),
                    "saar": ("Understanding", "Samajh", "समझ")}
 
 
@@ -161,6 +173,7 @@ def build(inp: dict, today: date | None = None) -> dict:
         "birth_place": inp.get("latitude") is not None and inp.get("longitude") is not None,
         "personality": bool(inp.get("big_five")), "home": bool(inp.get("home")), "past_events": bool(inp.get("past_events")),
         "goals": bool(inp.get("goals")), "partner": bool(inp.get("partner")),
+        "palm": bool(inp.get("palm_answers")), "face": bool(inp.get("face_answers")),
     }
     natal = None
     bd: date | None = inp.get("birth_date")
@@ -182,6 +195,7 @@ def build(inp: dict, today: date | None = None) -> dict:
         ls = numerology.lo_shu(bd)
         num_facts.append(_fact("Lo Shu: missing numbers", ", ".join(map(str, ls["missing"])) or "none",
                                "Numbers absent from the birth-date grid"))
+    nn = None
     if inp.get("name"):
         try:
             nn = numerology.name_numbers(inp["name"], inp.get("numerology_system") or "pythagorean")
@@ -190,6 +204,14 @@ def build(inp: dict, today: date | None = None) -> dict:
                           _fact("Personality (consonants)", nn["consonants"]["single_digit"])]
         except ValueError:
             num_facts.append(_fact("Name number", "not calculated", "Only Latin letters A-Z are counted; write the name in English letters"))
+    if bd:
+        fx = numerology.further_numbers(bd, nn, today)
+        num_facts.append(_fact("Personal year (this year)", fx["personal_year"]["single_digit"], fx["rule"], "TRADITION"))
+        if "maturity_number" in fx:
+            num_facts.append(_fact("Maturity number", fx["maturity_number"]["single_digit"], fx["maturity_number"]["rule"], "TRADITION"))
+        if fx["karmic_debt"]:
+            num_facts.append(_fact("Karmic debt numbers", ", ".join(f"{d['number']} ({d['in']})" for d in fx["karmic_debt"]),
+                                   fx["karmic_debt_rule"], "TRADITION"))
     if num_facts:
         vis = []
         if bd:
@@ -266,6 +288,23 @@ def build(inp: dict, today: date | None = None) -> dict:
                 [{"type": "columns", "labels": [str(i) for i in range(1, 13)], "values": av, "reference": 28,
                   "title": "Points per house (Sarvashtakavarga)"}]))
             conclude("strong", "sav", top=top, top_theme=HOUSE_THEMES[top], low=low, low_theme=HOUSE_THEMES[low])
+            hs = analysis.houses(natal, av)
+            sections.append(_section("houses", "🏛️", "The twelve houses", [
+                _fact(f"House {h['house']} · {h['rashi']}", h["tone"], f"{h['themes']}. Lord {h['lord']} in house {h['lord_in_house']}"
+                      + (f"; in it: {', '.join(h['occupants'])}" if h["occupants"] else ""), "TRADITION") for h in hs],
+                analysis.HOUSE_RULE, ["birth_date", "birth_time", "birth_place"],
+                [{"type": "houses", "items": [{"house": h["house"], "tone": h["tone"], "rashi": h["rashi"], "lord": h["lord"]} for h in hs]}]))
+            good = [str(h["house"]) for h in hs if h["tone"] == "supported"]
+            conclude("strong", "houses", "good" if len(good) >= 6 else "neutral", good=", ".join(good) or "—")
+        ys = analysis.yogas(natal, lagna_ok)
+        sections.append(_section("yogas", "🧿", "Yogas in the chart", [_fact(y["name"], ", ".join(y["grahas"]), y["rule"], "TRADITION") for y in ys]
+                                 or [_fact("Yogas", "none of the checked yogas", "Checked: Gajakesari, Budhaditya, Chandra-Mangala, lunar yogas, "
+                                                                                 "Pancha Mahapurusha, Raja, Dhana, Viparita Raja, Neecha Bhanga, Parivartana, Amala, Yogakaraka")],
+                                 "Each yoga is shown with the exact rule used. Cancellations are not judged; a yoga is a classification, "
+                                 "not a promise.", ["birth_date", "birth_time", "birth_place"],
+                                 [{"type": "chips", "items": [y["name"] for y in ys]}] if ys else []))
+        if ys:
+            conclude("strong", "yogas", "good", names=", ".join(sorted({y["name"] for y in ys})))
 
         # ---- now and next ---------------------------------------------------------------------------------
         now = charts.running_dasha({"birth": birth, "at_date": today, "at_time": time(12, 0), "at_timezone": "UTC"})
@@ -305,6 +344,8 @@ def build(inp: dict, today: date | None = None) -> dict:
                     timeline.append({"date": a["start"][:10], "what": f"{m['lord']} / {a['lord']} period begins",
                                      "themes": SIGNIFIES.get(a["lord"], ""), "kind": "dasha"})
         for span in tr["sade_sati_spans"]:
+            if span["from_utc"][:10] <= today.isoformat():
+                continue  # already running: it is reported under "now", not as a coming change
             timeline.append({"date": span["from_utc"][:10], "what": "Sade Sati begins (Saturn near your Moon sign)",
                              "themes": "the tradition: patience, discipline, responsibility", "kind": "saturn"})
         for p in tr["saturn_periods"]:
@@ -395,10 +436,11 @@ def build(inp: dict, today: date | None = None) -> dict:
     if inp.get("home"):
         h = inp["home"]
         try:
-            v = vastu.evaluate(h.get("layout", "residential"), float(h.get("bearing", 0)), h.get("rooms") or [])
+            v = vastu.evaluate(h.get("layout", "residential"), float(h.get("bearing", 0)), h.get("rooms") or [], h.get("site"))
         except ValueError as exc:
             raise invalid(str(exc), "home") from exc
         facts = [_fact("Vastu score", f"{v['score']} / {v['max_score']} ({v['percent']}%)")]
+        facts += [_fact(x["check"].replace("_", " "), f"{x['answer']} — {x['verdict']}", x["rule"], "TRADITION") for x in v["site"]]
         facts += [_fact(r["room"].replace("_", " "), f"{r['direction']} — {r['verdict']}",
                         (r["no_demolition_remedies"] or [""])[0], "TRADITION") for r in v["rooms"]]
         sections.append(_section("home", "🏡", "Your home (Vastu)", facts, v["boundary"], ["home"],
@@ -423,6 +465,17 @@ def build(inp: dict, today: date | None = None) -> dict:
             [{"type": "gauge", "value": m["total"], "max": 36, "label": "Guna"},
              {"type": "bars", "items": [{"label": k["koota"], "value": k["score"], "max": k["max"]} for k in m["kootas"]]}]))
         conclude("match", "match", "good" if m["total"] >= 24 else "care" if m["total"] < 18 else "neutral", total=m["total"], band=m["band"])
+
+    # ---- palm and face --------------------------------------------------------------------------------------------
+    for kind, key, sid in (("palm", "palm_answers", "palm"), ("face", "face_answers", "face")):
+        if inp.get(key):
+            try:
+                rd = readings.reading(kind, inp[key], lang)
+            except ValueError as exc:
+                raise invalid(str(exc), key) from exc
+            sections.append(_section(sid, "✋" if kind == "palm" else "🙂", sid, [
+                _fact(f"{x['icon']} {x['you_chose']}", x["reading"], "", "TRADITION") for x in rd["readings"]], rd["boundary"], [sid]))
+            conclude("palm", "palm" if kind == "palm" else "face", items=" ".join(x["reading"] for x in rd["readings"][:3]))
 
     # ---- always: how to read this ---------------------------------------------------------------------------------
     sections.append(_section("read_wisely", "🧭", "How to read this report", [

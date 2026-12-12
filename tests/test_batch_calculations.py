@@ -113,7 +113,7 @@ def test_numerology_api_states_what_it_is_and_stores_nothing(client, settings):
     r = client.post("/api/v1/numerology", json={"name": "Fictional Person", "birth_date": "2000-01-01"})
     assert r.status_code == 200, r.text
     out = r.json()
-    assert out["category"] == "CALCULATED FACT" and out["stored"] is False and "no meaning" in out["evidence_note"]
+    assert out["category"] == "CALCULATED FACT" and out["stored"] is False and "not proven" in out["evidence_note"] and "tradition" in out["evidence_note"]
     assert out["birth"]["day_number"]["traditional_name"] == "Moolank"
     assert "interpretation" not in r.text.lower() and "lucky" not in r.text.lower()
     conn = sqlite3.connect(settings.db_path)

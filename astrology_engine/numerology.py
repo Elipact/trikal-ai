@@ -107,3 +107,43 @@ def lo_shu(d: date, add_moolank_bhagyank: bool = True) -> dict:
                             "Adding Moolank and Bhagyank is common in Indian books, not in all; switch it off to see the date "
                             "digits alone.", "Plane names differ between authors."],
             "category": "TRADITIONAL CALCULATION"}
+
+
+# ---- further numbers ---------------------------------------------------------------------------------
+KARMIC_DEBT = (13, 14, 16, 19)
+
+
+def personal_cycles(d: date, on: date) -> dict:
+    """Personal year / month / day for the date ``on`` (the usual Western-numerology rule: birth day +
+    birth month + the current calendar year, then add the month and day)."""
+    py = _number(sum(int(c) for c in f"{d.day}{d.month}{on.year}"))
+    pm = _number(py["single_digit"] + on.month)
+    pd = _number(pm["single_digit"] + on.day)
+    return {"for_date": on.isoformat(), "personal_year": py, "personal_month": pm, "personal_day": pd,
+            "rule": "Personal year = digits of birth day + birth month + current year; month adds the month; day adds the day."}
+
+
+def further_numbers(d: date | None, name_result: dict | None, on: date) -> dict:
+    out: dict = {}
+    if d:
+        out["birthday_number"] = {"value": d.day, "note": "The day of the month as it is (1-31), read on its own in many books."}
+        out.update(personal_cycles(d, on))
+        lp = birth_numbers(d)["full_date_number"]
+    if d and name_result:
+        dest = name_result["all_letters"]
+        out["maturity_number"] = {**_number(lp["single_digit"] + dest["single_digit"]),
+                                  "rule": "Life Path + Destiny, reduced."}
+    debts = []
+    sources = []
+    if d:
+        sources += [("Moolank (day)", birth_numbers(d)["day_number"]), ("Life Path", lp)]
+    if name_result:
+        sources += [("Destiny", name_result["all_letters"]), ("Soul Urge", name_result["vowels"]),
+                    ("Personality", name_result["consonants"])]
+    for label, n in sources:
+        hit = [s for s in n["reduction_steps"] if s in KARMIC_DEBT]
+        if hit:
+            debts.append({"in": label, "number": hit[0]})
+    out["karmic_debt"] = debts
+    out["karmic_debt_rule"] = "13, 14, 16 or 19 met while reducing a core number (a convention of Western numerology books)."
+    return out

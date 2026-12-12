@@ -504,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.34 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.34 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.34 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.35 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.35 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.35 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -5172,10 +5172,6 @@ null,
 "Middle",
 "बीच"
 ],
-"Big Five (10 sawaal)": [
-"Big Five (10 questions)",
-"Big Five (10 सवाल)"
-],
 "Bina todphod ke upay": [
 "No-demolition remedies",
 "बिना तोड़फोड़ के उपाय"
@@ -5275,10 +5271,6 @@ null,
 "Kahan se gina": [
 "Counted from",
 "कहाँ से गिना"
-],
-"Kam se kam ek kamra jodein": [
-"Add at least one room",
-"कम से कम एक कमरा जोड़ें"
 ],
 "Kamra": [
 "Room",
@@ -5439,10 +5431,6 @@ null,
 "Sab graha whole-sign jaise hi bhava mein.": [
 "Every graha is in the same house as in whole-sign houses.",
 "सब ग्रह whole-sign जैसे ही भाव में।"
-],
-"Sabhi 10 sawaalon ka jawab dein": [
-"Answer all 10 questions",
-"सभी 10 सवालों का जवाब दें"
 ],
 "Samay": [
 "Time",
@@ -6027,10 +6015,6 @@ null,
 "Samapti: ": [
 "Ends: ",
 "समाप्ति: "
-],
-" / 9 dibbe bhare": [
-" / 9 boxes filled",
-" / 9 डिब्बे भरे"
 ],
 "Aapne bataya": [
 "You said",
@@ -6735,6 +6719,242 @@ null,
 "🧠 Aapka swabhav, saral shabdon mein": [
 "🧠 Your nature, in simple words",
 "🧠 आपका स्वभाव, सरल शब्दों में"
+],
+" / 10 dibbe bhare": [
+" / 10 boxes filled",
+" / 10 डिब्बे भरे"
+],
+" jawab": [
+" answers",
+" जवाब"
+],
+" · day ": [
+" · day ",
+" · दिन "
+],
+" · month ": [
+" · month ",
+" · महीना "
+],
+"\"✋ Hast & Mukh\" mein sawaal-jawab poore kijiye; jawab yahan apne-aap jud jaayenge.": [
+"Finish the questions in \"✋ Palm & Face\"; the answers are added here automatically.",
+"\"✋ हस्त और मुख\" में सवाल-जवाब पूरे कीजिए; जवाब यहाँ अपने-आप जुड़ जाएँगे।"
+],
+") · Birthday number ": [
+") · Birthday number ",
+") · जन्मदिन अंक "
+],
+"12 bhaav: kaun sa ghar majboot": [
+"12 houses: which are strong",
+"12 भाव: कौन-सा घर मज़बूत"
+],
+"Aayataakaar (lamba chaukor)": [
+"Rectangle",
+"आयताकार (लंबा चौकोर)"
+],
+"Andar": [
+"In it",
+"अंदर"
+],
+"Ashtakavarga": [
+"Ashtakavarga",
+"अष्टकवर्ग"
+],
+"Bahar nikla kona": [
+"Extended corner",
+"बाहर निकला कोना"
+],
+"Chaukor": [
+"Square",
+"चौकोर"
+],
+"Dakshin": [
+"South",
+"दक्षिण"
+],
+"Dakshin-paschim": [
+"South-west",
+"दक्षिण-पश्चिम"
+],
+"Dakshin-paschim (SW)": [
+"South-west (SW)",
+"दक्षिण-पश्चिम (SW)"
+],
+"Dakshin-poorv": [
+"South-east",
+"दक्षिण-पूर्व"
+],
+"Dakshin-poorv (SE)": [
+"South-east (SE)",
+"दक्षिण-पूर्व (SE)"
+],
+"Drishti": [
+"Aspects",
+"दृष्टि"
+],
+"Graha ka ucch-bal (param ucch ansh se doori)": [
+"Exaltation strength (distance from the deep exaltation point)",
+"ग्रह का उच्च-बल (परम उच्च अंश से दूरी)"
+],
+"Har ghar ka vivaran": [
+"Each house in detail",
+"हर घर का विवरण"
+],
+"Hatheli aur chehra": [
+"Palm and face",
+"हथेली और चेहरा"
+],
+"Is saal": [
+"This year",
+"इस साल"
+],
+"Jaanche gaye yogon mein se koi nahi mila.": [
+"None of the checked yogas is present.",
+"जाँचे गए योगों में से कोई नहीं मिला।"
+],
+"Jawab": [
+"Answer",
+"जवाब"
+],
+"Kam se kam ek kamra jodein, ya zameen ke baare mein batayein": [
+"Add at least one room, or answer about the plot",
+"कम से कम एक कमरा जोड़ें, या ज़मीन के बारे में बताएँ"
+],
+"Karmic debt: ": [
+"Karmic debt: ",
+"कार्मिक ऋण: "
+],
+"Kata hua kona": [
+"Cut corner",
+"कटा हुआ कोना"
+],
+"Koi nahi": [
+"None",
+"कोई नहीं"
+],
+"Kundali ke yoga": [
+"Yogas in the chart",
+"कुंडली के योग"
+],
+"Paripakvata": [
+"Maturity",
+"परिपक्वता"
+],
+"Paschim": [
+"West",
+"पश्चिम"
+],
+"Personal year ": [
+"Personal year ",
+"पर्सनल ईयर "
+],
+"Plot ka aakaar": [
+"Plot shape",
+"प्लॉट का आकार"
+],
+"Poorv": [
+"East",
+"पूर्व"
+],
+"Poorv (E)": [
+"East (E)",
+"पूर्व (E)"
+],
+"Sabhi sawaalon ka jawab dein (": [
+"Answer every question (",
+"सभी सवालों का जवाब दें ("
+],
+"Sadak kis taraf": [
+"Road on which side",
+"सड़क किस तरफ़"
+],
+"Samtal": [
+"Level",
+"समतल"
+],
+"Swami → ghar": [
+"Lord → house",
+"स्वामी → घर"
+],
+"Tedha-medha": [
+"Irregular",
+"टेढ़ा-मेढ़ा"
+],
+"Tikona": [
+"Triangular",
+"तिकोना"
+],
+"Uttar": [
+"North",
+"उत्तर"
+],
+"Uttar (N)": [
+"North (N)",
+"उत्तर (N)"
+],
+"Uttar-paschim": [
+"North-west",
+"उत्तर-पश्चिम"
+],
+"Uttar-paschim (NW)": [
+"North-west (NW)",
+"उत्तर-पश्चिम (NW)"
+],
+"Uttar-poorv": [
+"North-east",
+"उत्तर-पूर्व"
+],
+"Uttar-poorv (NE)": [
+"North-east (NE)",
+"उत्तर-पूर्व (NE)"
+],
+"Yoga kis niyam se": [
+"Which rule found each yoga",
+"योग किस नियम से"
+],
+"Zameen": [
+"Plot",
+"ज़मीन"
+],
+"Zameen kis taraf neechi hai": [
+"Ground slopes down towards",
+"ज़मीन किस तरफ़ नीची है"
+],
+"chehre ke jawab": [
+"face answers",
+"चेहरे के जवाब"
+],
+"dhyan dein": [
+"needs care",
+"ध्यान दें"
+],
+"hatheli ke jawab": [
+"palm answers",
+"हथेली के जवाब"
+],
+"needs care": [
+"needs care",
+"needs care"
+],
+"— pata nahi —": [
+"— not sure —",
+"— पता नहीं —"
+],
+"⚡ 10 sawaal (2 minute)": [
+"⚡ 10 questions (2 minutes)",
+"⚡ 10 सवाल (2 मिनट)"
+],
+"✋🙂 Hast & Mukh kholein": [
+"✋🙂 Open Palm & Face",
+"✋🙂 हस्त और मुख खोलें"
+],
+"🎯 50 sawaal (zyada sateek)": [
+"🎯 50 questions (more accurate)",
+"🎯 50 सवाल (ज़्यादा सटीक)"
+],
+"🗺️ Zameen (plot) ke baare mein (vaikalpik)": [
+"🗺️ About the plot (optional)",
+"🗺️ ज़मीन (प्लॉट) के बारे में (वैकल्पिक)"
 ]
 }
 }

@@ -39,7 +39,8 @@ ROOMS = {
         "toilet": (["NW", "W"], ["S", "SE"]), "bathroom": (["E", "N", "NW"], ["W"]), "study": (["NE", "E", "N", "W"], ["NW"]),
         "store": (["SW", "S", "W"], ["NW"]), "staircase": (["S", "W", "SW"], ["SE", "NW"]), "guest_room": (["NW"], ["W", "N"]),
         "open_courtyard": (["C"], ["NE", "N", "E"]), "water_tank_underground": (["NE", "N"], ["E"]),
-        "water_tank_overhead": (["SW", "W"], ["S"]),
+        "water_tank_overhead": (["SW", "W"], ["S"]), "borewell": (["NE", "N", "E"], ["W"]), "septic_tank": (["NW", "W"], ["S", "E"]),
+        "parking": (["NW", "SE"], ["N", "E"]),
     },
     "workspace": {
         "entrance": (["N", "NE", "E"], ["NW", "W"]), "owner_cabin": (["SW"], ["S", "W"]), "workstations": (["N", "E", "W"], ["NW"]),
@@ -86,7 +87,35 @@ def direction_of(cell: str, bearing: float) -> str:
     return DIRECTIONS[int(((angle + 22.5) % 360.0) // 45.0)]
 
 
-def evaluate(layout: str, bearing: float, rooms: list[dict]) -> dict:
+# The plot itself, as the common Vastu texts describe it: (preferred answers, acceptable answers, reason)
+SITE = {
+    "plot_shape": ({"square", "rectangle"}, {"rectangle_long"}, "A square or rectangular plot is preferred; irregular and "
+                   "triangular plots are discouraged."),
+    "cut_corner": ({"none"}, {"SE", "NW"}, "A missing (cut) corner is discouraged, the north-east most of all, then the south-west."),
+    "extended_corner": ({"none", "NE"}, {"N", "E"}, "An extension towards the north-east is welcomed; extensions to the "
+                        "south-west, south-east or north-west are discouraged."),
+    "lower_side": ({"N", "E", "NE"}, {"flat"}, "Ground sloping down towards the north or east (water flowing to the north-east) "
+                   "is preferred; sloping down to the south or west is discouraged."),
+    "road_side": ({"N", "E", "NE"}, {"S", "W", "NW", "SE", "SW"}, "Every road side is usable with a well-placed entrance; north "
+                  "and east roads are often called most favourable."),
+}
+
+
+def site_checks(site: dict) -> list[dict]:
+    out = []
+    for key, val in site.items():
+        if key not in SITE:
+            raise ValueError(f"Unknown site question {key!r}; use one of {sorted(SITE)}")
+        if val in (None, "", "unknown"):
+            continue
+        good, ok, why = SITE[key]
+        points = 2 if val in good else 1 if val in ok else 0
+        out.append({"check": key, "answer": val, "points": points, "verdict": ["discouraged", "acceptable", "preferred"][points],
+                    "rule": why})
+    return out
+
+
+def evaluate(layout: str, bearing: float, rooms: list[dict], site: dict | None = None) -> dict:
     if layout not in ROOMS:
         raise ValueError(f"layout must be one of {sorted(ROOMS)}")
     if not 0 <= bearing < 360:
@@ -117,10 +146,15 @@ def evaluate(layout: str, bearing: float, rooms: list[dict]) -> dict:
                         "points": points, "verdict": ["discouraged", "acceptable", "preferred"][points],
                         "preferred": preferred, "acceptable": acceptable, "no_demolition_remedies": remedies,
                         "practical": PRACTICAL.get(kind)})
+    site_results = site_checks(site or {})
+    for x in site_results:
+        score, best = score + x["points"], best + 2
+    if not results and not site_results:
+        raise ValueError("Give at least one room or one answer about the plot")
     elements = {t: {"zones": z, "rooms": [r["room"] for r in results if r["direction"] in z]} for t, z in PANCHA_TATTVA.items()}
     return {
         "category": "TRADITIONAL CONVENTION", "layout": layout, "bearing": bearing,
-        "rooms": results, "score": score, "max_score": best,
+        "rooms": results, "site": site_results, "score": score, "max_score": best,
         "percent": round(100 * score / best) if best else None,
         "brahmasthan": {"rooms": used_cells.get("C", []),
                         "note": "The centre is traditionally left open or light." if used_cells.get("C") else
@@ -138,4 +172,5 @@ def evaluate(layout: str, bearing: float, rooms: list[dict]) -> dict:
 
 def catalogue() -> dict:
     return {"layouts": {k: sorted(v) for k, v in ROOMS.items()}, "directions": DIRECTION_INFO,
+            "site_questions": {k: v[2] for k, v in SITE.items()},
             "pancha_tattva": PANCHA_TATTVA}

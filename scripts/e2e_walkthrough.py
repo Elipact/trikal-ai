@@ -181,6 +181,17 @@ def main(write: bool) -> int:
     step("Lal Kitab", "House chart from Mesha", lambda: f"{sum(len(h['grahas']) for h in ok(c.post('/api/v1/lal-kitab', json=RAVI))['houses'])} grahas placed")
     step("Ratna", "Nine gems with mineralogy and zero-cost practices", lambda: f"{len(ok(c.get('/api/v1/ratna'))['gems'])} gems")
     step("Palm & Face", "Zones for the palm and face diagrams", lambda: (lambda z: f"{len(z['palm'])} palm, {len(z['face'])} face zones")(ok(c.get("/api/v1/samudrika/zones"))))
+    # ---- analysis (v0.35)
+    step("Kundali analysis", "Exact dignity, five-fold friendship, 12 houses, yogas", lambda: (lambda a: (
+        f"{sum(1 for h in a['houses'] if h['tone'] == 'supported')} houses supported; yogas: {', '.join(sorted({y['name'] for y in a['yogas']}))[:60]}"))(
+        ok(c.post("/api/v1/charts/analysis", json=RAVI))))
+    step("Numerology", "Personal year, maturity and karmic debt", lambda: (lambda f: f"personal year {f['personal_year']['single_digit']}, "
+         f"maturity {f['maturity_number']['single_digit']}")(ok(c.post("/api/v1/numerology", json={"name": "Ravi Kalpanik", "birth_date": RAVI["birth_date"]}))["further"]))
+    step("Psychology", "50-item Big Five in Hindi", lambda: (lambda it: f"{len(it['items'])} items; scored: " + ", ".join(
+        f"{t[0]} {v['mean']}" for t, v in ok(c.post("/api/v1/psychology/big-five", json={"answers": {i["id"]: 4 for i in it["items"]}}), 201)["scores"].items()))(
+        ok(c.get("/api/v1/psychology/big-five/items", params={"form": "50", "lang": "hi"}))))
+    step("Vastu", "Plot checks (shape, slope, cut corner, road)", lambda: (lambda v: f"{v['percent']}%: " + ", ".join(x["verdict"] for x in v["site"]))(
+        ok(c.post("/api/v1/vastu/evaluate", json={"site": {"plot_shape": "rectangle", "lower_side": "NE", "cut_corner": "none", "road_side": "E"}}))))
     # ---- look-and-pick readings (v0.34)
     step("Palmistry", "Answer all palm questions by looking at the hand; get the tradition's reading", lambda: (lambda r: (
         f"{r['answered']}/{r['total']} answered; first: {r['readings'][0]['reading'][:40]}…"))(ok(c.post("/api/v1/readings/palm", json={
@@ -277,7 +288,7 @@ def main(write: bool) -> int:
                 "partner": PRIYA, "my_role": "groom"}
         r = ok(c.post("/api/v1/report", json=body))
         assert r["parts_given"] == 9
-        return f"{len(r['sections'])} sections from 9 of 9 inputs"
+        return f"{len(r['sections'])} sections from 9 of 11 inputs (palm and face not given here)"
     step("Meri Report", "All nine inputs combined", meri)
     step("Meri Report", "Only a birth date", lambda: f"{len(ok(c.post('/api/v1/report', json={'birth_date': '1992-08-21'}))['sections'])} sections")
     # ---- book list and hunter

@@ -304,15 +304,16 @@ def test_full_report_combines_every_part(client):
             "big_five": ANSWERS, "home": {"layout": "residential", "bearing": 0, "rooms": [{"room": "kitchen", "cell": "2,2"}]},
             "past_events": [{"on": "2015-06-01", "text": "First job"}, {"text": "Undated event"}],
             "goals": [{"text": "Open a shop", "target_date": "2031-01-01"}],
-            "partner": {**BIRTH, "birth_date": "1988-11-02", "birth_time": "06:15:00"}, "my_role": "groom"}
+            "partner": {**BIRTH, "birth_date": "1988-11-02", "birth_time": "06:15:00"}, "my_role": "groom",
+            "palm_answers": {"shape": "fire", "heart": "between"}, "face_answers": {"eyes": "large"}}
     r = client.post("/api/v1/report", json=body)
     assert r.status_code == 200, r.text
     r = r.json()
     ids = [s["id"] for s in r["sections"]]
     for sid in ("numbers", "sun_sign", "kundali", "now", "future", "ratna", "lal_kitab", "past", "personality", "goals", "home",
-                "partner", "read_wisely"):
+                "partner", "houses", "yogas", "palm", "face", "read_wisely"):
         assert sid in ids, sid
-    assert r["parts_given"] == 9 and r["add_next"] == []
+    assert r["parts_given"] == 11 and r["add_next"] == []
     sec = {s["id"]: s for s in r["sections"]}
     assert sec["kundali"]["facts"][0]["value"] == "Karka"
     assert all(f["kind"] in ("CALCULATED", "TRADITION", "SELF-REPORT", "EVIDENCE") for s in r["sections"] for f in s["facts"])

@@ -151,6 +151,43 @@ PALM = [
             "शांत और सादे शौक़; प्यार चुपचाप दिखाता है।"))]},
 ]
 
+PALM += [
+    {"id": "fingers", "zone": "apollo", "icon": "☝️",
+     "q": T("Hold your fingers together: is the first finger shorter or longer than the ring finger?",
+            "Ungliyan milaiye: pehli ungli (tarjani) anamika se chhoti hai ya lambi?",
+            "उँगलियाँ मिलाइए: पहली उँगली (तर्जनी) अनामिका से छोटी है या लंबी?"),
+     "options": [
+         ("ring_longer", "💍", T("Ring finger longer", "Anamika lambi", "अनामिका लंबी"),
+          T("Likes challenges and taking a chance; enjoys being noticed for skill.", "Chunauti aur jokhim pasand; hunar ke liye pehchaan pasand.",
+            "चुनौती और जोखिम पसंद; हुनर के लिए पहचान पसंद।")),
+         ("equal", "🟰", T("About equal", "Lagbhag barabar", "लगभग बराबर"),
+          T("Balanced between caution and boldness.", "Saavdhaani aur himmat ke beech santulan.", "सावधानी और हिम्मत के बीच संतुलन।")),
+         ("index_longer", "☝️", T("First finger longer", "Tarjani lambi", "तर्जनी लंबी"),
+          T("Self-confident and likes to guide others.", "Aatmavishvaasi aur doosron ko raah dikhana pasand.", "आत्मविश्वासी और दूसरों को राह दिखाना पसंद।"))]},
+    {"id": "sun", "zone": "apollo", "icon": "🌞",
+     "q": T("Sun line (a line rising to the ring finger): do you see one?", "Surya rekha (anamika ki taraf jaati rekha): dikhti hai?",
+            "सूर्य रेखा (अनामिका की तरफ़ जाती रेखा): दिखती है?"),
+     "options": [
+         ("clear", "🌞", T("Yes, clear", "Haan, saaf", "हाँ, साफ़"),
+          T("Wants recognition for creative work and tends to enjoy success in public.", "Rachnatmak kaam ki pehchaan chahta hai; logon ke beech safalta pasand.",
+            "रचनात्मक काम की पहचान चाहता है; लोगों के बीच सफलता पसंद।")),
+         ("none", "⬜", T("No", "Nahi", "नहीं"),
+          T("Many hands have no sun line; it says nothing bad.", "Bahut haathon mein Surya rekha nahi hoti; isme kuch bura nahi.",
+            "बहुत हाथों में सूर्य रेखा नहीं होती; इसमें कुछ बुरा नहीं।"))]},
+    {"id": "mount", "zone": "jupiter", "icon": "⛰️",
+     "q": T("Which pad under the fingers looks fullest?", "Ungliyon ke neeche ka kaunsa ubhaar sabse bhara dikhta hai?",
+            "उँगलियों के नीचे का कौन-सा उभार सबसे भरा दिखता है?"),
+     "options": [
+         ("jupiter", "🪔", T("Under the first finger (Guru)", "Tarjani ke neeche (Guru)", "तर्जनी के नीचे (गुरु)"),
+          T("Ambition and the wish to lead.", "Mahatvakaanksha aur aage badhkar netritv ki ichchha.", "महत्वाकांक्षा और आगे बढ़कर नेतृत्व की इच्छा।")),
+         ("saturn", "⚖️", T("Under the middle finger (Shani)", "Beech wali ungli ke neeche (Shani)", "बीच वाली उँगली के नीचे (शनि)"),
+          T("Seriousness, patience and liking for quiet study.", "Gambhirta, dhairya aur shaant padhaai pasand.", "गंभीरता, धैर्य और शांत पढ़ाई पसंद।")),
+         ("apollo", "🎨", T("Under the ring finger (Surya)", "Anamika ke neeche (Surya)", "अनामिका के नीचे (सूर्य)"),
+          T("Love of art, beauty and being seen.", "Kala, sundarta aur pehchaan ka shauk.", "कला, सुंदरता और पहचान का शौक़।")),
+         ("mercury", "💬", T("Under the little finger (Budh)", "Chhoti ungli ke neeche (Budh)", "छोटी उँगली के नीचे (बुध)"),
+          T("Good with words, trade and quick thinking.", "Baaton, vyapaar aur tez soch mein achha.", "बातों, व्यापार और तेज़ सोच में अच्छा।"))]},
+]
+
 # ---- Samudrika (face) -------------------------------------------------------------------------------
 FACE = [
     {"id": "shape", "icon": "🙂", "q": T("Look in a mirror. Your face shape is closest to…", "Aaina dekhiye. Chehre ka aakaar kiske jaisa hai?",

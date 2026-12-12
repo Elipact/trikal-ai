@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, time
 
-from astrology_engine import extras, kp, western
+from astrology_engine import analysis, extras, kp, western
 from astronomy_engine import ephemeris, time_conversion
 from astronomy_engine.time_conversion import TimeConversionError
 from core.errors import invalid
@@ -109,3 +109,16 @@ def progressions(birth: dict, target: date) -> dict:
     out["category"] = "CALCULATED FACT"
     out["method"] = western.__doc__.split("Secondary progressions:")[1].strip()
     return out
+
+
+def chart_analysis(birth: dict) -> dict:
+    natal = charts.calculate(birth)
+    ok = natal["birth_time_confidence"]["lagna"] == "reliable"
+    sav = extras.ashtakavarga(natal)["sarvashtakavarga"]["by_house"]
+    return {"category": "TRADITION APPLIED TO CALCULATED FACTS", "lagna_reliable": ok,
+            "dignity": [{"graha": g["name"], **analysis.dignity(g["name"], g["longitude"])} for g in natal["grahas"]],
+            "friendship": analysis.friendship(natal["grahas"]),
+            "houses": analysis.houses(natal, sav) if ok else None, "house_rule": analysis.HOUSE_RULE,
+            "yogas": analysis.yogas(natal, ok),
+            "note": "Yogas are listed with the exact rule applied; cancellations and strength are not judged. "
+                    + ("" if ok else "House analysis and Lagna-based yogas need an exact birth time and are left out.")}
