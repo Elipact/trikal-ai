@@ -504,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.41 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.41 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.41 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.42 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.42 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.42 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -7387,6 +7387,54 @@ null,
 "Sahmati (kabhi bhi waapas le sakte hain):": [
 "Consent (can be withdrawn at any time):",
 "सहमति (कभी भी वापस ले सकते हैं):"
+],
+"Chalo": [
+"Go",
+"चलो"
+],
+"Command": [
+null,
+"कमांड"
+],
+"Jaise: /kundali, aaj ka din, gun milan, /help": [
+"For example: /kundali, today, gun milan, /help",
+"जैसे: /kundali, आज का दिन, गुण मिलान, /help"
+],
+"Kya karta hai": [
+"What it does",
+"क्या करता है"
+],
+"Neeche 'Sabhi commands' dekhiye.": [
+"See 'All commands' below.",
+"नीचे 'सभी कमांड' देखिए।"
+],
+"Sabhi commands": [
+"All commands",
+"सभी कमांड"
+],
+"Shayad: ": [
+"Perhaps: ",
+"शायद: "
+],
+"Yeh samajh nahi aaya. ": [
+"That was not understood. ",
+"यह समझ नहीं आया। "
+],
+"⌨️ Seedha likhiye": [
+"⌨️ Type what you want",
+"⌨️ सीधे लिखिए"
+],
+"⛔ Abhi nahi": [
+"⛔ Not yet",
+"⛔ अभी नहीं"
+],
+"✅ Hai": [
+"✅ Available",
+"✅ उपलब्ध"
+],
+"🟡 Aadha": [
+"🟡 Partly",
+"🟡 आंशिक"
 ]
 }
 }

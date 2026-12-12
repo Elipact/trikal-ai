@@ -20,6 +20,7 @@ from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
 from services import book_list
+from services import commands
 from services import advanced, i18n_tabs, lal_kitab, places, psychology, ratna, readings, report, samudrika, vastu
 from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
@@ -201,6 +202,20 @@ def get_chart(run_id: str, request: Request) -> dict:
 @router.post("/panchang")
 def panchang(req: S.PanchangRequest) -> dict:
     return charts.panchang(req.model_dump())
+
+
+@router.get("/commands")
+def command_list(request: Request) -> dict:
+    """Spec §34 command routes with their honest state (available / partial / unavailable)."""
+    return tx(request, lambda c, o: commands.listing(c, request.app.state.settings, o))
+
+
+@router.get("/commands/resolve")
+def command_resolve(request: Request, q: str = "") -> dict:
+    """A typed command or plain words (Hinglish, English) -> the section that does the work. Never runs anything."""
+    if len(q) > 200:
+        raise invalid("q is longer than 200 characters", "q")
+    return tx(request, lambda c, o: commands.resolve(c, request.app.state.settings, o, q))
 
 
 @router.get("/setup/status")

@@ -2,6 +2,19 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 48: spec §34 command routes (v0.42.0)
+
+- `services/commands.py`, `GET /commands`, `GET /commands/resolve?q=`: all 43 command routes listed in spec §34
+  plus `/milan`, `/lal-kitab`, `/ratna`, `/psychology`, `/setup`. Each maps to the page section that does the work
+  and states `available`, `partial` (what is missing) or `unavailable` (which prerequisite). Plain Hinglish or English
+  words resolve too ("aaj ka din" → `/panchang`, "gun milan" → `/milan`). `/analyze-url` reports itself switched
+  off until URL sources are enabled in Setup. A command only opens a section; it never runs or deletes anything.
+- Home: "⌨️ Seedha likhiye" box and an "All commands" table with each command's state.
+- Limit: the command descriptions are English in every display language.
+- `tests/test_commands.py`: the spec's list is parsed from `MASTER_SPEC.md` and every entry must exist and point to
+  a real tab; non-available commands must say what is missing; alias resolution and input limits.
+- Live server: after v0.41.0 was pushed the uploads resumed; see the session's report for counts.
+
 ## 2026-12-12 — Session 47: consent switches on the persona page; reminders need consent (v0.41.0)
 
 - Found while reviewing P-05: the persona page could show consents but not grant or withdraw them, so the group

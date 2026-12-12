@@ -164,7 +164,7 @@
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.41 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.42 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -193,6 +193,10 @@
 </nav>
 <section class="tab on" id="tab-home" role="tabpanel" aria-labelledby="tabbtn-home" tabindex="0">
   <div class="hero"><h2>Namaste 🙏</h2><div class="sub" style="font-size:1rem">Aap kya dekhna chahte hain? Kisi bhi dibbe par dabaiye.</div></div>
+  <form class="card" id="cmdForm" role="search"><h2>⌨️ Seedha likhiye</h2>
+    <div class="row"><input id="cmdText" maxlength="200" autocomplete="off" aria-label="Command" placeholder="Jaise: /kundali, aaj ka din, gun milan, /help"><button type="submit">Chalo</button></div>
+    <div id="cmdOut" class="sub" style="margin-top:6px" role="status" aria-live="polite"></div>
+    <details style="margin-top:6px"><summary>Sabhi commands</summary><div id="cmdList" class="sub"></div></details></form>
   <div class="card today" id="todayCard"><h2>📅 Aaj ka din</h2>
     <div class="place"><label for="todayPlace">Aapka shehar ya gaon (naam likhna shuru karein)</label>
       <input id="todayPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi, Darbhanga…"><ul id="todayPlaceList"></ul></div>
@@ -3427,6 +3431,27 @@ for (const tile of document.querySelectorAll(".tile")) tile.addEventListener("cl
   if (go === "numero") { selectTab($("tabbtn-ank"), false); window.scrollTo({top:0, behavior:"smooth"}); $("numName").focus(); return; }
   selectTab($("tabbtn-" + go), false); window.scrollTo({top:0, behavior:"smooth"});
 });
+const CMD_STATE = {available:"✅ Hai", partial:"🟡 Aadha", unavailable:"⛔ Abhi nahi"};
+function cmdGo(r) {
+  const out = $("cmdOut"); out.replaceChildren();
+  if (!r.found) { out.append("Yeh samajh nahi aaya. " + (r.suggestions.length ? "Shayad: " + r.suggestions.join(", ") : "Neeche 'Sabhi commands' dekhiye.")); return; }
+  out.append(el("b", {"data-no-i18n":"", textContent:r.command}), " — " + CMD_STATE[r.state] + ". ", el("span", {"data-no-i18n":"", textContent:r.what + (r.note ? " · " + r.note : "")}));
+  if (r.state === "unavailable") return;
+  if (r.command === "/panchang" || r.command === "/start") { $("todayCard").scrollIntoView({behavior:"smooth"}); if (r.command === "/panchang") $("todayPlace").focus(); return; }
+  if (r.command === "/help") { $("cmdList").parentElement.open = true; cmdListLoad(); return; }
+  const b = $("tabbtn-" + r.tab); if (b) { selectTab(b, false); window.scrollTo({top:0, behavior:"smooth"}); }
+}
+async function cmdListLoad() {
+  const d = await api("/api/v1/commands"), box = $("cmdList");
+  box.replaceChildren(table(["Command", "Haal", "Kya karta hai"], d.commands.map(c => [c.command, CMD_STATE[c.state], c.what + (c.note ? " · " + c.note : "")])));
+  for (const tr of box.querySelectorAll("tr")) for (const i of [0, 2]) if (tr.children[i] && tr.children[i].tagName === "TD") tr.children[i].setAttribute("data-no-i18n", "");
+}
+$("cmdForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  try { cmdGo(await api("/api/v1/commands/resolve?q=" + encodeURIComponent($("cmdText").value))); }
+  catch (ex) { $("cmdOut").textContent = "Error: " + ex.message; }
+});
+$("cmdList").parentElement.addEventListener("toggle", e => { if (e.target.open) cmdListLoad().catch(ex => { $("cmdList").textContent = "Error: " + ex.message; }); });
 async function todayPanchang(pl) {
   const box = $("todayOut"); box.textContent = "Aaj ka Panchang aa raha hai…";
   try {
