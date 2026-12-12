@@ -26,9 +26,11 @@ from core.errors import ApiError, invalid, not_found
 
 TEXT_SUFFIXES = {".txt", ".md", ".csv", ".tsv", ".json", ".xml", ".yaml", ".yml", ".srt", ".vtt"}
 HTML_SUFFIXES = {".html", ".htm"}
-ISOLATED_SUFFIXES = {".pdf", ".docx", ".epub", ".xlsx", ".pptx"}  # parsed in a separate, time-limited process
+FEED_SUFFIXES = {".rss", ".atom"}
+MAX_FEED_ITEMS = 2000
+ISOLATED_SUFFIXES = {".pdf", ".docx", ".epub", ".xlsx", ".pptx", ".zip"}  # parsed in a separate, time-limited process
 MAX_EPUB_PART_BYTES = 20_000_000
-SUPPORTED = sorted(TEXT_SUFFIXES | HTML_SUFFIXES | ISOLATED_SUFFIXES)
+SUPPORTED = sorted(TEXT_SUFFIXES | HTML_SUFFIXES | ISOLATED_SUFFIXES | FEED_SUFFIXES)
 CLASSIFICATIONS = ("unreviewed", "classical text", "commentary", "research paper",
                    "expert lecture", "user note")
 CHUNK_CHARS, CHUNK_STEP = 1200, 1000
@@ -266,6 +268,120 @@ def _pptx_sections(data: bytes) -> list[tuple[str, str]]:
     return sections
 
 
+ZIP_MAX_ENTRIES = 500
+ZIP_MAX_EXPANDED = 300_000_000
+ZIP_MAX_MEMBER = 100_000_000
+ZIP_MAX_RATIO = 200
+
+
+def _zip_sections(data: bytes) -> list[tuple[str, str]]:
+    """Documents inside a ZIP, each read by its own format's reader. Nothing is written to disk. Archives inside
+    the archive, audio/video, encrypted members and unknown formats are not read; they are listed in a final
+    section so the owner can see what was left out. A member that fails to parse does not stop the others."""
+    if not data.startswith(b"PK\x03\x04"):
+        raise invalid("File does not look like a ZIP archive", "file", "content_mismatch")
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+    except zipfile.BadZipFile as exc:
+        raise invalid("The ZIP archive is corrupt", "file", "corrupt") from exc
+    with z:
+        infos = [i for i in z.infolist() if not i.is_dir()]
+        if len(infos) > ZIP_MAX_ENTRIES:
+            raise invalid(f"The ZIP has more than {ZIP_MAX_ENTRIES} files", "file", "too_large")
+        if sum(i.file_size for i in infos) > ZIP_MAX_EXPANDED:
+            raise invalid("The ZIP expands to too much data", "file", "too_large")
+        for i in infos:
+            n = i.filename.replace("\\", "/")
+            if n.startswith("/") or ".." in n.split("/") or ":" in n:
+                raise invalid("The ZIP contains an unsafe file path", "file", "unsafe_archive")
+            if i.file_size > 1_000_000 and i.file_size / max(i.compress_size, 1) > ZIP_MAX_RATIO:
+                raise invalid("The ZIP contains a suspiciously compressed file", "file", "unsafe_archive")
+        sections, left_out = [], []
+        for i in sorted(infos, key=lambda i: i.filename):
+            name = i.filename.replace("\\", "/")
+            base = name.rsplit("/", 1)[-1]
+            if name.startswith("__MACOSX/") or base.startswith("."):
+                continue
+            suffix = pathlib.PurePosixPath(base).suffix.lower()
+            if suffix not in SUPPORTED or suffix == ".zip":
+                left_out.append(f"{name}: not read ({'archive inside an archive' if suffix == '.zip' else 'format not supported'})")
+                continue
+            if i.flag_bits & 0x1:
+                left_out.append(f"{name}: not read (encrypted)")
+                continue
+            if i.file_size > ZIP_MAX_MEMBER:
+                left_out.append(f"{name}: not read (larger than {ZIP_MAX_MEMBER // 1_000_000} MB)")
+                continue
+            try:
+                parts = extract(base, z.read(i))
+            except ApiError as exc:
+                left_out.append(f"{name}: not read ({exc.message})")
+                continue
+            except Exception as exc:          # one bad member must not stop the rest
+                left_out.append(f"{name}: not read (parser failed: {type(exc).__name__})")
+                continue
+            sections += [(f"{name[:120]} › {loc}", text) for loc, text in parts]
+        if not any(text.strip() for _, text in sections):
+            raise invalid("No readable document was found in this ZIP" + (": " + "; ".join(left_out[:5]) if left_out else ""),
+                          "file", "no_text")
+        if left_out:
+            sections.append(("archive: files not read", "\n".join(left_out)))
+        return sections
+
+
+def _local(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def is_feed(data: bytes) -> bool:
+    head = data[:3000].lstrip(b"\xef\xbb\xbf \t\r\n")
+    m = re.search(rb"<(?![?!])([A-Za-z_][\w:.-]*)", head)
+    return bool(m) and m.group(1).split(b":")[-1].lower() in (b"rss", b"feed", b"rdf")
+
+
+def _feed_sections(data: bytes) -> list[tuple[str, str]]:
+    """RSS 2.0, RSS 1.0 (RDF) and Atom: one section per item with its title, date, link and summary or content as
+    text. Links are recorded, never fetched. Entity declarations are refused."""
+    root = _xml(data, "Feed")
+    kind = _local(root.tag)
+    if kind not in ("rss", "feed", "rdf"):
+        raise invalid("The XML is not an RSS or Atom feed", "file", "content_mismatch")
+    items = [e for e in root.iter() if _local(e.tag) in ("item", "entry")]
+    if len(items) > MAX_FEED_ITEMS:
+        raise invalid(f"The feed has more than {MAX_FEED_ITEMS} items", "file", "too_large")
+
+    def child(e, *names):
+        for c in e:
+            if _local(c.tag) in names:
+                return c
+        return None
+
+    def text_of(c) -> str:
+        if c is None:
+            return ""
+        raw = "".join(c.itertext()).strip()
+        return html_to_text(raw) if "<" in raw else raw
+
+    sections = []
+    channel = child(root, "channel") if kind != "feed" else root
+    if channel is not None:
+        about = [x for x in (text_of(child(channel, "title")), text_of(child(channel, "description", "subtitle"))) if x]
+        if about:
+            sections.append(("feed", "\n".join(about)))
+    for n, it in enumerate(items, 1):
+        title = text_of(child(it, "title"))
+        when = text_of(child(it, "pubdate", "published", "updated", "date"))
+        link_el = child(it, "link")
+        link = ((link_el.get("href") or link_el.text or "").strip() if link_el is not None else "")
+        body = text_of(child(it, "content", "encoded")) or text_of(child(it, "description", "summary"))
+        lines = [x for x in (title, when, ("Link: " + link) if link else "", body) if x]
+        if lines:
+            sections.append((f"item {n}: {title[:80] or '(no title)'}", "\n".join(lines)))
+    if not any(loc.startswith("item") for loc, _ in sections):
+        raise invalid("The feed has no items", "file", "no_text")
+    return sections
+
+
 def urllib_unquote(s: str) -> str:
     import urllib.parse
     return urllib.parse.unquote(s)
@@ -312,6 +428,10 @@ def extract(filename: str, data: bytes) -> list[tuple[str, str]]:
         return _xlsx_sections(data)
     if suffix == ".pptx":
         return _pptx_sections(data)
+    if suffix == ".zip":
+        return _zip_sections(data)
+    if suffix in FEED_SUFFIXES or (suffix == ".xml" and is_feed(data)):
+        return _feed_sections(data)
     if suffix in HTML_SUFFIXES:
         return [("page text", html_to_text(_decode(data)))]
     if suffix in TEXT_SUFFIXES:

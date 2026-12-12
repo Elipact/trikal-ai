@@ -25,7 +25,9 @@ from typing import Callable
 USER_AGENT = "TRIKAL-AI-local-ingest/0.3"
 ALLOWED_PORTS = {"http": 80, "https": 443}
 ALLOWED_TYPES = {"text/html": ".html", "application/xhtml+xml": ".html", "text/plain": ".txt",
-                 "text/markdown": ".md", "application/pdf": ".pdf"}
+                 "text/markdown": ".md", "application/pdf": ".pdf",
+                 "application/rss+xml": ".rss", "application/atom+xml": ".atom",
+                 "application/xml": ".xml", "text/xml": ".xml"}
 MAX_REDIRECTS = 3
 
 

@@ -2,6 +2,23 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-13 — Session 53: ZIP archives and RSS/Atom feeds (v0.46.0)
+
+- Library: a `.zip` upload is read in the isolated parser. Each document inside goes through its own reader (text,
+  HTML, PDF, DOCX, EPUB, XLSX, PPTX); its sections are labelled `member › section`. Archives inside the archive,
+  audio/video, encrypted members, unknown formats and members that fail to parse are listed in a final
+  "archive: files not read" section instead of stopping the upload. Refused: more than 500 files, more than 300 MB
+  expanded, any member compressed more than 200:1 (over 1 MB), absolute or `..` paths.
+- Tests: 1045 passed (17 new).
+- `tests/test_zip_archive.py` (9): mixed archive, isolated parser, refusals, limits, upload to search.
+- RSS 2.0, RSS 1.0 (RDF) and Atom feeds, uploaded (`.rss`, `.atom`, or `.xml` whose root is a feed) or added as a
+  URL source (the fetcher now accepts the feed and XML content types): one section per item with title, date, link
+  and the full content or summary as text. Links are recorded, never fetched. Plain XML stays plain text.
+  `tests/test_feeds.py` (8).
+- Live: v0.45.0 deployed. Markandeya Purana uploaded and checked (782 of 795 pages with text, 1.6 million
+  characters); 47 of 48 books are on the live server. White Yajurveda (image-only scan) was restarted by the worker
+  after the redeploy and is still running.
+
 ## 2026-12-13 — Session 52: streaming chat, XLSX/PPTX, cursor pagination (v0.45.0)
 
 - Chat answers now stream: `POST /assistant/chats/{id}/messages/stream` sends server-sent events — `text` while the
