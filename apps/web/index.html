@@ -1143,6 +1143,10 @@ $("uiLang").addEventListener("change", () => {
   if ($("rpOut").querySelector(".saar")) setTimeout(() => $("rpGo").click(), 50);
   if ($("milanOut").children.length) setTimeout(() => $("milanGo").click(), 50);
   if ($("vsOut").children.length) setTimeout(() => $("vsGo").click(), 50);
+  setTimeout(() => {
+    if (VS.cat) { const keep = $("vsRoom").value; vsLoad().then(() => { $("vsRoom").value = keep; }); }
+    if (RP.rooms_cat) { const keep = $("rpRoom").value; rpRoomsFill(); $("rpRoom").value = keep; }
+  }, 50);
   if ($("numOut").children.length) setTimeout(() => $("numForm").requestSubmit(), 50);
 });
 $("rpGoPalm").addEventListener("click", () => { selectTab($("tabbtn-samudrika"), false); window.scrollTo({top:0, behavior:"smooth"}); });
@@ -2505,9 +2509,10 @@ function vsDir(cell, bearing) {
   const [r, c] = cell.split(",").map(Number); if (r === 1 && c === 1) return "C";
   const a = (Math.atan2(c - 1, 1 - r) * 180 / Math.PI + bearing + 360) % 360; return VS_DIR[Math.floor(((a + 22.5) % 360) / 45)];
 }
+function roomName(cat, r) { const l = cat && cat.room_labels && cat.room_labels[r]; return l ? (l[I18N.lang] || l.en) : r.replaceAll("_", " "); }
 async function vsLoad() {
   if (!VS.cat) VS.cat = await api("/api/v1/vastu/catalogue");
-  $("vsRoom").replaceChildren(...VS.cat.layouts[$("vsLayout").value].map(r => el("option", {value:r, textContent:r.replaceAll("_", " ")})));
+  $("vsRoom").replaceChildren(...VS.cat.layouts[$("vsLayout").value].map(r => el("option", {value:r, "data-no-i18n":"", textContent:roomName(VS.cat, r)})));
   if (!$("vsCell").options.length) for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) $("vsCell").append(el("option", {value:r + "," + c, textContent:["Upar", "Beech", "Neeche"][r] + "-" + ["baayen", "beech", "daayen"][c]}));
   vsDraw();
 }
@@ -2518,7 +2523,7 @@ function vsDraw() {
     const cell = r + "," + c, here = VS.rooms.filter(x => x.cell === cell);
     g.append(el("div", {style:"border:1px solid var(--line);border-radius:6px;min-height:64px;padding:4px;font-size:.8rem" + (cell === "1,1" ? ";background:var(--warn-bg)" : "")}, [
       el("strong", {textContent:vsDir(cell, b) === "C" ? "Brahmasthan" : vsDir(cell, b)}),
-      ...here.map(x => el("div", {}, [el("span", {textContent:x.room.replaceAll("_", " ") + " "}), btn("×", "danger", () => { VS.rooms.splice(VS.rooms.indexOf(x), 1); vsDraw(); })]))]));
+      ...here.map(x => el("div", {}, [el("span", {"data-no-i18n":"", textContent:roomName(VS.cat, x.room) + " "}), btn("×", "danger", () => { VS.rooms.splice(VS.rooms.indexOf(x), 1); vsDraw(); })]))]));
   }
   $("vsGrid").replaceChildren(g);
 }
@@ -2534,13 +2539,13 @@ $("vsGo").addEventListener("click", async () => {
     const books = el("div", {class:"card"});
     $("vsOut").replaceChildren(el("div", {class:"card"}, [el("h2", {}, ["Vastu score: " + r.score + " / " + r.max_score + " (" + r.percent + "%) ", el("span", {class:"tag", textContent:r.category})]),
       IG.gauge(r.percent, 100, "Vastu %"),
-      ...(r.site.length ? [table(["Zameen", "Jawab", "Faisla", "Niyam"], r.site.map(x => [el("span", {"data-no-i18n":"", textContent:x.check_label || x.check.replaceAll("_", " ")}), x.answer,
+      ...(r.site.length ? [table(["Zameen", "Jawab", "Faisla", "Niyam"], r.site.map(x => [el("span", {"data-no-i18n":"", textContent:x.check_label || x.check.replaceAll("_", " ")}), el("span", {"data-no-i18n":"", textContent:x.answer_label || x.answer}),
         el("span", {style:"color:" + (x.points === 2 ? "var(--good)" : x.points === 1 ? "var(--warn-ink)" : "var(--err)"), textContent:x.verdict}), el("span", {"data-no-i18n":"", textContent:x.rule})]))] : []),
       table(["Kamra", "Disha", "Faisla", "Bina todphod ke upay", "Vyavaharik"], r.rooms.map(x => [el("span", {"data-no-i18n":"", textContent:x.room_label || x.room.replaceAll("_", " ")}), el("span", {"data-no-i18n":"", textContent:x.zone.name}),
         el("span", {"data-no-i18n":"", style:"color:" + (x.points === 2 ? "var(--good)" : x.points === 1 ? "var(--warn-ink)" : "var(--err)"), textContent:x.verdict}),
         el("span", {"data-no-i18n":"", textContent:x.no_demolition_remedies.join(" ") || "—"}), el("span", {"data-no-i18n":"", textContent:x.practical || "—"})])),
       el("div", {class:"sub", "data-no-i18n":"", textContent:r.brahmasthan.note})]),
-      el("div", {class:"card"}, [el("h2", {textContent:"Pancha Tattva"}), table(["Tattva", "Disha", "Wahan ke kamre"], Object.entries(r.pancha_tattva).map(([t, v]) => [t, v.zones.join(", "), v.rooms.join(", ") || "—"])),
+      el("div", {class:"card"}, [el("h2", {textContent:"Pancha Tattva"}), table(["Tattva", "Disha", "Wahan ke kamre"], Object.entries(r.pancha_tattva).map(([t, v]) => [el("span", {"data-no-i18n":"", textContent:v.label || t}), v.zones.join(", "), el("span", {"data-no-i18n":"", textContent:(v.room_labels || v.rooms).join(", ") || "—"})])),
         el("ul", {class:"plain"}, r.daylight_airflow.map(x => el("li", {"data-no-i18n":"", textContent:x})))]),
       el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary}), books);
     vdBooks(books, {q:"house building directions", subject:"vastu"});
@@ -2693,7 +2698,7 @@ async function rpLoad() {
   rpCount();
 }
 function rpRoomsFill() {
-  $("rpRoom").replaceChildren(...RP.rooms_cat.layouts[$("rpLayout").value].map(r => el("option", {value:r, textContent:r.replaceAll("_", " ")})));
+  $("rpRoom").replaceChildren(...RP.rooms_cat.layouts[$("rpLayout").value].map(r => el("option", {value:r, "data-no-i18n":"", textContent:roomName(RP.rooms_cat, r)})));
   if (!$("rpCell").options.length) for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) $("rpCell").append(el("option", {value:r + "," + c, textContent:["Upar", "Beech", "Neeche"][r] + "-" + ["baayen", "beech", "daayen"][c]}));
 }
 function rpList(box, arr, show) {
@@ -2714,7 +2719,7 @@ function rpCount() {
 }
 for (const id of ["rpName", "rpDate", "rpTime", "rpAcc", "rpPD"]) $(id).addEventListener("input", rpCount);
 $("rpLayout").addEventListener("change", () => { RP.rooms = []; rpRoomsFill(); rpList($("rpRooms"), RP.rooms, x => x.room); rpCount(); });
-$("rpRoomAdd").addEventListener("click", () => { RP.rooms.push({room:$("rpRoom").value, cell:$("rpCell").value}); rpList($("rpRooms"), RP.rooms, x => x.room.replaceAll("_", " ") + " (" + $("rpCell").querySelector('option[value="' + x.cell + '"]').textContent + ")"); rpCount(); });
+$("rpRoomAdd").addEventListener("click", () => { RP.rooms.push({room:$("rpRoom").value, cell:$("rpCell").value}); rpList($("rpRooms"), RP.rooms, x => roomName(RP.rooms_cat, x.room) + " (" + $("rpCell").querySelector('option[value="' + x.cell + '"]').textContent + ")"); rpCount(); });
 $("rpEvAdd").addEventListener("click", () => { const t = $("rpEvText").value.trim(); if (!t) return; RP.events.push({on:$("rpEvDate").value || null, text:t}); $("rpEvText").value = ""; rpList($("rpEvents"), RP.events, x => (x.on || "?") + ": " + x.text); rpCount(); });
 $("rpGoalAdd").addEventListener("click", () => { const t = $("rpGoalText").value.trim(); if (!t) return; RP.goals.push({text:t, target_date:$("rpGoalDate").value || null}); $("rpGoalText").value = ""; rpList($("rpGoals"), RP.goals, x => x.text + (x.target_date ? " (" + x.target_date + ")" : "")); rpCount(); });
 placeBox("rpPlace", pl => { placeInto("rp", true)(pl); rpCount(); });

@@ -115,8 +115,13 @@ def localize_vastu(v: dict, lang: str) -> dict:
         if r.get("practical"):
             r["practical"] = _tx(r["practical"], lang)
     for x in v.get("site", []):
+        x["answer_label"] = _tx(x["answer"], lang)
         x["check_label"] = _tx(x["check"].replace("_", " "), lang)
         x["verdict"], x["rule"] = _tx(x["verdict"], lang), _tx(x["rule"], lang)
+    tattva = {"Akasha": ("Aakaash", "आकाश"), "Vayu": ("Vayu", "वायु"), "Agni": ("Agni", "अग्नि"), "Jala": ("Jal", "जल"), "Prithvi": ("Prithvi", "पृथ्वी")}
+    for name, el_ in v.get("pancha_tattva", {}).items():
+        el_["room_labels"] = [_tx(r.replace("_", " "), lang) for r in el_["rooms"]]
+        el_["label"] = tattva.get(name, (name, name))[0 if lang == "hinglish" else 1]
     v["brahmasthan"]["note"] = _tx(v["brahmasthan"]["note"], lang)
     v["daylight_airflow"] = [_tx(x, lang) for x in v["daylight_airflow"]]
     v["boundary"] = _tx(v["boundary"], lang)
@@ -127,3 +132,12 @@ def localize_numerology(n: dict, lang: str) -> dict:
     if lang != "en":
         n["evidence_note"] = _tx(n["evidence_note"], lang)
     return n
+
+
+def room_labels(rooms) -> dict:
+    """{room_key: {"en": .., "hinglish": .., "hi": ..}} for the room pickers."""
+    out = {}
+    for r in rooms:
+        en = r.replace("_", " ")
+        out[r] = {"en": en, "hinglish": t(en, "hinglish"), "hi": t(en, "hi")}
+    return out

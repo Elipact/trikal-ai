@@ -173,4 +173,5 @@ def evaluate(layout: str, bearing: float, rooms: list[dict], site: dict | None =
 def catalogue() -> dict:
     return {"layouts": {k: sorted(v) for k, v in ROOMS.items()}, "directions": DIRECTION_INFO,
             "site_questions": {k: v[2] for k, v in SITE.items()},
+            "room_labels": __import__("services.i18n_tabs", fromlist=["room_labels"]).room_labels(sorted({r for t in ROOMS.values() for r in t})),
             "pancha_tattva": PANCHA_TATTVA}
