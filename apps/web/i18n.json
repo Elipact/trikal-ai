@@ -504,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.38 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.38 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.38 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.39 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.39 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.39 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -7283,6 +7283,54 @@ null,
 "Vrishchika": [
 "Vrishchika",
 "वृश्चिक"
+],
+" · chhode gaye: bina sahmati ": [
+" · left out: no consent ",
+" · छोड़े गए: बिना सहमति "
+],
+" · shuffled control p = ": [
+" · shuffled control p = ",
+" · शफ़ल्ड कंट्रोल p = "
+],
+", bina ghatna ": [
+", no events ",
+", बिना घटना "
+],
+", bina janm-data ": [
+", no birth data ",
+", बिना जन्म-डेटा "
+],
+"Fit": [
+"Fit",
+"फ़िट"
+],
+"Fit hui ghatnayein": [
+"Events that fit",
+"फ़िट हुई घटनाएँ"
+],
+"Ghatnayein": [
+"Events",
+"घटनाएँ"
+],
+"Log: ": [
+"People: ",
+"लोग: "
+],
+"Personal backtest ka tay niyam un sabhi personas par ek saath, jinhone \"research_participation\" sahmati di hai. Sirf din tak sahi, vivaad-mukt ghatnayein ginti hain. Shuffled-janm control: har vyakti ki ghatnayein kisi doosre ki kundali par rakh kar dekha jaata hai ki \"fit\" sanyog se kitna aata hai.": [
+"The personal backtest's fixed rule over every persona who gave \"research_participation\" consent. Only undisputed events dated to the day count. Shuffled-birth control: each person's events are scored against someone else's chart to see how much \"fit\" chance alone gives.",
+"पर्सनल बैकटेस्ट का तय नियम उन सभी पर्सोना पर एक साथ, जिन्होंने \"research_participation\" सहमति दी है। सिर्फ़ दिन तक सही, विवाद-मुक्त घटनाएँ गिनी जाती हैं। शफ़ल्ड-जन्म कंट्रोल: हर व्यक्ति की घटनाएँ किसी दूसरे की कुंडली पर रखकर देखा जाता है कि \"फ़िट\" संयोग से कितना आता है।"
+],
+"Sanyog se": [
+"By chance",
+"संयोग से"
+],
+"📊 Chalaiye": [
+"📊 Run",
+"📊 चलाइए"
+],
+"📊 Group backtest (sabhi sahmati wale personas)": [
+"📊 Group backtest (all consenting personas)",
+"📊 ग्रुप बैकटेस्ट (सभी सहमति वाले पर्सोना)"
 ]
 }
 }

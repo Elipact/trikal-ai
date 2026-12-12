@@ -164,7 +164,7 @@
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.38 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.39 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -769,6 +769,9 @@
 
 <section class="tab" id="tab-research" role="tabpanel" aria-labelledby="tabbtn-research" tabindex="0"><div class="grid2">
   <div class="stack">
+    <div class="card"><h2>📊 Group backtest (sabhi sahmati wale personas)</h2>
+      <div class="sub">Personal backtest ka tay niyam un sabhi personas par ek saath, jinhone "research_participation" sahmati di hai. Sirf din tak sahi, vivaad-mukt ghatnayein ginti hain. Shuffled-janm control: har vyakti ki ghatnayein kisi doosre ki kundali par rakh kar dekha jaata hai ki "fit" sanyog se kitna aata hai.</div>
+      <button type="button" id="gbGo" style="max-width:260px">📊 Chalaiye</button><div id="gbOut"></div></div>
     <form class="card" id="exForm">
       <h2>Naya experiment (pehle se darj yojana)</h2>
       <div class="sub">Experiment ki yojana data aane se PEHLE likhi jaati hai. "Register" karne ke baad yojana badli ya mitayi nahi ja sakti. Yahan do arms ki tulna hoti hai (API zyada arms leti hai).</div>
@@ -1153,6 +1156,21 @@ function backtestCard(birth) {
     el("div", {class:"row"}, [el("div", {}, [el("label", {for:"btDate", textContent:"Kab"}), date]), el("div", {}, [el("label", {for:"btDom", textContent:"Kis baare mein"}), dom])]),
     el("label", {for:"btText", textContent:"Kya hua (vaikalpik)"}), txt, el("div", {style:"display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"}, [add, go]), list, out]);
 }
+
+$("gbGo").addEventListener("click", async () => {
+  $("gbOut").replaceChildren(el("div", {class:"sub", textContent:"Ganit ho raha hai…"}));
+  try {
+    const r = await api("/api/v1/backtest/group?shuffles=200", {method:"POST"});
+    $("gbOut").replaceChildren(
+      el("div", {class:"ig-row"}, [IG.bars([{label:"Fit hui ghatnayein", value:r.fits, max:Math.max(r.events, 1), text:r.fits + " / " + r.events},
+        {label:"Sanyog se ummeed", value:r.expected_by_chance, max:Math.max(r.events, 1), text:String(r.expected_by_chance), colour:"var(--muted)"}])]),
+      el("div", {style:"font-weight:700;margin:6px 0", "data-no-i18n":"", textContent:r.verdict}),
+      el("div", {class:"sub", "data-no-i18n":"", textContent:"Log: " + r.people + " · p = " + (r.p_value ?? "—") + (r.shuffled_control ? " · shuffled control p = " + r.shuffled_control.p_value : "")
+        + " · chhode gaye: bina sahmati " + r.skipped_personas.no_research_consent + ", bina janm-data " + r.skipped_personas.no_birth_data + ", bina ghatna " + r.skipped_personas.no_usable_events}),
+      table(["Kshetra", "Ghatnayein", "Fit", "Sanyog se"], Object.entries(r.by_domain).map(([k, v]) => [k, String(v.events), String(v.fits), String(v.expected)])),
+      el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary}));
+  } catch (ex) { $("gbOut").replaceChildren(el("div", {class:"err", textContent:ex.message})); }
+});
 
 // ---- Read aloud and bigger text
 function speak(text) {

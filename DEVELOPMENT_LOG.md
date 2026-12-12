@@ -2,6 +2,23 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 45: group backtest with a shuffled-birth control (v0.39.0)
+
+- `services/group_backtest.py`, `POST /backtest/group`: the personal backtest's fixed rule over every persona with
+  an active `research_participation` consent (the first feature that enforces that consent purpose, spec P-05),
+  birth data and life events that are current, undisputed and dated to the day. Exact Poisson-binomial p-value of
+  the pooled fits; shuffled-birth control (each person's events scored against another person's chart, a random
+  derangement, 200 times) with its own p-value; a verdict that needs both, plus at least 20 events from 2 people.
+- Research tab: "Group backtest" card. Roadmap step 1 ("Group backtest") is now available; it needs real,
+  consented data to say anything.
+- Browser check: two fictional personas with the same birth data gave a chance p of 0.02 but a shuffled-control
+  p of 1, so the control correctly showed the "effect" was not tied to the right chart.
+- `tests/test_group_backtest.py`: exact tail, false alarms on 60 no-effect datasets, a planted effect found and
+  passing the control, consent and event filters.
+
+### Verification
+`pytest -q` → 961 passed; walkthrough 63/63.
+
 ## 2026-12-12 — Session 44: upload race fix (v0.38.1)
 
 - Found while importing the library locally: two uploads of the same file with the same Idempotency-Key, sent at

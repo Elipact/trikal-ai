@@ -242,6 +242,14 @@ def main(write: bool) -> int:
         assert abs(m["brier_latest_revision"] - expected) < 1e-9, m["brier_latest_revision"]
         return f"3 forecasts scored, Brier {m['brier_latest_revision']:.4f} (hand-worked {expected:.4f})"
     step("Forecasts", "Record 3 probability forecasts, their outcomes and the Brier score", forecasts)
+    def group():
+        ok(c.post(f"/api/v1/personas/{S['pid']}/consents", json={"purpose": "research_participation"}), 201)
+        for d in ("2011-07-01", "2014-02-01", "2017-05-01"):
+            ok(c.post(f"/api/v1/personas/{S['pid']}/events", json={"title": "Fictional job", "domain": "career", "date_start": d}), 201)
+        r = ok(c.post("/api/v1/backtest/group", params={"shuffles": 0}))
+        assert r["people"] == 1 and r["events"] == 3
+        return f"{r['people']} consenting persona, {r['events']} events: {r['verdict'][:40]}"
+    step("Group backtest", "Pooled backtest over consenting personas (needs research consent and dated events)", group)
     # ---- library
     def library():
         for name, data in (("a.txt", TEXT.encode()), ("b.pdf", make_pdf("Invented PDF text about Vimalanka and Gajakesari.")),

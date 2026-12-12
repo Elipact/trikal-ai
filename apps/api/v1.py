@@ -621,6 +621,13 @@ def personal_backtest(body: S.BacktestIn) -> dict:
     return backtest.run(body.birth.model_dump(), [e.model_dump() for e in body.events], lang=body.language)
 
 
+@router.post("/backtest/group")
+def group_backtest_run(request: Request, shuffles: int = 200, seed: int = 1) -> dict:
+    """The personal backtest's rule pooled over personas who consented to research use, with a shuffled-birth control."""
+    from services import group_backtest
+    return tx(request, lambda conn, owner: group_backtest.run(conn, owner, shuffles=shuffles, seed=seed))
+
+
 @router.post("/muhurta/find")
 def muhurta_find(body: S.MuhurtaFindIn) -> dict:
     from services import muhurta_finder
