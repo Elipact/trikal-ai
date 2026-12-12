@@ -126,6 +126,19 @@ def sidereal_ascendant(
 
 
 @locked
+def sidereal_quadrant_cusps(
+    jd_ut: float, latitude: float, longitude: float, ayanamsha: str = "lahiri"
+) -> dict:
+    """Sidereal Lagna, MC and the twelve Porphyry cusps (each quadrant between Lagna, MC, Descendant
+    and IC split into three equal parts). Porphyry cusps are the bhava madhyas of Sripati's method."""
+    if not -66.0 <= latitude <= 66.0:
+        raise ValueError("Latitude must be within +/-66 degrees for a reliable ascendant")
+    _sid_mode(ayanamsha)
+    cusps, ascmc = swe.houses_ex(jd_ut, latitude, longitude, b"O", swe.FLG_SIDEREAL)
+    return {"cusps": [_norm(c) for c in cusps[:12]], "ascendant": _norm(ascmc[0]), "mc": _norm(ascmc[1])}
+
+
+@locked
 def sun_moon_sidereal(jd_ut: float, ayanamsha: str = "lahiri") -> tuple[float, float]:
     """Sidereal longitudes (Sun, Moon) in degrees."""
     _sid_mode(ayanamsha)

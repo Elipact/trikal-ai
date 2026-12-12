@@ -138,6 +138,34 @@ def equal_bhavas(lagna_lon: float, grahas: list[dict]) -> dict:
             "differs_from_whole_sign": [g["name"] for g in grahas if placement[g["name"]] != g["house"]]}
 
 
+def sripati_bhavas(madhyas: list[float], grahas: list[dict]) -> dict:
+    """Bhava Chalit by Sripati: the bhava madhyas are the Lagna, the MC, their opposites and the points
+    that trisect each quadrant (the Porphyry cusps); a bhava begins and ends at the sandhis, which lie
+    halfway between neighbouring madhyas."""
+    def mid(a: float, b: float) -> float:
+        return (a + ((b - a) % 360.0) / 2.0) % 360.0
+    sandhis = [mid(madhyas[h - 1], madhyas[h]) for h in range(12)]  # sandhis[h] = start of bhava h+1
+    rows = []
+    for h in range(12):
+        start, end = sandhis[h], sandhis[(h + 1) % 12]
+        rows.append({"bhava": h + 1, "start": format_dms(start % 30) + " " + RASHIS[rashi_index(start)],
+                     "madhya": format_dms(madhyas[h] % 30) + " " + RASHIS[rashi_index(madhyas[h])],
+                     "end": format_dms(end % 30) + " " + RASHIS[rashi_index(end)],
+                     "span_degrees": round((end - start) % 360.0, 4), "grahas": []})
+    placement = {}
+    for g in grahas:
+        for h in range(12):
+            start, end = sandhis[h], sandhis[(h + 1) % 12]
+            if (g["longitude"] - start) % 360.0 < (end - start) % 360.0:
+                rows[h]["grahas"].append(g["name"])
+                placement[g["name"]] = h + 1
+                break
+    return {"system": "Bhava Chalit (Sripati): madhyas from the Lagna, MC and quadrant trisection; "
+                      "bhavas run from sandhi to sandhi",
+            "bhavas": rows, "graha_bhava": placement,
+            "differs_from_whole_sign": [g["name"] for g in grahas if placement[g["name"]] != g["house"]]}
+
+
 def mangal_dosha(grahas: list[dict]) -> dict:
     """Mangala's house counted from the Lagna, the Moon and Venus, under the two common house lists."""
     by = {g["name"]: g for g in grahas}
@@ -226,6 +254,9 @@ def build_kundali(
 
     sign_of = {g["name"]: g["rashi_index"] - 1 for g in grahas}
     drishti = aspects.drishti_table(sign_of, sign_of, lagna_rashi)
+    quadrant = ephemeris.sidereal_quadrant_cusps(jd, latitude, longitude, ayanamsha)
+    by_name = {g["name"]: g for g in grahas}
+    lagna_lord = SIGN_LORDS[lagna_rashi]
 
     vargas = {}
     for n, (vname, method) in sorted(VARGAS.items()):
@@ -271,19 +302,26 @@ def build_kundali(
         "graha_drishti": {
             "convention": "Parashari full sign aspects in D1: every graha aspects the 7th sign from itself; "
                           "Mangala also the 4th and 8th, Guru the 5th and 9th, Shani the 3rd and 10th. "
-                          "Partial aspects are not modelled; aspects of Rahu and Ketu are not assigned.",
-            "table": drishti},
+                          "Aspects of Rahu and Ketu are not assigned.",
+            "table": drishti,
+            "partial_convention": aspects.PARTIAL_CONVENTION,
+            "partial": aspects.partial_drishti(sign_of, lagna_rashi)},
         "vargas": vargas,
         "varga_school": "Parashari Shodashavarga (standard rules; other schools' variants not implemented)",
         "vimshottari_dasha": dasha.vimshottari(moon["longitude"], utc),
         "yogini_dasha": dasha.yogini(moon["longitude"], utc),
+        "ashtottari_dasha": {**dasha.ashtottari(moon["longitude"], utc),
+                             "applicability": dasha.ashtottari_applicability(
+                                 lagna_rashi + 1, lagna_lord, by_name[lagna_lord]["rashi_index"],
+                                 by_name["Rahu"]["rashi_index"])},
         "birth_time_sensitivity": sens,
         "birth_time_confidence": time_confidence(birth_time_accuracy, sens),
         "equal_bhava": equal_bhavas(lagna_lon, grahas),
+        "bhava_chalit": sripati_bhavas(quadrant["cusps"], grahas),
         "mangal_dosha": mangal_dosha(grahas),
         "not_calculated": [
             "Varga variants of other schools", "Vimshopaka Bala", "Shadbala / Ashtakavarga",
-            "Yogas and Doshas other than Mangal Dosha", "Combustion", "Partial aspects and Rahu/Ketu aspects",
+            "Yogas and Doshas other than Mangal Dosha", "Combustion", "Rahu/Ketu aspects", "Chara dasha",
             "Degree-level dignity (Moolatrikona, exact exaltation degree)",
             "Any interpretation or prediction",
         ],

@@ -1,4 +1,4 @@
-# TRIKAL AI — research foundation v0.39.0
+# TRIKAL AI — research foundation v0.40.0
 
 Licence: **AGPL-3.0** (see `LICENSE`). Source: https://github.com/Elipact/trikal-ai
 

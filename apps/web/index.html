@@ -1449,11 +1449,18 @@ function render(k) {
   out.append(el("details", {class:"card"}, [el("summary", {textContent:"Equal Bhava (Lagna ansh = 1st bhava ka madhya)"}),
     table(["Bhava", "Shuru", "Madhya", "Ant", "Graha"], eb.bhavas.map(b => [b.bhava, b.start, b.madhya, b.end, b.grahas.join(", ")])),
     el("div", {class:"sub", textContent:eb.differs_from_whole_sign.length ? "Whole-sign se alag bhava mein: " + eb.differs_from_whole_sign.join(", ") : "Sab graha whole-sign jaise hi bhava mein."})]));
+  const bc = k.bhava_chalit;
+  if (bc) out.append(el("details", {class:"card"}, [el("summary", {textContent:"Bhava Chalit (Sripati paddhati)"}),
+    table(["Bhava", "Shuru (sandhi)", "Madhya", "Ant (sandhi)", "Graha"], bc.bhavas.map(b => [b.bhava, b.start, b.madhya, b.end, b.grahas.join(", ")])),
+    el("div", {class:"sub", textContent:bc.differs_from_whole_sign.length ? "Whole-sign se alag bhava mein: " + bc.differs_from_whole_sign.join(", ") : "Sab graha whole-sign jaise hi bhava mein."})]));
   const gd = k.graha_drishti;
   out.append(el("div", {class:"card"}, [el("h2", {textContent:"Graha drishti (D1)"}),
     table(["Graha", "Kahan se", "Kis rashi par (ginti)", "Bhava", "Wahan baithe graha"], gd.table.flatMap(r => r.aspects.map(a =>
       [r.graha, r.from_rashi, a.rashi + " (" + a.count_from_graha + ")", a.house, a.grahas.join(", ") || "—"]))),
-    el("div", {class:"sub", style:"margin-top:8px", textContent:"Yeh sirf ganana hai: Parashari poorn drishti (sab graha 7vin; Mangal 4, 8; Guru 5, 9; Shani 3, 10). Aanshik drishti aur Rahu/Ketu ki drishti shaamil nahi. Iska koi arth ya phal yahan nahi diya jata."})]));
+    el("div", {class:"sub", style:"margin-top:8px", textContent:"Yeh sirf ganana hai: Parashari poorn drishti (sab graha 7vin; Mangal 4, 8; Guru 5, 9; Shani 3, 10). Rahu/Ketu ki drishti shaamil nahi. Iska koi arth ya phal yahan nahi diya jata."})]));
+  if (gd.partial) out.append(el("details", {class:"card"}, [el("summary", {textContent:"Aanshik drishti (BPHS: 1/4, 1/2, 3/4, poorn)"}),
+    table(["Graha", "Ginti", "Rashi", "Bhava", "Bal", "Wahan baithe graha"], gd.partial.flatMap(r => r.aspects.map(a =>
+      [r.graha, a.count_from_graha, a.rashi, a.house, a.strength === 1 ? "Poorn" : a.strength === 0.75 ? "3/4" : a.strength === 0.5 ? "1/2" : "1/4", a.grahas.join(", ") || "—"])))]));
 
   const d = k.vimshottari_dasha;
   const dcard = el("div", {class:"card"}, [el("h2", {textContent:"Vimshottari Dasha"}),
@@ -1475,6 +1482,16 @@ function render(k) {
   for (const m of y.mahadashas) ycard.append(el("details", {}, [el("summary", {textContent:m.yogini + " (" + m.lord + ", " + m.years + ") — " + m.start.slice(0,10) + " se " + m.end.slice(0,10)}),
     table(["Antardasha", "Shuru", "Ant"], m.antardashas.map(a => [a.yogini + " (" + a.lord + ")", a.start.slice(0,10), a.end.slice(0,10)]))]));
   out.append(ycard);
+
+  const ao = k.ashtottari_dasha;
+  if (ao) {
+    const acard = el("details", {class:"card"}, [el("summary", {textContent:"Ashtottari Dasha (108 varsh)"}),
+      el("div", {class:"sub", textContent:"Janm par " + ao.birth_lord + " (" + ao.birth_nakshatra + "), shesh " + ao.balance_at_birth_years +
+        " varsh. BPHS ka niyam (Rahu, Lagna mein nahi, Lagnesh se kendra ya trikon mein): " + (ao.applicability.applies ? "is kundali par laagu hota hai." : "is kundali par laagu nahi hota; table sirf jaankari ke liye.")})]);
+    for (const m of ao.mahadashas) acard.append(el("details", {}, [el("summary", {textContent:m.lord + " (" + m.years + ") — " + m.start.slice(0,10) + " se " + m.end.slice(0,10)}),
+      table(["Antardasha", "Shuru", "Ant"], m.antardashas.map(a => [m.lord + " / " + a.lord, a.start.slice(0,10), a.end.slice(0,10)]))]));
+    out.append(acard);
+  }
 
   out.append(transitCard());
   out.append(varshaphalCard());

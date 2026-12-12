@@ -2988,10 +2988,6 @@ null,
 "This saved calculation will be removed. Sure?",
 "यह सहेजा हुआ हिसाब हटेगा। पक्का?"
 ],
-"Yeh sirf ganana hai: Parashari poorn drishti (sab graha 7vin; Mangal 4, 8; Guru 5, 9; Shani 3, 10). Aanshik drishti aur Rahu/Ketu ki drishti shaamil nahi. Iska koi arth ya phal yahan nahi diya jata.": [
-"This is calculation only: Parashari full aspects (all grahas the 7th; Mangala 4, 8; Guru 5, 9; Shani 3, 10). Partial aspects and aspects of Rahu/Ketu are not included. No meaning or result is given for them here.",
-"यह सिर्फ़ गणना है: पाराशरी पूर्ण दृष्टि (सब ग्रह 7वीं; मंगल 4, 8; गुरु 5, 9; शनि 3, 10)। आंशिक दृष्टि और राहु/केतु की दृष्टि शामिल नहीं। इसका कोई अर्थ या फल यहाँ नहीं दिया जाता।"
-],
 "Yeh sirf kamiyon ki soochi hai, koi ank ya bharosa-score nahi.": [
 "This is only a list of gaps, not a number or a confidence score.",
 "यह सिर्फ़ कमियों की सूची है, कोई अंक या भरोसा-स्कोर नहीं।"
@@ -7331,6 +7327,54 @@ null,
 "📊 Group backtest (sabhi sahmati wale personas)": [
 "📊 Group backtest (all consenting personas)",
 "📊 ग्रुप बैकटेस्ट (सभी सहमति वाले पर्सोना)"
+],
+" varsh. BPHS ka niyam (Rahu, Lagna mein nahi, Lagnesh se kendra ya trikon mein): ": [
+" years. BPHS rule (Rahu, not in the Lagna, in a kendra or trikona from the Lagna lord): ",
+" वर्ष। BPHS का नियम (राहु, लग्न में नहीं, लग्नेश से केंद्र या त्रिकोण में): "
+],
+"Aanshik drishti (BPHS: 1/4, 1/2, 3/4, poorn)": [
+"Partial aspects (BPHS: 1/4, 1/2, 3/4, full)",
+"आंशिक दृष्टि (BPHS: 1/4, 1/2, 3/4, पूर्ण)"
+],
+"Ant (sandhi)": [
+"End (sandhi)",
+"अंत (संधि)"
+],
+"Ashtottari Dasha (108 varsh)": [
+"Ashtottari Dasha (108 years)",
+"अष्टोत्तरी दशा (108 वर्ष)"
+],
+"Bal": [
+"Strength",
+"बल"
+],
+"Bhava Chalit (Sripati paddhati)": [
+"Bhava Chalit (Sripati method)",
+"भाव चलित (श्रीपति पद्धति)"
+],
+"Ginti": [
+"Count",
+"गिनती"
+],
+"Poorn": [
+"Full",
+"पूर्ण"
+],
+"Shuru (sandhi)": [
+"Start (sandhi)",
+"शुरू (संधि)"
+],
+"Yeh sirf ganana hai: Parashari poorn drishti (sab graha 7vin; Mangal 4, 8; Guru 5, 9; Shani 3, 10). Rahu/Ketu ki drishti shaamil nahi. Iska koi arth ya phal yahan nahi diya jata.": [
+"Calculation only: Parashari full aspects (every graha the 7th; Mars 4, 8; Jupiter 5, 9; Saturn 3, 10). Rahu/Ketu aspects are not included. No meaning or result is given here.",
+"यह केवल गणना है: पाराशरी पूर्ण दृष्टि (सब ग्रह 7वीं; मंगल 4, 8; गुरु 5, 9; शनि 3, 10)। राहु/केतु की दृष्टि शामिल नहीं। इसका कोई अर्थ या फल यहाँ नहीं दिया जाता।"
+],
+"is kundali par laagu hota hai.": [
+"applies to this chart.",
+"इस कुंडली पर लागू होता है।"
+],
+"is kundali par laagu nahi hota; table sirf jaankari ke liye.": [
+"does not apply to this chart; the table is for information only.",
+"इस कुंडली पर लागू नहीं होता; तालिका केवल जानकारी के लिए।"
 ]
 }
 }

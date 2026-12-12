@@ -2,6 +2,23 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 46: Ashtottari dasha, Bhava Chalit, partial aspects; library on the live server (v0.40.0)
+
+- `dasha.ashtottari`: BPHS Ashtottari (108 years; Surya 6, Chandra 15, Mangala 8, Budha 17, Shani 10, Guru 19,
+  Rahu 12, Shukra 21), 28 nakshatras with Abhijit (276°40′–280°53′20″), groups of 4, 3, 4, 3… from Ardra, balance
+  with every nakshatra of a group as an equal share, antardashas from the period's own lord. `ashtottari_applicability`
+  reports the BPHS condition (Rahu, not in the Lagna, in a kendra or trikona from the Lagna lord); the table is shown
+  either way. Some programs measure the balance over the group's arc instead; that is stated in the output.
+- `kundali.sripati_bhavas` + `ephemeris.sidereal_quadrant_cusps`: Bhava Chalit by Sripati (Porphyry cusps as
+  madhyas, sandhis halfway between them) as `bhava_chalit` in every kundali.
+- `aspects.partial_drishti`: BPHS partial aspects (3rd/10th 1/4, 5th/9th 1/2, 4th/8th 3/4, 7th full; Shani, Guru,
+  Mangala special aspects full) under `graha_drishti.partial`. Rahu and Ketu still get no aspect.
+- Kundali page: Bhava Chalit, partial-aspect and Ashtottari cards (Hinglish, English, Hindi).
+- Live server: the 168-title book list imported; the 48 prepared public-domain/open-licence files are being
+  uploaded one by one with their metadata (subjects mapped to the app's subject list).
+- `tests/test_ashtottari_chalit.py` (12 tests) checks each against its stated definition; no other program was
+  used for comparison.
+
 ## 2026-12-12 — Session 45: group backtest with a shuffled-birth control (v0.39.0)
 
 - `services/group_backtest.py`, `POST /backtest/group`: the personal backtest's fixed rule over every persona with

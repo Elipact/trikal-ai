@@ -147,7 +147,9 @@ def test_graha_drishti_table_matches_hand_derivation():
     assert seen("Chandra") == [(7, "Mesha", 2, ["Guru", "Shani"])]
     assert seen("Surya") == [(7, "Mithuna", 4, [])] and seen("Budha") == [(7, "Mithuna", 4, [])]
     assert seen("Shukra") == [(7, "Vrishabha", 3, [])]
-    assert any("Partial aspects" in x for x in k["not_calculated"])
+    assert any("Rahu/Ketu aspects" in x for x in k["not_calculated"])
+    partial = {r["graha"]: {a["count_from_graha"]: a["strength"] for a in r["aspects"]} for r in k["graha_drishti"]["partial"]}
+    assert partial["Guru"][9] == 1.0 and partial["Surya"][9] == 0.5 and partial["Shani"][4] == 0.75
 
 
 def test_graha_drishti_seventh_is_always_the_opposite_sign():

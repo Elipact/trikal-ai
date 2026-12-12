@@ -184,3 +184,91 @@ def yogini(moon_longitude: float, birth_utc: datetime, cycles: int = 3) -> dict:
                       "the period's own yogini and last years x sub-years / 36.",
         "verification": "Definition quoted from common references; not yet compared with another program.",
     }
+
+
+# Ashtottari dasha (Brihat Parashara Hora Shastra, Ashtottari chapter): eight lords, 108 years.
+# The 28-nakshatra scheme includes Abhijit (276°40' to 280°53'20" sidereal: the last pada of
+# Uttarashadha and the first fifteenth of Shravana). Counting from Ardra the lords take 4, 3, 4, 3,
+# 4, 3, 4, 3 nakshatras in turn. Lords and years as printed in BPHS.
+ASHTOTTARI = [("Surya", 6), ("Chandra", 15), ("Mangala", 8), ("Budha", 17), ("Shani", 10), ("Guru", 19),
+              ("Rahu", 12), ("Shukra", 21)]
+ASHTOTTARI_TOTAL_YEARS = 108
+# Nakshatra names in the 28-star order used here (Abhijit sits between Uttarashadha and Shravana).
+_AO_STARS = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha",
+             "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha",
+             "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Abhijit", "Shravana", "Dhanishta",
+             "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"]
+_AO_GROUPS = [4, 3, 4, 3, 4, 3, 4, 3]  # stars per lord, starting with Surya at Ardra
+
+
+def _ao_star_bounds() -> list[tuple[float, float]]:
+    span = NAKSHATRA_SPAN
+    bounds = [(i * span, (i + 1) * span) for i in range(20)]           # Ashwini .. Purva Ashadha
+    bounds.append((20 * span, 276.0 + 40.0 / 60.0))                     # Uttara Ashadha (three padas)
+    bounds.append((276.0 + 40.0 / 60.0, 280.0 + 53.0 / 60.0 + 20.0 / 3600.0))  # Abhijit
+    bounds.append((280.0 + 53.0 / 60.0 + 20.0 / 3600.0, 22 * span))     # Shravana (less its first fifteenth)
+    bounds += [(i * span, (i + 1) * span) for i in range(22, 27)]       # Dhanishta .. Revati
+    return bounds
+
+
+_AO_BOUNDS = _ao_star_bounds()
+
+
+def _ao_lord_of_star(star: int) -> tuple[int, int, int]:
+    """(lord index, position of the star inside the lord's group, stars in the group)."""
+    k = (star - 5) % 28  # Ardra = 0
+    for lord, n in enumerate(_AO_GROUPS):
+        if k < n:
+            return lord, k, n
+        k -= n
+    raise AssertionError("unreachable")
+
+
+def ashtottari(moon_longitude: float, birth_utc: datetime, cycles: int = 1) -> dict:
+    lon = moon_longitude % 360.0
+    star = next(i for i, (a, b) in enumerate(_AO_BOUNDS) if a <= lon < b)
+    a, b = _AO_BOUNDS[star]
+    within = (lon - a) / (b - a)
+    lord_idx, pos, n = _ao_lord_of_star(star)
+    lord, years = ASHTOTTARI[lord_idx]
+    elapsed_fraction = (pos + within) / n
+    start = birth_utc - timedelta(days=years * elapsed_fraction * DAYS_PER_YEAR)
+    periods = []
+    for i in range(8 * cycles):
+        idx = (lord_idx + i) % 8
+        name, yrs = ASHTOTTARI[idx]
+        end = start + timedelta(days=yrs * DAYS_PER_YEAR)
+        subs, s = [], start
+        for j in range(8):
+            sidx = (idx + j) % 8
+            length = yrs * ASHTOTTARI[sidx][1] / ASHTOTTARI_TOTAL_YEARS
+            e = end if j == 7 else s + timedelta(days=length * DAYS_PER_YEAR)
+            subs.append({"lord": ASHTOTTARI[sidx][0], "start": _iso(s), "end": _iso(e)})
+            s = e
+        periods.append({"lord": name, "years": yrs, "start": _iso(start), "end": _iso(end), "antardashas": subs})
+        start = end
+    return {
+        "system": "Ashtottari", "year_length_days": DAYS_PER_YEAR, "cycle_years": ASHTOTTARI_TOTAL_YEARS,
+        "birth_nakshatra": _AO_STARS[star], "birth_lord": lord,
+        "balance_at_birth_years": round(years * (1.0 - elapsed_fraction), 4),
+        "mahadashas": periods,
+        "definition": "BPHS Ashtottari: 108 years; Surya 6, Chandra 15, Mangala 8, Budha 17, Shani 10, Guru 19, "
+                      "Rahu 12, Shukra 21. Counting from Ardra in a 28-nakshatra scheme that includes Abhijit, the "
+                      "lords rule 4, 3, 4, 3, 4, 3, 4, 3 nakshatras. The balance treats every nakshatra of the lord's "
+                      "group as an equal share of the lord's years; the Moon's part of its own nakshatra is measured "
+                      "by arc. Sub-periods start from the period's own lord and last years x sub-years / 108.",
+        "verification": "Lords, years and nakshatra groups as printed in BPHS; checked by tests against that "
+                        "definition, not against another program. Some programs measure the balance on the arc of "
+                        "the whole group instead, which moves dates slightly for Abhijit and its neighbours.",
+    }
+
+
+def ashtottari_applicability(lagna_rashi: int, lagna_lord: str, lagna_lord_rashi: int, rahu_rashi: int) -> dict:
+    """BPHS condition as commonly quoted: Ashtottari applies when Rahu, not in the Lagna, is in a kendra
+    or trikona counted from the Lagna lord. Signs are 1-12. Reported; the table is shown either way."""
+    from_lord = (rahu_rashi - lagna_lord_rashi) % 12 + 1
+    applies = rahu_rashi != lagna_rashi and from_lord in (1, 4, 5, 7, 9, 10)
+    return {"rule": "Rahu, not in the Lagna, in a kendra (1, 4, 7, 10) or trikona (5, 9) from the Lagna lord",
+            "lagna_lord": lagna_lord, "rahu_house_from_lagna_lord": from_lord, "rahu_in_lagna": rahu_rashi == lagna_rashi,
+            "applies": applies,
+            "note": "Other texts add conditions based on the paksha and day or night birth; they are not applied."}
