@@ -66,10 +66,12 @@ def _put_object(conn: sqlite3.Connection, settings: Settings, owner_id: str, dat
     path = _blob_path(settings, key)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
-    conn.execute("INSERT INTO objects(id,owner_id,sha256,byte_length,media_type,storage_key,retention,"
+    # Two uploads of the same bytes can race past the check above; the unique (owner, sha256) index then keeps
+    # one row, and the other request uses it instead of failing.
+    conn.execute("INSERT OR IGNORE INTO objects(id,owner_id,sha256,byte_length,media_type,storage_key,retention,"
                  "rights_note,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
                  (oid, owner_id, digest, len(data), media_type, key, "temporary", rights_note, db.now()))
-    return oid
+    return db.one(conn, "SELECT id FROM objects WHERE owner_id=? AND sha256=?", (owner_id, digest))["id"]
 
 
 def _drop_object(conn: sqlite3.Connection, settings: Settings, object_id: str | None,
@@ -158,12 +160,18 @@ def _existing_for_key(conn: sqlite3.Connection, owner_id: str, key: str | None) 
 def _insert_job(conn, owner_id, kind, title, classification, *, filename=None, url=None, object_id=None,
                 target_source_id=None, retain_original=False, rights_note=None, key=None) -> dict:
     jid, ts = db.new_id(), db.now()
-    conn.execute(
-        "INSERT INTO ingestion_jobs(id,owner_id,kind,status,title,classification,filename,url,object_id,"
-        "target_source_id,retain_original,rights_note,idempotency_key,created_at,updated_at) "
-        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (jid, owner_id, kind, "queued", title.strip(), classification, filename, url, object_id,
-         target_source_id, int(retain_original), rights_note, key, ts, ts))
+    try:
+        conn.execute(
+            "INSERT INTO ingestion_jobs(id,owner_id,kind,status,title,classification,filename,url,object_id,"
+            "target_source_id,retain_original,rights_note,idempotency_key,created_at,updated_at) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (jid, owner_id, kind, "queued", title.strip(), classification, filename, url, object_id,
+             target_source_id, int(retain_original), rights_note, key, ts, ts))
+    except sqlite3.IntegrityError:
+        replay = _existing_for_key(conn, owner_id, key) if key else None
+        if replay:   # a concurrent request with the same Idempotency-Key created the job first
+            return replay
+        raise
     db.audit(conn, owner_id, "job.create", "ingestion_job", jid, {"kind": kind})
     return _public(_owned(conn, owner_id, jid))
 

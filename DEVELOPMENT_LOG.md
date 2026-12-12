@@ -2,6 +2,18 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 44: upload race fix (v0.38.1)
+
+- Found while importing the library locally: two uploads of the same file with the same Idempotency-Key, sent at
+  the same moment, both passed the "already exists?" checks; the second then hit the unique (owner, sha256) index
+  and returned HTTP 500. `_put_object` now inserts with OR IGNORE and reuses the stored object; `_insert_job`
+  returns the existing job when the idempotency key was taken by a concurrent request.
+- `tests/test_ingestion.py::test_racing_uploads_of_the_same_file_and_key_do_not_fail` simulates the race; it fails
+  without the fix (IntegrityError) and passes with it.
+- Local library: 47 of the 48 prepared files imported into the local app (the live server was not changed).
+  Not imported: Markandeya Purana (parsing over 600 s), White Yajurveda (image-only scan; OCR over 180 s a page).
+  The local upload limit was raised to 120 MB for the import and set back to 60 MB.
+
 ## 2026-12-12 — Session 43: master-spec review, backtest, muhurta finder (v0.38.0)
 
 - MASTER_SPEC reviewed against the code; `REQUIREMENTS_MATRIX.md` brought up to date (10 rows changed, 6 added:

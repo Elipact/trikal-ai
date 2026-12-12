@@ -427,3 +427,31 @@ def test_job_record_can_be_deleted_once_finished(client, settings):
     assert client.delete(f"/api/v1/ingestion-jobs/{job['id']}").status_code == 200
     assert client.get("/api/v1/ingestion-jobs").json() == []
     assert len(client.get("/api/v1/sources").json()) == 1          # the source it produced is untouched
+
+
+def test_racing_uploads_of_the_same_file_and_key_do_not_fail(client, settings, monkeypatch):
+    """Two requests with the same Idempotency-Key and bytes can both pass the 'already exists?' checks before either
+    commits. Simulate that: the second request skips the replay check and the object check, then must reuse the
+    first job and object instead of failing with a unique-constraint error (seen as HTTP 500 on 2026-12-12)."""
+    first = queue(client, headers={"Idempotency-Key": "race-1"}).json()
+    real_one = ingestion.db.one
+    monkeypatch.setattr(ingestion, "_existing_for_key", lambda conn, owner, key, _real=ingestion._existing_for_key:
+                        None if not getattr(ingestion, "_race_done", False) else _real(conn, owner, key))
+
+    def one(conn, sql, params=()):
+        if sql.startswith("SELECT id, storage_key FROM objects"):
+            return None
+        return real_one(conn, sql, params)
+    monkeypatch.setattr(ingestion.db, "one", one)
+    ingestion._race_done = False
+    orig_insert = ingestion._insert_job
+
+    def insert(*a, **k):
+        ingestion._race_done = True
+        return orig_insert(*a, **k)
+    monkeypatch.setattr(ingestion, "_insert_job", insert)
+    second = queue(client, headers={"Idempotency-Key": "race-1"})
+    del ingestion._race_done
+    assert second.status_code in (200, 201, 202), second.text
+    assert second.json()["id"] == first["id"]
+    assert len(client.get("/api/v1/ingestion-jobs").json()) == 1
