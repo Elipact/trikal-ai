@@ -2737,7 +2737,7 @@ $("rpGo").addEventListener("click", async () => {
 const RP_ADD = {name:"naam", birth_date:"janm tithi", birth_time:"janm samay", birth_place:"janm ki jagah", personality:"swabhav ke sawaal", home:"ghar ke kamre", past_events:"beeti ghatnayein", goals:"lakshya", partner:"jeevansathi", palm:"hatheli ke jawab", face:"chehre ke jawab"};
 function rpRender(r) {
   const head = el("div", {class:"card"}, [el("h2", {textContent:"⭐ Aapki report"}),
-    el("div", {class:"ig-row", style:"align-items:center"}, [IG.gauge(r.parts_given, r.parts_total, "hisse"),
+    el("div", {class:"ig-row", style:"align-items:center"}, [IG.gauge(r.parts_given, r.parts_total, "Hisse"),
       el("div", {}, [...(r.add_next.length ? [el("div", {class:"sub", textContent:"Report aur badhegi agar aap jodein: " + r.add_next.map(k => RP_ADD[k] || k).join(", ")})] : []),
         el("div", {style:"margin-top:8px"}, Object.entries(RP_KIND).map(([k, t]) => el("span", {class:"kind k-" + k, textContent:t}))),
         el("div", {class:"noprint", style:"margin-top:8px"}, [btn("🖨️ Print / PDF", "ghost", () => window.print())])])])]);
