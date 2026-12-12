@@ -21,7 +21,7 @@ from astrology_engine import matching, numerology
 from astronomy_engine import ephemeris, time_conversion
 from core.errors import invalid
 from astrology_engine import analysis, extras
-from services import readings
+from services import readings, report_i18n
 from services import charts, lal_kitab, psychology, ratna, vastu
 
 SIGNIFIES = {g: v["signifies"] for g, v in lal_kitab.HABITS.items()}
@@ -492,8 +492,8 @@ def build(inp: dict, today: date | None = None) -> dict:
         sct["title"] = SECTION_TITLES.get(sct["id"], (sct["title"],) * 3)[li]
     have = sum(given.values())
     missing = [k for k, v in given.items() if not v]
-    return {"category": "COMBINED REPORT", "generated_on": today.isoformat(), "given": given, "parts_given": have,
+    return report_i18n.localize({"category": "COMBINED REPORT", "generated_on": today.isoformat(), "given": given, "parts_given": have,
             "parts_total": len(given), "add_next": missing[:3], "sections": sections, "stored": False,
             "conclusion": conclusion, "categories": {k: {"icon": v[0], "title": CATEGORY_TITLES[k][li]} for k, v in CATEGORIES.items()}, "language": lang,
             "kinds": {"CALCULATED": "astronomy or arithmetic", "TRADITION": "what the tradition associates",
-                      "SELF-REPORT": "what you told us", "EVIDENCE": "research-backed advice"}}
+                      "SELF-REPORT": "what you told us", "EVIDENCE": "research-backed advice"}}, lang)

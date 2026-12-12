@@ -2,6 +2,19 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 40: the whole report in Hindi and Hinglish (v0.36.0)
+
+- `services/report_i18n.py`: Hinglish and Hindi for every fixed label, value, hint and note of Meri Report; graha, house
+  and number themes; Big Five descriptions and habit ideas; Guna Milan talk points and bands; free practices; Vastu plot
+  rules, remedies, rooms and directions; yoga rules (as patterns); Saturn's phases. In Hindi, names of grahas, signs,
+  nakshatras, yogas, kootas and gems are written in Devanagari, also inside the pictures. Only text the person typed stays as typed.
+- The report is rebuilt when the display language changes.
+- `tests/test_report_i18n.py`: a Hindi report (three birth years) has no English left; a Hinglish report has no English
+  sentences; the English report is unchanged.
+
+### Verification
+`pytest -q` → 939 passed. Checked in the browser in Hindi and English.
+
 ## 2026-12-12 — Session 39: completing each discipline's parameters (v0.35.0)
 
 Audit of what each discipline normally covers and the app did not:

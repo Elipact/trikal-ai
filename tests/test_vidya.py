@@ -288,14 +288,14 @@ def test_simple_interface_markup():
 # ---- Meri Report ---------------------------------------------------------------------------------------
 
 def test_report_uses_only_what_is_given(client):
-    r = client.post("/api/v1/report", json={}).json()
+    r = client.post("/api/v1/report", json={"language": "en"}).json()
     assert [s["id"] for s in r["sections"]] == ["read_wisely"] and r["parts_given"] == 0 and r["stored"] is False
-    r = client.post("/api/v1/report", json={"birth_date": "1990-05-15"}).json()
+    r = client.post("/api/v1/report", json={"birth_date": "1990-05-15", "language": "en"}).json()
     assert [s["id"] for s in r["sections"]] == ["numbers", "sun_sign", "read_wisely"] and r["given"]["birth_date"]
     nums = {f["label"]: f["value"] for f in r["sections"][0]["facts"]}
     assert nums["Life Path (Bhagyank)"] == 3 and nums["Moolank"] == 6
     assert r["sections"][1]["facts"][0]["value"] == "Taurus"
-    r = client.post("/api/v1/report", json={"name": "Asha Verma"}).json()
+    r = client.post("/api/v1/report", json={"name": "Asha Verma", "language": "en"}).json()
     assert r["sections"][0]["id"] == "numbers" and any(f["label"].startswith("Soul Urge") for f in r["sections"][0]["facts"])
 
 
@@ -306,7 +306,7 @@ def test_full_report_combines_every_part(client):
             "goals": [{"text": "Open a shop", "target_date": "2031-01-01"}],
             "partner": {**BIRTH, "birth_date": "1988-11-02", "birth_time": "06:15:00"}, "my_role": "groom",
             "palm_answers": {"shape": "fire", "heart": "between"}, "face_answers": {"eyes": "large"}}
-    r = client.post("/api/v1/report", json=body)
+    r = client.post("/api/v1/report", json={**body, "language": "en"})
     assert r.status_code == 200, r.text
     r = r.json()
     ids = [s["id"] for s in r["sections"]]
@@ -325,7 +325,7 @@ def test_full_report_combines_every_part(client):
 
 def test_report_with_unknown_time_does_not_claim_a_lagna(client):
     body = {k: BIRTH[k] for k in ("birth_date", "timezone", "latitude", "longitude")}
-    r = client.post("/api/v1/report", json=body).json()
+    r = client.post("/api/v1/report", json={**body, "language": "en"}).json()
     k = next(s for s in r["sections"] if s["id"] == "kundali")
     assert k["facts"][0]["value"] == "not certain" and not any("Mangal" in f["label"] for f in k["facts"])
     assert client.post("/api/v1/report", json={"latitude": 20}).status_code == 422

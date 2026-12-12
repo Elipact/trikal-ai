@@ -164,7 +164,7 @@
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.35 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.36 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -1139,6 +1139,7 @@ async function qzResult() {
   } catch (ex) { $("qzBox").replaceChildren(el("div", {class:"err", textContent:ex.message})); }
 }
 $("qzPalm").addEventListener("click", () => qzStart("palm"));
+$("uiLang").addEventListener("change", () => { if ($("rpOut").querySelector(".saar")) setTimeout(() => $("rpGo").click(), 50); });
 $("rpGoPalm").addEventListener("click", () => { selectTab($("tabbtn-samudrika"), false); window.scrollTo({top:0, behavior:"smooth"}); });
 $("qzFace").addEventListener("click", () => qzStart("face"));
 
@@ -1204,7 +1205,7 @@ const IG = {
     g.append(svg("path", {d:"M20 100 A80 80 0 0 1 180 100", fill:"none", stroke:"currentColor", "stroke-opacity":".15", "stroke-width":"16", "stroke-linecap":"round"}));
     if (r > 0) g.append(svg("path", {d:`M20 100 A80 80 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}`, fill:"none", stroke:IG.tone(r), "stroke-width":"16", "stroke-linecap":"round"}));
     g.append(svg("text", {x:"100", y:"92", "text-anchor":"middle", "font-size":"30", "font-weight":"700", fill:"currentColor"}, String(value)),
-      svg("text", {x:"100", y:"114", "text-anchor":"middle", "font-size":"12", fill:"currentColor", "fill-opacity":".65"}, "/ " + max + " · " + label));
+      svg("text", {x:"100", y:"114", "text-anchor":"middle", "font-size":"12", fill:"currentColor", "fill-opacity":".65"}, "/ " + max + " · " + trString(label)));
     return IG.wrap(title, el("div", {style:"max-width:240px"}, [g]));
   },
   bars(items, title) {
