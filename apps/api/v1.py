@@ -208,8 +208,8 @@ def panchang(req: S.PanchangRequest) -> dict:
 # ---- chat assistant --------------------------------------------------------
 
 @router.get("/assistant/status")
-def assistant_status(request: Request) -> dict:
-    return tx(request, assistant.status)
+def assistant_status(request: Request, lang: Literal["en", "hi", "hinglish"] = "en") -> dict:
+    return tx(request, lambda c, o: assistant.status(c, o, lang))
 
 
 @router.get("/assistant/chats")

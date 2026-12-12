@@ -475,7 +475,21 @@ def _action(conn, action_id: str) -> dict:
 
 # ---- chats ---------------------------------------------------------------------------------------------
 
-def status(conn: sqlite3.Connection, owner_id: str) -> dict:
+MISSING_T = {
+    "The Anthropic SDK is not installed on the server": ("Server par Anthropic SDK nahi hai",
+                                                         "सर्वर पर Anthropic SDK नहीं है"),
+    "No Claude API key: add it in Setup": ("Claude API key nahi hai: Setup mein daaliye",
+                                           "Claude API कुंजी नहीं है: सेटअप में डालिए"),
+    "Automated AI sending is off in the AI policy (Setup)": ("AI niti mein 'Automatic bhejna' band hai (Setup)",
+                                                             "AI नीति में 'स्वचालित भेजना' बंद है (सेटअप)"),
+    "The AI policy does not allow 'assistant_chat' (Setup)": ("AI niti mein '💬 Chat assistant' ka nishaan nahi laga (Setup)",
+                                                              "AI नीति में '💬 चैट सहायक' पर निशान नहीं लगा (सेटअप)"),
+    "No monthly AI budget left (Setup)": ("Mahine ka AI budget 0 hai ya khatam ho gaya (Setup)",
+                                          "महीने का AI बजट 0 है या ख़त्म हो गया (सेटअप)"),
+}
+
+
+def status(conn: sqlite3.Connection, owner_id: str, lang: str = "en") -> dict:
     policy = ai_gateway._policy_row(conn, owner_id)
     missing = []
     if PROVIDER not in ai_gateway.PROVIDERS:
@@ -491,7 +505,9 @@ def status(conn: sqlite3.Connection, owner_id: str) -> dict:
     spent = ai_gateway.month_spend(conn, owner_id)
     if policy["monthly_budget"] - spent <= 0:
         missing.append("No monthly AI budget left (Setup)")
-    return {"ready": not missing, "missing": missing, "provider": PROVIDER, "spent_this_month": round(spent, 6),
+    if lang in ("hinglish", "hi"):
+        missing = [MISSING_T[m][0 if lang == "hinglish" else 1] for m in missing]
+    return {"ready": not missing, "missing": missing, "mode": "ai" if not missing else "simple", "provider": PROVIDER, "spent_this_month": round(spent, 6),
             "monthly_budget": policy["monthly_budget"], "currency": policy["currency"],
             "what_is_sent": "Your messages, and the results of the app's calculations that the assistant asks for. "
                             "A stored persona's details only if that persona allows 'external_providers'."}
@@ -580,7 +596,7 @@ def send(conn: sqlite3.Connection, owner_id: str, chat_id: str, text: str, setti
         raise invalid(f"The message must be 1 to {MAX_TEXT} characters", "text")
     st = status(conn, owner_id)
     if not st["ready"]:
-        raise ApiError(403, "assistant_not_ready", "The assistant cannot send anything yet: " + "; ".join(st["missing"]))
+        return _simple(conn, owner_id, chat, text, settings)
     policy = ai_gateway._policy_row(conn, owner_id)
     provider = ai_gateway._configured(conn, owner_id, PROVIDER)
     api = client or provider._get_client()
@@ -656,3 +672,20 @@ def send(conn: sqlite3.Connection, owner_id: str, chat_id: str, text: str, setti
     out["cost_of_this_message"] = round(total, 6)
     return out
 
+
+
+def _simple(conn: sqlite3.Connection, owner_id: str, chat: dict, text: str, settings) -> dict:
+    """Simple mode (no AI set up): rule-based reading of the message, same engines, nothing leaves the server.
+    Both turns are stored as app notes, so a later AI conversation never replays them as model turns."""
+    from services import assistant_offline
+    first_turn = not db.one(conn, "SELECT 1 AS x FROM assistant_messages WHERE chat_id=?", (chat["id"],))
+    _store(conn, chat["id"], "user", {"app_note": "simple mode"}, display=text)
+    reply, log = assistant_offline.answer(conn, owner_id, chat, text, settings)
+    _store(conn, chat["id"], "assistant", {"app_note": "simple mode"}, display=reply, tool_log=log, cost=0)
+    if first_turn:
+        conn.execute("UPDATE assistant_chats SET title=? WHERE id=?", (text[:80], chat["id"]))
+    conn.execute("UPDATE assistant_chats SET updated_at=? WHERE id=?", (db.now(), chat["id"]))
+    out = get_chat(conn, owner_id, chat["id"])
+    out["cost_of_this_message"] = 0.0
+    out["mode"] = "simple"
+    return out

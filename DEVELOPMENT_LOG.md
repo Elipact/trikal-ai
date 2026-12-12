@@ -2,6 +2,20 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 50: chat simple mode without AI (v0.44.0)
+
+- Owner report: the Ask tab showed only "The chat is off" until AI was set up. `services/assistant_offline.py`: when the
+  assistant is not ready, the chat answers in simple mode instead of refusing. A rule-based reader finds the intent
+  (kundali, dasha, Panchang, numerology) and the date (ISO, dd/mm/yyyy, "15 May 1990", Hindi month names), time
+  ("10:30 am", "subah 10:30", "shaam 6:15", "10 baje") and place (exact name in the place list, English or Hindi)
+  and runs the same tools; answers use fixed Hinglish, English and Hindi templates and always say that simple mode is
+  on. Other text points to the right section. Nothing is sent anywhere and nothing is spent. Simple-mode turns are
+  stored as app notes, so a later AI conversation does not replay them.
+- The gate now says "Simple mode is on", lists what Setup still needs in the page language, and has an "Open Setup"
+  button.
+- Tests: simple-mode answers in three languages (kundali, missing details, Panchang, numerology, a section pointer),
+  nothing sent to the provider, no replay of simple-mode turns.
+
 ## 2026-12-12 — Session 49: chat assistant over all features (v0.43.0, schema 22)
 
 - Owner request: one place to ask anything in natural language, in any language, and get answers from real

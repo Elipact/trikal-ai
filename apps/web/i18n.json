@@ -504,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.43 · har ganana app ke apne ganit se · data isi server ki local file mein rehta hai; sirf jab aap Setup mein AI chalu karein, tab aapke sawaal aur zaroori ganana Claude ko jaati hai · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.43 · every calculation uses the app's own maths · data stays in a local file on this server; only when you turn AI on in Setup are your questions and the needed calculations sent to Claude · use only fictional or authorized data",
-"Local research foundation v0.43 · हर गणना ऐप के अपने गणित से · डेटा इसी सर्वर की स्थानीय फ़ाइल में रहता है; सिर्फ़ जब आप सेटअप में AI चालू करें, तब आपके सवाल और ज़रूरी गणना Claude को जाती है · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.44 · har ganana app ke apne ganit se · data isi server ki local file mein rehta hai; sirf jab aap Setup mein AI chalu karein, tab aapke sawaal aur zaroori ganana Claude ko jaati hai · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.44 · every calculation uses the app's own maths · data stays in a local file on this server; only when you turn AI on in Setup are your questions and the needed calculations sent to Claude · use only fictional or authorized data",
+"Local research foundation v0.44 · हर गणना ऐप के अपने गणित से · डेटा इसी सर्वर की स्थानीय फ़ाइल में रहता है; सिर्फ़ जब आप सेटअप में AI चालू करें, तब आपके सवाल और ज़रूरी गणना Claude को जाती है · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -7448,10 +7448,6 @@ null,
 "Send ➤",
 "भेजो ➤"
 ],
-"Chat abhi band hai. Setup mein yeh karein: ": [
-"The chat is off for now. Do this in Setup: ",
-"चैट अभी बंद है। सेटअप में यह करें: "
-],
 "Ganana: ": [
 "Calculations: ",
 "गणना: "
@@ -7543,6 +7539,18 @@ null,
 "Sambandhit hissa: ": [
 "Related section: ",
 "संबंधित हिस्सा: "
+],
+"Saral mode chalu hai.": [
+"Simple mode is on.",
+"सरल मोड चालू है।"
+],
+" Abhi kundali, dasha, Panchang aur ank ke seedhe sawaalon ka jawab app ke ganit se milega. Apne shabdon mein kuch bhi poochhne ke liye Setup mein AI chalu karein:": [
+" Direct questions about kundali, dasha, Panchang and numbers are answered now from the app's own maths. To ask anything in your own words, turn AI on in Setup:",
+" अभी कुंडली, दशा, पंचांग और अंक के सीधे सवालों का जवाब ऐप के गणित से मिलेगा। अपने शब्दों में कुछ भी पूछने के लिए सेटअप में AI चालू करें:"
+],
+"⚙️ Setup kholein": [
+"⚙️ Open Setup",
+"⚙️ सेटअप खोलें"
 ]
 }
 }

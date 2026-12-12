@@ -171,7 +171,7 @@
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.43 · har ganana app ke apne ganit se · data isi server ki local file mein rehta hai; sirf jab aap Setup mein AI chalu karein, tab aapke sawaal aur zaroori ganana Claude ko jaati hai · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.44 · har ganana app ke apne ganit se · data isi server ki local file mein rehta hai; sirf jab aap Setup mein AI chalu karein, tab aapke sawaal aur zaroori ganana Claude ko jaati hai · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -3488,7 +3488,7 @@ $("cmdForm").addEventListener("submit", async e => {
   try { cmdGo(await api("/api/v1/commands/resolve?lang=" + $("uiLang").value + "&q=" + encodeURIComponent($("cmdText").value))); }
   catch (ex) { $("cmdOut").textContent = "Error: " + ex.message; }
 });
-$("uiLang").addEventListener("change", () => { if ($("cmdList").parentElement.open) cmdListLoad().catch(() => {}); $("cmdOut").replaceChildren(); });
+$("uiLang").addEventListener("change", () => { if ($("cmdList").parentElement.open) cmdListLoad().catch(() => {}); $("cmdOut").replaceChildren(); if ($("tab-chat").classList.contains("on")) chatLoad().catch(() => {}); });
 $("cmdList").parentElement.addEventListener("toggle", e => { if (e.target.open) cmdListLoad().catch(ex => { $("cmdList").textContent = "Error: " + ex.message; }); });
 // ---- chat assistant
 let CHAT = null;
@@ -3521,9 +3521,14 @@ async function chatOpen(id) {
   const c = await api("/api/v1/assistant/chats/" + id); CHAT = c.id; $("chatPick").value = c.id; $("chatPersona").value = c.persona_id || ""; chatRender(c);
 }
 async function chatLoad() {
-  const [st, chats, ps] = await Promise.all([api("/api/v1/assistant/status"), api("/api/v1/assistant/chats"), api("/api/v1/personas")]);
+  const [st, chats, ps] = await Promise.all([api("/api/v1/assistant/status?lang=" + $("uiLang").value), api("/api/v1/assistant/chats"), api("/api/v1/personas")]);
   const gate = $("chatGate"); gate.hidden = st.ready; gate.replaceChildren();
-  if (!st.ready) gate.append("Chat abhi band hai. Setup mein yeh karein: ", el("span", {"data-no-i18n":"", textContent:st.missing.join(" · ")}));
+  if (!st.ready) {
+    const go = el("button", {type:"button", class:"ghost", style:"max-width:220px;margin-top:8px", textContent:"⚙️ Setup kholein"});
+    go.onclick = () => { selectTab($("tabbtn-setup"), false); setTimeout(() => { const b = $("spAllow"); if (b) b.scrollIntoView({behavior:"smooth", block:"center"}); }, 300); };
+    gate.append(el("b", {textContent:"Saral mode chalu hai."}), " Abhi kundali, dasha, Panchang aur ank ke seedhe sawaalon ka jawab app ke ganit se milega. Apne shabdon mein kuch bhi poochhne ke liye Setup mein AI chalu karein:",
+      el("ul", {}, st.missing.map(m => el("li", {"data-no-i18n":"", textContent:m}))), go);
+  }
   $("chatInfo").textContent = "Is mahine AI kharch: " + st.spent_this_month.toFixed(4) + " / " + st.monthly_budget + " " + st.currency;
   fill($("chatPick"), chats.map(c => [c.id, (c.title || "Nayi baat-cheet") + " · " + c.updated_at.slice(0, 10)]), 0);
   fill($("chatPersona"), ps.map(p => [p.id, p.alias]), 1);
@@ -3546,7 +3551,7 @@ $("chatForm").addEventListener("submit", async e => {
     $("chatLog").scrollTop = $("chatLog").scrollHeight; $("chatText").value = "";
     const c = await api("/api/v1/assistant/chats/" + CHAT + "/messages", post({text:t}));
     chatRender(c);
-    const st = await api("/api/v1/assistant/status"); $("chatInfo").textContent = "Is mahine AI kharch: " + st.spent_this_month.toFixed(4) + " / " + st.monthly_budget + " " + st.currency;
+    const st = await api("/api/v1/assistant/status?lang=" + $("uiLang").value); $("chatInfo").textContent = "Is mahine AI kharch: " + st.spent_this_month.toFixed(4) + " / " + st.monthly_budget + " " + st.currency;
     const chats = await api("/api/v1/assistant/chats"); fill($("chatPick"), chats.map(c => [c.id, (c.title || "Nayi baat-cheet") + " · " + c.updated_at.slice(0, 10)]), 0); $("chatPick").value = CHAT;
   } catch (ex) { const w = $("chatWait"); if (w) w.remove(); $("chatText").value = t; alert(ex.message); }
   finally { btn.disabled = false; }

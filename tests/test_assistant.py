@@ -73,17 +73,50 @@ def tool_result(call, i=0):
     return next(b for b in msgs[-1]["content"] if b["type"] == "tool_result")
 
 
-def test_not_ready_until_policy_allows_the_purpose(client, fake):
-    fake(text("x"))
+def test_without_ai_the_chat_answers_in_simple_mode_and_sends_nothing(client, fake):
+    s = fake(text("x"))
     st = client.get("/api/v1/assistant/status").json()
-    assert st["ready"] is False and any("assistant_chat" in m for m in st["missing"])
-    cid = new_chat(client)
-    r = say(client, cid, "namaste")
-    assert r.status_code == 403 and r.json()["error"]["code"] == "assistant_not_ready"
-    allow(client, purposes=("chart_explanation",))
-    assert say(client, cid, "namaste").status_code == 403
+    assert st["ready"] is False and st["mode"] == "simple" and any("assistant_chat" in m for m in st["missing"])
+    hi = client.get("/api/v1/assistant/status", params={"lang": "hi"}).json()
+    assert any("सेटअप" in m for m in hi["missing"])
+    cid = new_chat(client, language="hinglish")
+    r = say(client, cid, "Meri kundali batao 15 May 1990 subah 10:30 Patna")
+    assert r.status_code == 200, r.text
+    chat = r.json()
+    assert chat["mode"] == "simple" and chat["cost_of_this_message"] == 0
+    reply = chat["messages"][-1]
+    assert "Lagna:" in reply["display_text"] and "Saral mode" in reply["display_text"]
+    assert reply["tool_log"][0]["tool"] == "birth_chart"
+    assert s.calls == []                                  # nothing went to the provider
+    allow(client, purposes=("chart_explanation",))        # another purpose is not enough
+    assert say(client, cid, "namaste").json()["mode"] == "simple"
     allow(client)
     assert client.get("/api/v1/assistant/status").json()["ready"] is True
+
+
+@pytest.mark.parametrize("message, lang, must", [
+    ("15/05/1990 shaam 6:15 Darbhanga", "hinglish", ["Lagna:", "Chandra rashi"]),
+    ("मेरी कुंडली 15 मई 1990 सुबह 10:30 पटना", "hi", ["लग्न:", "चंद्र राशि"]),
+    ("kundali 15 May 1990", "en", ["birth time", "birth place"]),
+    ("Panchang Patna 2026-12-12", "en", ["Panchang for Patna", "Tithi: Shukla Tritiya"]),
+    ("ank: Ravi Kumar, 15 May 1990", "hinglish", ["Moolank 6", "Bhagyank 3", "Naamank 6"]),
+    ("ghar ka vastu", "hinglish", ["/vastu"]),
+])
+def test_simple_mode_answers(client, message, lang, must):
+    cid = new_chat(client, language=lang)
+    reply = say(client, cid, message).json()["messages"][-1]["display_text"]
+    for m in must:
+        assert m in reply, reply
+
+
+def test_simple_mode_turns_are_not_replayed_to_the_model(client, fake):
+    cid = new_chat(client)
+    say(client, cid, "Panchang Patna")
+    allow(client)
+    s = fake(text("Haan."))
+    say(client, cid, "namaste")
+    replay = s.calls[0]["messages"]
+    assert len(replay) == 1 and replay[0]["role"] == "user" and "namaste" in replay[0]["content"]
 
 
 def test_chart_question_runs_the_engine_and_answers(client, fake):
