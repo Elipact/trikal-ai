@@ -1,0 +1,1170 @@
+{
+ "about": "The owner's book list as loaded into the app (Knowledge Studio, 'My book list'). 'sources' are the beginnings of library titles that cover an item. Publishers named under buy_from are from general knowledge: check them when buying. Research of 12 December 2026: every title was checked for a public-domain or openly licensed edition on a legitimate source (archive.org library scans, Project Gutenberg, Wellcome). 'available' means the rights basis is stated in the note; 'unclear' means a death year or date could not be confirmed, so nothing was downloaded.",
+ "updated": "2026-12-12",
+ "items": [
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Brihat Parashara Hora Shastra",
+   "status": "to_buy",
+   "note": "No public-domain English translation exists. The translations by R. Santhanam and G. C. Sharma are in copyright.",
+   "buy_from": "Ranjan Publications (Santhanam) or Sagar Publications (Sharma)"
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Brihat Jataka",
+   "status": "in_library",
+   "note": "N. Chidambaram Iyer's English translation, 1885.",
+   "sources": [
+    "Brihat Jataka of Varaha Mihira"
+   ]
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Saravali",
+   "status": "available",
+   "note": "Saravali, ed. V. Subrahmanya Sastri; Bombay: Nirnaya Sagar, 1907. Public domain: Published 1907; editor died 1953. Legal copy: complete: https://archive.org/details/saravali00kalyuoft Already in the library."
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Phaladeepika",
+   "status": "not_found",
+   "note": "V. Subrahmanya Sastri's English translation, Bangalore 1937 / 1950. No legal free copy found. 1937 translation is public domain in India (translator died 1953) but not in the USA until 2033. No scan of a pre-1931 printing found."
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Jataka Parijata",
+   "status": "not_found",
+   "note": "V. Subrahmanya Sastri's English translation, 1932-33. No legal free copy found. Public domain in India since 2014; not in the USA until 2028-29. The DLI item dated 1922 is the 1930s translation with a wrong date; rejected.",
+   "buy_from": "Ranjan Publications, New Delhi (reprint)"
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Jaimini Sutras",
+   "status": "available",
+   "note": "Jaiminisutra with Nilakantha's Sanskrit commentary; Kashi: Suryaprabhakar Press, Samvat 1935 (c. 1879). Public domain: Printed c. 1879; traditional text and old commentary, no modern contributor. Legal copy: complete: https://archive.org/details/JaiminiSutraWithTikapothi No public-domain English translation online (Rao 1932 is US-PD only from 2028).",
+   "buy_from": "English translation by B. Suryanarain Rao, revised by B. V. Raman: Motilal Banarsidass"
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Prasna Marga",
+   "status": "stand_in",
+   "note": "Part 1 (chapters 1-16), Sanskrit with notes, 1926. B. V. Raman's English translation is in copyright.",
+   "buy_from": "Motilal Banarsidass (Raman's translation)",
+   "sources": [
+    "Prasna Marga, Part 1"
+   ]
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "How to Judge a Horoscope",
+   "status": "to_buy",
+   "note": "B. V. Raman died in 1998: in copyright.",
+   "buy_from": "Motilal Banarsidass or UBS Publishers' Distributors"
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Hindu Predictive Astrology",
+   "status": "to_buy",
+   "note": "B. V. Raman died in 1998: in copyright.",
+   "buy_from": "Motilal Banarsidass or UBS Publishers' Distributors"
+  },
+  {
+   "category": "1. Vedic Astrology / Jyotish",
+   "title": "Brihat Samhita",
+   "status": "in_library",
+   "note": "N. Chidambaram Iyer's English translation, 1884.",
+   "sources": [
+    "Brihat Samhita of Varaha Mihira"
+   ]
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "Tetrabiblos",
+   "status": "available",
+   "note": "Ptolemy's Tetrabiblos, tr. J. M. Ashmand; London, 1822. Public domain: Published 1822; Wellcome scan with the Public Domain Mark. Legal copy: complete: https://archive.org/details/b29293066"
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "Carmen Astrologicum",
+   "status": "to_buy",
+   "note": "Dorotheus of Sidon. The translations by David Pingree (1976) and Benjamin Dykes (2017) are in copyright.",
+   "buy_from": "Cazimi Press (Dykes translation)"
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "Anthology – Vettius Valens",
+   "status": "available",
+   "note": "Vettii Valentis Anthologiarum libri, ed. W. Kroll; Berlin, 1908 (Greek). Public domain: Published 1908; editor died 1939. Legal copy: complete: https://archive.org/details/bub_gb_OQ_gAAAAMAAJ Riley's free English PDF has no stated licence; treated as in copyright.",
+   "buy_from": "English translation: Amor Fati Publications, 2022"
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "Christian Astrology",
+   "status": "available",
+   "note": "Christian Astrology, 2nd ed.; London: John Macock, 1659. Public domain: 17th-century printing; Wellcome scan with the Public Domain Mark. Legal copy: 1659 second edition: https://archive.org/details/b30328524_0001 1647 first edition: archive.org/details/b30338724 (142 MB)."
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "Introductory Matters",
+   "status": "to_buy",
+   "note": "Taken to be Paulus Alexandrinus's Introduction. The translations by Dorian Greenbaum (2001) and James Holden (2012) are in copyright.",
+   "buy_from": "ARHAT Publications or the American Federation of Astrologers"
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "The Great Introduction to Astrology",
+   "status": "to_buy",
+   "note": "Abu Ma'shar, translated by Keiji Yamamoto and Charles Burnett, 2019.",
+   "buy_from": "Brill"
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "Ancient Astrology in Theory and Practice Vol. I & II",
+   "status": "to_buy",
+   "note": "Demetra George, 2019 and 2022.",
+   "buy_from": "Rubedo Press"
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "A History of Western Astrology Vol. I",
+   "status": "to_buy",
+   "note": "Nicholas Campion, 2008.",
+   "buy_from": "Bloomsbury (Continuum)"
+  },
+  {
+   "category": "2. Western Astrology",
+   "title": "Horoscope Symbols",
+   "status": "to_buy",
+   "note": "Robert Hand, 1981.",
+   "buy_from": "Schiffer (Whitford Press)"
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Vedanga Jyotisha",
+   "status": "available",
+   "note": "A. Weber, Ueber den Vedakalender, Namens Jyotisham; Berlin, 1862 (Sanskrit with German). Public domain: Published 1862; Weber died 1901. Legal copy: complete: https://archive.org/details/bub_gb_8UNu1GCV9p0C No public-domain English translation found."
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Surya Siddhanta",
+   "status": "in_library",
+   "note": "Ebenezer Burgess's English translation, 1860.",
+   "sources": [
+    "Surya Siddhanta, translated by Ebenezer Burgess"
+   ]
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Panchasiddhantika",
+   "status": "in_library",
+   "note": "Thibaut and Dvivedi, Sanskrit with English, 1889.",
+   "sources": [
+    "The Panchasiddhantika of Varaha Mihira"
+   ]
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Aryabhatiya",
+   "status": "available",
+   "note": "The Aryabhatiya of Aryabhata, tr. W. E. Clark; Chicago, 1930. Public domain: Copyright 1930 (US term ended after 2025); Clark died 1960 (India term ended after 2020). Legal copy: Clark translation: https://archive.org/details/in.ernet.dli.2015.61416"
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "The Indian Calendar",
+   "status": "in_library",
+   "note": "Sewell and Dikshit, 1896.",
+   "sources": [
+    "The Indian Calendar (Sewell"
+   ]
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Muhurtha – B.V. Raman",
+   "status": "to_buy",
+   "note": "B. V. Raman died in 1998: in copyright.",
+   "buy_from": "Motilal Banarsidass or UBS Publishers' Distributors"
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Tantrasangraha",
+   "status": "to_buy",
+   "note": "First printing 1958 (Trivandrum Sanskrit Series). In copyright. No printed edition before 1958.",
+   "buy_from": "Springer / Hindustan Book Agency (Ramasubramanian and Sriram, 2011)"
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Yuktibhasa",
+   "status": "to_buy",
+   "note": "First printing 1948; K. V. Sarma edition 2008. In copyright.",
+   "buy_from": "Hindustan Book Agency / Springer (Ganita-Yukti-Bhasa, 2008)"
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Grahalaghava",
+   "status": "available",
+   "note": "Grahalaghava with commentaries, ed. Sudhakara Dvivedi; Bombay: Venkateshwar Press, 1925. Public domain: Printed 1925; editor died 1910. Legal copy: complete: https://archive.org/details/dli.ernet.496181"
+  },
+  {
+   "category": "3. Panchang / Astronomy / Muhurta",
+   "title": "Siddhanta Shiromani",
+   "status": "available",
+   "note": "Siddhanta Siromani (Goladhyaya), tr. Wilkinson and Bapu Deva Sastri, Calcutta 1861; Colebrooke's Lilavati and Bijaganita, London 1817. Public domain: Published 1861 and 1817. Legal copy: Goladhyaya 1861: https://archive.org/details/india.history.resource.106908 | Lilavati and Bijaganita 1817: https://archive.org/details/algebrawitharith00brahuoft No PD translation of the Ganitadhyaya found."
+  },
+  {
+   "category": "4. Numerology",
+   "title": "Numerology: The Complete Guide Vol. I & II",
+   "status": "to_buy",
+   "note": "Matthew Oliver Goodwin, 1981.",
+   "buy_from": "Newcastle Publishing or the current reprint"
+  },
+  {
+   "category": "4. Numerology",
+   "title": "Numerology: The Romance in Your Name",
+   "status": "to_buy",
+   "note": "Juno Jordan, 1965.",
+   "buy_from": "DeVorss & Company"
+  },
+  {
+   "category": "4. Numerology",
+   "title": "Numerology: Key to Your Inner Self",
+   "status": "to_buy",
+   "note": "Hans Decoz with Tom Monte, 1994.",
+   "buy_from": "Avery / Perigee (Penguin)"
+  },
+  {
+   "category": "4. Numerology",
+   "title": "Numerology and the Divine Triangle",
+   "status": "to_buy",
+   "note": "Faith Javane and Dusty Bunker, 1979.",
+   "buy_from": "Schiffer (Whitford Press)"
+  },
+  {
+   "category": "4. Numerology",
+   "title": "Cheiro's Book of Numbers",
+   "status": "unclear",
+   "note": "Herbert Jenkins, first published 1926. Not confirmed: Public domain in India (author died 1936); US side unproven (only an undated later impression is open). Nothing downloaded until confirmed."
+  },
+  {
+   "category": "4. Numerology",
+   "title": "The Philosophy of Numbers",
+   "status": "available",
+   "note": "L. Dow Balliett, The Philosophy of Numbers; Atlantic City, 1908. Public domain: Published 1908; author died 1929. Legal copy: 1908 first edition: https://archive.org/details/philosophyofnumb00ball"
+  },
+  {
+   "category": "4. Numerology",
+   "title": "Numbers: Their Occult Power and Mystic Virtues",
+   "status": "available",
+   "note": "W. Wynn Westcott, 3rd ed.; London, 1911. Public domain: Published 1911; author died 1925. Legal copy: 1911 third edition: https://archive.org/details/numberstheiroccu1911west"
+  },
+  {
+   "category": "4. Numerology",
+   "title": "The Kabala of Numbers",
+   "status": "available",
+   "note": "Sepharial, The Kabala of Numbers, Part 1; London: Rider, 1911. Public domain: Title page dated 1911; author died 1929. Legal copy: part 1 (1911): https://archive.org/details/1911-sephariel-kabala-of-numbers Part 2 (1913): no scan of an original printing."
+  },
+  {
+   "category": "4. Numerology",
+   "title": "The Life You Were Born to Live",
+   "status": "to_buy",
+   "note": "Dan Millman, 1993.",
+   "buy_from": "HJ Kramer / New World Library"
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "The Laws of Scientific Hand Reading",
+   "status": "in_library",
+   "note": "W. G. Benham, 1900 (1912 printing).",
+   "sources": [
+    "The Laws of Scientific Hand Reading"
+   ]
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "The Language of the Hand",
+   "status": "in_library",
+   "note": "Cheiro, 1897 printing.",
+   "sources": [
+    "Cheiro's Language of the Hand"
+   ]
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "Palmistry for All",
+   "status": "available",
+   "note": "Cheiro, Palmistry for All; New York: Putnam, 1916. Public domain: Published 1916; author died 1936; Project Gutenberg lists it as public domain in the USA. Legal copy: Project Gutenberg ebook 20480: https://www.gutenberg.org/ebooks/20480 Page scan: archive.org/details/palmistryforall00cheigoog."
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "The Hand of Man",
+   "status": "to_buy",
+   "note": "Faber and Faber, 1933. In copyright. DLI scans are not a legal source."
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "The Signature of Time",
+   "status": "to_buy",
+   "note": "Probably Noel Jaquin, Faber, 1940 (attribution not confirmed). In copyright. Not confirmed in any catalogue."
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "The Human Hand",
+   "status": "to_buy",
+   "note": "Methuen, 1942. In copyright. In copyright in India until the end of 2046."
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "The Book of the Hand",
+   "status": "to_buy",
+   "note": "Fred Gettings, 1965. Out of print; look for a second-hand copy.",
+   "buy_from": "Paul Hamlyn (out of print)"
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "Your Life in Your Hands",
+   "status": "to_buy",
+   "note": "Beryl Hutchinson, 1967. Out of print; look for a second-hand copy.",
+   "buy_from": ""
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "The Palmistry Bible",
+   "status": "to_buy",
+   "note": "Jane Struthers, 2005.",
+   "buy_from": "Godsfield Press / Sterling"
+  },
+  {
+   "category": "5. Palmistry / Hasta Rekha",
+   "title": "The Complete Idiot's Guide to Palmistry",
+   "status": "to_buy",
+   "note": "Robin Gile and Lisa Lenard.",
+   "buy_from": "Alpha Books (Penguin)"
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "Brihat Samhita",
+   "status": "in_library",
+   "note": "N. Chidambaram Iyer's English translation, 1884. Its chapters on the marks of men and women are the earliest traceable Samudrika passages here.",
+   "sources": [
+    "Brihat Samhita of Varaha Mihira"
+   ]
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "Bhavishya Purana",
+   "status": "in_library",
+   "note": "Sanskrit text, Venkateshwara Press 1917, two parts. No complete public-domain English translation exists.",
+   "sources": [
+    "Bhavishya Mahapurana, Part"
+   ]
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "Garuda Purana",
+   "status": "in_library",
+   "note": "M. N. Dutt's English translation, 1908.",
+   "sources": [
+    "The Garuda Puranam"
+   ]
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "Agni Purana",
+   "status": "in_library",
+   "note": "Volume I only (M. N. Dutt, 1903, archive.org OCR text). Volumes II-IV exist only as 1987 photographic reprints and were left out.",
+   "sources": [
+    "Agni Puranam, Vol. I"
+   ]
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "Samudrika-Tilaka",
+   "status": "available",
+   "note": "Manuscript of the Samudrikatilaka, dated Samvat 1744 (1687 CE). Public domain: 17th-century manuscript of a 12th-century text; no modern contribution. Legal copy: manuscript: https://archive.org/details/india.history.resource.16433 Handwritten, no OCR. Printed 1921 Hindi-tika edition is uncertain (commentator's death year unknown)."
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "Hasta-Sanjivani",
+   "status": "available",
+   "note": "Manuscript of the Hastasanjivana (Lal Bahadur Shastri Sanskrit University, no. 03-05-897). Public domain: Manuscript of a 17th-century work; CC0 stamp of the holding university. Legal copy: manuscript: https://archive.org/details/VITg_hasta-sanjivan-manu-03-05-897-lal-bahadur-shastri-sanskrit-university 164 MB; handwritten."
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "Viveka-Vilasa",
+   "status": "available",
+   "note": "Manuscript of the Vivekavilasa, dated Samvat 1678 (1621 CE). Public domain: 1621 manuscript of a 13th-century text. Legal copy: manuscript: https://archive.org/details/india.history.resource.15893 Handwritten."
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "The Hand of Man",
+   "status": "to_buy",
+   "note": "Faber and Faber, 1933. In copyright. DLI scans are not a legal source."
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "The Language of the Hand",
+   "status": "in_library",
+   "note": "Cheiro, 1897 printing.",
+   "sources": [
+    "Cheiro's Language of the Hand"
+   ]
+  },
+  {
+   "category": "6. Samudrika Shastra",
+   "title": "Seeing the Face, Seeing the Soul",
+   "status": "to_buy",
+   "note": "Edited by Simon Swain, 2007: Polemon's Physiognomy from antiquity to medieval Islam, with English translations.",
+   "buy_from": "Oxford University Press"
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Lal Kitab Ke Farman",
+   "status": "to_buy",
+   "note": "1939. Pt. Roop Chand Joshi died in 1982, so this is in copyright in India until 2042. Copies on archive.org and Scribd are unauthorised uploads and were not used. Upload the five original volumes as one group with subject 'Lal Kitab'.",
+   "buy_from": "Authorised reprints (for example Sagar Publications)"
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Lal Kitab Ke Arman",
+   "status": "to_buy",
+   "note": "1940. Pt. Roop Chand Joshi died in 1982, so this is in copyright in India until 2042. Copies on archive.org and Scribd are unauthorised uploads and were not used. Upload the five original volumes as one group with subject 'Lal Kitab'.",
+   "buy_from": "Authorised reprints (for example Sagar Publications)"
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Gutka",
+   "status": "to_buy",
+   "note": "1941. Pt. Roop Chand Joshi died in 1982, so this is in copyright in India until 2042. Copies on archive.org and Scribd are unauthorised uploads and were not used. Upload the five original volumes as one group with subject 'Lal Kitab'.",
+   "buy_from": "Authorised reprints (for example Sagar Publications)"
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Lal Kitab – Tarmeem Shuda",
+   "status": "to_buy",
+   "note": "1942. Pt. Roop Chand Joshi died in 1982, so this is in copyright in India until 2042. Copies on archive.org and Scribd are unauthorised uploads and were not used. Upload the five original volumes as one group with subject 'Lal Kitab'.",
+   "buy_from": "Authorised reprints (for example Sagar Publications)"
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Ilm-e-Samudrik Ki Buniyad Par Chalne Vali Jotish Ki Lal Kitab",
+   "status": "to_buy",
+   "note": "1952. Pt. Roop Chand Joshi died in 1982, so this is in copyright in India until 2042. Copies on archive.org and Scribd are unauthorised uploads and were not used. Upload the five original volumes as one group with subject 'Lal Kitab'.",
+   "buy_from": "Authorised reprints (for example Sagar Publications)"
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Lal Kitab Hindi Edition",
+   "status": "to_buy",
+   "note": "Hindi editions of the Lal Kitab are modern transliterations of Joshi's text: in copyright.",
+   "buy_from": "Authorised reprints (for example Sagar Publications)"
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Lal Dairy",
+   "status": "to_buy",
+   "note": "A modern Lal Kitab compilation; author and publisher not verified. In copyright.",
+   "buy_from": ""
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Upay Martand",
+   "status": "to_buy",
+   "note": "A modern Lal Kitab compilation; author and publisher not verified. In copyright.",
+   "buy_from": ""
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Asli Pracheen Lal Kitab",
+   "status": "to_buy",
+   "note": "A modern Lal Kitab compilation; author and publisher not verified. In copyright.",
+   "buy_from": ""
+  },
+  {
+   "category": "7. Lal Kitab",
+   "title": "Sampurna Lal Kitab aur Hastarekha Gyan",
+   "status": "to_buy",
+   "note": "A modern Lal Kitab compilation; author and publisher not verified. In copyright.",
+   "buy_from": ""
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "Physiognomonica",
+   "status": "to_buy",
+   "note": "Works of Aristotle vol. VI, tr. Loveday and Forster, Oxford, 1913. In copyright. Public domain in India only from 1 January 2027 (Loveday died 1966). Scan for 2027: archive.org/details/worksaristotle00arisuoft.",
+   "buy_from": "Princeton University Press, The Complete Works of Aristotle (ed. J. Barnes)"
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "Polemon's Physiognomy",
+   "status": "available",
+   "note": "R. Foerster (ed.), Scriptores Physiognomonici Graeci et Latini, 2 vols, Leipzig, 1893. Public domain: Published 1893; editors died 1922 and 1933. Legal copy: vol. 1: https://archive.org/details/bub_gb_pJ9fAAAAMAAJ | vol. 2: https://archive.org/details/bub_gb_lVVFAAAAYAAJ No English translation."
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "Adamantius the Sophist's Physiognomy",
+   "status": "available",
+   "note": "R. Foerster (ed.), Scriptores Physiognomonici Graeci et Latini, 2 vols, Leipzig, 1893. Public domain: Published 1893; editors died 1922 and 1933. Legal copy: vol. 1: https://archive.org/details/bub_gb_pJ9fAAAAMAAJ | vol. 2: https://archive.org/details/bub_gb_lVVFAAAAYAAJ No English translation."
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "Anonymus Latinus",
+   "status": "available",
+   "note": "R. Foerster (ed.), Scriptores Physiognomonici Graeci et Latini, 2 vols, Leipzig, 1893. Public domain: Published 1893; editors died 1922 and 1933. Legal copy: vol. 1: https://archive.org/details/bub_gb_pJ9fAAAAMAAJ | vol. 2: https://archive.org/details/bub_gb_lVVFAAAAYAAJ No English translation."
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "Kitab al-Firasa",
+   "status": "to_buy",
+   "note": "First edition 1939 (Y. Mourad, Paris). In copyright. The 1929 Aleppo 'Kitab al-Firasa' is a different work."
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "De Humana Physiognomonia",
+   "status": "available",
+   "note": "De humana physiognomonia libri IIII, Vico Equense, 1586. Public domain: Printed 1586; author died 1615. Legal copy: 1586 first edition: https://archive.org/details/iobaptistaeporta00port"
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "Essays on Physiognomy",
+   "status": "available",
+   "note": "Essays on Physiognomy, tr. T. Holcroft, 3 vols, London, 1789. Public domain: Published 1789; Wellcome Public Domain Mark. Legal copy: vol. 1: https://archive.org/details/b33486852_0001 | vol. 2: https://archive.org/details/b33486852_0002 | vol. 3: https://archive.org/details/b33486852_0003"
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "Seeing the Face, Seeing the Soul",
+   "status": "to_buy",
+   "note": "Edited by Simon Swain, 2007: Polemon's Physiognomy from antiquity to medieval Islam, with English translations.",
+   "buy_from": "Oxford University Press"
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "Face and Form",
+   "status": "unclear",
+   "note": "The title is ambiguous. A probable match is Mary Olmsted Stanton's Encyclopedia of Face and Form Reading (1889/1900, archive.org encyclopediaoffa00stanrich); her death year was not found. Tell me which book you mean."
+  },
+  {
+   "category": "8. Face Reading / Physiognomy",
+   "title": "The Face: A Natural History",
+   "status": "to_buy",
+   "note": "Daniel McNeill, 1998.",
+   "buy_from": "Little, Brown"
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "Mayamatam Vol. I & II",
+   "status": "stand_in",
+   "note": "Sanskrit text, Trivandrum Sanskrit Series 65, 1919 (read by OCR). Bruno Dagens's two-volume English translation is in copyright.",
+   "buy_from": "Motilal Banarsidass / IGNCA (Dagens translation)",
+   "sources": [
+    "Mayamata of Mayamuni"
+   ]
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "Manasara",
+   "status": "unclear",
+   "note": "P. K. Acharya, Summary of the Manasara (1918) and related 1927 books. Not confirmed: US test passes; Acharya's death year not confirmed. Nothing downloaded until confirmed. Candidates: in.ernet.dli.2015.536433, in.ernet.dli.2015.68127, in.ernet.dli.2015.70486."
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "Brihat Samhita",
+   "status": "in_library",
+   "note": "N. Chidambaram Iyer's English translation, 1884.",
+   "sources": [
+    "Brihat Samhita of Varaha Mihira"
+   ]
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "Samarangana Sutradhara",
+   "status": "available",
+   "note": "Samaranganasutradhara, ed. T. Ganapati Sastri, GOS 25 and 32, Baroda, 1924-25. Public domain: Printed 1924-25; editor died 1926. Legal copy: vol. 1 (1924): https://archive.org/details/ksu.t3670.samaranganasutra0000tgan | vol. 2 (1925): https://archive.org/details/in.ernet.dli.2015.553641 Avoid the 1966 revised edition."
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "Aparajitaprccha",
+   "status": "to_buy",
+   "note": "Ed. P. A. Mankad, GOS 115, Baroda, 1950. In copyright.",
+   "buy_from": "Oriental Institute, M. S. University of Baroda"
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "Sulbasutras",
+   "status": "available",
+   "note": "G. Thibaut, 'On the Sulvasutras', J. Asiatic Society of Bengal 44, 1875. Public domain: Published 1875; author died 1914. Legal copy: article: https://archive.org/details/biostor-281230 A study with extracts, not a full translation."
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "The Hindu Temple Vol. I & II",
+   "status": "to_buy",
+   "note": "Stella Kramrisch, 1946; she died in 1993.",
+   "buy_from": "Motilal Banarsidass"
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "Encyclopaedia of Indian Temple Architecture",
+   "status": "to_buy",
+   "note": "American Institute of Indian Studies, many volumes.",
+   "buy_from": "AIIS / Manohar"
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "Indian Architectural Theory",
+   "status": "to_buy",
+   "note": "Vibhuti Chakrabarti, 1998.",
+   "buy_from": "Routledge (Curzon)"
+  },
+  {
+   "category": "9. Vastu / Architecture",
+   "title": "The Image of the City",
+   "status": "to_buy",
+   "note": "Kevin Lynch, 1960.",
+   "buy_from": "MIT Press"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "Psychology 2e",
+   "status": "in_library",
+   "note": "OpenStax. Licence CC BY-NC-SA 4.0: fine for this personal research app; remove it or get permission before any commercial use.",
+   "sources": [
+    "Psychology 2e (OpenStax"
+   ]
+  },
+  {
+   "category": "10. Psychology",
+   "title": "Psychology – Myers and DeWall",
+   "status": "to_buy",
+   "note": "David Myers and Nathan DeWall.",
+   "buy_from": "Worth Publishers (Macmillan Learning)"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "Theories of Personality",
+   "status": "to_buy",
+   "note": "Edition not specified: Feist, Feist and Roberts, or Hall and Lindzey.",
+   "buy_from": "McGraw Hill (Feist) or Wiley (Hall and Lindzey)"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "APA Dictionary of Psychology",
+   "status": "to_buy",
+   "note": "A free look-up exists at dictionary.apa.org; it cannot be downloaded.",
+   "buy_from": "American Psychological Association"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "APA Handbook of Personality and Social Psychology",
+   "status": "to_buy",
+   "note": "",
+   "buy_from": "American Psychological Association"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "APA Handbook of Research Methods in Psychology",
+   "status": "to_buy",
+   "note": "",
+   "buy_from": "American Psychological Association"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "APA Handbook of Clinical Psychology",
+   "status": "to_buy",
+   "note": "",
+   "buy_from": "American Psychological Association"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "APA Handbook of Cognitive Behavioral Therapy",
+   "status": "to_buy",
+   "note": "",
+   "buy_from": "American Psychological Association"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "APA Handbook of Career Interventions",
+   "status": "to_buy",
+   "note": "",
+   "buy_from": "American Psychological Association"
+  },
+  {
+   "category": "10. Psychology",
+   "title": "APA Handbook of Industrial and Organizational Psychology",
+   "status": "to_buy",
+   "note": "",
+   "buy_from": "American Psychological Association"
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "Rigveda",
+   "status": "in_library",
+   "note": "R. T. H. Griffith's English translation, 1896-97, two volumes. (The Jamison and Brereton translation, 2014, is in copyright: Oxford University Press.)",
+   "sources": [
+    "The Hymns of the Rigveda, Vol."
+   ]
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "Sama Veda",
+   "status": "available",
+   "note": "R. T. H. Griffith, The Hymns of the Samaveda, Benares, 1893. Public domain: Published 1893; translator died 1906. Legal copy: complete: https://archive.org/details/in.ernet.dli.2015.180573 Title page not opened."
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "White Yajurveda",
+   "status": "available",
+   "note": "R. T. H. Griffith, The Texts of the White Yajurveda, Benares, 1899. Public domain: Published 1899; translator died 1906. Legal copy: complete: https://archive.org/details/textswhiteyajur01grifgoog"
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "Atharva Veda",
+   "status": "available",
+   "note": "W. D. Whitney, Atharva-Veda Samhita, ed. C. R. Lanman, HOS 7-8, 1905. Public domain: Published 1905; translator died 1894, editor 1941. Legal copy: vol. 1: https://archive.org/details/atharvavedasamhi01whituoft | vol. 2: https://archive.org/details/atharvavedasamhi02whituoft"
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "The Early Upanishads",
+   "status": "stand_in",
+   "note": "Max Muller's translation (Sacred Books of the East 1 and 15, 1879-84) stands in. Patrick Olivelle's edition (1998) is in copyright.",
+   "buy_from": "Oxford University Press (Olivelle)",
+   "sources": [
+    "The Upanishads, Part"
+   ]
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "The Upanishads – Valerie Roebuck",
+   "status": "to_buy",
+   "note": "2003.",
+   "buy_from": "Penguin Classics"
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "Bhagavad Gita",
+   "status": "in_library",
+   "note": "K. T. Telang's translation with the Sanatsugatiya and Anugita (Sacred Books of the East 8, 1882).",
+   "sources": [
+    "The Bhagavadgita with the Sanatsugatiya"
+   ]
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "Mahabharata – Bibek Debroy",
+   "status": "stand_in",
+   "note": "K. M. Ganguli's complete prose translation (1883-96, Project Gutenberg, four files) stands in. Debroy's translation is in copyright.",
+   "buy_from": "Penguin Random House India",
+   "sources": [
+    "The Mahabharata, translated by K. M. Ganguli"
+   ]
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "Ramayana of Valmiki",
+   "status": "available",
+   "note": "Tr. R. T. H. Griffith, Benares, 1895. Public domain: First published 1870-74; translator died 1906. Legal copy: Project Gutenberg ebook 24869: https://www.gutenberg.org/ebooks/24869 Page scan: archive.org/details/ramayanofvlm00valmrich."
+  },
+  {
+   "category": "11. Vedas / Upanishads / Itihasas / Puranas",
+   "title": "Bhagavata Purana – Bibek Debroy",
+   "status": "to_buy",
+   "note": "Bibek Debroy's translation (Penguin, 2018) is in copyright. No public-domain English translation was verified; M. N. Dutt's 1895-96 translation was not found on a legal source.",
+   "buy_from": "Penguin Random House India"
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Vishnu Purana",
+   "status": "available",
+   "note": "H. H. Wilson, The Vishnu Purana, London, 1840. Public domain: Published 1840; translator died 1860. Legal copy: complete (1840): https://archive.org/details/india.history.resource.37536"
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Shiva Purana",
+   "status": "unclear",
+   "note": "No English translation of 1930 or earlier known. Not confirmed: rights could not be established Nothing downloaded until confirmed.",
+   "buy_from": "Motilal Banarsidass (The Siva Purana, 4 vols)"
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Markandeya Purana",
+   "status": "available",
+   "note": "F. E. Pargiter, The Markandeya Purana, Calcutta, 1904. Public domain: Published 1904; translator died 1927. Legal copy: complete: https://archive.org/details/dli.bengal.10689.924 Title page not opened; confirm it is not the 1969 reprint."
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Garuda Purana",
+   "status": "in_library",
+   "note": "M. N. Dutt's English translation, 1908.",
+   "sources": [
+    "The Garuda Puranam"
+   ]
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Agni Purana",
+   "status": "in_library",
+   "note": "Volume I only (M. N. Dutt, 1903, archive.org OCR text). Volumes II-IV exist only as 1987 photographic reprints and were left out.",
+   "sources": [
+    "Agni Puranam, Vol. I"
+   ]
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Matsya Purana",
+   "status": "unclear",
+   "note": "Tr. 'A Taluqdar of Oudh', SBH 17, Allahabad, 1916-17. Not confirmed: Pseudonymous translator; India status rests on the pseudonymous-work rule. Nothing downloaded until confirmed. Candidates: in.ernet.dli.2015.45856 and india.history.resource.118363."
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Vayu Purana",
+   "status": "available",
+   "note": "Vayupuranam, Anandashrama Sanskrit Series, Poona, 1905. Public domain: Plain Sanskrit text printed 1905. Legal copy: complete: https://archive.org/details/ksu.2040.vayupuranam0000hari Title page not opened."
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Brahma Purana",
+   "status": "available",
+   "note": "Brahmapuranam, Anandashrama Sanskrit Series 28, Poona, 1895. Public domain: Plain Sanskrit text printed 1895. Legal copy: complete: https://archive.org/details/ksu.q3149.brahmapuranamvol0000hari Title page not opened."
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Padma Purana",
+   "status": "available",
+   "note": "Padmapuranam, ed. V. N. Mandlik, Anandashrama, 4 vols, Poona, 1893-94. Public domain: Plain Sanskrit text printed 1893-94. Legal copy: vol. 1: https://archive.org/details/in.ernet.dli.2015.405179 | vol. 2: https://archive.org/details/in.ernet.dli.2015.486901 | vol. 3: https://archive.org/details/in.ernet.dli.2015.486902 | vol. 4: https://archive.org/details/in.ernet.dli.2015.539717 Volume labels from DLI catalogue; vol. 4 may be incomplete."
+  },
+  {
+   "category": "12. Other Puranas",
+   "title": "Skanda Purana",
+   "status": "unclear",
+   "note": "Skanda Mahapurana, Bombay, c. 1908-10. Not confirmed: rights could not be established Nothing downloaded until confirmed. Candidate uploads are 1-4 GB and undated."
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "The Principal Upanishads",
+   "status": "to_buy",
+   "note": "Allen & Unwin, 1953. Legal alternative: R. E. Hume, The Thirteen Principal Upanishads, Oxford, 1921. In copyright. Radhakrishnan in copyright (India until 2035). Hume: 1921, died 1948 - public domain. Legal public-domain alternative: ALTERNATIVE: Hume 1921: https://archive.org/details/thirteenprincipa00hume",
+   "buy_from": "HarperCollins India"
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "Brahma Sutra",
+   "status": "available",
+   "note": "The Vedanta-Sutras with Sankara's commentary, tr. G. Thibaut, SBE 34 and 38, Oxford, 1890 and 1896. Public domain: Published 1890 and 1896; translator died 1914. Legal copy: Part 1 (SBE 34): https://archive.org/details/vedntasutrastr01bdar | Part 2 (SBE 38): https://archive.org/details/vedntasutrastr02bdar"
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "Yoga Sutras with Vyasa Bhashya",
+   "status": "available",
+   "note": "The Yoga-System of Patanjali, tr. J. H. Woods, Harvard Oriental Series 17, 1914. Public domain: Published 1914; translator died 1935. Legal copy: complete: https://archive.org/details/yogasystemofpata00wooduoft"
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "Samkhya Karika",
+   "status": "available",
+   "note": "The Sankhya Karika, tr. H. T. Colebrooke, with Gaudapada's Bhashya tr. H. H. Wilson, Oxford, 1837. Public domain: Published 1837; translators died 1837 and 1860. Legal copy: complete: https://archive.org/details/bub_gb_NNLyzf70cl8C"
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "Nyaya Sutras",
+   "status": "available",
+   "note": "The Nyaya Sutras of Gotama, tr. S. C. Vidyabhusana, SBH 8, Allahabad, 1913. Public domain: Published 1913; translator died 1920. Legal copy: complete: https://archive.org/details/TheNyayaSutrasOfGotama Avoid the 1930 revised edition."
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "Vaisheshika Sutras",
+   "status": "available",
+   "note": "The Vaiseshika Aphorisms of Kanada, tr. A. E. Gough, Benares, 1873. Public domain: Published 1873; translator born 1845. Legal copy: complete: https://archive.org/details/vaiseshikaaphori00kanaiala"
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "Purva Mimamsa Sutras",
+   "status": "available",
+   "note": "The Purva Mimamsa Sutras of Jaimini, ch. 1-3, tr. Ganganatha Jha, SBH 10, Allahabad, 1916. Public domain: Published 1916; translator died 1941. Legal copy: chapters 1-3: https://archive.org/details/Sacred_Books_of_the_Hindus Chapters 1-3 of 12 only."
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "Sarva-Darsana-Samgraha",
+   "status": "available",
+   "note": "Sarva-Darsana-Samgraha of Madhava Acharya, tr. Cowell and Gough, London, 1882. Public domain: Published 1882; both translators died long before 1966. Legal copy: complete: https://archive.org/details/thesarvadarsanas00madhuoft Also Project Gutenberg ebook 34125."
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "An Introduction to Indian Philosophy – Chatterjee and Datta",
+   "status": "to_buy",
+   "note": "University of Calcutta, 1939. In copyright.",
+   "buy_from": "Motilal Banarsidass"
+  },
+  {
+   "category": "13. Indian Philosophy",
+   "title": "An Introduction to Indian Philosophy – Sue Hamilton",
+   "status": "to_buy",
+   "note": "Her book is 'Indian Philosophy: A Very Short Introduction', 2001.",
+   "buy_from": "Oxford University Press"
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "The Yoga Sutras of Patanjali – Edwin Bryant",
+   "status": "to_buy",
+   "note": "2009.",
+   "buy_from": "North Point Press (Farrar, Straus and Giroux)"
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "Yoga Sutras – Swami Hariharananda Aranya",
+   "status": "to_buy",
+   "note": "'Yoga Philosophy of Patanjali'.",
+   "buy_from": "State University of New York Press / University of Calcutta"
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "Hatha Yoga Pradipika",
+   "status": "unclear",
+   "note": "Tr. Pancham Sinh, Allahabad, 1915. Not confirmed: US test passes (1915); translator's death year unknown. Nothing downloaded until confirmed. Candidate scan: archive.org/details/dli.csl.7087 (not used until the translator's death year is known)."
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "Gheranda Samhita",
+   "status": "available",
+   "note": "The Yoga Sastra (Siva Samhita and Gheranda Samhita), tr. S. C. Vasu, SBH 15, Allahabad, 1914-15. Public domain: Published 1914-15; translator died 1918. Legal copy: SBH vol. 15: https://archive.org/details/india.history.resource.88861 Same file as Shiva Samhita."
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "Shiva Samhita",
+   "status": "available",
+   "note": "The Yoga Sastra (Siva Samhita and Gheranda Samhita), tr. S. C. Vasu, SBH 15, Allahabad, 1914-15. Public domain: Published 1914-15; translator died 1918. Legal copy: SBH vol. 15: https://archive.org/details/india.history.resource.88861 Same file as Gheranda Samhita."
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "The Yoga Tradition",
+   "status": "to_buy",
+   "note": "Georg Feuerstein; he died in 2012.",
+   "buy_from": "Hohm Press"
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "Yoga: Immortality and Freedom",
+   "status": "to_buy",
+   "note": "Mircea Eliade, 1958; he died in 1986.",
+   "buy_from": "Princeton University Press"
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "Light on Yoga",
+   "status": "to_buy",
+   "note": "B. K. S. Iyengar, 1966.",
+   "buy_from": "HarperCollins / Schocken"
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "The Heart of Yoga",
+   "status": "to_buy",
+   "note": "T. K. V. Desikachar, 1995.",
+   "buy_from": "Inner Traditions"
+  },
+  {
+   "category": "14. Yoga / Meditation",
+   "title": "The Tree of Yoga",
+   "status": "to_buy",
+   "note": "B. K. S. Iyengar, 1988.",
+   "buy_from": "Shambhala"
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Charaka Samhita",
+   "status": "available",
+   "note": "Charaka Samhita, Sanskrit text ed. Jivananda Vidyasagara, Calcutta, 1896. Public domain: Published 1896; editor cannot have lived to 1966. Legal copy: Sanskrit, 1896: https://archive.org/details/india.history.resource.110423 The Kaviratna English translation is uncertain (translator death year unknown)."
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Charaka Samhita with Ayurveda Dipika",
+   "status": "to_buy",
+   "note": "The translation by R. K. Sharma and Bhagwan Dash is in copyright.",
+   "buy_from": "Chowkhamba Sanskrit Series Office"
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Sushruta Samhita",
+   "status": "unclear",
+   "note": "English translation by K. L. Bhishagratna, Calcutta, 1907-1916. Not confirmed: US test passes; translator (born 1865) death year unknown. Nothing downloaded until confirmed. Scans: archive.org/details/englishtranslati01susruoft, ...00susruoft, ...03susruoft (owner may decide)."
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Ashtanga Hridaya",
+   "status": "available",
+   "note": "Ashtangahridayam with Arunadatta's commentary, ed. A. M. Kunte, Bombay, 1891. Public domain: Published 1891; Wellcome Public Domain Mark. Legal copy: complete: https://archive.org/details/b30094525 Poor OCR."
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Ashtanga Samgraha",
+   "status": "unclear",
+   "note": "Ed. G. S. Tarte and K. Devdhar, Bombay, 1888. Not confirmed: US test passes; editors' death years not found. Nothing downloaded until confirmed. Candidate: archive.org/details/india.history.resource.89697."
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Madhava Nidana",
+   "status": "unclear",
+   "note": "With Madhukosha, ed. Yadavji Trikamji Acharya, Bombay, 1920. Not confirmed: Neither the 1920 date nor the editor's death year is confirmed. Nothing downloaded until confirmed."
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Bhavaprakasha",
+   "status": "unclear",
+   "note": "With Hindi commentary by Lala Shaligram Vaishya, Bombay, c. 1913. Not confirmed: Commentator's death year unknown. Nothing downloaded until confirmed."
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Sharangadhara Samhita",
+   "status": "available",
+   "note": "Sarangadhara Sanhita, ed. Jibananda Vidyasagara, Calcutta, 1874. Public domain: Published 1874; editor cannot have lived to 1966. Legal copy: complete: https://archive.org/details/sarangadharasamhitajivanandavidyasagara1874_870_ Poor OCR."
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Kashyapa Samhita",
+   "status": "not_found",
+   "note": "First edition 1938 (Nepal Sanskrit Series). No legal free copy found. First published 1938, after the US cut-off."
+  },
+  {
+   "category": "15. Ayurveda",
+   "title": "Bhaishajya Ratnavali",
+   "status": "unclear",
+   "note": "Ed. Binod Lal Sen, 7th ed., Calcutta, undated. Not confirmed: No date and editor's death year unknown. Nothing downloaded until confirmed. Items by Kar (1883, 1897) are a different work."
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Gemstones of the World",
+   "status": "to_buy",
+   "note": "Walter Schumann. The library holds G. F. Kunz's 'The Curious Lore of Precious Stones' (1913) on gem lore; it is a public-domain complement, not a substitute for a gem identification book.",
+   "buy_from": "Sterling"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Gem Testing",
+   "status": "to_buy",
+   "note": "B. W. Anderson.",
+   "buy_from": "Butterworth-Heinemann"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "The Spectroscope and Gemmology",
+   "status": "to_buy",
+   "note": "B. W. Anderson and C. J. Payne, edited by R. K. Mitchell, 1998.",
+   "buy_from": "GemStone Press / N.A.G. Press"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Gem Reference Guide",
+   "status": "to_buy",
+   "note": "",
+   "buy_from": "Gemological Institute of America"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Handbook of Gem Identification",
+   "status": "to_buy",
+   "note": "Richard T. Liddicoat.",
+   "buy_from": "Gemological Institute of America"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Gemology – Hurlbut and Kammerling",
+   "status": "to_buy",
+   "note": "Second edition, 1991.",
+   "buy_from": "Wiley"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Gem and Ornamental Materials of Organic Origin",
+   "status": "to_buy",
+   "note": "Maggie Campbell Pedersen, 2004.",
+   "buy_from": "Elsevier Butterworth-Heinemann"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Properties of Natural and Synthetic Diamond",
+   "status": "to_buy",
+   "note": "Edited by J. E. Field, 1992.",
+   "buy_from": "Academic Press"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Diamond – Gordon Davies",
+   "status": "to_buy",
+   "note": "1984.",
+   "buy_from": "Adam Hilger"
+  },
+  {
+   "category": "16. Gemology / Ratna Shastra",
+   "title": "Mineralogy – Sinkankas",
+   "status": "to_buy",
+   "note": "John Sinkankas, 'Mineralogy for Amateurs', 1964.",
+   "buy_from": "Van Nostrand Reinhold"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "The Nature of Geography",
+   "status": "to_buy",
+   "note": "Richard Hartshorne, 1939; he died in 1992.",
+   "buy_from": "Association of American Geographers"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "The Image of the City",
+   "status": "to_buy",
+   "note": "Kevin Lynch, 1960.",
+   "buy_from": "MIT Press"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "Place and Placelessness",
+   "status": "to_buy",
+   "note": "Edward Relph, 1976.",
+   "buy_from": "Pion / Sage"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "Environmental Psychology",
+   "status": "to_buy",
+   "note": "Several textbooks share this title (for example Bell, Greene, Fisher and Baum; Steg and de Groot). Choose one.",
+   "buy_from": ""
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "Design with Nature",
+   "status": "to_buy",
+   "note": "Ian McHarg, 1969.",
+   "buy_from": "Wiley"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "A Pattern Language",
+   "status": "to_buy",
+   "note": "Christopher Alexander and others, 1977.",
+   "buy_from": "Oxford University Press"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "Human Geography: Places and Regions in Global Context",
+   "status": "to_buy",
+   "note": "Paul Knox and Sallie Marston.",
+   "buy_from": "Pearson"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "Environmental Psychology for Design",
+   "status": "to_buy",
+   "note": "Dak Kopec.",
+   "buy_from": "Fairchild Books (Bloomsbury)"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "Geography: Realms, Regions, and Concepts",
+   "status": "to_buy",
+   "note": "H. J. de Blij, Peter Muller and Jan Nijman.",
+   "buy_from": "Wiley"
+  },
+  {
+   "category": "17. Geography / Environment",
+   "title": "The Nature of the Environment",
+   "status": "to_buy",
+   "note": "Andrew Goudie.",
+   "buy_from": "Wiley-Blackwell"
+  }
+ ]
+}

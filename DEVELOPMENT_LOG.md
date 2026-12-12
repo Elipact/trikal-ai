@@ -2,6 +2,20 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 41: the owner's book list, researched
+
+- The research on the 71 titles left unclear (interrupted by a usage limit) was completed: for each title, whether a
+  public-domain or openly licensed edition exists on a legitimate source (archive.org library scans, Project Gutenberg,
+  Wellcome), with the publication year and the death years that decide the rights in India and the USA.
+- `docs/book_list.json` written: 168 titles in 17 categories. 44 available legally (each note names the edition, the
+  rights basis and the source page), 87 to buy, 18 already in the library, 4 stand-ins, 12 unclear (a death year or
+  date could not be confirmed, so nothing was downloaded), 3 not found.
+- Notable: Radhakrishnan's Principal Upanishads stays in copyright (Hume's 1921 translation is the legal alternative);
+  Phaladeepika and Jataka Parijata (1930s translations) are public domain in India but not yet in the USA;
+  the pseudo-Aristotle Physiognomonica becomes free in India on 1 January 2027.
+- Imported into the local app. Nothing was downloaded or uploaded, and nothing was sent to the live server.
+- `tests/test_book_list.py`: the shipped list is valid and every 'available' note links only archive.org or Project Gutenberg.
+
 ## 2026-12-12 — Session 40: the whole report in Hindi and Hinglish (v0.36.0)
 
 - `services/report_i18n.py`: Hinglish and Hindi for every fixed label, value, hint and note of Meri Report; graha, house

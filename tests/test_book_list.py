@@ -140,3 +140,25 @@ def test_page_has_the_book_list_card():
     assert html.index('id="askCard"') < html.index('id="blCard"') < html.index('id="libCard"')
     js = html[html.index("// ---- The owner's book list"):html.index("// ---- Book Hunter")]
     assert "innerHTML" not in js and "/api/v1/book-list" in js and 'method:"PATCH"' in js and "aria-live" in html[html.index('id="blCard"'):html.index('id="libCard"')]
+
+
+def test_shipped_book_list_is_valid_and_every_free_copy_names_a_legal_source(client):
+    import json
+    import pathlib
+    import re
+    data = json.loads((pathlib.Path(__file__).resolve().parents[1] / "docs" / "book_list.json").read_text(encoding="utf-8"))
+    items = data["items"]
+    assert len(items) >= 160
+    seen = set()
+    for it in items:
+        assert it["status"] in ("in_library", "stand_in", "available", "to_buy", "unclear", "not_found"), it
+        assert len(it.get("note", "")) <= 1000 and len(it.get("buy_from", "")) <= 200
+        assert (it["category"], it["title"]) not in seen
+        seen.add((it["category"], it["title"]))
+        if it["status"] == "available":
+            links = re.findall(r"https://[^\s|]+", it["note"])
+            assert links and all(re.match(r"https://(archive\.org|www\.gutenberg\.org)/", u) for u in links), it["title"]
+            assert "Public domain" in it["note"]
+    r = client.post("/api/v1/book-list/import", json={"items": items})
+    assert r.status_code == 200, r.text
+    assert r.json()["added"] == len(items)
