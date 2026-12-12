@@ -164,7 +164,7 @@
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.39 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.41 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -1609,6 +1609,21 @@ async function showPersona(id) {
   const p = await api("/api/v1/personas/" + id), box = $("pDetail");
   box.hidden = false; box.replaceChildren(el("h2", {}, [p.alias + " ", el("span", {class:"tag", textContent:p.fact_category})]));
   box.append(el("div", {class:"sub", textContent:"Profile: " + (p.profile_of === "other" ? "kisi aur ki — sahmati: " + p.authorization_note : "Apni") + " · Consents: " + p.consents.map(c => c.purpose + (c.revoked_at ? " (revoked)" : "")).join(", ")}));
+  const consentBox = el("div", {class:"row", style:"margin-top:8px"});
+  for (const [purpose, label] of [["research_participation", "Group backtest (research) mein shaamil karein"], ["reminders", "Forecast ki samay-seema beetne par yaad dilayein"]]) {
+    const active = p.consents.find(c => c.purpose === purpose && !c.revoked_at);
+    const cb = el("input", {type:"checkbox"}); cb.checked = !!active;
+    cb.onchange = async () => {
+      cb.disabled = true;
+      try {
+        if (cb.checked) await api("/api/v1/personas/" + id + "/consents", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({purpose})});
+        else if (active) await api("/api/v1/personas/" + id + "/consents/" + active.id + "/revoke", {method:"POST"});
+        await showPersona(id);
+      } catch (e) { cb.checked = !cb.checked; cb.disabled = false; alert(e.message); }
+    };
+    consentBox.append(el("label", {style:"display:flex;gap:6px;align-items:center"}, [cb, label]));
+  }
+  box.append(el("div", {class:"sub", style:"margin-top:8px", textContent:"Sahmati (kabhi bhi waapas le sakte hain):"}), consentBox);
   if (p.is_minor) box.append(el("div", {class:"warn", style:"margin-top:8px", textContent:"Janm tithi ke hisaab se yeh vyakti 18 varsh se kam ka hai. Is profile ke liye koi forecast register nahi hoga."}));
   box.append(el("div", {id:"pOverview"}));
   const D = () => sel(DOMAIN_HI), E = () => sel(EV_HI);

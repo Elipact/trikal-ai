@@ -2,6 +2,18 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 47: consent switches on the persona page; reminders need consent (v0.41.0)
+
+- Found while reviewing P-05: the persona page could show consents but not grant or withdraw them, so the group
+  backtest (needs `research_participation`) could not be switched on from the page. The persona page now has two
+  switches, "include in the group backtest" and "remind me when a forecast's deadline has passed"; each grants or
+  withdraws the consent through the existing API.
+- `scheduler._run_outcome_reminders`: a forecast about a persona gets a reminder only while that persona has an active
+  `reminders` consent (the twin page already said so; the scheduler did not enforce it). Held-back reminders are
+  counted in the run message.
+- Browser check on the throwaway test server: grant and withdraw both stored correctly; the new kundali cards render.
+  The fictional persona was deleted afterwards.
+
 ## 2026-12-12 — Session 46: Ashtottari dasha, Bhava Chalit, partial aspects; library on the live server (v0.40.0)
 
 - `dasha.ashtottari`: BPHS Ashtottari (108 years; Surya 6, Chandra 15, Mangala 8, Budha 17, Shani 10, Guru 19,

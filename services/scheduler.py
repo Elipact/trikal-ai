@@ -92,13 +92,18 @@ def overdue_forecasts(conn, owner_id: str, at: datetime | None = None) -> list[d
 
 
 def _run_outcome_reminders(conn, owner_id: str, settings: Settings) -> str:
-    made = 0
+    made, held = 0, 0
     for f in overdue_forecasts(conn, owner_id):
+        # A forecast about a persona gets a reminder only while that persona has an active 'reminders' consent.
+        if f["persona_id"] and not db.one(conn, "SELECT 1 AS x FROM consents WHERE persona_id=? AND purpose='reminders' "
+                                                 "AND revoked_at IS NULL", (f["persona_id"],)):
+            held += 1
+            continue
         if not db.one(conn, "SELECT 1 AS x FROM reminders WHERE forecast_id=?", (f["id"],)):
             conn.execute("INSERT INTO reminders(id,owner_id,forecast_id,created_at) VALUES(?,?,?,?)",
                          (db.new_id(), owner_id, f["id"], db.now()))
             made += 1
-    return f"{made} new reminder(s)"
+    return f"{made} new reminder(s)" + (f"; {held} held back (persona without a 'reminders' consent)" if held else "")
 
 
 def _run_backup(conn, owner_id: str, settings: Settings) -> str:

@@ -504,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.39 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.39 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.39 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.41 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.41 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.41 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -7375,6 +7375,18 @@ null,
 "is kundali par laagu nahi hota; table sirf jaankari ke liye.": [
 "does not apply to this chart; the table is for information only.",
 "इस कुंडली पर लागू नहीं होता; तालिका केवल जानकारी के लिए।"
+],
+"Forecast ki samay-seema beetne par yaad dilayein": [
+"Remind me when a forecast's deadline has passed",
+"पूर्वानुमान की समय-सीमा बीतने पर याद दिलाएँ"
+],
+"Group backtest (research) mein shaamil karein": [
+"Include in the group backtest (research)",
+"ग्रुप बैकटेस्ट (शोध) में शामिल करें"
+],
+"Sahmati (kabhi bhi waapas le sakte hain):": [
+"Consent (can be withdrawn at any time):",
+"सहमति (कभी भी वापस ले सकते हैं):"
 ]
 }
 }

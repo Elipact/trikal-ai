@@ -12,7 +12,9 @@ PAST = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
 
 @pytest.fixture()
 def pid(client) -> str:
-    return client.post("/api/v1/personas", json={"alias": "Fictional", "consent_store_profile": True}).json()["id"]
+    p = client.post("/api/v1/personas", json={"alias": "Fictional", "consent_store_profile": True}).json()["id"]
+    assert client.post(f"/api/v1/personas/{p}/consents", json={"purpose": "reminders"}).status_code == 201
+    return p
 
 
 def backdated(settings, pid, fid, prior=None) -> str:
@@ -169,3 +171,15 @@ def test_deleting_a_persona_removes_its_reminders(client, pid, settings):
     assert len(client.get("/api/v1/reminders").json()) == 1
     assert client.delete(f"/api/v1/personas/{pid}").status_code in (200, 204)
     assert client.get("/api/v1/reminders").json() == []
+
+
+def test_no_reminder_without_the_personas_reminders_consent(client, settings):
+    p = client.post("/api/v1/personas", json={"alias": "No reminders", "consent_store_profile": True}).json()["id"]
+    backdated(settings, p, "f-no-consent")
+    conn = db.connect(settings.db_path)
+    try:
+        msg = scheduler._run_outcome_reminders(conn, db.local_owner_id(conn), settings)
+        assert "0 new reminder(s)" in msg and "1 held back" in msg
+        assert conn.execute("SELECT COUNT(*) FROM reminders").fetchone()[0] == 0
+    finally:
+        conn.close()
