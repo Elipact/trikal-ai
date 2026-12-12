@@ -2,6 +2,17 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 42: Matching, Vastu and Numerology results in Hindi and Hinglish (v0.37.0)
+
+- `services/i18n_tabs.py`: `language` on `POST /matching`, `/vastu/evaluate` and `/numerology` (default English, so
+  existing callers are unchanged). Koota details, what each koota looks at, talk points, bands, yoni animals, varna,
+  gana and nadi names; Vastu room names, verdicts, zones (deity and element), remedies, practical advice, plot rules
+  and building-science notes; the numerology note. The page sends the chosen language and rebuilds the results when
+  the language changes.
+- `tests/test_tabs_i18n.py`: Hindi results contain no English for four couples (including the same person twice) and
+  nine rooms with plot answers; English stays the default.
+- Local preview: `PARSER_TIMEOUT_SECONDS=600` in the launch configuration, matching the live service.
+
 ## 2026-12-12 — Session 41: the owner's book list, researched
 
 - The research on the 71 titles left unclear (interrupted by a usage limit) was completed: for each title, whether a

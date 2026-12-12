@@ -164,7 +164,7 @@
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.36 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.37 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -1139,7 +1139,12 @@ async function qzResult() {
   } catch (ex) { $("qzBox").replaceChildren(el("div", {class:"err", textContent:ex.message})); }
 }
 $("qzPalm").addEventListener("click", () => qzStart("palm"));
-$("uiLang").addEventListener("change", () => { if ($("rpOut").querySelector(".saar")) setTimeout(() => $("rpGo").click(), 50); });
+$("uiLang").addEventListener("change", () => {
+  if ($("rpOut").querySelector(".saar")) setTimeout(() => $("rpGo").click(), 50);
+  if ($("milanOut").children.length) setTimeout(() => $("milanGo").click(), 50);
+  if ($("vsOut").children.length) setTimeout(() => $("vsGo").click(), 50);
+  if ($("numOut").children.length) setTimeout(() => $("numForm").requestSubmit(), 50);
+});
 $("rpGoPalm").addEventListener("click", () => { selectTab($("tabbtn-samudrika"), false); window.scrollTo({top:0, behavior:"smooth"}); });
 $("qzFace").addEventListener("click", () => qzStart("face"));
 
@@ -2211,7 +2216,7 @@ async function loadSystem() {
 
 $("numForm").addEventListener("submit", async e => {
   e.preventDefault(); $("numErr").textContent = ""; $("numOut").replaceChildren();
-  const body = {system:$("numSystem").value};
+  const body = {system:$("numSystem").value, language:I18N.lang};
   if ($("numName").value.trim()) body.name = $("numName").value.trim();
   if ($("numDate").value) { body.birth_date = $("numDate").value; body.lo_shu_add_moolank_bhagyank = $("numLoShu").checked; }
   try {
@@ -2232,7 +2237,7 @@ $("numForm").addEventListener("submit", async e => {
     if (fx.personal_year) $("numOut").append(el("div", {class:"sub", "data-no-i18n":"", textContent:"Personal year " + fx.personal_year.single_digit + " · month " + fx.personal_month.single_digit + " · day " + fx.personal_day.single_digit + " (" + fx.for_date + ") · Birthday number " + fx.birthday_number.value}));
     if (fx.karmic_debt && fx.karmic_debt.length) $("numOut").append(el("div", {class:"warn", "data-no-i18n":"", textContent:"Karmic debt: " + fx.karmic_debt.map(d => d.number + " (" + d.in + ")").join(", ") + ". " + fx.karmic_debt_rule}));
     numberMeanings(badges.map(b => [b.label, b.value])).then(c => { if (c) $("numOut").append(c); }).catch(() => {});
-    $("numOut").append(table(["Kya", "Kis se", "Jod → ek ank tak"], rows), el("div", {class:"sub", style:"margin-top:8px", textContent:r.evidence_note}));
+    $("numOut").append(table(["Kya", "Kis se", "Jod → ek ank tak"], rows), el("div", {class:"sub", style:"margin-top:8px", "data-no-i18n":"", textContent:r.evidence_note}));
     if (r.lo_shu) {
       const ls = r.lo_shu, grid = el("div", {style:"display:grid;grid-template-columns:repeat(3,64px);gap:4px;margin:8px 0"});
       for (const row of ls.grid) for (const c of row) grid.append(el("div", {style:"border:1px solid var(--line);border-radius:6px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;" + (c.count ? "" : "opacity:.45"),
@@ -2478,7 +2483,7 @@ function vdMeter(score, max) {
 $("milanGo").addEventListener("click", async () => {
   $("milanErr").textContent = "";
   try {
-    const r = await api("/api/v1/matching", post({bride:vdBirth("mb"), groom:vdBirth("mg")})), box = $("milanOut");
+    const r = await api("/api/v1/matching", post({bride:vdBirth("mb"), groom:vdBirth("mg"), language:I18N.lang})), box = $("milanOut");
     box.replaceChildren(el("div", {class:"card"}, [el("h2", {}, ["Ashtakoota Guna Milan: " + r.total + " / 36 ", el("span", {class:"tag", textContent:r.category})]),
       el("div", {class:"ig-row"}, [IG.gauge(r.total, 36, "Guna"), IG.bars(r.kootas.map(k => ({label:k.koota, value:k.score, max:k.max})), "8 koota")]),
       el("div", {class:"sub", "data-no-i18n":"", textContent:r.band}),
@@ -2525,14 +2530,14 @@ $("vsGo").addEventListener("click", async () => {
   const site = {}; for (const [id, k] of [["vsShape", "plot_shape"], ["vsCut", "cut_corner"], ["vsExt", "extended_corner"], ["vsSlope", "lower_side"], ["vsRoad", "road_side"]]) if ($(id).value) site[k] = $(id).value;
   if (!VS.rooms.length && !Object.keys(site).length) { $("vsErr").textContent = "Kam se kam ek kamra jodein, ya zameen ke baare mein batayein"; return; }
   try {
-    const r = await api("/api/v1/vastu/evaluate", post({layout:$("vsLayout").value, bearing:Number($("vsBearing").value), rooms:VS.rooms, site}));
+    const r = await api("/api/v1/vastu/evaluate", post({layout:$("vsLayout").value, bearing:Number($("vsBearing").value), rooms:VS.rooms, site, language:I18N.lang}));
     const books = el("div", {class:"card"});
     $("vsOut").replaceChildren(el("div", {class:"card"}, [el("h2", {}, ["Vastu score: " + r.score + " / " + r.max_score + " (" + r.percent + "%) ", el("span", {class:"tag", textContent:r.category})]),
       IG.gauge(r.percent, 100, "Vastu %"),
-      ...(r.site.length ? [table(["Zameen", "Jawab", "Faisla", "Niyam"], r.site.map(x => [x.check.replaceAll("_", " "), x.answer,
+      ...(r.site.length ? [table(["Zameen", "Jawab", "Faisla", "Niyam"], r.site.map(x => [el("span", {"data-no-i18n":"", textContent:x.check_label || x.check.replaceAll("_", " ")}), x.answer,
         el("span", {style:"color:" + (x.points === 2 ? "var(--good)" : x.points === 1 ? "var(--warn-ink)" : "var(--err)"), textContent:x.verdict}), el("span", {"data-no-i18n":"", textContent:x.rule})]))] : []),
-      table(["Kamra", "Disha", "Faisla", "Bina todphod ke upay", "Vyavaharik"], r.rooms.map(x => [x.room.replaceAll("_", " "), x.direction,
-        el("span", {style:"color:" + (x.points === 2 ? "var(--good)" : x.points === 1 ? "var(--warn-ink)" : "var(--err)"), textContent:x.verdict}),
+      table(["Kamra", "Disha", "Faisla", "Bina todphod ke upay", "Vyavaharik"], r.rooms.map(x => [el("span", {"data-no-i18n":"", textContent:x.room_label || x.room.replaceAll("_", " ")}), el("span", {"data-no-i18n":"", textContent:x.zone.name}),
+        el("span", {"data-no-i18n":"", style:"color:" + (x.points === 2 ? "var(--good)" : x.points === 1 ? "var(--warn-ink)" : "var(--err)"), textContent:x.verdict}),
         el("span", {"data-no-i18n":"", textContent:x.no_demolition_remedies.join(" ") || "—"}), el("span", {"data-no-i18n":"", textContent:x.practical || "—"})])),
       el("div", {class:"sub", "data-no-i18n":"", textContent:r.brahmasthan.note})]),
       el("div", {class:"card"}, [el("h2", {textContent:"Pancha Tattva"}), table(["Tattva", "Disha", "Wahan ke kamre"], Object.entries(r.pancha_tattva).map(([t, v]) => [t, v.zones.join(", "), v.rooms.join(", ") || "—"])),

@@ -20,7 +20,7 @@ from services import ai_gateway
 from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
 from services import book_list
-from services import advanced, lal_kitab, places, psychology, ratna, readings, report, samudrika, vastu
+from services import advanced, i18n_tabs, lal_kitab, places, psychology, ratna, readings, report, samudrika, vastu
 from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
 from services.book_hunter import jobs as book_jobs
@@ -569,7 +569,7 @@ def numerology_numbers(body: S.NumerologyIn) -> dict:
         out["further"] = numerology.further_numbers(body.birth_date, out.get("name"), date.today())
     except ValueError as exc:
         raise invalid(str(exc), "name") from exc
-    return out
+    return i18n_tabs.localize_numerology(out, body.language)
 
 
 @router.post("/simulations/savings/range")
@@ -1041,6 +1041,7 @@ def guna_milan(body: S.MatchingIn) -> dict:
     out["mangal_dosha"] = {"bride": bride["mangal_dosha"], "groom": groom["mangal_dosha"]}
     out["birth_time_confidence"] = {"bride": bride["birth_time_confidence"], "groom": groom["birth_time_confidence"]}
     out["stored"] = False
+    i18n_tabs.localize_matching(out, body.language)
     return out
 
 
@@ -1052,7 +1053,8 @@ def vastu_catalogue() -> dict:
 @router.post("/vastu/evaluate")
 def vastu_evaluate(body: S.VastuIn) -> dict:
     try:
-        return vastu.evaluate(body.layout, body.bearing, [r.model_dump() for r in body.rooms], body.site)
+        return i18n_tabs.localize_vastu(vastu.evaluate(body.layout, body.bearing, [r.model_dump() for r in body.rooms], body.site),
+                                        body.language)
     except ValueError as exc:
         raise invalid(str(exc), "rooms") from exc
 

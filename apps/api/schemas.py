@@ -147,6 +147,7 @@ class BookSearchIn(Strict):
 class MatchingIn(Strict):
     bride: BirthInput
     groom: BirthInput
+    language: Literal["en", "hi", "hinglish"] = "en"
 
 
 class VastuRoomIn(Strict):
@@ -159,6 +160,7 @@ class VastuIn(Strict):
     bearing: float = Field(default=0, ge=0, lt=360)
     rooms: list[VastuRoomIn] = Field(default_factory=list, max_length=30)
     site: dict[str, str] | None = None
+    language: Literal["en", "hi", "hinglish"] = "en"
 
 
 class BigFiveIn(Strict):
@@ -309,6 +311,7 @@ class NumerologyIn(Strict):
     birth_date: date | None = None
     system: str = "pythagorean"
     lo_shu_add_moolank_bhagyank: bool = True
+    language: Literal["en", "hi", "hinglish"] = "en"
 
 
 class SavingsRangeIn(Strict):

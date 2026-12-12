@@ -1,4 +1,4 @@
-# TRIKAL AI — research foundation v0.36.0
+# TRIKAL AI — research foundation v0.37.0
 
 Licence: **AGPL-3.0** (see `LICENSE`). Source: https://github.com/Elipact/trikal-ai
 
@@ -61,7 +61,7 @@ not the finished platform: see `ROADMAP.md` for what is and is not built and
 
 ## Verification
 
-`.venv\Scripts\python -m pytest -q` → **939 passed** (2026-12-12, Python 3.14.6, Windows 11).
+`.venv\Scripts\python -m pytest -q` → **948 passed** (2026-12-12, Python 3.14.6, Windows 11).
 
 Checked against references that do not come from Swiss Ephemeris:
 
