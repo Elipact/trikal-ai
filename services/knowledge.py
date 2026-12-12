@@ -26,7 +26,7 @@ from core.errors import ApiError, invalid, not_found
 
 TEXT_SUFFIXES = {".txt", ".md", ".csv", ".tsv", ".json", ".xml", ".yaml", ".yml", ".srt", ".vtt"}
 HTML_SUFFIXES = {".html", ".htm"}
-ISOLATED_SUFFIXES = {".pdf", ".docx", ".epub"}  # parsed in a separate, time-limited process
+ISOLATED_SUFFIXES = {".pdf", ".docx", ".epub", ".xlsx", ".pptx"}  # parsed in a separate, time-limited process
 MAX_EPUB_PART_BYTES = 20_000_000
 SUPPORTED = sorted(TEXT_SUFFIXES | HTML_SUFFIXES | ISOLATED_SUFFIXES)
 CLASSIFICATIONS = ("unreviewed", "classical text", "commentary", "research paper",
@@ -81,14 +81,14 @@ def _decode(data: bytes) -> str:
         raise invalid("Text is not valid UTF-8", "file", "encoding") from exc
 
 
-def _xml(data: bytes):
+def _xml(data: bytes, kind: str = "EPUB"):
     import xml.etree.ElementTree as ET
     if b"<!ENTITY" in data or b"<!DOCTYPE" in data[:2000] and b"[" in data[:2000]:
-        raise invalid("EPUB XML declares entities; refused", "file", "corrupt")
+        raise invalid(f"{kind} XML declares entities; refused", "file", "corrupt")
     try:
         return ET.fromstring(data)
     except ET.ParseError as exc:
-        raise invalid("EPUB XML could not be read", "file", "corrupt") from exc
+        raise invalid(f"{kind} XML could not be read", "file", "corrupt") from exc
 
 
 def _epub_sections(data: bytes) -> list[tuple[str, str]]:
@@ -139,6 +139,133 @@ def _epub_sections(data: bytes) -> list[tuple[str, str]]:
         return sections
 
 
+MAX_OFFICE_CELLS = 500_000
+_REL_NS = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+
+
+class _Office:
+    """A size-checked Office Open XML package (XLSX/PPTX): parts are read in memory, never extracted to disk,
+    and relationship targets are resolved inside the package only."""
+
+    def __init__(self, data: bytes, kind: str):
+        import posixpath
+        self.kind, self.pp = kind, posixpath
+        try:
+            self.z = zipfile.ZipFile(io.BytesIO(data))
+        except zipfile.BadZipFile as exc:
+            raise invalid(f"File does not look like a {kind}", "file", "content_mismatch") from exc
+        infos = self.z.infolist()
+        if len(infos) > MAX_DOCX_ENTRIES or sum(i.file_size for i in infos) > MAX_DOCX_EXPANDED:
+            raise invalid(f"{kind} expands to too much data", "file", "too_large")
+        self.names = set(self.z.namelist())
+
+    def xml(self, name: str):
+        if name not in self.names:
+            raise invalid(f"{self.kind} part {name[:80]} is missing", "file", "corrupt")
+        return _xml(self.z.read(name), self.kind)
+
+    def rels(self, part: str) -> dict[str, tuple[str, str]]:
+        """{relationship id: (target part path, type)} for one part."""
+        d, f = self.pp.split(part)
+        name = self.pp.join(d, "_rels", f + ".rels")
+        if name not in self.names:
+            return {}
+        out = {}
+        for e in self.xml(name).iter():
+            if e.tag.endswith("Relationship") and e.get("TargetMode") != "External":
+                target = self.pp.normpath(self.pp.join(d, e.get("Target") or ""))
+                if not target.startswith(("../", "/")):
+                    out[e.get("Id")] = (target, e.get("Type") or "")
+        return out
+
+
+def _col_index(ref: str) -> int:
+    n = 0
+    for ch in ref:
+        if not ch.isalpha():
+            break
+        n = n * 26 + ord(ch.upper()) - 64
+    return n - 1
+
+
+def _xlsx_sections(data: bytes) -> list[tuple[str, str]]:
+    """One section per worksheet, rows as 'a | b | c'. Formulas give their saved result, as Excel last
+    calculated it; nothing is recalculated."""
+    pkg = _Office(data, "XLSX")
+    wb_rels = pkg.rels("xl/workbook.xml")
+    shared: list[str] = []
+    ss = next((t for t, ty in wb_rels.values() if ty.endswith("/sharedStrings")), None)
+    if ss:
+        for si in pkg.xml(ss):
+            shared.append("".join(t.text or "" for t in si.iter() if t.tag.endswith("}t")))
+    sections, cells = [], 0
+    for sh in (e for e in pkg.xml("xl/workbook.xml").iter() if e.tag.endswith("}sheet")):
+        target = wb_rels.get(sh.get(_REL_NS), ("", ""))[0]
+        if not target or target not in pkg.names:
+            continue
+        rows = []
+        for row in (e for e in pkg.xml(target).iter() if e.tag.endswith("}row")):
+            values: dict[int, str] = {}
+            for c in (e for e in row if e.tag.endswith("}c")):
+                cells += 1
+                if cells > MAX_OFFICE_CELLS:
+                    raise invalid(f"XLSX has more than {MAX_OFFICE_CELLS} cells", "file", "too_large")
+                kind = c.get("t", "n")
+                v = next((e.text for e in c if e.tag.endswith("}v")), None)
+                if kind == "s" and v is not None:
+                    try:
+                        text = shared[int(v)]
+                    except (ValueError, IndexError):
+                        text = ""
+                elif kind == "inlineStr":
+                    text = "".join(t.text or "" for t in c.iter() if t.tag.endswith("}t"))
+                elif kind == "b":
+                    text = {"1": "TRUE", "0": "FALSE"}.get(v or "", "")
+                else:
+                    text = v or ""
+                if text.strip():
+                    values[_col_index(c.get("r") or "") if c.get("r") else len(values)] = text.strip()
+            if values:
+                rows.append(" | ".join(values.get(i, "") for i in range(max(values) + 1)))
+        if rows:
+            sections.append((f"sheet: {(sh.get('name') or '')[:80]}", "\n".join(rows)))
+    if not sections:
+        raise invalid("No readable text was found in this XLSX", "file", "no_text")
+    return sections
+
+
+def _pptx_sections(data: bytes) -> list[tuple[str, str]]:
+    """One section per slide in presentation order, with the speaker notes after the slide text."""
+    pkg = _Office(data, "PPTX")
+    pres_rels = pkg.rels("ppt/presentation.xml")
+    sections = []
+
+    def paragraphs(root) -> list[str]:
+        out = []
+        for para in (e for e in root.iter() if e.tag.endswith("}p") and "drawingml" in e.tag):
+            line = "".join(t.text or "" for t in para.iter() if t.tag.endswith("}t")).strip()
+            if line:
+                out.append(line)
+        return out
+
+    slide_ids = [e for e in pkg.xml("ppt/presentation.xml").iter() if e.tag.endswith("}sldId")]
+    for n, sid in enumerate(slide_ids, 1):
+        target = pres_rels.get(sid.get(_REL_NS), ("", ""))[0]
+        if not target or target not in pkg.names:
+            continue
+        lines = paragraphs(pkg.xml(target))
+        notes = next((t for t, ty in pkg.rels(target).values() if ty.endswith("/notesSlide")), None)
+        if notes and notes in pkg.names:
+            said = [x for x in paragraphs(pkg.xml(notes)) if not x.isdigit()]   # drop the slide-number field
+            if said:
+                lines += ["Notes:"] + said
+        if lines:
+            sections.append((f"slide {n}", "\n".join(lines)))
+    if not sections:
+        raise invalid("No readable text was found in this PPTX", "file", "no_text")
+    return sections
+
+
 def urllib_unquote(s: str) -> str:
     import urllib.parse
     return urllib.parse.unquote(s)
@@ -181,6 +308,10 @@ def extract(filename: str, data: bytes) -> list[tuple[str, str]]:
         return sections
     if suffix == ".epub":
         return _epub_sections(data)
+    if suffix == ".xlsx":
+        return _xlsx_sections(data)
+    if suffix == ".pptx":
+        return _pptx_sections(data)
     if suffix in HTML_SUFFIXES:
         return [("page text", html_to_text(_decode(data)))]
     if suffix in TEXT_SUFFIXES:
@@ -322,17 +453,29 @@ def ingest(conn: sqlite3.Connection, owner_id: str, filename: str, data: bytes, 
 _LATEST = "v.version_no=(SELECT MAX(version_no) FROM source_versions WHERE source_id=s.id)"
 
 
-def list_sources(conn: sqlite3.Connection, owner_id: str) -> list[dict]:
-    out = db.rows(conn, f"""
+_SOURCE_LIST_SQL = f"""
         SELECT s.id, s.title, s.source_type, s.classification, s.review_state, s.created_at, s.origin_url, s.metadata,
                v.version_no AS latest_version, v.filename, v.sha256, v.byte_length, v.coverage,
                v.raw_object_retained
         FROM sources s JOIN source_versions v ON v.source_id=s.id
-        WHERE s.owner_id=? AND {_LATEST} ORDER BY s.created_at DESC""", (owner_id,))
-    for s in out:
-        s["metadata"] = json.loads(s.get("metadata") or "{}")
-        s["coverage"] = json.loads(s["coverage"])
-        s["raw_object_retained"] = bool(s["raw_object_retained"])
+        WHERE s.owner_id=? AND {_LATEST}"""
+
+
+def _source_row(s: dict) -> dict:
+    s["metadata"] = json.loads(s.get("metadata") or "{}")
+    s["coverage"] = json.loads(s["coverage"])
+    s["raw_object_retained"] = bool(s["raw_object_retained"])
+    return s
+
+
+def list_sources(conn: sqlite3.Connection, owner_id: str) -> list[dict]:
+    return [_source_row(s) for s in db.rows(conn, _SOURCE_LIST_SQL + " ORDER BY s.created_at DESC", (owner_id,))]
+
+
+def page_sources(conn: sqlite3.Connection, owner_id: str, page_size: int, cursor: str | None) -> dict:
+    from core import paging
+    out = paging.page(conn, _SOURCE_LIST_SQL, (owner_id,), "s.created_at", "s.id", page_size, cursor)
+    out["items"] = [_source_row(s) for s in out["items"]]
     return out
 
 

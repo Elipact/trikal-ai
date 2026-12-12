@@ -7551,6 +7551,10 @@ null,
 "⚙️ Setup kholein": [
 "⚙️ Open Setup",
 "⚙️ सेटअप खोलें"
+],
+"Jawab beech mein ruk gaya. Jo save hua, woh dekhne ke liye baat-cheet phir kholein.": [
+"The answer stopped part-way. Open the chat again to see what was saved.",
+"जवाब बीच में रुक गया। जो सेव हुआ, वह देखने के लिए बातचीत फिर खोलें।"
 ]
 }
 }

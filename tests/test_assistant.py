@@ -2,6 +2,7 @@
 on the app's own engines, that gates (policy, purpose, budget, persona consent) hold, that changes wait for the
 owner's confirmation, and that history replays correctly."""
 import copy
+import json
 from types import SimpleNamespace as NS
 
 import pytest
@@ -25,6 +26,41 @@ class Script:
         if isinstance(r, Exception):
             raise r
         return r
+
+    def stream(self, **kw):
+        """Like the SDK's stream helper: a context manager with `text_stream` and `get_final_message()`.
+        A response whose text contains "|" is streamed in those pieces; an exception is raised mid-stream
+        after the first piece when the scripted item is ("partial", exc)."""
+        self.calls.append(copy.deepcopy(kw))
+        r = self.responses.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        broken = None
+        if isinstance(r, tuple):
+            r, broken = r
+
+        class _S:
+            def __enter__(s):
+                return s
+
+            def __exit__(s, *a):
+                return False
+
+            @property
+            def text_stream(s):
+                for b in r.content:
+                    if b.type == "text":
+                        for i, piece in enumerate(b.text.split("|")):
+                            yield piece
+                            if broken is not None and i == 0:
+                                raise broken
+
+            def get_final_message(s):
+                for b in r.content:
+                    if b.type == "text":
+                        b.text = b.text.replace("|", "")
+                return r
+        return _S()
 
 
 def usage(i=2000, o=300):
@@ -262,3 +298,57 @@ def test_tools_cover_the_main_engines(client):
     finally:
         conn.close()
     assert isinstance(sqlite3, object)
+
+
+def events(client, cid, t):
+    """POST to the streaming route and parse the server-sent events."""
+    r = client.post(f"/api/v1/assistant/chats/{cid}/messages/stream", json={"text": t})
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"].startswith("text/event-stream")
+    out = []
+    for frame in r.text.strip().split("\n\n"):
+        lines = dict(line.split(": ", 1) for line in frame.splitlines())
+        out.append((lines["event"], json.loads(lines["data"])))
+    return out
+
+
+def test_streaming_sends_text_pieces_then_tools_then_the_stored_chat(client, fake):
+    allow(client)
+    s = fake(tools(("birth_chart", {"who": {"birth": DELHI_BIRTH}})), text("Aapka |Lagna |Karka hai."))
+    cid = new_chat(client)
+    evs = events(client, cid, "Meri kundali: 15 May 1990, 10:30, Delhi")
+    kinds = [k for k, _ in evs]
+    assert kinds[-1] == "done" and "tool" in kinds
+    assert kinds.index("tool") < len(kinds) - 1
+    pieces = [d["delta"] for k, d in evs if k == "text"]
+    assert pieces[-3:] == ["Aapka ", "Lagna ", "Karka hai."]       # the answer arrived in pieces
+    tool = next(d for k, d in evs if k == "tool")
+    assert tool["tool"] == "birth_chart" and tool["ok"]
+    chat = evs[-1][1]["chat"]
+    assert chat["messages"][-1]["display_text"] == "Aapka Lagna Karka hai."
+    assert chat["cost_of_this_message"] > 0
+    assert len(s.calls) == 2 and s.calls[0]["fallbacks"] == "default"
+    # the stored chat is the same one the plain route returns
+    assert client.get(f"/api/v1/assistant/chats/{cid}").json()["messages"][-1]["display_text"] == "Aapka Lagna Karka hai."
+
+
+def test_streaming_failure_mid_answer_becomes_a_note_not_an_answer(client, fake):
+    allow(client)
+    fake(("partial", RuntimeError("connection reset")), text("x"))
+    cid = new_chat(client)
+    evs = events(client, cid, "namaste")
+    assert evs[-1][0] == "done"
+    last = evs[-1][1]["chat"]["messages"][-1]
+    assert "could not be reached" in last["display_text"]       # the half-streamed text was not stored
+
+
+def test_streaming_checks_before_it_starts_and_works_in_simple_mode(client, fake):
+    r = client.post("/api/v1/assistant/chats/nope/messages/stream", json={"text": "hi"})
+    assert r.status_code == 404
+    s = fake(text("never"))
+    cid = new_chat(client)
+    r = client.post(f"/api/v1/assistant/chats/{cid}/messages/stream", json={"text": "   "})
+    assert r.status_code == 422
+    evs = events(client, cid, "Mera moolank batao 15/05/1990")
+    assert [k for k, _ in evs] == ["done"] and evs[0][1]["chat"]["mode"] == "simple"
+    assert s.calls == []

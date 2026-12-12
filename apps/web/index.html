@@ -3540,6 +3540,38 @@ $("chatDel").addEventListener("click", async () => {
   if (!CHAT || !confirm("Yeh baat-cheet hamesha ke liye mit jayegi. Pakka?")) return;
   await api("/api/v1/assistant/chats/" + CHAT, {method:"DELETE"}); CHAT = null; await chatLoad();
 });
+async function chatStream(t) {
+  // Server-sent events: the answer appears as it is written; the stored chat in "done" then replaces the preview.
+  const headers = {"Content-Type":"application/json"}, token = sessionStorage.getItem("trikalToken");
+  if (token) headers.Authorization = "Bearer " + token;
+  let r;
+  try { r = await fetch("/api/v1/assistant/chats/" + CHAT + "/messages/stream", {method:"POST", headers, body:JSON.stringify({text:t})}); }
+  catch (_) { r = null; }
+  if (!r || !r.ok || !r.body) return api("/api/v1/assistant/chats/" + CHAT + "/messages", post({text:t}));   // plain route: same answer, shows errors and asks for a token
+  const reader = r.body.getReader(), dec = new TextDecoder(), wait = $("chatWait"), log = $("chatLog");
+  const live = el("div", {"data-no-i18n":"", style:"white-space:pre-wrap"}), chips = el("div", {class:"calc"}, ["Ganana: "]);
+  let buf = "", said = "", done = null;
+  const frame = f => {
+    let ev = "message", data = "";
+    for (const line of f.split("\n")) { if (line.startsWith("event: ")) ev = line.slice(7); else if (line.startsWith("data: ")) data += line.slice(6); }
+    if (!data) return;
+    const d = JSON.parse(data);
+    if (ev === "text") { said += d.delta; if (wait) { wait.classList.remove("sub"); wait.replaceChildren(live, chips.childNodes.length > 1 ? chips : ""); } live.textContent = said; }
+    else if (ev === "tool") { if (said && !said.endsWith("\n")) said += "\n"; chips.append(el("span", {"data-no-i18n":"", textContent:(CALC_ICON[d.tool] || "⚙️") + " " + d.label + (d.ok ? "" : " ✗")})); if (wait) { if (!said) wait.textContent = "Ganana ho rahi hai…"; wait.append(chips); } }
+    else if (ev === "done") done = d.chat;
+    else if (ev === "error") throw new Error(d.message);
+    log.scrollTop = log.scrollHeight;
+  };
+  for (;;) {
+    const {value, done: end} = await reader.read();
+    if (value) buf += dec.decode(value, {stream:true});
+    let i; while ((i = buf.indexOf("\n\n")) >= 0) { frame(buf.slice(0, i)); buf = buf.slice(i + 2); }
+    if (end) break;
+  }
+  if (buf.trim()) frame(buf);
+  if (!done) throw new Error("Jawab beech mein ruk gaya. Jo save hua, woh dekhne ke liye baat-cheet phir kholein.");
+  return done;
+}
 $("chatText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("chatForm").requestSubmit(); } });
 $("chatForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -3549,7 +3581,7 @@ $("chatForm").addEventListener("submit", async e => {
     if (!CHAT) { const c = await api("/api/v1/assistant/chats", post({language:$("uiLang").value, persona_id:$("chatPersona").value || null})); CHAT = c.id; }
     $("chatLog").append(el("div", {class:"bubble me", "data-no-i18n":"", textContent:t}), el("div", {class:"bubble ai sub", id:"chatWait", textContent:"Soch raha hoon, ganana ho rahi hai…"}));
     $("chatLog").scrollTop = $("chatLog").scrollHeight; $("chatText").value = "";
-    const c = await api("/api/v1/assistant/chats/" + CHAT + "/messages", post({text:t}));
+    const c = await chatStream(t);
     chatRender(c);
     const st = await api("/api/v1/assistant/status?lang=" + $("uiLang").value); $("chatInfo").textContent = "Is mahine AI kharch: " + st.spent_this_month.toFixed(4) + " / " + st.monthly_budget + " " + st.currency;
     const chats = await api("/api/v1/assistant/chats"); fill($("chatPick"), chats.map(c => [c.id, (c.title || "Nayi baat-cheet") + " · " + c.updated_at.slice(0, 10)]), 0); $("chatPick").value = CHAT;

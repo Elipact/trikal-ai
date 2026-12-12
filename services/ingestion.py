@@ -148,6 +148,14 @@ def list_jobs(conn: sqlite3.Connection, owner_id: str, limit: int = 50) -> list[
         (owner_id, max(1, min(limit, 200))))]
 
 
+def page_jobs(conn: sqlite3.Connection, owner_id: str, page_size: int, cursor: str | None) -> dict:
+    from core import paging
+    out = paging.page(conn, "SELECT * FROM ingestion_jobs WHERE owner_id=?", (owner_id,), "created_at", "id",
+                      page_size, cursor)
+    out["items"] = [_public(j) for j in out["items"]]
+    return out
+
+
 def _existing_for_key(conn: sqlite3.Connection, owner_id: str, key: str | None) -> dict | None:
     if not key:
         return None

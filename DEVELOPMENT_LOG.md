@@ -2,6 +2,26 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-13 — Session 52: streaming chat, XLSX/PPTX, cursor pagination (v0.45.0)
+
+- Chat answers now stream: `POST /assistant/chats/{id}/messages/stream` sends server-sent events — `text` while the
+  model writes, `tool` as each calculation runs, `done` with the stored chat (which replaces the preview, so a refused
+  or broken answer is never kept), `error` otherwise. Validation (unknown chat, empty text) still fails with a normal
+  HTTP error before the stream starts. `send()` and the stream share one generator, so the gates, budget checks and
+  spend ledger are the same. The page reads the stream and falls back to the plain route if streaming is not
+  available. Checked in the browser against a demo server with a slow scripted model (no live model call).
+- Library: XLSX (one section per sheet, rows as `a | b | c`, the formula results Excel saved — nothing is
+  recalculated) and PPTX (slides in presentation order, speaker notes) are read in the isolated, time-limited parser,
+  with stdlib XML only, size and cell limits, entity refusal and relationship targets kept inside the package.
+  The test files are built by hand; no file from real Office was tried.
+- Cursor pagination (`core/paging.py`): opaque keyset cursors on `/sources`, `/ingestion-jobs` and
+  `/assistant/chats` with `page_size` and `cursor`; without them the old plain lists come back unchanged.
+- Tests: 1028 passed (19 new).
+- Live: v0.44.0/v0.44.1 deployed. Della Porta (stuck before the worker fix) and 6 more books finished; 46 of 48 are on
+  the live server. Railway removed the deployment again during White Yajurveda (image-only scan) and before
+  Markandeya was sent.
+- Not done: PDF file export (needs a Devanagari font download — owner approval), voice input, ZIP archives.
+
 ## 2026-12-12 — Session 51: workers survive a locked database at start-up (v0.44.1)
 
 - Found in the live logs: after a redeploy the previous container still held the SQLite file for a while; the

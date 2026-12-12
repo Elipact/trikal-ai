@@ -22,7 +22,7 @@ Test command: `.venv\Scripts\python -m pytest -q` — last result is in `SYSTEM_
 | F-08 | §26 | `/api/v1`, typed schemas, OpenAPI at `/docs` | verified | `apps/api/v1.py`, `schemas.py` | all API tests |
 | F-09 | §26 | Structured errors with request ID | verified | `core/errors.py`, handlers in `main.py` | `test_foundation::test_structured_error_contract` |
 | F-10 | §26 | Idempotency keys and job polling for ingestion | verified | `Idempotency-Key` header, `GET /ingestion-jobs/{id}` | `test_idempotency_key_returns_the_same_job` |
-| F-10b | §26 | Cursor pagination, SSE | planned | — | — |
+| F-10b | §26 | Cursor pagination, SSE | verified — keyset cursors (opaque, newest first, stable when rows are added) on `/sources`, `/ingestion-jobs`, `/assistant/chats` with `page_size`/`cursor` (plain lists unchanged without them); server-sent events for chat answers | `core/paging.py`, `POST /assistant/chats/{id}/messages/stream` | `test_paging`, `test_assistant::test_streaming_*` |
 | F-11 | §29 | Access control on every API route | verified (single owner) | `core/security.py`, guard middleware | `test_foundation::test_token_mode_*`, `test_no_token_mode_*`, `test_unexpected_host_*` |
 | F-12 | §29 | User accounts, sessions, password hashing, CSRF | planned | — | — |
 | F-12b | §29 | General request rate limit per client address | verified | `core/security.py` (`RequestRateLimiter`) | `test_operations::test_rate_limiter_window_arithmetic`, `test_general_rate_limit_answers_429_with_retry_after` |
@@ -110,7 +110,7 @@ Test command: `.venv\Scripts\python -m pytest -q` — last result is in `SYSTEM_
 | K-05b | §7 | Parser memory cap, malware scanning | planned | — | — |
 | K-06 | §7 | URL ingestion with SSRF protection: scheme/port/credential rules, all-addresses-public check, connection pinned to the checked address, redirect re-validation, size/type limits, robots.txt, feature flag | verified with a simulated network (no real internet fetch has been tested) | `services/safe_fetch.py`, `POST /api/v1/ingestion-jobs/url` | `test_ingestion` (address, URL, redirect, rebinding, robots, end-to-end tests) |
 | K-06b | §7 | DOI/arXiv, RSS, YouTube/playlist ingestion | planned | — | — |
-| K-07 | §7 | OCR, audio, video, EPUB, PPTX, XLSX, archives | planned | — | — |
+| K-07 | §7 | OCR, audio, video, EPUB, PPTX, XLSX, archives | partial — EPUB, PPTX (slides in presentation order, speaker notes) and XLSX (sheets, saved formula results) read in the isolated parser; OCR and audio/video as in K-06b/media; archives (ZIP of documents) not read | `services/knowledge.py` | `test_office_formats`, EPUB tests |
 | K-08 | §8 | Coverage report; never report success with a broken index | verified | coverage JSON, index-count check | `test_upload_search_duplicate_delete` (FTS integrity check) |
 | K-09 | §8 | Job states, per-stage steps, bounded retry, cancel, restart recovery, idempotency keys, source versions with stale text excluded from search | verified | `services/ingestion.py`, `migrations/0002_ingestion_jobs.sql` | `test_ingestion` (jobs and versions tests) |
 | K-09b | §7 | Raw object kept only with a stated right, deleted with its source | verified | `objects` table, `ingestion._put_object/_drop_object` | `test_original_is_kept_only_with_a_rights_note_and_deleted_with_the_source` |

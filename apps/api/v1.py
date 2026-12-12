@@ -1,11 +1,12 @@
 """Versioned HTTP API: /api/v1. Every route here does real work against the database."""
 from __future__ import annotations
 
+import json
 from datetime import date
 from typing import Callable, Literal
 
 from fastapi import APIRouter, File, Form, Header, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, StreamingResponse
 
 from fastapi import Response  # noqa: E402
 
@@ -213,7 +214,10 @@ def assistant_status(request: Request, lang: Literal["en", "hi", "hinglish"] = "
 
 
 @router.get("/assistant/chats")
-def assistant_chats(request: Request) -> list[dict]:
+def assistant_chats(request: Request, cursor: str | None = None, page_size: int | None = None):
+    """Most recently used first. With `page_size` or `cursor`: {"items", "next_cursor"}; without: up to 100."""
+    if cursor or page_size is not None:
+        return tx(request, lambda c, o: assistant.page_chats(c, o, 50 if page_size is None else page_size, cursor))
     return tx(request, assistant.list_chats)
 
 
@@ -237,6 +241,34 @@ def assistant_message(cid: str, body: S.AssistantMessageIn, request: Request) ->
     """One message through the assistant: the model chooses tools, the app runs them, the model answers."""
     return tx(request, lambda c, o: assistant.send(c, o, cid, body.text, request.app.state.settings,
                                                    getattr(request.app.state, "assistant_client", None)))
+
+
+@router.post("/assistant/chats/{cid}/messages/stream")
+def assistant_message_stream(cid: str, body: S.AssistantMessageIn, request: Request) -> StreamingResponse:
+    """Same as the message route, sent as server-sent events: `text` (the answer as it is written), `tool`
+    (each calculation as it runs) and `done` (the stored chat, which replaces the streamed preview)."""
+    tx(request, lambda c, o: assistant.check_message(c, o, cid, body.text))   # 404/422 before the stream starts
+    settings = request.app.state.settings
+    client = getattr(request.app.state, "assistant_client", None)
+
+    def events():
+        conn = db.connect(settings.db_path)
+        try:
+            for ev in assistant.send_events(conn, db.local_owner_id(conn), cid, body.text, settings, client,
+                                            stream=True):
+                yield f"event: {ev['event']}\ndata: {json.dumps(ev, ensure_ascii=False, default=str)}\n\n"
+            conn.commit()
+        except ApiError as exc:
+            conn.rollback()
+            yield f"event: error\ndata: {json.dumps({'code': exc.code, 'message': exc.message})}\n\n"
+        except Exception as exc:          # never leak internals into the stream
+            conn.rollback()
+            yield f"event: error\ndata: {json.dumps({'code': 'internal', 'message': type(exc).__name__})}\n\n"
+        finally:
+            conn.close()
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @router.post("/assistant/proposals/{aid}/confirm")
@@ -1002,7 +1034,10 @@ def upload_source_version(sid: str, request: Request, file: UploadFile = File(..
 
 
 @router.get("/sources")
-def list_sources(request: Request) -> list[dict]:
+def list_sources(request: Request, cursor: str | None = None, page_size: int | None = None):
+    """Newest first. With `page_size` or `cursor`: {"items", "next_cursor"} (keyset paging); without: a plain list."""
+    if cursor or page_size is not None:
+        return tx(request, lambda c, o: knowledge.page_sources(c, o, 50 if page_size is None else page_size, cursor))
     return tx(request, knowledge.list_sources)
 
 
@@ -1052,7 +1087,10 @@ def queue_url(body: S.UrlJobIn, request: Request,
 
 
 @router.get("/ingestion-jobs")
-def list_jobs(request: Request, limit: int = 50) -> list[dict]:
+def list_jobs(request: Request, limit: int = 50, cursor: str | None = None, page_size: int | None = None):
+    """Newest first. With `page_size` or `cursor`: {"items", "next_cursor"} (keyset paging); without: a plain list."""
+    if cursor or page_size is not None:
+        return tx(request, lambda c, o: ingestion.page_jobs(c, o, 50 if page_size is None else page_size, cursor))
     return tx(request, lambda c, o: ingestion.list_jobs(c, o, limit))
 
 

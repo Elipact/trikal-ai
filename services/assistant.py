@@ -536,6 +536,12 @@ def list_chats(conn: sqlite3.Connection, owner_id: str) -> list[dict]:
                          "WHERE owner_id=? ORDER BY updated_at DESC LIMIT 100", (owner_id,))
 
 
+def page_chats(conn: sqlite3.Connection, owner_id: str, page_size: int, cursor: str | None) -> dict:
+    from core import paging
+    return paging.page(conn, "SELECT id, title, persona_id, language, created_at, updated_at FROM assistant_chats "
+                             "WHERE owner_id=?", (owner_id,), "updated_at", "id", page_size, cursor)
+
+
 def get_chat(conn: sqlite3.Connection, owner_id: str, chat_id: str) -> dict:
     c = _chat(conn, owner_id, chat_id)
     msgs = db.rows(conn, "SELECT id, seq, role, display_text, tool_log, cost, created_at FROM assistant_messages "
@@ -588,15 +594,35 @@ def _context_note(conn, chat: dict) -> str:
 
 
 def send(conn: sqlite3.Connection, owner_id: str, chat_id: str, text: str, settings=None, client=None) -> dict:
-    """Run one owner message through the model and the tools. Commits after each model call so spending is
-    recorded even if a later step fails."""
-    chat = _chat(conn, owner_id, chat_id)
+    """Run one owner message through the model and the tools and return the updated chat."""
+    out = None
+    for ev in send_events(conn, owner_id, chat_id, text, settings, client, stream=False):
+        if ev["event"] == "done":
+            out = ev["chat"]
+    return out
+
+
+def check_message(conn: sqlite3.Connection, owner_id: str, chat_id: str, text: str) -> str:
+    """Validate before anything is sent, so a streaming request can still fail with a normal HTTP error."""
+    _chat(conn, owner_id, chat_id)
     text = (text or "").strip()
     if not 1 <= len(text) <= MAX_TEXT:
         raise invalid(f"The message must be 1 to {MAX_TEXT} characters", "text")
+    return text
+
+
+def send_events(conn: sqlite3.Connection, owner_id: str, chat_id: str, text: str, settings=None, client=None,
+                stream: bool = False):
+    """Generator behind `send` and the streaming route. Yields {"event": "text", "delta"} while the model writes
+    (stream=True only), {"event": "tool", ...} as each calculation runs, and finally {"event": "done", "chat"}.
+    Commits after each model call so spending is recorded even if a later step fails. Streamed text is a preview:
+    the stored chat in the final event is what counts (a refused or cut-off answer is replaced there)."""
+    text = check_message(conn, owner_id, chat_id, text)
+    chat = _chat(conn, owner_id, chat_id)
     st = status(conn, owner_id)
     if not st["ready"]:
-        return _simple(conn, owner_id, chat, text, settings)
+        yield {"event": "done", "chat": _simple(conn, owner_id, chat, text, settings)}
+        return
     policy = ai_gateway._policy_row(conn, owner_id)
     provider = ai_gateway._configured(conn, owner_id, PROVIDER)
     api = client or provider._get_client()
@@ -620,11 +646,17 @@ def send(conn: sqlite3.Connection, owner_id: str, chat_id: str, text: str, setti
             note = (f"Monthly AI budget reached: spent {spent:.4f} of {policy['monthly_budget']:g} "
                     f"{policy['currency']}. Raise it in Setup to continue.")
             break
+        kw = dict(model=model, max_tokens=MAX_TOKENS, system=SYSTEM, tools=TOOLS, messages=messages,
+                  output_config={"effort": "medium"}, cache_control={"type": "ephemeral"},
+                  betas=["server-side-fallback-2026-07-01"], fallbacks="default")
         try:
-            resp = api.beta.messages.create(
-                model=model, max_tokens=MAX_TOKENS, system=SYSTEM, tools=TOOLS, messages=messages,
-                output_config={"effort": "medium"}, cache_control={"type": "ephemeral"},
-                betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+            if stream:
+                with api.beta.messages.stream(**kw) as s:
+                    for delta in s.text_stream:
+                        yield {"event": "text", "delta": delta}
+                    resp = s.get_final_message()
+            else:
+                resp = api.beta.messages.create(**kw)
         except Exception as exc:          # network, auth, rate limit: reported, never shown as an answer
             note = f"The AI service could not be reached ({type(exc).__name__}). Nothing was changed."
             break
@@ -657,6 +689,7 @@ def send(conn: sqlite3.Connection, owner_id: str, chat_id: str, text: str, setti
                 results.append({"type": "tool_result", "tool_use_id": u.id, "is_error": True,
                                 "content": f"{exc.code}: {exc.message}"})
                 tool_log.append({"tool": u.name, "label": exc.message[:120], "ok": False})
+            yield {"event": "tool", **tool_log[-1]}
         messages.append({"role": "user", "content": results})
         _store(conn, chat_id, "user", results)
         conn.commit()
@@ -670,7 +703,7 @@ def send(conn: sqlite3.Connection, owner_id: str, chat_id: str, text: str, setti
                                                                               "tools": len(tool_log)})
     out = get_chat(conn, owner_id, chat_id)
     out["cost_of_this_message"] = round(total, 6)
-    return out
+    yield {"event": "done", "chat": out}
 
 
 
