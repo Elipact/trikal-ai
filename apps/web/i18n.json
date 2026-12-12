@@ -504,9 +504,9 @@ null,
 null,
 "लोड हो रहा है…"
 ],
-"Local research foundation v0.37 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
-"Local research foundation v0.37 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
-"Local research foundation v0.37 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
+"Local research foundation v0.38 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein": [
+"Local research foundation v0.38 · calculation and record-keeping only, no AI prediction · data stays in a local file on this computer and is sent nowhere · use only fictional or authorized data",
+"Local research foundation v0.38 · सिर्फ़ गणित और रिकॉर्ड-कीपिंग, कोई AI भविष्यवाणी नहीं · डेटा सिर्फ़ इसी कंप्यूटर की स्थानीय फ़ाइल में रहता है, कहीं भेजा नहीं जाता · सिर्फ़ काल्पनिक या अधिकृत डेटा उपयोग करें"
 ],
 "Longitude (E +)": [
 null,
@@ -6959,6 +6959,330 @@ null,
 "Hisse": [
 "Parts",
 "हिस्से"
+],
+" (adjusted ": [
+" (adjusted ",
+" (समायोजित "
+],
+" (ghar ": [
+" (house ",
+" (घर "
+],
+" samay-khand. Hare din par saare niyam poore hain.": [
+" time windows. Green days meet every rule.",
+" समय-खंड। हरे दिन पर सारे नियम पूरे हैं।"
+],
+" · samay: ": [
+" · period: ",
+" · समय: "
+],
+"14 din": [
+"14 days",
+"14 दिन"
+],
+"30 din": [
+"30 days",
+"30 दिन"
+],
+"7 din": [
+"7 days",
+"7 दिन"
+],
+"Aapki ghatnayein jo fit hui": [
+"Your events that fit",
+"आपकी घटनाएँ जो फ़िट हुईं"
+],
+"Agle dinon mein parampara ke hisaab se achha samay. Upar \"Aaj ka din\" mein shehar chuniye; apna janm nakshatra aur rashi dein to Tarabala aur Chandrabala bhi jaanche jaayenge.": [
+"Good times in the coming days by the tradition. Choose your city in \"Today\" above; give your birth star and Moon sign to also check Tarabala and Chandrabala.",
+"आने वाले दिनों में परंपरा के हिसाब से अच्छा समय। ऊपर \"आज का दिन\" में शहर चुनिए; अपना जन्म नक्षत्र और राशि दें तो ताराबल और चंद्रबल भी जाँचे जाएँगे।"
+],
+"Apni beeti khaas ghatnayein taareekh ke saath jodiye. App dekhega ki parampara ka niyam (us ghar se jude graha ki dasha) aapki zindagi mein sanyog se zyada sahi baitha ya nahi. Kam se kam 5 ghatnayein ek prakaar ki ho, tabhi nateeja kuch kehta hai. Kuch save nahi hota.": [
+"Add your important past events with dates. The app checks whether the tradition's rule (the dasha of a graha linked to that house) fitted your life more often than chance. At least 5 events of one kind are needed before the result means anything. Nothing is saved.",
+"अपनी बीती ख़ास घटनाएँ तारीख़ के साथ जोड़िए। ऐप देखेगा कि परंपरा का नियम (उस घर से जुड़े ग्रह की दशा) आपकी ज़िंदगी में संयोग से ज़्यादा सही बैठा या नहीं। कम से कम 5 घटनाएँ एक प्रकार की हों, तभी नतीजा कुछ कहता है। कुछ सेव नहीं होता।"
+],
+"Chandra rashi (vaikalpik)": [
+"Moon sign (optional)",
+"चंद्र राशि (वैकल्पिक)"
+],
+"Chandrabala": [
+"Chandrabala",
+"चंद्रबल"
+],
+"Dhoondh rahe hain…": [
+"Searching…",
+"ढूँढ रहे हैं…"
+],
+"Fit?": [
+"Fit?",
+"फ़िट?"
+],
+"Ghar ginti: ": [
+"Houses counted from: ",
+"घर गिनती: "
+],
+"Har ghatna": [
+"Each event",
+"हर घटना"
+],
+"Is din koi achha samay-khand nahi bacha": [
+"No good time window is left on this day",
+"इस दिन कोई अच्छा समय-खंड नहीं बचा"
+],
+"Janm nakshatra (vaikalpik)": [
+"Birth star (optional)",
+"जन्म नक्षत्र (वैकल्पिक)"
+],
+"Jude graha: ": [
+"Linked grahas: ",
+"जुड़े ग्रह: "
+],
+"Kaunse niyam jaanche gaye": [
+"Which rules were checked",
+"कौन-से नियम जाँचे गए"
+],
+"Kitne din": [
+"How many days",
+"कितने दिन"
+],
+"Kya hua (vaikalpik)": [
+"What happened (optional)",
+"क्या हुआ (वैकल्पिक)"
+],
+"Mahadasha / Antardasha": [
+"Mahadasha / Antardasha",
+"महादशा / अंतर्दशा"
+],
+"Niyam aur tareeka": [
+"Rule and method",
+"नियम और तरीक़ा"
+],
+"Pehle upar 'Aaj ka din' mein apna shehar chuniye": [
+"First choose your city in 'Today' above",
+"पहले ऊपर 'आज का दिन' में अपना शहर चुनिए"
+],
+"Saare niyam poore: ": [
+"All rules met: ",
+"सारे नियम पूरे: "
+],
+"Sanyog se ummeed": [
+"Expected by chance",
+"संयोग से उम्मीद"
+],
+"Taareekh": [
+"Date",
+"तारीख़"
+],
+"Tarabala": [
+"Tarabala",
+"ताराबल"
+],
+"—": [
+"—",
+"—"
+],
+"⚠️ Haani / rukawat": [
+"⚠️ Loss / setback",
+"⚠️ हानि / रुकावट"
+],
+"✈️ Yatra / videsh": [
+"✈️ Travel / abroad",
+"✈️ यात्रा / विदेश"
+],
+"➕ Ghatna jodein": [
+"➕ Add event",
+"➕ घटना जोड़ें"
+],
+"🎓 Shiksha": [
+"🎓 Education",
+"🎓 शिक्षा"
+],
+"🏠 Ghar / sampatti": [
+"🏠 Home / property",
+"🏠 घर / संपत्ति"
+],
+"👪 Mata-pita": [
+"👪 Parents",
+"👪 माता-पिता"
+],
+"👫 Bhai-behan": [
+"👫 Siblings",
+"👫 भाई-बहन"
+],
+"👶 Santaan": [
+"👶 Children",
+"👶 संतान"
+],
+"💍 Vivaah": [
+"💍 Marriage",
+"💍 विवाह"
+],
+"💰 Dhan": [
+"💰 Money",
+"💰 धन"
+],
+"💼 Naukri / kaam": [
+"💼 Job / work",
+"💼 नौकरी / काम"
+],
+"🔍 Shubh samay dikhao": [
+"🔍 Show good times",
+"🔍 शुभ समय दिखाओ"
+],
+"🔬 Apni Kundali ko apni zindagi par parkhein": [
+"🔬 Test your chart against your own life",
+"🔬 अपनी कुंडली को अपनी ज़िंदगी पर परखें"
+],
+"🔬 Parkhein": [
+"🔬 Test",
+"🔬 परखें"
+],
+"🗓️ Shubh samay dhoondho": [
+"🗓️ Find a good time",
+"🗓️ शुभ समय ढूँढो"
+],
+"🩺 Sehat": [
+"🩺 Health",
+"🩺 सेहत"
+],
+"Anuradha": [
+"Anuradha",
+"अनुराधा"
+],
+"Ardra": [
+"Ardra",
+"आर्द्रा"
+],
+"Ashlesha": [
+"Ashlesha",
+"आश्लेषा"
+],
+"Ashwini": [
+"Ashwini",
+"अश्विनी"
+],
+"Bharani": [
+"Bharani",
+"भरणी"
+],
+"Chitra": [
+"Chitra",
+"चित्रा"
+],
+"Dhanishta": [
+"Dhanishta",
+"धनिष्ठा"
+],
+"Hasta": [
+"Hasta",
+"हस्त"
+],
+"Jyeshtha": [
+"Jyeshtha",
+"ज्येष्ठा"
+],
+"Karka": [
+"Karka",
+"कर्क"
+],
+"Krittika": [
+"Krittika",
+"कृत्तिका"
+],
+"Kumbha": [
+"Kumbha",
+"कुंभ"
+],
+"Magha": [
+"Magha",
+"मघा"
+],
+"Makara": [
+"Makara",
+"मकर"
+],
+"Meena": [
+"Meena",
+"मीन"
+],
+"Mesha": [
+"Mesha",
+"मेष"
+],
+"Mithuna": [
+"Mithuna",
+"मिथुन"
+],
+"Mrigashira": [
+"Mrigashira",
+"मृगशिरा"
+],
+"Mula": [
+"Mula",
+"मूल"
+],
+"Punarvasu": [
+"Punarvasu",
+"पुनर्वसु"
+],
+"Purva Ashadha": [
+"Purva Ashadha",
+"पूर्वाषाढ़ा"
+],
+"Purva Bhadrapada": [
+"Purva Bhadrapada",
+"पूर्व भाद्रपद"
+],
+"Purva Phalguni": [
+"Purva Phalguni",
+"पूर्व फाल्गुनी"
+],
+"Pushya": [
+"Pushya",
+"पुष्य"
+],
+"Revati": [
+"Revati",
+"रेवती"
+],
+"Rohini": [
+"Rohini",
+"रोहिणी"
+],
+"Shatabhisha": [
+"Shatabhisha",
+"शतभिषा"
+],
+"Shravana": [
+"Shravana",
+"श्रवण"
+],
+"Swati": [
+"Swati",
+"स्वाति"
+],
+"Uttara Ashadha": [
+"Uttara Ashadha",
+"उत्तराषाढ़ा"
+],
+"Uttara Bhadrapada": [
+"Uttara Bhadrapada",
+"उत्तर भाद्रपद"
+],
+"Uttara Phalguni": [
+"Uttara Phalguni",
+"उत्तर फाल्गुनी"
+],
+"Vishakha": [
+"Vishakha",
+"विशाखा"
+],
+"Vrishabha": [
+"Vrishabha",
+"वृषभ"
+],
+"Vrishchika": [
+"Vrishchika",
+"वृश्चिक"
 ]
 }
 }

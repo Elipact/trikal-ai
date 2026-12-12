@@ -164,7 +164,7 @@
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
-  <div class="sub">Local research foundation v0.37 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
+  <div class="sub">Local research foundation v0.38 · sirf ganit aur record-keeping, koi AI bhavishyavani nahi · data sirf isi computer ki local file mein rehta hai, kahin bheja nahi jata · sirf kalpanik (fictional) ya authorized data use karein</div>
   <div class="sub" style="margin-top:4px"><a href="https://github.com/Elipact/trikal-ai" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a> · <span data-no-i18n>Place data: GeoNames (CC BY 4.0)</span></div></details>
 </header>
 <nav role="tablist" aria-label="Modules" id="tabs">
@@ -197,6 +197,12 @@
     <div class="place"><label for="todayPlace">Aapka shehar ya gaon (naam likhna shuru karein)</label>
       <input id="todayPlace" autocomplete="off" maxlength="80" placeholder="Jaise: Patna, Delhi, Darbhanga…"><ul id="todayPlaceList"></ul></div>
     <div id="todayOut" class="sub" style="margin-top:8px" role="status" aria-live="polite">Shehar chunte hi aaj ka Panchang yahan dikhega.</div></div>
+  <div class="card today" id="mfCard"><h2>🗓️ Shubh samay dhoondho</h2>
+    <div class="sub">Agle dinon mein parampara ke hisaab se achha samay. Upar "Aaj ka din" mein shehar chuniye; apna janm nakshatra aur rashi dein to Tarabala aur Chandrabala bhi jaanche jaayenge.</div>
+    <div class="row"><div><label for="mfDays">Kitne din</label><select id="mfDays"><option value="7">7 din</option><option value="14">14 din</option><option value="30">30 din</option></select></div>
+      <div><label for="mfNak">Janm nakshatra (vaikalpik)</label><select id="mfNak"><option value="">—</option></select></div>
+      <div><label for="mfRashi">Chandra rashi (vaikalpik)</label><select id="mfRashi"><option value="">—</option></select></div></div>
+    <button type="button" id="mfGo" style="max-width:260px">🔍 Shubh samay dikhao</button><div id="mfErr" class="err" role="alert"></div><div id="mfOut"></div></div>
   <div class="tiles"><button type="button" class="tile" data-go="report" style="border:2px solid var(--accent)"><span class="ico" aria-hidden="true">⭐</span><span class="t">Meri Report</span><span class="d">Sab kuch ek jagah, jitna chahein utna bharein</span></button><button type="button" class="tile" data-go="kundali"><span class="ico" aria-hidden="true">🪐</span><span class="t">Kundali</span><span class="d">Janm ki tithi, samay aur jagah se</span></button><button type="button" class="tile" data-go="milan"><span class="ico" aria-hidden="true">💞</span><span class="t">Milan</span><span class="d">Do logon ka Guna Milan</span></button><button type="button" class="tile" data-go="panchang"><span class="ico" aria-hidden="true">📅</span><span class="t">Aaj ka Panchang</span><span class="d">Tithi, Rahu Kalam, Choghadiya</span></button><button type="button" class="tile" data-go="numero"><span class="ico" aria-hidden="true">🔢</span><span class="t">Ank Jyotish</span><span class="d">Naam aur janm tithi ke ank</span></button><button type="button" class="tile" data-go="vastu"><span class="ico" aria-hidden="true">🏡</span><span class="t">Vastu</span><span class="d">Ghar ya dukaan ki disha</span></button><button type="button" class="tile" data-go="lalkitab"><span class="ico" aria-hidden="true">📕</span><span class="t">Lal Kitab</span><span class="d">Lal Kitab ka chart</span></button><button type="button" class="tile" data-go="samudrika"><span class="ico" aria-hidden="true">✋</span><span class="t">Hast & Mukh</span><span class="d">Hatheli aur chehre ke hisse</span></button><button type="button" class="tile" data-go="mann"><span class="ico" aria-hidden="true">🧠</span><span class="t">Mann & Aadat</span><span class="d">Swabhav aur achhi aadatein</span></button><button type="button" class="tile" data-go="ratna"><span class="ico" aria-hidden="true">💎</span><span class="t">Ratna</span><span class="d">Ratna aur muft upay</span></button><button type="button" class="tile" data-go="knowledge"><span class="ico" aria-hidden="true">📚</span><span class="t">Kitaabein</span><span class="d">Apni kitaabon se poochhein</span></button></div>
 </section>
 <section class="tab" id="tab-report" role="tabpanel" aria-labelledby="tabbtn-report" tabindex="0"><div class="grid2">
@@ -1086,6 +1092,68 @@ function northChart(houses, title) {
   card.redraw = draw; card.classList.add("chartcard"); draw();
   return card;
 }
+// ---- Find a good time (muhurta) and the personal backtest
+const NAKS = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"];
+const RASIS = ["Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrishchika", "Dhanu", "Makara", "Kumbha", "Meena"];
+for (const n of NAKS) $("mfNak").append(el("option", {value:n, "data-no-i18n":"", textContent:n}));
+for (const r of RASIS) $("mfRashi").append(el("option", {value:r, "data-no-i18n":"", textContent:r}));
+const MF_RULE = {tithi:"Tithi", karana:"Karana", yoga:"Yoga", tarabala:"Tarabala", chandrabala:"Chandrabala"};
+$("mfGo").addEventListener("click", async () => {
+  $("mfErr").textContent = "";
+  let pl = null; try { pl = JSON.parse(localStorage.getItem("trikalPlace") || "null"); } catch (_) {}
+  if (!pl) { $("mfErr").textContent = "Pehle upar 'Aaj ka din' mein apna shehar chuniye"; return; }
+  const nowLocal = new Date().toLocaleString("sv-SE", {timeZone:pl.timezone}), today = nowLocal.slice(0, 10);
+  const body = {start:today, days:Number($("mfDays").value), timezone:pl.timezone, latitude:pl.latitude, longitude:pl.longitude, from_time:nowLocal.slice(11, 16) + ":00"};
+  if ($("mfNak").value) body.birth_nakshatra = $("mfNak").value;
+  if ($("mfRashi").value) body.birth_rashi = $("mfRashi").value;
+  $("mfOut").replaceChildren(el("div", {class:"sub", textContent:"Dhoondh rahe hain…"}));
+  try {
+    const r = await api("/api/v1/muhurta/find", post(body));
+    const rows = r.days.map(d => {
+      const w = d.best || d.windows[0];
+      const ok = !!d.best;
+      return el("div", {class:"rd", style:"border-left:5px solid " + (ok ? "var(--good)" : "var(--line)")}, [
+        el("div", {class:"e", "aria-hidden":"true", textContent:ok ? "🟢" : "⚪"}),
+        el("div", {}, [el("b", {"data-no-i18n":"", textContent:d.date + " · " + d.vara}),
+          w ? el("span", {"data-no-i18n":"", textContent:w.window + " " + w.start.slice(11) + "–" + w.end + " · " + w.nakshatra + " · " + w.checks.map(c => (c.ok ? "✓ " : "✗ ") + MF_RULE[c.rule]).join("  ")})
+            : el("span", {textContent:"Is din koi achha samay-khand nahi bacha"})])]);
+    });
+    $("mfOut").replaceChildren(el("div", {class:"sub", style:"margin:8px 0", textContent:"Saare niyam poore: " + r.all_rules_met + " samay-khand. Hare din par saare niyam poore hain."}), ...rows,
+      el("details", {}, [el("summary", {class:"sub", textContent:"Kaunse niyam jaanche gaye"}), el("div", {class:"sub", "data-no-i18n":"", style:"white-space:pre-line", textContent:r.rules}), el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary})]));
+  } catch (ex) { $("mfOut").replaceChildren(); $("mfErr").textContent = ex.message; }
+});
+
+const BT_DOMAINS = [["career", "💼 Naukri / kaam"], ["marriage", "💍 Vivaah"], ["children", "👶 Santaan"], ["education", "🎓 Shiksha"], ["money", "💰 Dhan"],
+  ["property", "🏠 Ghar / sampatti"], ["health", "🩺 Sehat"], ["travel", "✈️ Yatra / videsh"], ["loss", "⚠️ Haani / rukawat"], ["siblings", "👫 Bhai-behan"], ["parents", "👪 Mata-pita"]];
+function backtestCard(birth) {
+  const b = {...birth}; delete b.save; delete b.persona_id;
+  const evs = [], list = el("div", {class:"sub"});
+  const date = el("input", {type:"date", id:"btDate"}), dom = el("select", {id:"btDom"}, BT_DOMAINS.map(([v, t]) => el("option", {value:v, textContent:t}))), txt = el("input", {id:"btText", maxlength:"120"});
+  const show = () => list.replaceChildren(...evs.map((e, i) => el("div", {}, [el("span", {"data-no-i18n":"", textContent:e.on + " · " + BT_DOMAINS.find(x => x[0] === e.domain)[1] + (e.text ? " · " + e.text : "") + " "}), btn("×", "danger", () => { evs.splice(i, 1); show(); })])));
+  const out = el("div");
+  const add = btn("➕ Ghatna jodein", "ghost", () => { if (!date.value) return; evs.push({on:date.value, domain:dom.value, text:txt.value.trim()}); txt.value = ""; show(); });
+  const go = btn("🔬 Parkhein", "", async () => {
+    if (!evs.length) return;
+    out.replaceChildren(el("div", {class:"sub", textContent:"Ganit ho raha hai…"}));
+    try {
+      const r = await api("/api/v1/backtest", post({birth:b, events:evs, language:I18N.lang}));
+      out.replaceChildren(el("div", {class:"sub", "data-no-i18n":"", textContent:"Ghar ginti: " + r.houses_counted_from + " · samay: " + r.window.from + " se " + r.window.to}),
+        ...r.results.map(x => el("div", {class:"card", style:"margin-top:8px"}, [el("h2", {"data-no-i18n":"", textContent:x.name}),
+          el("div", {class:"ig-row"}, [IG.bars([{label:"Aapki ghatnayein jo fit hui", value:x.fits, max:Math.max(x.events_counted, 1), text:x.fits + " / " + x.events_counted},
+            {label:"Sanyog se ummeed", value:x.expected_by_chance, max:Math.max(x.events_counted, 1), text:String(x.expected_by_chance), colour:"var(--muted)"}])]),
+          el("div", {style:"font-weight:700;margin:6px 0", "data-no-i18n":"", textContent:x.verdict + (x.p_value !== null ? " · p = " + x.p_value + " (adjusted " + x.p_value_adjusted + ")" : "")}),
+          el("details", {}, [el("summary", {class:"sub", textContent:"Har ghatna"}), table(["Taareekh", "Ghatna", "Mahadasha / Antardasha", "Fit?"], x.rows.map(e => [e.on, e.text || "—", (e.mahadasha || "?") + " / " + (e.antardasha || "?"), e.fits ? "✓" : "✗"])),
+            el("div", {class:"sub", "data-no-i18n":"", textContent:"Jude graha: " + x.linked_grahas.join(", ") + " (ghar " + x.houses.join(", ") + ")"})])])),
+        el("details", {}, [el("summary", {class:"sub", textContent:"Niyam aur tareeka"}), el("div", {class:"sub", "data-no-i18n":"", textContent:r.rule + " " + r.method})]),
+        el("div", {class:"warn", "data-no-i18n":"", textContent:r.boundary}));
+    } catch (ex) { out.replaceChildren(el("div", {class:"err", textContent:ex.message})); }
+  });
+  return el("div", {class:"card"}, [el("h2", {textContent:"🔬 Apni Kundali ko apni zindagi par parkhein"}),
+    el("div", {class:"sub", textContent:"Apni beeti khaas ghatnayein taareekh ke saath jodiye. App dekhega ki parampara ka niyam (us ghar se jude graha ki dasha) aapki zindagi mein sanyog se zyada sahi baitha ya nahi. Kam se kam 5 ghatnayein ek prakaar ki ho, tabhi nateeja kuch kehta hai. Kuch save nahi hota."}),
+    el("div", {class:"row"}, [el("div", {}, [el("label", {for:"btDate", textContent:"Kab"}), date]), el("div", {}, [el("label", {for:"btDom", textContent:"Kis baare mein"}), dom])]),
+    el("label", {for:"btText", textContent:"Kya hua (vaikalpik)"}), txt, el("div", {style:"display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"}, [add, go]), list, out]);
+}
+
 // ---- Read aloud and bigger text
 function speak(text) {
   if (!("speechSynthesis" in window)) { alert("Is browser mein bolkar sunane ki suvidha nahi hai."); return; }
@@ -3430,7 +3498,7 @@ $("form").addEventListener("submit", async e => {
     if (save) { body.save = true; if (save !== "-") body.persona_id = save; }
     $("out").replaceChildren(el("div", {class:"card sub", style:"text-align:center;padding:40px 18px", textContent:"Kundali ban rahi hai…"}));
     const k = await api("/api/v1/charts/calculate", post(body));
-    render(k); simpleSummary(k); $("out").append(deepCard(body));
+    render(k); simpleSummary(k); $("out").append(deepCard(body), backtestCard(body));
     if (!k.birth_time_confidence || k.birth_time_confidence.lagna === "reliable") {
       const b2 = {...body}; delete b2.save; delete b2.persona_id;
       api("/api/v1/charts/extras", post(b2)).then(x => { const box = $("savBox"); if (box) box.replaceChildren(IG.columns([..."123456789"].concat(["10", "11", "12"]), x.ashtakavarga.sarvashtakavarga.by_house, 28, "Ghar ki taakat (Ashtakavarga bindu)")); }).catch(() => {});

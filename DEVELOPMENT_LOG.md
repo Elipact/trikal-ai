@@ -2,6 +2,29 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-12 — Session 43: master-spec review, backtest, muhurta finder (v0.38.0)
+
+- MASTER_SPEC reviewed against the code; `REQUIREMENTS_MATRIX.md` brought up to date (10 rows changed, 6 added:
+  134 verified, 9 partial, 22 planned, 4 blocked). Notable remaining gaps: Shadbala, Bhava Bala, Vimshopaka,
+  Ashtottari and Chara dasha (need published worked examples), user accounts, encryption at rest, a PDF file,
+  neural multilingual retrieval, and every learning or empirical-model item that needs consented outcome data.
+- `services/backtest.py`, `POST /backtest`: a person's dated events against the dasha periods the tradition links
+  with them; the rule is fixed in advance; chance share from exact dasha dates; binomial p-value; Bonferroni.
+  A test runs 3000 random event sets and checks the false-alarm rate stays near 5%. (A first test with 200 sets
+  showed 9.5%; 5000 sets per seed gave 4.3-5.1% against the binomial 4.7%, so the method was right and the small
+  test was noisy.)
+- `services/muhurta_finder.py`, `POST /muhurta/find`: good Choghadiya and Abhijit windows minus Rahu Kalam,
+  Yamaganda and Gulika, checked for tithi, karana, yoga, Tarabala and Chandrabala; windows that have passed today
+  are dropped.
+- UI: "Shubh samay dhoondho" on Home; "Apni Kundali ko apni zindagi par parkhein" under the Kundali.
+- `docs/PREDICTION_ROADMAP.md`: what measured, automatic prediction requires (outcomes, pre-registration, baselines,
+  shuffled-birth controls, time-split testing, honest reporting) and suggested next features.
+- Library preparation (local only): 44 legally available books; files downloaded and checked; imported into the
+  local app. Not imported: White Yajurveda (image-only scan, OCR too slow) and Markandeya Purana (parsing over 600 s).
+
+### Verification
+`pytest -q` → 956 passed; walkthrough 62/62; checked in the browser on a separate test server.
+
 ## 2026-12-12 — Session 42: Matching, Vastu and Numerology results in Hindi and Hinglish (v0.37.0)
 
 - `services/i18n_tabs.py`: `language` on `POST /matching`, `/vastu/evaluate` and `/numerology` (default English, so

@@ -614,6 +614,19 @@ def reading_kundali(lagna: str | None = None, rashi: str | None = None, nakshatr
         raise invalid(str(exc)) from exc
 
 
+@router.post("/backtest")
+def personal_backtest(body: S.BacktestIn) -> dict:
+    """The person's own dated events against the dasha periods the tradition links with them. Nothing is stored."""
+    from services import backtest
+    return backtest.run(body.birth.model_dump(), [e.model_dump() for e in body.events], lang=body.language)
+
+
+@router.post("/muhurta/find")
+def muhurta_find(body: S.MuhurtaFindIn) -> dict:
+    from services import muhurta_finder
+    return muhurta_finder.find(body.start, body.days, body.timezone, body.latitude, body.longitude, body.birth_nakshatra, body.birth_rashi, body.from_time)
+
+
 @router.post("/kp")
 def kp_chart(req: S.KPRequest) -> dict:
     return advanced.kp_chart(req.birth.model_dump(), req.kp_ayanamsha)

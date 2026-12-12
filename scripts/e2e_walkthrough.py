@@ -192,6 +192,14 @@ def main(write: bool) -> int:
         ok(c.get("/api/v1/psychology/big-five/items", params={"form": "50", "lang": "hi"}))))
     step("Vastu", "Plot checks (shape, slope, cut corner, road)", lambda: (lambda v: f"{v['percent']}%: " + ", ".join(x["verdict"] for x in v["site"]))(
         ok(c.post("/api/v1/vastu/evaluate", json={"site": {"plot_shape": "rectangle", "lower_side": "NE", "cut_corner": "none", "road_side": "E"}}))))
+    # ---- backtest and muhurta (v0.38)
+    step("Backtest", "Ravi's own dated events against the dasha periods linked with them", lambda: (lambda r: "; ".join(
+        f"{x['domain']}: {x['fits']}/{x['events_counted']} fit, chance {x['expected_by_chance']}, {x['verdict_code']}" for x in r["results"]))(
+        ok(c.post("/api/v1/backtest", json={"birth": RAVI, "events": [{"on": d, "domain": "career"} for d in
+            ("2011-07-01", "2014-02-01", "2017-05-01", "2020-09-01", "2023-01-15")] + [{"on": "2019-02-14", "domain": "marriage"}]}))))
+    step("Muhurta", "Good time windows for the next 7 days in Patna, with Tarabala and Chandrabala", lambda: (lambda r: (
+        f"{r['all_rules_met']} windows meet every rule over 7 days"))(ok(c.post("/api/v1/muhurta/find", json={
+        "start": date.today().isoformat(), "days": 7, "latitude": 25.5941, "longitude": 85.1376, "birth_nakshatra": "Krittika", "birth_rashi": "Mesha"}))))
     # ---- look-and-pick readings (v0.34)
     step("Palmistry", "Answer all palm questions by looking at the hand; get the tradition's reading", lambda: (lambda r: (
         f"{r['answered']}/{r['total']} answered; first: {r['readings'][0]['reading'][:40]}…"))(ok(c.post("/api/v1/readings/palm", json={

@@ -10,7 +10,7 @@ def test_accuracy_check_all_pass():
 def test_every_feature_works_end_to_end():
     e2e_walkthrough.rows.clear()
     assert e2e_walkthrough.main(write=False) == 0, [r for r in e2e_walkthrough.rows if not r[2]]
-    assert len(e2e_walkthrough.rows) >= 60
+    assert len(e2e_walkthrough.rows) >= 62
 
 
 def test_page_policy_allows_the_local_photo_preview(client):

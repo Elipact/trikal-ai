@@ -44,6 +44,29 @@ class MindPlainIn(Strict):
     language: Literal["en", "hi", "hinglish"] = "hinglish"
 
 
+class BacktestEventIn(Strict):
+    on: date
+    domain: Literal["career", "marriage", "children", "education", "money", "property", "health", "travel", "loss", "siblings", "parents"]
+    text: str = Field(default="", max_length=120)
+
+
+class BacktestIn(Strict):
+    birth: BirthInput
+    events: list[BacktestEventIn] = Field(min_length=1, max_length=100)
+    language: Literal["en", "hi", "hinglish"] = "en"
+
+
+class MuhurtaFindIn(Strict):
+    start: date
+    days: int = Field(default=7, ge=1, le=31)
+    timezone: str = Field(default="Asia/Kolkata", min_length=1, max_length=64)
+    latitude: float = Field(ge=-66, le=66)
+    longitude: float = Field(ge=-180, le=180)
+    birth_nakshatra: str | None = Field(default=None, max_length=40)
+    birth_rashi: str | None = Field(default=None, max_length=20)
+    from_time: time | None = None
+
+
 class KPRequest(Strict):
     birth: BirthInput
     kp_ayanamsha: Literal["kp", "kp_new"] = "kp"
