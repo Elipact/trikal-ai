@@ -3442,15 +3442,16 @@ function cmdGo(r) {
   const b = $("tabbtn-" + r.tab); if (b) { selectTab(b, false); window.scrollTo({top:0, behavior:"smooth"}); }
 }
 async function cmdListLoad() {
-  const d = await api("/api/v1/commands"), box = $("cmdList");
+  const d = await api("/api/v1/commands?lang=" + $("uiLang").value), box = $("cmdList");
   box.replaceChildren(table(["Command", "Haal", "Kya karta hai"], d.commands.map(c => [c.command, CMD_STATE[c.state], c.what + (c.note ? " · " + c.note : "")])));
   for (const tr of box.querySelectorAll("tr")) for (const i of [0, 2]) if (tr.children[i] && tr.children[i].tagName === "TD") tr.children[i].setAttribute("data-no-i18n", "");
 }
 $("cmdForm").addEventListener("submit", async e => {
   e.preventDefault();
-  try { cmdGo(await api("/api/v1/commands/resolve?q=" + encodeURIComponent($("cmdText").value))); }
+  try { cmdGo(await api("/api/v1/commands/resolve?lang=" + $("uiLang").value + "&q=" + encodeURIComponent($("cmdText").value))); }
   catch (ex) { $("cmdOut").textContent = "Error: " + ex.message; }
 });
+$("uiLang").addEventListener("change", () => { if ($("cmdList").parentElement.open) cmdListLoad().catch(() => {}); $("cmdOut").replaceChildren(); });
 $("cmdList").parentElement.addEventListener("toggle", e => { if (e.target.open) cmdListLoad().catch(ex => { $("cmdList").textContent = "Error: " + ex.message; }); });
 async function todayPanchang(pl) {
   const box = $("todayOut"); box.textContent = "Aaj ka Panchang aa raha hai…";

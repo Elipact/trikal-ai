@@ -12,6 +12,7 @@ import sqlite3
 
 from core.config import Settings
 from services import runtime
+from services.commands_i18n import say
 
 A, P, U = "available", "partial", "unavailable"
 
@@ -98,25 +99,28 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", text.strip().lower())
 
 
-def _row(name: str, state: str | None = None, note: str | None = None) -> dict:
+LANGS = ("hinglish", "en", "hi")
+
+
+def _row(name: str, lang: str = "en", state: str | None = None, note: str | None = None) -> dict:
     tab, st, what, lim, aliases, destructive = COMMANDS[name]
-    return {"command": name, "tab": tab, "state": state or st, "what": what, "note": note if note is not None else lim,
-            "aliases": list(aliases), "destructive": destructive}
+    return {"command": name, "tab": tab, "state": state or st, "what": say(what, lang),
+            "note": say(note if note is not None else lim, lang), "aliases": list(aliases), "destructive": destructive}
 
 
-def _dynamic(conn: sqlite3.Connection, settings: Settings, owner_id: str, name: str) -> dict:
+def _dynamic(conn: sqlite3.Connection, settings: Settings, owner_id: str, name: str, lang: str = "en") -> dict:
     if name == "/analyze-url" and not runtime.effective(conn, settings, owner_id).enable_url_ingestion:
-        return _row(name, U, "Switched off. Turn on 'Add sources from web pages' in Setup.")
-    return _row(name)
+        return _row(name, lang, U, "Switched off. Turn on 'Add sources from web pages' in Setup.")
+    return _row(name, lang)
 
 
-def listing(conn: sqlite3.Connection, settings: Settings, owner_id: str) -> dict:
-    rows = [_dynamic(conn, settings, owner_id, n) for n in COMMANDS]
+def listing(conn: sqlite3.Connection, settings: Settings, owner_id: str, lang: str = "en") -> dict:
+    rows = [_dynamic(conn, settings, owner_id, n, lang) for n in COMMANDS]
     return {"commands": rows, "counts": {s: sum(r["state"] == s for r in rows) for s in (A, P, U)},
             "note": "A command opens the section that does the work. It never runs or deletes anything by itself."}
 
 
-def resolve(conn: sqlite3.Connection, settings: Settings, owner_id: str, text: str) -> dict:
+def resolve(conn: sqlite3.Connection, settings: Settings, owner_id: str, text: str, lang: str = "en") -> dict:
     """Exact command, then a command without its slash, then the longest alias found in the text."""
     t = _norm(text)
     if not t:
@@ -124,14 +128,14 @@ def resolve(conn: sqlite3.Connection, settings: Settings, owner_id: str, text: s
     first = t.split(" ")[0]
     for cand in (first, "/" + first.lstrip("/")):
         if cand in COMMANDS:
-            return {"found": True, "query": text, **_dynamic(conn, settings, owner_id, cand)}
+            return {"found": True, "query": text, **_dynamic(conn, settings, owner_id, cand, lang)}
     best, best_len = None, 0
     for name, (_, _, _, _, aliases, _) in COMMANDS.items():
         for a in aliases:
             if re.search(r"(^|\W)" + re.escape(a) + r"($|\W)", t) and len(a) > best_len:
                 best, best_len = name, len(a)
     if best:
-        return {"found": True, "query": text, **_dynamic(conn, settings, owner_id, best)}
+        return {"found": True, "query": text, **_dynamic(conn, settings, owner_id, best, lang)}
     words = set(re.findall(r"\w+", t))
     sugg = [n for n in COMMANDS if words & set(re.findall(r"\w+", n))][:5]
     return {"found": False, "query": text, "suggestions": sugg}

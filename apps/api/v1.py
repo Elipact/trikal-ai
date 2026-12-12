@@ -205,17 +205,21 @@ def panchang(req: S.PanchangRequest) -> dict:
 
 
 @router.get("/commands")
-def command_list(request: Request) -> dict:
+def command_list(request: Request, lang: str = "en") -> dict:
     """Spec §34 command routes with their honest state (available / partial / unavailable)."""
-    return tx(request, lambda c, o: commands.listing(c, request.app.state.settings, o))
+    if lang not in commands.LANGS:
+        raise invalid(f"lang must be one of {commands.LANGS}", "lang")
+    return tx(request, lambda c, o: commands.listing(c, request.app.state.settings, o, lang))
 
 
 @router.get("/commands/resolve")
-def command_resolve(request: Request, q: str = "") -> dict:
+def command_resolve(request: Request, q: str = "", lang: str = "en") -> dict:
     """A typed command or plain words (Hinglish, English) -> the section that does the work. Never runs anything."""
     if len(q) > 200:
         raise invalid("q is longer than 200 characters", "q")
-    return tx(request, lambda c, o: commands.resolve(c, request.app.state.settings, o, q))
+    if lang not in commands.LANGS:
+        raise invalid(f"lang must be one of {commands.LANGS}", "lang")
+    return tx(request, lambda c, o: commands.resolve(c, request.app.state.settings, o, q, lang))
 
 
 @router.get("/setup/status")

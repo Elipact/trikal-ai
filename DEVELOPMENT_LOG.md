@@ -10,7 +10,8 @@ Dated record of what was actually done. Newest first.
   words resolve too ("aaj ka din" → `/panchang`, "gun milan" → `/milan`). `/analyze-url` reports itself switched
   off until URL sources are enabled in Setup. A command only opens a section; it never runs or deletes anything.
 - Home: "⌨️ Seedha likhiye" box and an "All commands" table with each command's state.
-- Limit: the command descriptions are English in every display language.
+- Command descriptions and notes in Hinglish, English and Hindi (`services/commands_i18n.py`, `?lang=`); a test
+  requires both translations for every text (v0.42.1).
 - `tests/test_commands.py`: the spec's list is parsed from `MASTER_SPEC.md` and every entry must exist and point to
   a real tab; non-available commands must say what is missing; alias resolution and input limits.
 - Live server: after v0.41.0 was pushed the uploads resumed; see the session's report for counts.

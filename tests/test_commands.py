@@ -55,3 +55,23 @@ def test_unknown_text_and_limits(client):
     assert r["found"] is False and r["suggestions"] == []
     assert client.get("/api/v1/commands/resolve", params={"q": "a" * 201}).status_code == 422
     assert client.get("/api/v1/commands/resolve", params={"q": ""}).json()["found"] is False
+
+
+def test_every_description_and_note_has_hinglish_and_hindi():
+    from services.commands_i18n import TEXT
+    texts = {w for (_t, _s, w, _n, _a, _d) in commands.COMMANDS.values()}
+    texts |= {n for (_t, _s, _w, n, _a, _d) in commands.COMMANDS.values() if n}
+    texts.add("Switched off. Turn on 'Add sources from web pages' in Setup.")
+    missing = sorted(t for t in texts if t not in TEXT)
+    assert missing == []
+    assert not set(TEXT) - texts, "stale translations"
+    for hinglish, hindi in TEXT.values():
+        assert hinglish and re.search("[\u0900-\u097F]", hindi)
+
+
+def test_language_parameter(client):
+    hi = client.get("/api/v1/commands/resolve", params={"q": "/kundali", "lang": "hi"}).json()
+    assert hi["what"].startswith("जन्म कुंडली")
+    hg = client.get("/api/v1/commands", params={"lang": "hinglish"}).json()
+    assert next(c for c in hg["commands"] if c["command"] == "/kundali")["what"].startswith("Janm kundali")
+    assert client.get("/api/v1/commands", params={"lang": "fr"}).status_code == 422
