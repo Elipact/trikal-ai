@@ -1908,10 +1908,6 @@ null,
 "Changes within this range: ",
 "इस दायरे में बदल जाता है: "
 ],
-"Is server par API token laga hai. Token daalein:": [
-"This server requires an API token. Enter the token:",
-"इस सर्वर पर API token लगा है। Token डालें:"
-],
 "Is version par wapas jayein": [
 "Roll back to this version",
 "इस संस्करण पर वापस जाएँ"
@@ -7555,6 +7551,74 @@ null,
 "Jawab beech mein ruk gaya. Jo save hua, woh dekhne ke liye baat-cheet phir kholein.": [
 "The answer stopped part-way. Open the chat again to see what was saved.",
 "जवाब बीच में रुक गया। जो सेव हुआ, वह देखने के लिए बातचीत फिर खोलें।"
+],
+"API token se login": [
+"Sign in with the API token",
+"API टोकन से लॉगिन"
+],
+"Abhi ka (temporary) password": [
+"Current (temporary) password",
+"अभी का (अस्थायी) पासवर्ड"
+],
+"Apna e-mail aur password daalein.": [
+"Enter your e-mail and password.",
+"अपना ई-मेल और पासवर्ड डालें।"
+],
+"Dono naye password ek jaise nahi hain.": [
+"The two new passwords do not match.",
+"दोनों नए पासवर्ड एक जैसे नहीं हैं।"
+],
+"E-mail": [
+"E-mail",
+"ई-मेल"
+],
+"Is server ka API token daalein:": [
+"Enter this server's API token:",
+"इस सर्वर का API टोकन डालें:"
+],
+"Login karein": [
+"Sign in",
+"लॉगिन करें"
+],
+"Naya password (kam se kam 10 akshar)": [
+"New password (at least 10 characters)",
+"नया पासवर्ड (कम से कम 10 अक्षर)"
+],
+"Naya password dobara": [
+"New password again",
+"नया पासवर्ड दोबारा"
+],
+"Naya password save ho gaya. Agli baar isi se login karein.": [
+"Your new password is saved. Use it to sign in next time.",
+"नया पासवर्ड सेव हो गया। अगली बार इसी से लॉगिन करें।"
+],
+"Password": [
+"Password",
+"पासवर्ड"
+],
+"Password save karein": [
+"Save password",
+"पासवर्ड सेव करें"
+],
+"Pehli baar login ke baad temporary password badalna zaroori hai. Apna naya password chuniye.": [
+"After the first sign-in the temporary password must be changed. Choose your own new password.",
+"पहली बार लॉगिन के बाद अस्थायी पासवर्ड बदलना ज़रूरी है। अपना नया पासवर्ड चुनिए।"
+],
+"🔐 Login": [
+"🔐 Sign in",
+"🔐 लॉगिन"
+],
+"🔑 Apna password banayein": [
+"🔑 Set your own password",
+"🔑 अपना पासवर्ड बनाएँ"
+],
+"🔑 Password badlein": [
+"🔑 Change password",
+"🔑 पासवर्ड बदलें"
+],
+"🚪 Logout": [
+"🚪 Sign out",
+"🚪 लॉगआउट"
 ]
 }
 }

@@ -653,3 +653,13 @@ class AssistantChatIn(Strict):
 
 class AssistantMessageIn(Strict):
     text: str = Field(min_length=1, max_length=4000)
+
+
+class LoginIn(Strict):
+    email: str = Field(min_length=3, max_length=254)
+    password: str = Field(min_length=1, max_length=200)
+
+
+class ChangePasswordIn(Strict):
+    current_password: str = Field(min_length=1, max_length=200)
+    new_password: str = Field(min_length=1, max_length=200)

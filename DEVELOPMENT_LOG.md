@@ -2,6 +2,25 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-13 — Session 54: owner sign-in by e-mail and password (v0.47.0, schema 23)
+
+- Owner request: sign in on the live URL with an admin e-mail and a temporary password that is replaced by the
+  owner's own password at the first sign-in.
+- `services/accounts.py`, `migrations/0023_login_accounts.sql`: the admin account is created at start-up from
+  `TRIKAL_ADMIN_EMAIL` and `TRIKAL_ADMIN_TEMP_PASSWORD` only when that e-mail has no account, so the variables never
+  reset a changed password. Passwords are scrypt hashes; sessions are random tokens in an HttpOnly, SameSite=Strict
+  cookie (Secure in production) and only their SHA-256 is stored; 24-hour sessions. With the temporary password a
+  session may only read `/auth/me`, change the password or sign out. Every data-changing request with a session needs
+  its CSRF token. Five wrong passwords lock the account for 15 minutes; unknown e-mail and wrong password get the
+  same answer; the per-address limiter also applies. A password change signs out every other session.
+  The API token keeps working as before.
+- Page: a sign-in dialog replaces the token prompt (the token stays available as "Sign in with the API token");
+  after a temporary password the dialog asks only for the new password twice; the header shows the signed-in
+  e-mail with "Change password" and "Sign out". The page recovers the CSRF token by itself in a new tab.
+- Browser check on localhost with fictional test values: first sign-in, forced change, mismatch message, app opens,
+  create/delete a chat, CSRF recovery, sign out, old password refused, new password accepted.
+- `tests/test_accounts.py` (8). Tests: 1053 passed.
+
 ## 2026-12-13 — Session 53: ZIP archives and RSS/Atom feeds (v0.46.0)
 
 - Library: a `.zip` upload is read in the isolated parser. Each document inside goes through its own reader (text,

@@ -22,7 +22,7 @@ from services import media
 from services import ai_batches, keystore, library_qa, runtime, setup
 from services import book_list
 from services import commands
-from services import assistant
+from services import accounts, assistant
 from services import advanced, i18n_tabs, lal_kitab, places, psychology, ratna, readings, report, samudrika, vastu
 from astrology_engine import matching
 from services.book_hunter import catalogue as book_catalogue
@@ -204,6 +204,56 @@ def get_chart(run_id: str, request: Request) -> dict:
 @router.post("/panchang")
 def panchang(req: S.PanchangRequest) -> dict:
     return charts.panchang(req.model_dump())
+
+
+# ---- sign-in -----------------------------------------------------------------
+
+def _set_session_cookie(response: Response, request: Request, token: str) -> None:
+    response.set_cookie(accounts.COOKIE, token, max_age=accounts.SESSION_HOURS * 3600, httponly=True,
+                        samesite="strict", path="/", secure=request.app.state.settings.app_env == "production")
+
+
+@router.post("/auth/login")
+def auth_login(body: S.LoginIn, request: Request, response: Response) -> dict:
+    """E-mail and password sign-in. Sets an HttpOnly session cookie; returns the CSRF token the page must send on
+    every request that changes data, and whether the password must be changed first."""
+    limiter, host = request.app.state.auth_limiter, request.client.host if request.client else ""
+    if limiter.blocked(host):
+        raise ApiError(429, "too_many_attempts", "Too many wrong sign-ins from this address; wait a minute",
+                       retryable=True)
+    try:
+        out = tx(request, lambda c, o: accounts.login(c, body.email, body.password))
+    except ApiError as exc:
+        if exc.code == "wrong_login":
+            limiter.record_failure(host)
+        raise
+    _set_session_cookie(response, request, out["token"])
+    return {"csrf_token": out["csrf_token"]} | out["account"]
+
+
+@router.get("/auth/me")
+def auth_me(request: Request) -> dict:
+    row = getattr(request.state, "account", None)
+    if row:
+        return {"signed_in_with": "password"} | accounts.me(row)
+    return {"signed_in_with": "token" if request.app.state.settings.api_token else "local"}
+
+
+@router.post("/auth/change-password")
+def auth_change_password(body: S.ChangePasswordIn, request: Request, response: Response) -> dict:
+    row = getattr(request.state, "account", None)
+    if not row:
+        raise ApiError(400, "no_password_account", "Sign in with e-mail and password to change the password")
+    out = tx(request, lambda c, o: accounts.change_password(c, row, body.current_password, body.new_password))
+    _set_session_cookie(response, request, out["token"])
+    return {"csrf_token": out["csrf_token"]} | out["account"]
+
+
+@router.post("/auth/logout")
+def auth_logout(request: Request, response: Response) -> dict:
+    tx(request, lambda c, o: accounts.logout(c, request.cookies.get(accounts.COOKIE)))
+    response.delete_cookie(accounts.COOKIE, path="/")
+    return {"signed_out": True}
 
 
 # ---- chat assistant --------------------------------------------------------

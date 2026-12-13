@@ -9,6 +9,7 @@ and `/api/status` routes from prototype v0.1 are kept working unchanged.
 from __future__ import annotations
 
 import contextlib
+import hmac
 import logging
 import pathlib
 import threading
@@ -28,7 +29,7 @@ from core import db, security
 from core.config import Settings
 from core.errors import ApiError
 from services import graph, ingestion, retrieval
-from services import ai_batches, keystore
+from services import accounts, ai_batches, keystore
 from services import scheduler
 from services.book_hunter import jobs as book_jobs
 
@@ -37,8 +38,11 @@ from .schemas import BirthInput
 
 WEB_DIR = pathlib.Path(__file__).resolve().parents[1] / "web"
 ACCESS_LOG = logging.getLogger("trikal.access")
-OPEN_PATHS = ("/api/v1/health", "/api/v1/ready")
-VERSION = "0.46.0"
+OPEN_PATHS = ("/api/v1/health", "/api/v1/ready", "/api/v1/auth/login")
+# a session that still has its temporary password may only use these
+PASSWORD_CHANGE_PATHS = ("/api/v1/auth/me", "/api/v1/auth/change-password", "/api/v1/auth/logout")
+SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
+VERSION = "0.47.0"
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
 
@@ -69,6 +73,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     try:
         retrieval.ensure_index(conn)  # passages stored before vectors existed get theirs now
         graph.migrate_legacy_edges(conn)  # free-text edges from v0.2 become claims, once
+        accounts.bootstrap_admin(conn, settings.admin_email, settings.admin_temp_password)
         ai_batches.recover(conn)  # batches cut off by a restart wait to be resumed
         conn.commit()
     finally:
@@ -110,6 +115,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.auth_limiter = security.FailedAuthLimiter()
     app.state.rate_limiter = security.RequestRateLimiter(settings.rate_limit_per_minute)
 
+    def session_access(request: Request, cookie: str) -> ApiError | None:
+        """Sign-in by session cookie: valid and unexpired, password already changed (except on the few routes that
+        change it), and the CSRF token on every request that changes data."""
+        conn = db.connect(settings.db_path)
+        try:
+            row = accounts.session(conn, cookie)
+        finally:
+            conn.close()
+        if not row:
+            return ApiError(401, "session_expired", "Please sign in again")
+        if row["must_change_password"] and request.url.path not in PASSWORD_CHANGE_PATHS:
+            return ApiError(403, "password_change_required", "Set your own password first")
+        if request.method not in SAFE_METHODS and not hmac.compare_digest(
+                request.headers.get("x-csrf-token", "").encode(), row["csrf_token"].encode()):
+            return ApiError(403, "csrf_failed", "The page is out of date; reload it and try again")
+        request.state.account = row
+        return None
+
     @app.middleware("http")
     async def guard(request: Request, call_next):
         rid = uuid.uuid4().hex
@@ -121,7 +144,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ACCESS_LOG.info("%s %s %d %.0fms rid=%s", request.method, path, status,
                             (time.perf_counter() - started) * 1000, rid)
         if path.startswith("/api/") and path not in OPEN_PATHS:
-            denied = security.check_access(request, settings, app.state.auth_limiter)
+            cookie = request.cookies.get(accounts.COOKIE)
+            if cookie and not request.headers.get("authorization"):
+                denied = session_access(request, cookie)
+            else:
+                denied = security.check_access(request, settings, app.state.auth_limiter)
             if denied:
                 log(denied.status)
                 return JSONResponse(denied.body(rid), status_code=denied.status,

@@ -756,7 +756,7 @@ def test_migration_on_an_existing_v17_database(tmp_path, monkeypatch):
     conn.commit()
     conn.close()
     monkeypatch.setattr(db, "_available", real)
-    assert db.migrate(path) == 22
+    assert db.migrate(path) == 23
     assert (tmp_path / "old.sqlite3.bak-v17").exists()
     conn = db.connect(path)
     assert knowledge.search(conn, owner, "Shukra")[0]["title"] == "Old fictional book"

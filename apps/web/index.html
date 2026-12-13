@@ -159,6 +159,9 @@
   .faces input { width:16px; height:16px; }
   @media print { header, nav, .wiz, #rpGo, .noprint { display:none !important; } section.tab { display:none !important; } #tab-report { display:block !important; } .card { box-shadow:none; break-inside:avoid; } }
   @media (max-width: 560px) { .facts { grid-template-columns:repeat(2, 1fr); gap:8px; } .fact { padding:10px 6px; } .fact .v { font-size:1.05rem; } .tiles { grid-template-columns:repeat(2, 1fr); gap:10px; padding:12px 14px 24px; } .tile { min-height:128px; } .hero { padding:14px 14px 0; } .today { margin:12px 14px 0; } main, .grid2 { padding:12px 14px 32px; } header { padding:18px 16px 12px; } }
+  dialog#loginDlg { border:1px solid var(--line, #444); border-radius:14px; padding:22px; max-width:420px; width:92vw; background:var(--card, #1d1d27); color:inherit; }
+  dialog#loginDlg::backdrop { background:rgba(0,0,0,.65); }
+  dialog#loginDlg h2 { margin:0 0 6px; }
 </style>
 </head>
 <body>
@@ -169,6 +172,7 @@
   <div class="headrow">
     <span data-no-i18n><label for="uiLang" style="display:inline">Bhasha / Language / भाषा</label> <select id="uiLang" style="width:auto;display:inline-block;min-height:38px;padding:6px 10px"><option value="hinglish">Hinglish</option><option value="en">English</option><option value="hi">हिंदी</option></select></span>
     <button type="button" id="bigText" class="small ghost" style="width:auto;margin:0;min-height:38px" aria-pressed="false" title="Bade akshar">A+ Bade akshar</button>
+    <span id="acctBox" hidden><span id="acctEmail" class="sub" data-no-i18n></span> <button type="button" id="acctPw" class="small ghost" style="width:auto;margin:0;min-height:38px">🔑 Password badlein</button> <button type="button" id="acctOut" class="small ghost" style="width:auto;margin:0;min-height:38px">🚪 Logout</button></span>
   </div>
   <details style="margin-top:8px"><summary>Is app ke baare mein</summary>
   <div class="sub">Local research foundation v0.44 · har ganana app ke apne ganit se · data isi server ki local file mein rehta hai; sirf jab aap Setup mein AI chalu karein, tab aapke sawaal aur zaroori ganana Claude ko jaati hai · sirf kalpanik (fictional) ya authorized data use karein</div>
@@ -1006,6 +1010,25 @@
     <div id="schedOut" class="sub">Loading…</div></div>
   <div class="card"><h2>Yaad-dihani: deadline nikli, nateeja darj nahi</h2><div id="remOut" class="sub">Loading…</div></div>
 </div></section>
+<dialog id="loginDlg" aria-labelledby="loginTitle">
+  <form id="loginForm" novalidate>
+    <h2 id="loginTitle">🔐 Login</h2>
+    <div id="loginMsg" class="sub">Apna e-mail aur password daalein.</div>
+    <div id="loginFields">
+      <label for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="username" maxlength="254">
+      <label for="lgPass">Password</label><input id="lgPass" type="password" autocomplete="current-password" maxlength="200">
+    </div>
+    <div id="changeFields" hidden>
+      <div id="lgCurWrap"><label for="lgCur">Abhi ka (temporary) password</label><input id="lgCur" type="password" autocomplete="current-password" maxlength="200"></div>
+      <label for="lgNew">Naya password (kam se kam 10 akshar)</label><input id="lgNew" type="password" autocomplete="new-password" maxlength="200">
+      <label for="lgNew2">Naya password dobara</label><input id="lgNew2" type="password" autocomplete="new-password" maxlength="200">
+    </div>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button type="submit" id="loginGo">Login karein</button>
+    <button type="button" class="ghost" id="loginToken">API token se login</button>
+    <button type="button" class="ghost" id="loginCancel" hidden>Band karein</button>
+  </form>
+</dialog>
 <script>
 /* ---- display language -------------------------------------------------------------------
    The page is written in Hinglish. /i18n.json maps each source string to English and Hindi.
@@ -1530,15 +1553,88 @@ function render(k) {
   out.append(el("div", {class:"card sub"}, ["Abhi calculate nahi hota: " + k.not_calculated.join("; ") + "."]));
 }
 
+function authHeaders(extra) {
+  const h = Object.assign({}, extra), token = sessionStorage.getItem("trikalToken"), csrf = sessionStorage.getItem("trikalCsrf");
+  if (token) h.Authorization = "Bearer " + token;
+  if (csrf) h["X-CSRF-Token"] = csrf;
+  return h;
+}
+// ---- sign-in: e-mail + password (session cookie), or the API token
+let SIGNIN = null;
+function signIn(code) {
+  if (!SIGNIN) SIGNIN = new Promise(resolve => loginOpen(code === "password_change_required" ? "change" : "login", resolve)).finally(() => { SIGNIN = null; });
+  return SIGNIN;
+}
+let LOGIN_DONE = null, LOGIN_MODE = "login", LOGIN_TEMP = "";
+function loginOpen(mode, done, cancellable) {
+  LOGIN_MODE = mode; LOGIN_DONE = done;
+  $("loginFields").hidden = mode !== "login"; $("changeFields").hidden = mode !== "change";
+  $("lgCurWrap").hidden = mode === "change" && !!LOGIN_TEMP;
+  $("loginTitle").textContent = mode === "login" ? "🔐 Login" : "🔑 Apna password banayein";
+  $("loginMsg").textContent = mode === "login" ? "Apna e-mail aur password daalein." : "Pehli baar login ke baad temporary password badalna zaroori hai. Apna naya password chuniye.";
+  $("loginGo").textContent = mode === "login" ? "Login karein" : "Password save karein";
+  $("loginToken").hidden = mode !== "login"; $("loginCancel").hidden = !cancellable;
+  $("loginErr").textContent = "";
+  if (!$("loginDlg").open) $("loginDlg").showModal();
+  (mode === "login" ? $("lgEmail") : ($("lgCurWrap").hidden ? $("lgNew") : $("lgCur"))).focus();
+}
+function loginClose(ok) { $("loginDlg").close(); for (const id of ["lgPass", "lgCur", "lgNew", "lgNew2"]) $(id).value = ""; const d = LOGIN_DONE; LOGIN_DONE = null; if (d) d(ok); }
+$("loginDlg").addEventListener("cancel", e => { if ($("loginCancel").hidden) e.preventDefault(); });
+$("loginCancel").addEventListener("click", () => loginClose(false));
+$("loginToken").addEventListener("click", () => {
+  const t = prompt("Is server ka API token daalein:");
+  if (t) { sessionStorage.setItem("trikalToken", t.trim()); sessionStorage.removeItem("trikalCsrf"); loginClose(true); }
+});
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("loginErr"), go = $("loginGo"); err.textContent = ""; go.disabled = true;
+  const call = async (path, body) => {
+    const r = await fetch(path, {method:"POST", headers:authHeaders({"Content-Type":"application/json"}), body:JSON.stringify(body)});
+    let j = null; try { j = await r.json(); } catch (_) {}
+    if (!r.ok) throw new Error(j && j.error ? j.error.message : "HTTP " + r.status);
+    return j;
+  };
+  try {
+    if (LOGIN_MODE === "login") {
+      const pw = $("lgPass").value;
+      sessionStorage.removeItem("trikalToken");
+      const j = await call("/api/v1/auth/login", {email:$("lgEmail").value.trim(), password:pw});
+      sessionStorage.setItem("trikalCsrf", j.csrf_token);
+      if (j.must_change_password) { LOGIN_TEMP = pw; $("lgPass").value = ""; loginOpen("change", LOGIN_DONE); return; }
+      acctShow(j); loginClose(true);
+    } else {
+      const n1 = $("lgNew").value, n2 = $("lgNew2").value;
+      if (n1 !== n2) { err.textContent = "Dono naye password ek jaise nahi hain."; return; }
+      const j = await call("/api/v1/auth/change-password", {current_password:LOGIN_TEMP || $("lgCur").value, new_password:n1});
+      LOGIN_TEMP = ""; sessionStorage.setItem("trikalCsrf", j.csrf_token);
+      acctShow(j); loginClose(true); alert("Naya password save ho gaya. Agli baar isi se login karein.");
+    }
+  } catch (ex) {
+    err.textContent = ex.message;
+    if (LOGIN_MODE === "change" && LOGIN_TEMP && /current password/i.test(ex.message)) { LOGIN_TEMP = ""; $("lgCurWrap").hidden = false; }
+  } finally { go.disabled = false; }
+});
+function acctShow(a) {
+  $("acctBox").hidden = !a || !a.email;
+  if (a && a.email) $("acctEmail").textContent = "👤 " + a.email;
+}
+$("acctOut").addEventListener("click", async () => {
+  try { await fetch("/api/v1/auth/logout", {method:"POST", headers:authHeaders()}); } catch (_) {}
+  sessionStorage.removeItem("trikalCsrf"); sessionStorage.removeItem("trikalToken"); location.reload();
+});
+$("acctPw").addEventListener("click", () => { LOGIN_TEMP = ""; loginOpen("change", () => {}, true); });
+fetch("/api/v1/auth/me", {headers:authHeaders()}).then(r => r.ok ? r.json() : null).then(a => { if (a && a.email) { acctShow(a); if (a.csrf_token) sessionStorage.setItem("trikalCsrf", a.csrf_token); } }).catch(() => {});
 async function api(path, opts = {}) {
-  const headers = Object.assign({}, opts.headers);
-  const token = sessionStorage.getItem("trikalToken");
-  if (token) headers.Authorization = "Bearer " + token;
-  const r = await fetch(path, Object.assign({}, opts, {headers}));
+  const r = await fetch(path, Object.assign({}, opts, {headers:authHeaders(opts.headers)}));
   let j = null; try { j = await r.json(); } catch (_) {}
-  if (r.status === 401 && !opts.retried) {
-    const t = prompt("Is server par API token laga hai. Token daalein:");
-    if (t) { sessionStorage.setItem("trikalToken", t.trim()); return api(path, Object.assign({}, opts, {retried:true})); }
+  const code = j && j.error ? j.error.code : "";
+  if (!opts.retried && code === "csrf_failed") {
+    const me = await fetch("/api/v1/auth/me", {headers:authHeaders()}).then(x => x.ok ? x.json() : null).catch(() => null);
+    if (me && me.csrf_token) { sessionStorage.setItem("trikalCsrf", me.csrf_token); return api(path, Object.assign({}, opts, {retried:true})); }
+  }
+  if (!opts.retried && (r.status === 401 || code === "password_change_required")) {
+    if (r.status === 401) sessionStorage.removeItem("trikalToken");
+    if (await signIn(code)) return api(path, Object.assign({}, opts, {retried:true}));
   }
   if (!r.ok) {
     const e = j && j.error;
@@ -3542,8 +3638,7 @@ $("chatDel").addEventListener("click", async () => {
 });
 async function chatStream(t) {
   // Server-sent events: the answer appears as it is written; the stored chat in "done" then replaces the preview.
-  const headers = {"Content-Type":"application/json"}, token = sessionStorage.getItem("trikalToken");
-  if (token) headers.Authorization = "Bearer " + token;
+  const headers = authHeaders({"Content-Type":"application/json"});
   let r;
   try { r = await fetch("/api/v1/assistant/chats/" + CHAT + "/messages/stream", {method:"POST", headers, body:JSON.stringify({text:t})}); }
   catch (_) { r = null; }

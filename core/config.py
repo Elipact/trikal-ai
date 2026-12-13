@@ -51,6 +51,8 @@ class Settings:
     book_hunter_provider_timeout_seconds: float = 20.0
     contact_email: str | None = None
     google_books_api_key: str | None = None
+    admin_email: str | None = None
+    admin_temp_password: str | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         if self.app_env not in ENVIRONMENTS:
@@ -75,6 +77,10 @@ class Settings:
             raise ConfigError("BOOK_HUNTER_PROVIDER_TIMEOUT_SECONDS must be between 2 and 60")
         if self.contact_email is not None and ("@" not in self.contact_email or any(c in self.contact_email for c in " <>()\r\n")):
             raise ConfigError("TRIKAL_CONTACT_EMAIL must be a plain e-mail address")
+        if self.admin_email is not None and ("@" not in self.admin_email or any(c in self.admin_email for c in " <>()\r\n")):
+            raise ConfigError("TRIKAL_ADMIN_EMAIL must be a plain e-mail address")
+        if self.admin_temp_password is not None and len(self.admin_temp_password) < 12:
+            raise ConfigError("TRIKAL_ADMIN_TEMP_PASSWORD must be at least 12 characters")
 
     @property
     def auth_mode(self) -> str:
@@ -120,6 +126,8 @@ class Settings:
             book_hunter_provider_timeout_seconds=bh_timeout,
             contact_email=(env.get("TRIKAL_CONTACT_EMAIL") or "").strip() or None,
             google_books_api_key=(env.get("GOOGLE_BOOKS_API_KEY") or "").strip() or None,
+            admin_email=(env.get("TRIKAL_ADMIN_EMAIL") or "").strip() or None,
+            admin_temp_password=env.get("TRIKAL_ADMIN_TEMP_PASSWORD") or None,
             rate_limit_per_minute=rate_limit,
             enable_url_ingestion=_flag(env.get("ENABLE_URL_INGESTION"), False),
             enable_worker=_flag(env.get("ENABLE_WORKER"), app_env != "test"),
