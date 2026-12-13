@@ -1,4 +1,5 @@
 """Phase 01 foundation: configuration, migrations, access control, error contract."""
+import pathlib
 import shutil
 import sqlite3
 
@@ -44,7 +45,9 @@ def test_pending_migration_backs_up_existing_database(tmp_path, monkeypatch):
     conn.close()
     mig = tmp_path / "migrations"
     shutil.copytree(db.MIGRATIONS_DIR, mig)
-    (mig / "9998_test_only.sql").write_text("CREATE TABLE test_only(id INTEGER PRIMARY KEY);")
+    # a migration that changes existing data gets a full backup first
+    (mig / "9998_test_only.sql").write_text("CREATE TABLE test_only(id INTEGER PRIMARY KEY);\n"
+                                            "UPDATE personas SET alias=alias;")
     monkeypatch.setattr(db, "MIGRATIONS_DIR", mig)
     assert db.migrate(path) == 9998
     backup = tmp_path / f"trikal.sqlite3.bak-v{LATEST}"
@@ -126,3 +129,68 @@ def test_system_status_reports_real_counts(client):
 def test_index_has_security_headers(client):
     r = client.get("/")
     assert r.status_code == 200 and "default-src 'self'" in r.headers["Content-Security-Policy"]
+
+
+def test_additive_migrations_need_no_backup_and_destructive_ones_do():
+    assert not db.needs_backup("CREATE TABLE a(id INT);\nCREATE INDEX i ON a(id);\nALTER TABLE a ADD COLUMN b TEXT;\n"
+                               "-- DROP TABLE a; is only a comment\nINSERT INTO a VALUES(1);")
+    for sql in ("DROP TABLE a;", "DELETE FROM a;", "UPDATE a SET b=1;", "ALTER TABLE a RENAME TO b;",
+                "INSERT OR REPLACE INTO a VALUES(1);", "drop index i;"):
+        assert db.needs_backup(sql), sql
+    real = {p.name: db.needs_backup(p.read_text(encoding="utf-8")) for _, p in db._available()}
+    assert real["0014_ai_chart_purpose.sql"] and not real["0023_login_accounts.sql"]
+
+
+def _add_migration(tmp_path, monkeypatch, sql):
+    mig = tmp_path / "migrations"
+    shutil.copytree(db.MIGRATIONS_DIR, mig)
+    (mig / "9998_test_only.sql").write_text(sql)
+    monkeypatch.setattr(db, "MIGRATIONS_DIR", mig)
+
+
+def test_additive_migration_makes_no_copy(tmp_path, monkeypatch):
+    path = tmp_path / "trikal.sqlite3"
+    db.migrate(path)
+    _add_migration(tmp_path, monkeypatch, "CREATE TABLE test_only(id INTEGER PRIMARY KEY);")
+    assert db.migrate(path) == 9998
+    assert not list(tmp_path.glob("*.bak-v*"))
+
+
+def test_low_disk_refuses_before_changing_anything(tmp_path, monkeypatch):
+    path = tmp_path / "trikal.sqlite3"
+    db.migrate(path)
+    _add_migration(tmp_path, monkeypatch, "DROP TABLE IF EXISTS nothing_here;")
+    monkeypatch.setattr(db.shutil, "disk_usage", lambda p: shutil._ntuple_diskusage(10**9, 10**9, 1000))
+    with pytest.raises(RuntimeError, match="Not enough free disk space"):
+        db.migrate(path)
+    assert db.schema_version(db.connect(path)) == LATEST and not list(tmp_path.glob("*.bak-v*"))
+
+
+def test_half_written_backup_is_removed(tmp_path, monkeypatch):
+    path = tmp_path / "trikal.sqlite3"
+    db.migrate(path)
+    _add_migration(tmp_path, monkeypatch, "DROP TABLE IF EXISTS nothing_here;")
+
+    def full_disk(src, dst):
+        pathlib.Path(dst).write_bytes(b"partial")
+        raise OSError(28, "No space left on device")
+    monkeypatch.setattr(db.shutil, "copy2", full_disk)
+    with pytest.raises(OSError):
+        db.migrate(path)
+    assert not list(tmp_path.glob("*.bak-v*")) and db.schema_version(db.connect(path)) == LATEST
+
+
+def test_only_a_provably_incomplete_backup_is_removed(tmp_path):
+    path = tmp_path / "trikal.sqlite3"
+    db.migrate(path)
+    data = path.read_bytes()
+    cut = path.with_name(f"trikal.sqlite3.bak-v{LATEST}")
+    cut.write_bytes(data[: len(data) // 2])                 # what a full disk leaves behind
+    assert db.remove_incomplete_backup(path, LATEST) and not cut.exists()
+    cut.write_bytes(data)                                     # a complete copy stays
+    assert not db.remove_incomplete_backup(path, LATEST) and cut.exists()
+    cut.write_bytes(b"not sqlite at all, keep it")            # unknown files are left alone too
+    assert not db.remove_incomplete_backup(path, LATEST) and cut.exists()
+    cut.write_bytes(data[: len(data) // 2])
+    db.migrate(path)                                          # start-up does the same check
+    assert not cut.exists()

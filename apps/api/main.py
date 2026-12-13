@@ -42,7 +42,7 @@ OPEN_PATHS = ("/api/v1/health", "/api/v1/ready", "/api/v1/auth/login")
 # a session that still has its temporary password may only use these
 PASSWORD_CHANGE_PATHS = ("/api/v1/auth/me", "/api/v1/auth/change-password", "/api/v1/auth/logout")
 SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
-VERSION = "0.47.0"
+VERSION = "0.47.1"
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
 

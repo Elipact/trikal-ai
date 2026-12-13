@@ -2,6 +2,19 @@
 
 Dated record of what was actually done. Newest first.
 
+## 2026-12-13 — Session 55: start-up no longer fills the disk with database copies (v0.47.1)
+
+- The v0.47.0 deploy crashed at start-up: "No space left on device" while copying `/data/trikal.sqlite3` to
+  `trikal.sqlite3.bak-v22`. Every migration made a full copy of the database first, so the live volume had filled
+  with `.bak-v*` copies of a large library.
+- Now a full copy is made only before a migration that can drop, delete, rewrite or rename data (`db.needs_backup`);
+  additive migrations (new tables, indexes, columns) need none. Before a copy the free space is checked and the start
+  refuses with a clear message if it is short; a copy that fails half-way is removed. At start-up, a
+  `.bak-v<current>` file that its own SQLite header proves incomplete (shorter than its declared pages) is removed;
+  complete backups are never touched. Older complete backups stay until the owner decides.
+- Tests: backup only for data-changing migrations, low-disk refusal, half-written copy removed, only provably
+  incomplete backups removed.
+
 ## 2026-12-13 — Session 54: owner sign-in by e-mail and password (v0.47.0, schema 23)
 
 - Owner request: sign in on the live URL with an admin e-mail and a temporary password that is replaced by the

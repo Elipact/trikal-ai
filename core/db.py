@@ -9,7 +9,9 @@ resets a database.
 from __future__ import annotations
 
 import json
+import logging
 import pathlib
+import re
 import shutil
 import sqlite3
 import uuid
@@ -58,6 +60,61 @@ def schema_version(conn: sqlite3.Connection) -> int:
     return conn.execute("SELECT COALESCE(MAX(version),0) FROM schema_migrations").fetchone()[0]
 
 
+_DESTRUCTIVE = re.compile(r"\b(DROP\s|DELETE\s+FROM\b|UPDATE\s+\w+\s+SET\b|RENAME\s|REPLACE\s+INTO\b)", re.I)
+BACKUP_SPACE_MARGIN = 50_000_000
+
+
+def needs_backup(sql: str) -> bool:
+    """A migration that can drop, delete, rewrite or rename existing data gets a full copy of the database first.
+    Purely additive ones (new tables, indexes, triggers, added columns, inserts) do not: they cannot lose data,
+    and a full copy of a large library before each of them is what filled the live volume."""
+    code = "\n".join(line.split("--", 1)[0] for line in sql.splitlines())
+    return bool(_DESTRUCTIVE.search(code))
+
+
+def remove_incomplete_backup(path: pathlib.Path, version: int) -> bool:
+    """A copy that was cut off (disk full, crash) is shorter than the page count its own SQLite header declares, so
+    it cannot be a usable backup. Only such a provably incomplete <name>.bak-v<version> is removed; a complete copy is
+    never touched. Returns True when a file was removed."""
+    target = path.with_name(f"{path.name}.bak-v{version}")
+    try:
+        with open(target, "rb") as fh:
+            header = fh.read(100)
+        size = target.stat().st_size
+    except OSError:
+        return False
+    if len(header) < 100 or not header.startswith(b"SQLite format 3\x00"):
+        return False
+    page_size = int.from_bytes(header[16:18], "big")
+    page_size = 65536 if page_size == 1 else page_size
+    pages = int.from_bytes(header[28:32], "big")
+    if pages and page_size and size < pages * page_size:
+        target.unlink()
+        logging.getLogger("trikal").warning("Removed incomplete backup %s (%d of %d bytes)", target.name, size,
+                                            pages * page_size)
+        return True
+    return False
+
+
+def backup_before_migration(path: pathlib.Path, version: int) -> pathlib.Path:
+    """Copy the database next to itself as <name>.bak-v<version>. Refuses (and changes nothing) when the disk
+    has not enough free space; a copy that fails half-way is removed so it cannot fill the disk."""
+    target = path.with_name(f"{path.name}.bak-v{version}")
+    size = path.stat().st_size
+    free = shutil.disk_usage(path.parent).free
+    if free < size + BACKUP_SPACE_MARGIN:
+        raise RuntimeError(f"Not enough free disk space to back up the database before a migration that changes "
+                           f"existing data: {size // 1_000_000} MB needed, {free // 1_000_000} MB free in "
+                           f"{path.parent}. Free some space (old *.bak-v* copies there can be removed once the "
+                           f"current database is known to be good) and start again.")
+    try:
+        shutil.copy2(path, target)
+    except OSError:
+        target.unlink(missing_ok=True)
+        raise
+    return target
+
+
 def migrate(path: pathlib.Path | str) -> int:
     """Apply pending migrations; return the resulting schema version."""
     path = pathlib.Path(path)
@@ -67,9 +124,11 @@ def migrate(path: pathlib.Path | str) -> int:
     try:
         current = schema_version(conn)
         pending = [(v, p) for v, p in _available() if v > current]
-        if pending and existed and current > 0:
+        if existed and current > 0:
+            remove_incomplete_backup(path, current)     # a cut-off copy from an earlier failed start
+        if pending and existed and current > 0 and any(needs_backup(f.read_text(encoding="utf-8")) for _, f in pending):
             conn.close()
-            shutil.copy2(path, path.with_name(f"{path.name}.bak-v{current}"))
+            backup_before_migration(path, current)
             conn = connect(path)
         for version, file in pending:
             sql = file.read_text(encoding="utf-8")
